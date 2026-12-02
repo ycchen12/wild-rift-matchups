@@ -1,5 +1,7 @@
 # Rift Matchups
 
+[開啟 Rift Matchups 網站](https://ycchen12.github.io/wild-rift-matchups/)
+
 《英雄聯盟：激鬥峽谷》的非官方靜態索引。首頁依 WildRiftFire 評級及位置排列英雄。個別頁面以英中雙語顯示剋制、被剋制、推薦隊友及原攻略連結。
 
 ## 本機預覽
