@@ -1,0 +1,1442 @@
+{
+  "patch": "7.3g",
+  "source": "https://www.wildriftfire.com/tier-list",
+  "roles": [
+    "Baron",
+    "Jungle",
+    "Mid",
+    "Duo",
+    "Support"
+  ],
+  "tiers": [
+    "S+",
+    "S",
+    "A",
+    "B",
+    "C"
+  ],
+  "entries": [
+    {
+      "id": "mordekaiser",
+      "role": "Baron",
+      "tier": "S+",
+      "guideId": "227",
+      "sourceOrder": 0,
+      "name": "Mordekaiser"
+    },
+    {
+      "id": "ambessa",
+      "role": "Baron",
+      "tier": "S+",
+      "guideId": "233",
+      "sourceOrder": 1,
+      "name": "Ambessa"
+    },
+    {
+      "id": "smolder",
+      "role": "Duo",
+      "tier": "S+",
+      "guideId": "270",
+      "sourceOrder": 2,
+      "name": "Smolder"
+    },
+    {
+      "id": "nidalee",
+      "role": "Jungle",
+      "tier": "S+",
+      "guideId": "267",
+      "sourceOrder": 3,
+      "name": "Nidalee"
+    },
+    {
+      "id": "lee-sin",
+      "role": "Jungle",
+      "tier": "S+",
+      "guideId": "58",
+      "sourceOrder": 4,
+      "name": "Lee Sin"
+    },
+    {
+      "id": "shyvana",
+      "role": "Jungle",
+      "tier": "S+",
+      "guideId": "70",
+      "sourceOrder": 5,
+      "name": "Shyvana"
+    },
+    {
+      "id": "hwei",
+      "role": "Mid",
+      "tier": "S+",
+      "guideId": "295",
+      "sourceOrder": 6,
+      "name": "Hwei"
+    },
+    {
+      "id": "syndra",
+      "role": "Mid",
+      "tier": "S+",
+      "guideId": "215",
+      "sourceOrder": 7,
+      "name": "Syndra"
+    },
+    {
+      "id": "gwen",
+      "role": "Jungle",
+      "tier": "S",
+      "guideId": "282",
+      "sourceOrder": 8,
+      "name": "Gwen"
+    },
+    {
+      "id": "rammus",
+      "role": "Jungle",
+      "tier": "S",
+      "guideId": "90",
+      "sourceOrder": 9,
+      "name": "Rammus"
+    },
+    {
+      "id": "nocturne",
+      "role": "Jungle",
+      "tier": "S",
+      "guideId": "246",
+      "sourceOrder": 10,
+      "name": "Nocturne"
+    },
+    {
+      "id": "skarner",
+      "role": "Jungle",
+      "tier": "S",
+      "guideId": "275",
+      "sourceOrder": 11,
+      "name": "Skarner"
+    },
+    {
+      "id": "chogath",
+      "role": "Jungle",
+      "tier": "S",
+      "guideId": "294",
+      "sourceOrder": 12,
+      "name": "Cho'Gath"
+    },
+    {
+      "id": "ambessa",
+      "role": "Jungle",
+      "tier": "S",
+      "guideId": "234",
+      "sourceOrder": 13,
+      "name": "Ambessa"
+    },
+    {
+      "id": "zed",
+      "role": "Jungle",
+      "tier": "S",
+      "guideId": "188",
+      "sourceOrder": 14,
+      "name": "Zed"
+    },
+    {
+      "id": "lillia",
+      "role": "Jungle",
+      "tier": "S",
+      "guideId": "178",
+      "sourceOrder": 15,
+      "name": "Lillia"
+    },
+    {
+      "id": "hecarim",
+      "role": "Jungle",
+      "tier": "S",
+      "guideId": "205",
+      "sourceOrder": 16,
+      "name": "Hecarim"
+    },
+    {
+      "id": "jarvan-iv",
+      "role": "Jungle",
+      "tier": "S",
+      "guideId": "51",
+      "sourceOrder": 17,
+      "name": "Jarvan IV"
+    },
+    {
+      "id": "akali",
+      "role": "Mid",
+      "tier": "S",
+      "guideId": "96",
+      "sourceOrder": 18,
+      "name": "Akali"
+    },
+    {
+      "id": "aurora",
+      "role": "Mid",
+      "tier": "S",
+      "guideId": "261",
+      "sourceOrder": 19,
+      "name": "Aurora"
+    },
+    {
+      "id": "vladimir",
+      "role": "Mid",
+      "tier": "S",
+      "guideId": "207",
+      "sourceOrder": 20,
+      "name": "Vladimir"
+    },
+    {
+      "id": "viktor",
+      "role": "Mid",
+      "tier": "S",
+      "guideId": "235",
+      "sourceOrder": 21,
+      "name": "Viktor"
+    },
+    {
+      "id": "lissandra",
+      "role": "Mid",
+      "tier": "S",
+      "guideId": "226",
+      "sourceOrder": 22,
+      "name": "Lissandra"
+    },
+    {
+      "id": "ahri",
+      "role": "Mid",
+      "tier": "S",
+      "guideId": "25",
+      "sourceOrder": 23,
+      "name": "Ahri"
+    },
+    {
+      "id": "annie",
+      "role": "Mid",
+      "tier": "S",
+      "guideId": "36",
+      "sourceOrder": 24,
+      "name": "Annie"
+    },
+    {
+      "id": "galio",
+      "role": "Mid",
+      "tier": "S",
+      "guideId": "89",
+      "sourceOrder": 25,
+      "name": "Galio"
+    },
+    {
+      "id": "taliyah",
+      "role": "Mid",
+      "tier": "S",
+      "guideId": "276",
+      "sourceOrder": 26,
+      "name": "Taliyah"
+    },
+    {
+      "id": "shen",
+      "role": "Baron",
+      "tier": "S",
+      "guideId": "149",
+      "sourceOrder": 27,
+      "name": "Shen"
+    },
+    {
+      "id": "malphite",
+      "role": "Baron",
+      "tier": "S",
+      "guideId": "61",
+      "sourceOrder": 28,
+      "name": "Malphite"
+    },
+    {
+      "id": "ksante",
+      "role": "Baron",
+      "tier": "S",
+      "guideId": "274",
+      "sourceOrder": 29,
+      "name": "K'Sante"
+    },
+    {
+      "id": "gwen",
+      "role": "Baron",
+      "tier": "S",
+      "guideId": "166",
+      "sourceOrder": 30,
+      "name": "Gwen"
+    },
+    {
+      "id": "jax",
+      "role": "Baron",
+      "tier": "S",
+      "guideId": "52",
+      "sourceOrder": 31,
+      "name": "Jax"
+    },
+    {
+      "id": "amumu",
+      "role": "Jungle",
+      "tier": "S",
+      "guideId": "32",
+      "sourceOrder": 32,
+      "name": "Amumu"
+    },
+    {
+      "id": "kassadin",
+      "role": "Mid",
+      "tier": "S",
+      "guideId": "160",
+      "sourceOrder": 33,
+      "name": "Kassadin"
+    },
+    {
+      "id": "zeri",
+      "role": "Duo",
+      "tier": "S",
+      "guideId": "186",
+      "sourceOrder": 34,
+      "name": "Zeri"
+    },
+    {
+      "id": "kaisa",
+      "role": "Duo",
+      "tier": "S",
+      "guideId": "55",
+      "sourceOrder": 35,
+      "name": "Kai'Sa"
+    },
+    {
+      "id": "xayah",
+      "role": "Duo",
+      "tier": "S",
+      "guideId": "33",
+      "sourceOrder": 36,
+      "name": "Xayah"
+    },
+    {
+      "id": "ashe",
+      "role": "Duo",
+      "tier": "S",
+      "guideId": "30",
+      "sourceOrder": 37,
+      "name": "Ashe"
+    },
+    {
+      "id": "kogmaw",
+      "role": "Duo",
+      "tier": "S",
+      "guideId": "266",
+      "sourceOrder": 38,
+      "name": "Kog'Maw"
+    },
+    {
+      "id": "senna",
+      "role": "Support",
+      "tier": "S",
+      "guideId": "107",
+      "sourceOrder": 39,
+      "name": "Senna"
+    },
+    {
+      "id": "galio",
+      "role": "Support",
+      "tier": "S",
+      "guideId": "99",
+      "sourceOrder": 40,
+      "name": "Galio"
+    },
+    {
+      "id": "leona",
+      "role": "Support",
+      "tier": "S",
+      "guideId": "87",
+      "sourceOrder": 41,
+      "name": "Leona"
+    },
+    {
+      "id": "rakan",
+      "role": "Support",
+      "tier": "S",
+      "guideId": "68",
+      "sourceOrder": 42,
+      "name": "Rakan"
+    },
+    {
+      "id": "rell",
+      "role": "Support",
+      "tier": "S",
+      "guideId": "268",
+      "sourceOrder": 43,
+      "name": "Rell"
+    },
+    {
+      "id": "ornn",
+      "role": "Support",
+      "tier": "S",
+      "guideId": "203",
+      "sourceOrder": 44,
+      "name": "Ornn"
+    },
+    {
+      "id": "janna",
+      "role": "Support",
+      "tier": "S",
+      "guideId": "50",
+      "sourceOrder": 45,
+      "name": "Janna"
+    },
+    {
+      "id": "soraka",
+      "role": "Support",
+      "tier": "S",
+      "guideId": "73",
+      "sourceOrder": 46,
+      "name": "Soraka"
+    },
+    {
+      "id": "sona",
+      "role": "Support",
+      "tier": "S",
+      "guideId": "72",
+      "sourceOrder": 47,
+      "name": "Sona"
+    },
+    {
+      "id": "braum",
+      "role": "Support",
+      "tier": "S",
+      "guideId": "37",
+      "sourceOrder": 48,
+      "name": "Braum"
+    },
+    {
+      "id": "nami",
+      "role": "Support",
+      "tier": "S",
+      "guideId": "64",
+      "sourceOrder": 49,
+      "name": "Nami"
+    },
+    {
+      "id": "thresh",
+      "role": "Support",
+      "tier": "S",
+      "guideId": "112",
+      "sourceOrder": 50,
+      "name": "Thresh"
+    },
+    {
+      "id": "poppy",
+      "role": "Baron",
+      "tier": "S",
+      "guideId": "242",
+      "sourceOrder": 51,
+      "name": "Poppy"
+    },
+    {
+      "id": "aurelion-sol",
+      "role": "Mid",
+      "tier": "S",
+      "guideId": "29",
+      "sourceOrder": 52,
+      "name": "Aurelion Sol"
+    },
+    {
+      "id": "orianna",
+      "role": "Mid",
+      "tier": "S",
+      "guideId": "67",
+      "sourceOrder": 53,
+      "name": "Orianna"
+    },
+    {
+      "id": "nunu-amp-willump",
+      "role": "Jungle",
+      "tier": "S",
+      "guideId": "115",
+      "sourceOrder": 54,
+      "name": "Nunu & Willump"
+    },
+    {
+      "id": "ezreal",
+      "role": "Duo",
+      "tier": "S",
+      "guideId": "44",
+      "sourceOrder": 55,
+      "name": "Ezreal"
+    },
+    {
+      "id": "zilean",
+      "role": "Support",
+      "tier": "S",
+      "guideId": "258",
+      "sourceOrder": 56,
+      "name": "Zilean"
+    },
+    {
+      "id": "ekko",
+      "role": "Jungle",
+      "tier": "S",
+      "guideId": "155",
+      "sourceOrder": 57,
+      "name": "Ekko"
+    },
+    {
+      "id": "ornn",
+      "role": "Baron",
+      "tier": "S",
+      "guideId": "196",
+      "sourceOrder": 58,
+      "name": "Ornn"
+    },
+    {
+      "id": "swain",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "200",
+      "sourceOrder": 59,
+      "name": "Swain"
+    },
+    {
+      "id": "yasuo",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "83",
+      "sourceOrder": 60,
+      "name": "Yasuo"
+    },
+    {
+      "id": "sylas",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "298",
+      "sourceOrder": 61,
+      "name": "Sylas"
+    },
+    {
+      "id": "velkoz",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "264",
+      "sourceOrder": 62,
+      "name": "Vel'Koz"
+    },
+    {
+      "id": "veigar",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "118",
+      "sourceOrder": 63,
+      "name": "Veigar"
+    },
+    {
+      "id": "ryze",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "245",
+      "sourceOrder": 64,
+      "name": "Ryze"
+    },
+    {
+      "id": "vex",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "172",
+      "sourceOrder": 65,
+      "name": "Vex"
+    },
+    {
+      "id": "kennen",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "163",
+      "sourceOrder": 66,
+      "name": "Kennen"
+    },
+    {
+      "id": "ekko",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "154",
+      "sourceOrder": 67,
+      "name": "Ekko"
+    },
+    {
+      "id": "heimerdinger",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "230",
+      "sourceOrder": 68,
+      "name": "Heimerdinger"
+    },
+    {
+      "id": "jayce",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "124",
+      "sourceOrder": 69,
+      "name": "Jayce"
+    },
+    {
+      "id": "twisted-fate",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "77",
+      "sourceOrder": 70,
+      "name": "Twisted Fate"
+    },
+    {
+      "id": "yone",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "167",
+      "sourceOrder": 71,
+      "name": "Yone"
+    },
+    {
+      "id": "zoe",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "185",
+      "sourceOrder": 72,
+      "name": "Zoe"
+    },
+    {
+      "id": "morgana",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "129",
+      "sourceOrder": 73,
+      "name": "Morgana"
+    },
+    {
+      "id": "brand",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "114",
+      "sourceOrder": 74,
+      "name": "Brand"
+    },
+    {
+      "id": "sion",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "161",
+      "sourceOrder": 75,
+      "name": "Sion"
+    },
+    {
+      "id": "rumble",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "238",
+      "sourceOrder": 76,
+      "name": "Rumble"
+    },
+    {
+      "id": "riven",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "94",
+      "sourceOrder": 77,
+      "name": "Riven"
+    },
+    {
+      "id": "chogath",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "292",
+      "sourceOrder": 78,
+      "name": "Cho'Gath"
+    },
+    {
+      "id": "renekton",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "93",
+      "sourceOrder": 79,
+      "name": "Renekton"
+    },
+    {
+      "id": "dr-mundo",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "117",
+      "sourceOrder": 80,
+      "name": "Dr. Mundo"
+    },
+    {
+      "id": "jayce",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "123",
+      "sourceOrder": 81,
+      "name": "Jayce"
+    },
+    {
+      "id": "aatrox",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "174",
+      "sourceOrder": 82,
+      "name": "Aatrox"
+    },
+    {
+      "id": "wukong",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "103",
+      "sourceOrder": 83,
+      "name": "Wukong"
+    },
+    {
+      "id": "yone",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "187",
+      "sourceOrder": 84,
+      "name": "Yone"
+    },
+    {
+      "id": "camille",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "38",
+      "sourceOrder": 85,
+      "name": "Camille"
+    },
+    {
+      "id": "gnar",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "239",
+      "sourceOrder": 86,
+      "name": "Gnar"
+    },
+    {
+      "id": "volibear",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "198",
+      "sourceOrder": 87,
+      "name": "Volibear"
+    },
+    {
+      "id": "darius",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "40",
+      "sourceOrder": 88,
+      "name": "Darius"
+    },
+    {
+      "id": "morgana",
+      "role": "Support",
+      "tier": "A",
+      "guideId": "128",
+      "sourceOrder": 89,
+      "name": "Morgana"
+    },
+    {
+      "id": "pyke",
+      "role": "Support",
+      "tier": "A",
+      "guideId": "157",
+      "sourceOrder": 90,
+      "name": "Pyke"
+    },
+    {
+      "id": "yuumi",
+      "role": "Support",
+      "tier": "A",
+      "guideId": "144",
+      "sourceOrder": 91,
+      "name": "Yuumi"
+    },
+    {
+      "id": "bard",
+      "role": "Support",
+      "tier": "A",
+      "guideId": "263",
+      "sourceOrder": 92,
+      "name": "Bard"
+    },
+    {
+      "id": "lulu",
+      "role": "Support",
+      "tier": "A",
+      "guideId": "59",
+      "sourceOrder": 93,
+      "name": "Lulu"
+    },
+    {
+      "id": "milio",
+      "role": "Support",
+      "tier": "A",
+      "guideId": "228",
+      "sourceOrder": 94,
+      "name": "Milio"
+    },
+    {
+      "id": "nautilus",
+      "role": "Support",
+      "tier": "A",
+      "guideId": "156",
+      "sourceOrder": 95,
+      "name": "Nautilus"
+    },
+    {
+      "id": "seraphine",
+      "role": "Support",
+      "tier": "A",
+      "guideId": "69",
+      "sourceOrder": 96,
+      "name": "Seraphine"
+    },
+    {
+      "id": "teemo",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "262",
+      "sourceOrder": 97,
+      "name": "Teemo"
+    },
+    {
+      "id": "teemo",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "74",
+      "sourceOrder": 98,
+      "name": "Teemo"
+    },
+    {
+      "id": "volibear",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "199",
+      "sourceOrder": 99,
+      "name": "Volibear"
+    },
+    {
+      "id": "dr-mundo",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "281",
+      "sourceOrder": 100,
+      "name": "Dr. Mundo"
+    },
+    {
+      "id": "darius",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "280",
+      "sourceOrder": 101,
+      "name": "Darius"
+    },
+    {
+      "id": "kayn",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "175",
+      "sourceOrder": 102,
+      "name": "Kayn"
+    },
+    {
+      "id": "camille",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "293",
+      "sourceOrder": 103,
+      "name": "Camille"
+    },
+    {
+      "id": "fiddlesticks",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "208",
+      "sourceOrder": 104,
+      "name": "Fiddlesticks"
+    },
+    {
+      "id": "nilah",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "222",
+      "sourceOrder": 105,
+      "name": "Nilah"
+    },
+    {
+      "id": "pantheon",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "110",
+      "sourceOrder": 106,
+      "name": "Pantheon"
+    },
+    {
+      "id": "warwick",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "173",
+      "sourceOrder": 107,
+      "name": "Warwick"
+    },
+    {
+      "id": "diana",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "170",
+      "sourceOrder": 108,
+      "name": "Diana"
+    },
+    {
+      "id": "vi",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "80",
+      "sourceOrder": 109,
+      "name": "Vi"
+    },
+    {
+      "id": "olaf",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "66",
+      "sourceOrder": 110,
+      "name": "Olaf"
+    },
+    {
+      "id": "xin-zhao",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "82",
+      "sourceOrder": 111,
+      "name": "Xin Zhao"
+    },
+    {
+      "id": "rengar",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "91",
+      "sourceOrder": 112,
+      "name": "Rengar"
+    },
+    {
+      "id": "khazix",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "92",
+      "sourceOrder": 113,
+      "name": "Kha'Zix"
+    },
+    {
+      "id": "wukong",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "81",
+      "sourceOrder": 114,
+      "name": "Wukong"
+    },
+    {
+      "id": "talon",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "218",
+      "sourceOrder": 115,
+      "name": "Talon"
+    },
+    {
+      "id": "zyra",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "213",
+      "sourceOrder": 116,
+      "name": "Zyra"
+    },
+    {
+      "id": "zed",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "84",
+      "sourceOrder": 117,
+      "name": "Zed"
+    },
+    {
+      "id": "norra",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "272",
+      "sourceOrder": 118,
+      "name": "Norra"
+    },
+    {
+      "id": "sett",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "136",
+      "sourceOrder": 119,
+      "name": "Sett"
+    },
+    {
+      "id": "olaf",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "135",
+      "sourceOrder": 120,
+      "name": "Olaf"
+    },
+    {
+      "id": "karma",
+      "role": "Support",
+      "tier": "A",
+      "guideId": "151",
+      "sourceOrder": 121,
+      "name": "Karma"
+    },
+    {
+      "id": "vayne",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "287",
+      "sourceOrder": 122,
+      "name": "Vayne"
+    },
+    {
+      "id": "kindred",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "217",
+      "sourceOrder": 123,
+      "name": "Kindred"
+    },
+    {
+      "id": "riven",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "120",
+      "sourceOrder": 124,
+      "name": "Riven"
+    },
+    {
+      "id": "twitch",
+      "role": "Duo",
+      "tier": "A",
+      "guideId": "189",
+      "sourceOrder": 125,
+      "name": "Twitch"
+    },
+    {
+      "id": "sivir",
+      "role": "Duo",
+      "tier": "A",
+      "guideId": "210",
+      "sourceOrder": 126,
+      "name": "Sivir"
+    },
+    {
+      "id": "tristana",
+      "role": "Duo",
+      "tier": "A",
+      "guideId": "75",
+      "sourceOrder": 127,
+      "name": "Tristana"
+    },
+    {
+      "id": "samira",
+      "role": "Duo",
+      "tier": "A",
+      "guideId": "162",
+      "sourceOrder": 128,
+      "name": "Samira"
+    },
+    {
+      "id": "jhin",
+      "role": "Duo",
+      "tier": "A",
+      "guideId": "53",
+      "sourceOrder": 129,
+      "name": "Jhin"
+    },
+    {
+      "id": "varus",
+      "role": "Duo",
+      "tier": "A",
+      "guideId": "78",
+      "sourceOrder": 130,
+      "name": "Varus"
+    },
+    {
+      "id": "senna",
+      "role": "Duo",
+      "tier": "A",
+      "guideId": "296",
+      "sourceOrder": 131,
+      "name": "Senna"
+    },
+    {
+      "id": "yunara",
+      "role": "Duo",
+      "tier": "A",
+      "guideId": "278",
+      "sourceOrder": 132,
+      "name": "Yunara"
+    },
+    {
+      "id": "caitlyn",
+      "role": "Duo",
+      "tier": "A",
+      "guideId": "122",
+      "sourceOrder": 133,
+      "name": "Caitlyn"
+    },
+    {
+      "id": "vayne",
+      "role": "Duo",
+      "tier": "A",
+      "guideId": "79",
+      "sourceOrder": 134,
+      "name": "Vayne"
+    },
+    {
+      "id": "corki",
+      "role": "Duo",
+      "tier": "A",
+      "guideId": "98",
+      "sourceOrder": 135,
+      "name": "Corki"
+    },
+    {
+      "id": "kalista",
+      "role": "Duo",
+      "tier": "A",
+      "guideId": "220",
+      "sourceOrder": 136,
+      "name": "Kalista"
+    },
+    {
+      "id": "jinx",
+      "role": "Duo",
+      "tier": "A",
+      "guideId": "54",
+      "sourceOrder": 137,
+      "name": "Jinx"
+    },
+    {
+      "id": "blitzcrank",
+      "role": "Support",
+      "tier": "A",
+      "guideId": "31",
+      "sourceOrder": 138,
+      "name": "Blitzcrank"
+    },
+    {
+      "id": "fiora",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "45",
+      "sourceOrder": 139,
+      "name": "Fiora"
+    },
+    {
+      "id": "kennen",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "57",
+      "sourceOrder": 140,
+      "name": "Kennen"
+    },
+    {
+      "id": "evelynn",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "43",
+      "sourceOrder": 141,
+      "name": "Evelynn"
+    },
+    {
+      "id": "maokai",
+      "role": "Support",
+      "tier": "A",
+      "guideId": "225",
+      "sourceOrder": 142,
+      "name": "Maokai"
+    },
+    {
+      "id": "diana",
+      "role": "Mid",
+      "tier": "B",
+      "guideId": "86",
+      "sourceOrder": 143,
+      "name": "Diana"
+    },
+    {
+      "id": "fizz",
+      "role": "Mid",
+      "tier": "B",
+      "guideId": "46",
+      "sourceOrder": 144,
+      "name": "Fizz"
+    },
+    {
+      "id": "katarina",
+      "role": "Mid",
+      "tier": "B",
+      "guideId": "56",
+      "sourceOrder": 145,
+      "name": "Katarina"
+    },
+    {
+      "id": "ziggs",
+      "role": "Mid",
+      "tier": "B",
+      "guideId": "85",
+      "sourceOrder": 146,
+      "name": "Ziggs"
+    },
+    {
+      "id": "akshan",
+      "role": "Mid",
+      "tier": "B",
+      "guideId": "109",
+      "sourceOrder": 147,
+      "name": "Akshan"
+    },
+    {
+      "id": "lux",
+      "role": "Support",
+      "tier": "B",
+      "guideId": "60",
+      "sourceOrder": 148,
+      "name": "Lux"
+    },
+    {
+      "id": "zyra",
+      "role": "Support",
+      "tier": "B",
+      "guideId": "212",
+      "sourceOrder": 149,
+      "name": "Zyra"
+    },
+    {
+      "id": "alistar",
+      "role": "Support",
+      "tier": "B",
+      "guideId": "35",
+      "sourceOrder": 150,
+      "name": "Alistar"
+    },
+    {
+      "id": "brand",
+      "role": "Support",
+      "tier": "B",
+      "guideId": "223",
+      "sourceOrder": 151,
+      "name": "Brand"
+    },
+    {
+      "id": "lux",
+      "role": "Mid",
+      "tier": "B",
+      "guideId": "100",
+      "sourceOrder": 152,
+      "name": "Lux"
+    },
+    {
+      "id": "tryndamere",
+      "role": "Jungle",
+      "tier": "B",
+      "guideId": "76",
+      "sourceOrder": 153,
+      "name": "Tryndamere"
+    },
+    {
+      "id": "aatrox",
+      "role": "Jungle",
+      "tier": "B",
+      "guideId": "179",
+      "sourceOrder": 154,
+      "name": "Aatrox"
+    },
+    {
+      "id": "yone",
+      "role": "Jungle",
+      "tier": "B",
+      "guideId": "182",
+      "sourceOrder": 155,
+      "name": "Yone"
+    },
+    {
+      "id": "fizz",
+      "role": "Jungle",
+      "tier": "B",
+      "guideId": "240",
+      "sourceOrder": 156,
+      "name": "Fizz"
+    },
+    {
+      "id": "viego",
+      "role": "Jungle",
+      "tier": "B",
+      "guideId": "219",
+      "sourceOrder": 157,
+      "name": "Viego"
+    },
+    {
+      "id": "gragas",
+      "role": "Jungle",
+      "tier": "B",
+      "guideId": "146",
+      "sourceOrder": 158,
+      "name": "Gragas"
+    },
+    {
+      "id": "velkoz",
+      "role": "Support",
+      "tier": "B",
+      "guideId": "289",
+      "sourceOrder": 159,
+      "name": "Vel'Koz"
+    },
+    {
+      "id": "draven",
+      "role": "Duo",
+      "tier": "B",
+      "guideId": "42",
+      "sourceOrder": 160,
+      "name": "Draven"
+    },
+    {
+      "id": "lucian",
+      "role": "Duo",
+      "tier": "B",
+      "guideId": "105",
+      "sourceOrder": 161,
+      "name": "Lucian"
+    },
+    {
+      "id": "jax",
+      "role": "Jungle",
+      "tier": "B",
+      "guideId": "283",
+      "sourceOrder": 162,
+      "name": "Jax"
+    },
+    {
+      "id": "mel",
+      "role": "Mid",
+      "tier": "B",
+      "guideId": "273",
+      "sourceOrder": 163,
+      "name": "Mel"
+    },
+    {
+      "id": "singed",
+      "role": "Baron",
+      "tier": "B",
+      "guideId": "71",
+      "sourceOrder": 164,
+      "name": "Singed"
+    },
+    {
+      "id": "nasus",
+      "role": "Baron",
+      "tier": "B",
+      "guideId": "65",
+      "sourceOrder": 165,
+      "name": "Nasus"
+    },
+    {
+      "id": "akali",
+      "role": "Baron",
+      "tier": "B",
+      "guideId": "34",
+      "sourceOrder": 166,
+      "name": "Akali"
+    },
+    {
+      "id": "garen",
+      "role": "Baron",
+      "tier": "B",
+      "guideId": "47",
+      "sourceOrder": 167,
+      "name": "Garen"
+    },
+    {
+      "id": "kayle",
+      "role": "Baron",
+      "tier": "B",
+      "guideId": "127",
+      "sourceOrder": 168,
+      "name": "Kayle"
+    },
+    {
+      "id": "urgot",
+      "role": "Baron",
+      "tier": "B",
+      "guideId": "190",
+      "sourceOrder": 169,
+      "name": "Urgot"
+    },
+    {
+      "id": "miss-fortune",
+      "role": "Duo",
+      "tier": "B",
+      "guideId": "63",
+      "sourceOrder": 170,
+      "name": "Miss Fortune"
+    },
+    {
+      "id": "master-yi",
+      "role": "Jungle",
+      "tier": "C",
+      "guideId": "62",
+      "sourceOrder": 171,
+      "name": "Master Yi"
+    },
+    {
+      "id": "graves",
+      "role": "Jungle",
+      "tier": "C",
+      "guideId": "49",
+      "sourceOrder": 172,
+      "name": "Graves"
+    },
+    {
+      "id": "irelia",
+      "role": "Baron",
+      "tier": "C",
+      "guideId": "95",
+      "sourceOrder": 173,
+      "name": "Irelia"
+    },
+    {
+      "id": "tryndamere",
+      "role": "Baron",
+      "tier": "C",
+      "guideId": "116",
+      "sourceOrder": 174,
+      "name": "Tryndamere"
+    },
+    {
+      "id": "yasuo",
+      "role": "Baron",
+      "tier": "C",
+      "guideId": "211",
+      "sourceOrder": 175,
+      "name": "Yasuo"
+    },
+    {
+      "id": "kayle",
+      "role": "Mid",
+      "tier": "C",
+      "guideId": "131",
+      "sourceOrder": 176,
+      "name": "Kayle"
+    }
+  ],
+  "unrated": [
+    {
+      "id": "reksai",
+      "role": "Jungle"
+    }
+  ]
+}

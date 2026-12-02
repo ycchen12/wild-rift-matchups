@@ -1,0 +1,219 @@
+"""Build the static GitHub Pages site using the checked-in champion snapshot."""
+
+from collections import defaultdict
+from html import escape
+import json
+from pathlib import Path
+from urllib.parse import urlencode
+
+
+ROOT = Path(__file__).resolve().parent
+OUTPUT = ROOT / 'docs'
+ROLES = {'baron': '上路', 'jungle': '打野', 'mid': '中路', 'duo': '雙人路', 'support': '輔助'}
+KINDS = {
+    'counters': ('Counters', '克制誰'),
+    'counteredBy': ('Countered By', '被誰克制'),
+    'synergies': ('Synergizes With', '推薦隊友'),
+}
+TIER_CLASSES = {'S+': 's-plus', 'S': 's', 'A': 'a', 'B': 'b', 'C': 'c', '未評級': 'unrated'}
+
+
+def load(name):
+    return json.loads((ROOT / 'data' / f'{name}.json').read_text(encoding='utf-8'))
+
+
+def image(prefix, slug, *, classes='', size=144, lazy=True, hero=False):
+    folder = 'hero' if hero else 'portraits'
+    loading = ' loading="lazy"' if lazy else ''
+    return (f'<img class="{classes}" src="{prefix}assets/{folder}/{slug}.webp" '
+            f'alt="" width="{size}" height="{size}" decoding="async"{loading}>')
+
+
+def shell(title, description, prefix, content, *, current=False):
+    page = ' aria-current="page"' if current else ''
+    return f'''<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{escape(description)}">
+  <meta name="theme-color" content="#101522">
+  <title>{escape(title)} · Rift Matchups</title>
+  <link rel="stylesheet" href="{prefix}assets/site.css">
+  <script src="{prefix}assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="{prefix}index.html"><span class="wordmark-mark" aria-hidden="true">◈</span> Rift Matchups</a>
+      <a class="header-link" href="{prefix}index.html"{page}>Champion Tier List</a>
+    </div>
+  </header>
+  {content}
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>評級與對戰資料來自 <a href="https://www.wildriftfire.com/tier-list">WildRiftFire</a>。</p>
+      <p lang="en">Rift Matchups was created under Riot Games’ <a href="https://www.riotgames.com/en/legal">Legal Jibber Jabber</a> policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
+    </div>
+  </footer>
+</body>
+</html>
+'''
+
+
+def champion_href(slug, prefix, role=None):
+    path = f'{prefix}champions/{slug}/index.html'
+    return f'{path}?{urlencode({"role": role})}' if role else path
+
+
+def tier_card(champion, role):
+    slug = champion['slug']
+    name, zh = escape(champion['name']), escape(champion['zh'])
+    return f'''<li class="tier-card" data-role="{role}" data-search="{name} {zh}">
+      <a class="champion-card" href="{champion_href(slug, '', role)}">
+        <span class="card-image">{image('', slug)}</span>
+        <span class="card-name">{name}</span>
+        <span class="card-zh">{zh}</span>
+        <span class="card-role">{ROLES[role]}</span>
+      </a>
+    </li>'''
+
+
+def tier_row(label, rankings, champions):
+    tier_id = TIER_CLASSES[label]
+    cards = '\n'.join(tier_card(champions[rank['id']], rank['role'].lower()) for rank in rankings)
+    return f'''<section class="tier-row" data-tier="{tier_id}" aria-labelledby="tier-{tier_id}">
+      <h2 class="tier-label" id="tier-{tier_id}"><span class="tier-label-name">{label}</span></h2>
+      <ul class="tier-cards">{cards}</ul>
+    </section>'''
+
+
+def tier_page(champions, rank_data):
+    buckets = defaultdict(list)
+    for entry in rank_data['entries']:
+        buckets[entry['tier']].append(entry)
+    buckets['未評級'] = rank_data['unrated']
+    rows = '\n'.join(tier_row(tier, buckets[tier], champions) for tier in TIER_CLASSES if buckets[tier])
+    roles = ''.join(f'<button class="role-filter" type="button" data-filter="{key}" aria-pressed="false">{label}</button>'
+                    for key, label in ROLES.items())
+    art = ''.join(image('', slug, classes='hero-art-panel', size=320, lazy=False, hero=True)
+                  for slug in ('ambessa', 'rammus', 'hwei'))
+    patch = escape(rank_data['patch'])
+    content = f'''<main id="main" data-tier-page>
+    <section class="masthead" aria-labelledby="hero-title">
+      <div class="shell masthead-inner">
+        <div class="masthead-copy">
+          <p class="eyebrow">PATCH {patch.upper()}</p>
+          <h1 class="hero-title" id="hero-title">Champion<br>Tier List</h1>
+          <p class="hero-description">依位置瀏覽 {len(champions)} 位英雄的評級與剋制搭配。</p>
+        </div>
+        <div class="masthead-art" aria-hidden="true">{art}</div>
+      </div>
+    </section>
+    <div class="shell catalog">
+      <div class="catalog-tools" hidden data-catalog-tools>
+        <div class="role-filters" role="group" aria-label="位置篩選">
+          <button class="role-filter" type="button" data-filter="all" aria-pressed="true">全部位置</button>{roles}
+        </div>
+        <label class="search-field">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input type="search" placeholder="搜尋英雄" aria-label="搜尋英雄" data-champion-search>
+        </label>
+      </div>
+      <p class="listing-info" aria-live="polite" data-count></p>
+      <div class="tier-board">{rows}</div>
+      <p class="empty-state" data-empty hidden>找不到符合條件的英雄。</p>
+    </div>
+  </main>'''
+    return shell('Champion Tier List', 'Wild Rift 英雄分級、剋制對手與隊友搭配。', '', content, current=True)
+
+
+def matchup_card(entry, champions, prefix):
+    champion = champions[entry['slug']]
+    name, zh = escape(champion['name']), escape(champion['zh'])
+    label = entry.get('label')
+    position = f'<span class="match-role">{escape(label)}</span>' if label else ''
+    return f'''<li><a class="matchup-card" href="{champion_href(champion['slug'], prefix, entry['role'])}">
+      {image(prefix, champion['slug'], classes='match-avatar', size=64)}
+      <span class="match-copy"><span class="match-name">{name}</span><span class="match-zh">{zh}</span>{position}</span>
+    </a></li>'''
+
+
+def matchup_panel(position, kind, champions, prefix):
+    english, chinese = KINDS[kind]
+    cards = '\n'.join(matchup_card(entry, champions, prefix) for entry in position[kind])
+    body = f'<ul class="matchup-list">{cards}</ul>' if cards else '<p class="no-matchups">資料未列出</p>'
+    return f'''<section class="matchup-panel" data-kind="{kind}">
+      <h3 class="panel-heading"><span class="panel-kicker">{chinese}</span>{english}</h3>
+      {body}
+    </section>'''
+
+
+def champion_page(champion, champions):
+    prefix = '../../'
+    name, zh = escape(champion['name']), escape(champion['zh'])
+    positions = champion['positions']
+    options = dict.fromkeys(position['role'] or 'unknown' for position in positions)
+    position_nav = ''
+    if len(options) > 1:
+        buttons = ''.join(f'''<button class="position-button" type="button" data-position-filter="{key}" aria-pressed="false">{ROLES.get(key, '未標位置')}</button>'''
+                          for key in options)
+        position_nav = f'''<div class="position-nav" role="group" aria-label="英雄位置篩選" hidden data-position-nav>
+      <button class="position-button" type="button" data-position-filter="all" aria-pressed="true">全部位置</button>{buttons}
+    </div>'''
+    rows = []
+    for position in positions:
+        panels = '\n'.join(matchup_panel(position, kind, champions, prefix) for kind in KINDS)
+        rows.append(f'''<section class="matchup-position" data-position="{position['role'] or 'unknown'}">
+      <h2 class="position-heading">{escape(position['label'])}</h2>
+      <div class="matchup-panels">{panels}</div>
+    </section>''')
+    portrait = image(prefix, champion['slug'], classes='detail-portrait', lazy=False)
+    content = f'''<main id="main" class="shell detail-page" data-champion-page>
+    <div class="detail-hero">
+      {portrait}
+      <div class="detail-intro">
+        <h1 class="detail-title">{name} <span class="detail-subtitle">{zh}</span></h1>
+        <a class="source-link" href="{escape(champion['sourceUrl'])}">WildRiftFire 原攻略</a>
+      </div>
+    </div>
+{position_nav}
+    {''.join(rows)}
+  </main>'''
+    return shell(f'{champion["name"]} {champion["zh"]}', '剋制、被剋制與推薦搭配。', prefix, content)
+
+
+def check_data(champions, rank_data, portraits, patch):
+    slugs = set(champions)
+    if slugs != set(portraits) or rank_data['patch'] != patch:
+        raise ValueError('Tier list patch or portraits do not match the champion data')
+    tier_roles = {(entry['id'], entry['role'].lower()) for entry in rank_data['entries'] + rank_data['unrated']}
+    guide_roles = {(champion['slug'], role) for champion in champions.values() for role in champion['roles']}
+    if tier_roles != guide_roles:
+        raise ValueError('Tier entries and guide roles disagree')
+    for champion in champions.values():
+        for position in champion['positions']:
+            for kind in KINDS:
+                for entry in position[kind]:
+                    if entry['slug'] not in slugs:
+                        raise ValueError(f'Missing matchup target: {entry["slug"]}')
+
+
+def main():
+    data, ranks, portraits = load('matchups'), load('tiers'), load('portrait-sources')
+    champions = {entry['slug']: entry for entry in data['champions']}
+    if len(champions) != len(data['champions']):
+        raise ValueError('Duplicate hero slug')
+    check_data(champions, ranks, portraits, data['patch'])
+    (OUTPUT / '.nojekyll').touch()
+    (OUTPUT / 'index.html').write_text(tier_page(champions, ranks), encoding='utf-8')
+    for slug, record in champions.items():
+        directory = OUTPUT / 'champions' / slug
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / 'index.html').write_text(champion_page(record, champions), encoding='utf-8')
+    print(f'Built one tier list and {len(champions)} champion pages in docs/')
+
+
+if __name__ == '__main__':
+    main()
