@@ -40,6 +40,7 @@ def shell(title, description, prefix, content, *, current=False):
   <meta name="description" content="{escape(description)}">
   <meta name="theme-color" content="#101522">
   <title>{escape(title)} · Rift Matchups</title>
+  <link rel="icon" href="{prefix}assets/favicon.png" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="{prefix}assets/site.css?v={CSS_VERSION}">
   <script src="{prefix}assets/site.js" defer></script>
 </head>
