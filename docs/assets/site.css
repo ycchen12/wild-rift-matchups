@@ -615,8 +615,8 @@ img.card-image {
   width: auto;
   max-width: var(--detail-art-width);
   height: 100%;
-  object-fit: contain;
-  object-position: right center;
+  object-fit: cover;
+  object-position: 58% center;
   pointer-events: none;
 }
 
