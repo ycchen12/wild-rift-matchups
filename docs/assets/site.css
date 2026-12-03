@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/source-sans-3-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --ink: #f4f6fb;
@@ -652,6 +660,13 @@ img.card-image {
 .detail-title {
   margin: 0;
   font-size: clamp(2rem, 4.1vw, 3.45rem);
+  line-height: 1.08;
+}
+
+.detail-name {
+  font-family: "Source Sans 3", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .detail-subtitle {
@@ -1025,6 +1040,10 @@ img.card-image {
   .header-link {
     line-height: 1.2;
     text-align: right;
+  }
+
+  .detail-title {
+    font-size: clamp(1.15rem, 5.7vw, 1.35rem);
   }
 
   .role-filter,

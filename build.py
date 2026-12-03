@@ -224,7 +224,7 @@ def champion_page(champion, champions):
       <div class="detail-profile">
         {portrait}
         <div class="detail-intro">
-          <h1 class="detail-title">{name} <span class="detail-subtitle">{zh}</span></h1>
+          <h1 class="detail-title"><span class="detail-name" lang="en">{name}</span> <span class="detail-subtitle">{zh}</span></h1>
           <a class="source-link" href="{escape(champion['sourceUrl'])}">{MATCHUP_SOURCES['fire']} 原攻略</a>
         </div>
       </div>
