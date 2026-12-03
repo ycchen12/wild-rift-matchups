@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / 'docs'
 ASSET_VERSIONS = {
     name: sha256((OUTPUT / 'assets' / name).read_bytes()).hexdigest()[:12]
-    for name in ('site.css', 'theme.js')
+    for name in ('site.css', 'site.js', 'theme.js')
 }
 ROLES = {'baron': '上路', 'jungle': '打野', 'mid': '中路', 'duo': '雙人路', 'support': '輔助'}
 KINDS = {
@@ -70,7 +70,7 @@ def shell(title, description, prefix, content, *, current=False):
   <link rel="icon" href="{prefix}assets/favicon.png" type="image/png" sizes="64x64">
   <script src="{prefix}assets/theme.js?v={ASSET_VERSIONS['theme.js']}"></script>
   <link rel="stylesheet" href="{prefix}assets/site.css?v={ASSET_VERSIONS['site.css']}">
-  <script src="{prefix}assets/site.js" defer></script>
+  <script src="{prefix}assets/site.js?v={ASSET_VERSIONS['site.js']}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -195,6 +195,18 @@ def champion_page(champion, champions):
     name, zh = escape(champion['name']), escape(champion['zh'])
     positions = champion['positions']
     options = dict.fromkeys(position['role'] or 'unknown' for position in positions)
+    guide_sources = dict.fromkeys(
+        (position['role'], source, url)
+        for position in positions for source, url in position.get('guideLinks', ())
+    )
+    show_guide_roles = len({role for role, _, _ in guide_sources}) > 1
+    fire_url = escape(champion['sourceUrl'])
+    source_links = [f'<a class="source-link" href="{fire_url}">{MATCHUP_SOURCES["fire"]}</a>']
+    for role, source, url in guide_sources:
+        icon = role_symbol(prefix, role) if show_guide_roles else ''
+        source_links.append(f'<a class="source-link" data-guide-role="{role}" href="{escape(url)}">'
+                            f'{MATCHUP_SOURCES[source]}{icon}</a>')
+    sources_html = '\n            '.join(source_links)
     position_nav = ''
     if len(options) > 1:
         buttons = ''.join(role_button(prefix, role, 'position-button', 'data-position-filter')
@@ -206,13 +218,8 @@ def champion_page(champion, champions):
     for position in positions:
         panels = '\n'.join(matchup_panel(position, kind, champions, prefix) for kind in KINDS)
         heading = role_symbol(prefix, position['role'], position['label'])
-        guide_links = ''.join(f'<a class="position-source" href="{escape(url)}">{MATCHUP_SOURCES[source]} 攻略</a>'
-                              for source, url in position.get('guideLinks', ()))
         rows.append(f'''<section class="matchup-position" data-position="{position['role'] or 'unknown'}">
-      <div class="position-header">
-        <h2 class="position-heading">{heading}</h2>
-        <div class="position-sources">{guide_links}</div>
-      </div>
+      <h2 class="position-heading">{heading}</h2>
       <div class="matchup-panels">{panels}</div>
     </section>''')
     slug = champion['slug']
@@ -224,7 +231,9 @@ def champion_page(champion, champions):
         {portrait}
         <div class="detail-intro">
           <h1 class="detail-title"><span class="detail-name" lang="en">{name}</span> <span class="detail-subtitle">{zh}</span></h1>
-          <a class="source-link" href="{escape(champion['sourceUrl'])}">{MATCHUP_SOURCES['fire']} 原攻略</a>
+          <div class="detail-sources" role="group" aria-label="原攻略">
+            {sources_html}
+          </div>
         </div>
       </div>
     </div>

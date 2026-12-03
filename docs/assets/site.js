@@ -66,6 +66,7 @@ function setupChampion(root) {
   if (!navigation) return;
   const rows = [...root.querySelectorAll('[data-position]')];
   const buttons = [...navigation.querySelectorAll('[data-position-filter]')];
+  const guideLinks = [...root.querySelectorAll('[data-guide-role]')];
 
   function select(role) {
     for (const button of buttons) {
@@ -73,6 +74,9 @@ function setupChampion(root) {
     }
     for (const row of rows) {
       row.hidden = role !== 'all' && row.dataset.position !== role;
+    }
+    for (const link of guideLinks) {
+      link.hidden = role !== 'all' && link.dataset.guideRole !== role;
     }
   }
 
