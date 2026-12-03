@@ -887,9 +887,15 @@ img.card-image {
 }
 
 .match-source[data-source^="guides"] {
-  border-color: var(--selected-border);
-  background: var(--selected-surface);
-  color: var(--purple);
+  border-color: #bfc0c2;
+  background: #eeeef0;
+  color: #4b4b4f;
+}
+
+:root[data-theme="dark"] .match-source[data-source^="guides"] {
+  border-color: #626368;
+  background: #333438;
+  color: #dbdcdf;
 }
 
 .no-matchups {
