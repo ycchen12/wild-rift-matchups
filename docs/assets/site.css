@@ -886,13 +886,13 @@ img.card-image {
   line-height: 1.25;
 }
 
-.match-source[data-source^="guides"] {
+.match-source[data-source="guides"] {
   border-color: #bfc0c2;
   background: #eeeef0;
   color: #4b4b4f;
 }
 
-:root[data-theme="dark"] .match-source[data-source^="guides"] {
+:root[data-theme="dark"] .match-source[data-source="guides"] {
   border-color: #626368;
   background: #333438;
   color: #dbdcdf;

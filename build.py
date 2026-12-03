@@ -167,15 +167,21 @@ def matchup_card(entry, champions, prefix):
     name, zh = escape(champion['name']), escape(champion['zh'])
     label = role_symbol(prefix, entry['role'], entry.get('label') or '')
     position = f'<span class="match-role">{label}</span>' if label else ''
-    sources = []
+    sites = defaultdict(list)
     for source in entry.get('sources', ('fire',)):
-        note = ' title="原攻略列出英雄，未標對手或隊友的位置"' if source != 'fire' else ''
-        sources.append(f'<span class="match-source" data-source="{source}"{note}>{MATCHUP_SOURCES[source]}</span>')
+        site = source.split('-', 1)[0]
+        sites[site].append(MATCHUP_SOURCES[source])
+    badges = []
+    for site, source_names in sites.items():
+        title = '、'.join(source_names)
+        if site == 'guides':
+            title += '。原攻略列出英雄，未標對手或隊友的位置'
+        badges.append(f'<span class="match-source" data-source="{site}" title="{escape(title)}">{site}</span>')
     link_role = entry.get('linkRole', entry['role'])
     return f'''<li><a class="matchup-card" href="{champion_href(champion['slug'], prefix, link_role)}">
       {avatar(prefix, champion['slug'], classes='match-avatar', size=64)}
       <span class="match-copy"><span class="match-name">{name}</span><span class="match-zh">{zh}</span>{position}
-        <span class="match-sources">{''.join(sources)}</span>
+        <span class="match-sources">{''.join(badges)}</span>
       </span>
     </a></li>'''
 
