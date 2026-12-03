@@ -16,8 +16,6 @@
   --masthead-start: #f8f9fe;
   --masthead-middle: #e8edf9;
   --masthead-end: #ecf0fa;
-  --art-fade-mobile: #eff2fa;
-  --art-shadow: #24305236;
   --portrait-outline: #dce4f5;
   --role-icon-filter: brightness(0) opacity(0.8);
   --tier-s-plus: #7c4616;
@@ -58,8 +56,6 @@
   --masthead-start: #101627;
   --masthead-middle: #181f39;
   --masthead-end: #131a30;
-  --art-fade-mobile: #131a2e;
-  --art-shadow: #090d1a9c;
   --portrait-outline: #11182bcc;
   --role-icon-filter: none;
   --tier-s-plus: #ffda94;
@@ -244,6 +240,7 @@ ol {
 }
 
 .masthead {
+  position: relative;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background:
@@ -256,12 +253,9 @@ ol {
   display: grid;
   align-items: center;
   min-height: 19.5rem;
-  isolation: isolate;
 }
 
 .masthead-copy {
-  position: relative;
-  z-index: 2;
   width: min(61%, 42rem);
   padding-block: clamp(2.4rem, 5vw, 4.4rem);
 }
@@ -300,50 +294,13 @@ ol {
 
 .masthead-art {
   position: absolute;
-  z-index: 1;
-  top: 0;
-  right: 0.55rem;
-  bottom: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(0.55rem, 1.6vw, 1.45rem);
-  width: min(54%, 38rem);
+  inset: 0 0 0 auto;
+  width: min(75%, 80rem);
+  height: 100%;
   pointer-events: none;
-}
-
-.masthead-art::after {
-  position: absolute;
-  inset: 0 -1rem;
-  content: "";
-  z-index: 2;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--masthead-end) 45%, transparent), transparent 34%);
-}
-
-.hero-art-panel {
-  display: block;
-  width: 100%;
-  height: auto;
-  min-width: 0;
-  aspect-ratio: 1;
-  border: 1px solid #9dade278;
-  border-radius: 0.8rem;
-  box-shadow: 0 1.15rem 2.4rem var(--art-shadow);
   object-fit: cover;
-  filter: saturate(0.8) brightness(0.79);
-  transform: translateY(0.65rem) rotate(-7deg);
-}
-
-.hero-art-panel:nth-child(2) {
-  position: relative;
-  z-index: 1;
-  border-color: #d6bb8dba;
-  filter: saturate(0.95) brightness(0.94);
-  transform: translateY(-0.45rem) scale(1.08);
-}
-
-.hero-art-panel:last-child {
-  transform: translateY(0.65rem) rotate(7deg);
+  object-position: center 15%;
+  mask-image: linear-gradient(90deg, transparent 5%, #0004 24%, #000 62%);
 }
 
 .catalog {
@@ -691,12 +648,13 @@ img.card-image {
 .detail-banner {
   display: block;
   grid-area: 1 / 1;
+  align-self: center;
   justify-self: end;
-  width: min(66%, 41rem);
-  height: clamp(12rem, 25vw, 20rem);
-  object-fit: contain;
-  object-position: right center;
-  mask-image: linear-gradient(90deg, transparent, #000 28%);
+  width: min(60%, 36rem);
+  height: clamp(9rem, 16vw, 13rem);
+  object-fit: cover;
+  object-position: center 24%;
+  mask-image: linear-gradient(90deg, transparent, #0006 24%, #000 52%);
 }
 
 .detail-profile {
@@ -707,8 +665,8 @@ img.card-image {
   display: flex;
   align-items: center;
   gap: clamp(0.9rem, 2.4vw, 1.8rem);
-  width: min(62%, 42rem);
-  padding: clamp(1rem, 3vw, 2.15rem);
+  width: min(57%, 42rem);
+  padding: clamp(0.65rem, 1.25vw, 1rem) clamp(1rem, 3vw, 2.15rem);
 }
 
 .detail-portrait {
@@ -730,7 +688,7 @@ img.card-image {
 
 .detail-title {
   margin: 0;
-  font-size: clamp(2.15rem, 4.3vw, 3.65rem);
+  font-size: clamp(2rem, 4.1vw, 3.45rem);
 }
 
 .detail-subtitle {
@@ -795,10 +753,13 @@ img.card-image {
 
 .matchup-panel {
   --panel-accent: var(--purple);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--panel-accent);
+  --panel-edge: color-mix(in srgb, var(--panel-accent) 35%, var(--line));
+  --panel-fill: color-mix(in srgb, var(--panel-accent) 6%, var(--surface));
+  --panel-heading-fill: color-mix(in srgb, var(--panel-accent) 16%, var(--surface));
+  border: 1px solid var(--panel-edge);
+  border-top: 4px solid var(--panel-accent);
   border-radius: 0.55rem;
-  background: var(--surface);
+  background: var(--panel-fill);
 }
 
 .matchup-panel[data-kind="counters"] {
@@ -817,8 +778,10 @@ img.card-image {
   display: block;
   margin: 0;
   padding: 0.95rem 1rem;
-  border-bottom: 1px solid var(--line);
-  color: var(--text);
+  border-bottom: 1px solid var(--panel-edge);
+  border-radius: 0.3rem 0.3rem 0 0;
+  background: var(--panel-heading-fill);
+  color: var(--panel-accent);
   font-size: 1.16rem;
   font-weight: 770;
   letter-spacing: -0.01em;
@@ -861,7 +824,7 @@ img.card-image {
 .matchup-card:hover,
 .matchup-card:focus-visible {
   border-color: var(--panel-accent);
-  background: var(--surface-raised);
+  background: var(--panel-heading-fill);
 }
 
 .match-avatar {
@@ -971,13 +934,13 @@ img.card-image {
   }
 
   .masthead-art {
-    right: -0.25rem;
-    width: 64%;
-    opacity: 0.55;
+    width: 73%;
+    object-position: center 25%;
+    mask-image: linear-gradient(90deg, transparent 8%, #0006 39%, #000 78%);
   }
 
-  .masthead-art::after {
-    background: linear-gradient(90deg, var(--art-fade-mobile), transparent 65%, color-mix(in srgb, var(--masthead-end) 38%, transparent));
+  .hero-description {
+    max-width: 50vw;
   }
 
   .catalog {
@@ -1025,8 +988,7 @@ img.card-image {
 
   .detail-banner {
     width: 100%;
-    height: clamp(8.5rem, 41vw, 13rem);
-    object-position: center;
+    height: clamp(6rem, 29vw, 9.5rem);
     mask-image: none;
   }
 
@@ -1069,14 +1031,6 @@ img.card-image {
 
   .hero-title {
     font-size: 2.7rem;
-  }
-
-  .masthead-copy {
-    width: 100%;
-  }
-
-  .masthead-art {
-    opacity: 0.4;
   }
 
   .role-filter,

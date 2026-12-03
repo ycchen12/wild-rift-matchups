@@ -131,18 +131,16 @@ def tier_page(champions, rank_data):
     buckets['未評級'] = rank_data['unrated']
     rows = '\n'.join(tier_row(tier, buckets[tier], champions) for tier in TIER_CLASSES if buckets[tier])
     roles = ''.join(role_button('', role, 'role-filter', 'data-filter') for role in ROLES)
-    art = ''.join(avatar('', slug, classes='hero-art-panel', lazy=False)
-                  for slug in ('ambessa', 'rammus', 'hwei'))
     patch = escape(rank_data['patch'])
     content = f'''<main id="main" data-tier-page>
     <section class="masthead" aria-labelledby="hero-title">
+      <img class="masthead-art" src="assets/banners/rakan.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
       <div class="shell masthead-inner">
         <div class="masthead-copy">
           <p class="eyebrow">PATCH {patch.upper()}</p>
           <h1 class="hero-title" id="hero-title">Champion<br>Tier List</h1>
           <p class="hero-description">依位置瀏覽 {len(champions)} 位英雄的評級與剋制搭配。</p>
         </div>
-        <div class="masthead-art" aria-hidden="true">{art}</div>
       </div>
     </section>
     <div class="shell catalog">
