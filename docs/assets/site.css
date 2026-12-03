@@ -803,7 +803,7 @@ img.card-image {
   padding: 0.36rem 0.45rem;
   border: 1px solid var(--line);
   border-radius: 0.32rem;
-  background: var(--surface-deep);
+  background: color-mix(in srgb, var(--panel-accent) 11%, var(--surface));
   color: var(--text);
   text-decoration: none;
   transition: border-color 150ms ease, background-color 150ms ease;
