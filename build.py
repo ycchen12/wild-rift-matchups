@@ -59,7 +59,6 @@ def role_button(prefix, role, class_name, filter_attribute):
 
 def shell(title, description, prefix, content, *, current=False):
     page = ' aria-current="page"' if current else ''
-    repository_link = ' <a href="https://github.com/ycchen12/wild-rift-matchups">GitHub 原始碼</a>。' if current else ''
     return f'''<!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -95,7 +94,7 @@ def shell(title, description, prefix, content, *, current=False):
   {content}
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p>評級、對戰資料與英雄頭像參考 <a href="https://www.wildriftfire.com/tier-list">Wild Rift Fire</a>。對戰資料亦參考 <a href="https://www.wildriftguides.com/">Wild Rift Guides</a>。英雄橫幅取自 <a href="https://wildrift.leagueoflegends.com/zh-tw/champions/">Riot Games 官網</a>。{repository_link}</p>
+      <p>評級、對戰資料與英雄頭像參考 <a href="https://www.wildriftfire.com/tier-list">Wild Rift Fire</a>。對戰資料亦參考 <a href="https://www.wildriftguides.com/">Wild Rift Guides</a>。英雄橫幅取自 <a href="https://wildrift.leagueoflegends.com/zh-tw/champions/">Riot Games 官網</a>。 <a href="https://github.com/ycchen12/wild-rift-matchups">GitHub 原始碼</a>。</p>
       <p lang="en">Rift Matchups was created under Riot Games’ <a href="https://www.riotgames.com/en/legal">Legal Jibber Jabber</a> policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
     </div>
   </footer>
