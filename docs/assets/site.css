@@ -18,6 +18,8 @@
   --muted: #4d5b76;
   --purple: #3d4d97;
   --brass: #785322;
+  --gold: #e8bd77;
+  --position-selected-border: #977e57;
   --selected-border: #727fbc;
   --selected-surface: #dee5fb;
   --portrait-outline: #dce4f5;
@@ -53,7 +55,8 @@
   --text: #f0f3ff;
   --muted: #b2bed9;
   --purple: #aab7ff;
-  --brass: #e8bd77;
+  --brass: var(--gold);
+  --position-selected-border: var(--gold);
   --selected-border: #697bd0;
   --selected-surface: #252f51;
   --portrait-outline: #11182bcc;
@@ -331,8 +334,8 @@ ol {
   transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
 }
 
-.role-filter:is(:hover, [aria-pressed="true"]),
-.position-button:is(:hover, [aria-pressed="true"]) {
+.role-filter:hover,
+.position-button:hover {
   border-color: var(--selected-border);
   background: var(--selected-surface);
   color: var(--text);
@@ -340,7 +343,10 @@ ol {
 
 .role-filter[aria-pressed="true"],
 .position-button[aria-pressed="true"] {
-  box-shadow: inset 0 -2px 0 var(--purple);
+  border-color: var(--position-selected-border);
+  background: color-mix(in srgb, var(--gold) 24%, var(--surface-deep));
+  color: var(--brass);
+  box-shadow: inset 0 -2px 0 var(--gold);
 }
 
 .role-filter .role-icon,
