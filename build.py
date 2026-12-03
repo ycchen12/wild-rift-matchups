@@ -10,7 +10,10 @@ from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / 'docs'
-CSS_VERSION = sha256((OUTPUT / 'assets' / 'site.css').read_bytes()).hexdigest()[:12]
+ASSET_VERSIONS = {
+    name: sha256((OUTPUT / 'assets' / name).read_bytes()).hexdigest()[:12]
+    for name in ('site.css', 'theme.js')
+}
 ROLES = {'baron': '上路', 'jungle': '打野', 'mid': '中路', 'duo': '雙人路', 'support': '輔助'}
 KINDS = {
     'counters': ('Counters', '克制誰'),
@@ -56,10 +59,11 @@ def shell(title, description, prefix, content, *, current=False):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{escape(description)}">
-  <meta name="theme-color" content="#101522">
+  <meta name="theme-color" content="#ffffff">
   <title>{escape(title)} · Rift Matchups</title>
   <link rel="icon" href="{prefix}assets/favicon.png" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="{prefix}assets/site.css?v={CSS_VERSION}">
+  <script src="{prefix}assets/theme.js?v={ASSET_VERSIONS['theme.js']}"></script>
+  <link rel="stylesheet" href="{prefix}assets/site.css?v={ASSET_VERSIONS['site.css']}">
   <script src="{prefix}assets/site.js" defer></script>
 </head>
 <body>
@@ -67,7 +71,18 @@ def shell(title, description, prefix, content, *, current=False):
   <header class="site-header">
     <div class="shell header-inner">
       <a class="wordmark" href="{prefix}index.html"><span class="wordmark-mark" aria-hidden="true">◈</span> Rift Matchups</a>
-      <a class="header-link" href="{prefix}index.html"{page}>Champion Tier List</a>
+      <div class="header-actions">
+        <a class="header-link" href="{prefix}index.html"{page}>Champion Tier List</a>
+        <button class="theme-toggle" type="button" aria-label="夜間模式" aria-pressed="false" hidden>
+          <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M20.6 15.1A9 9 0 0 1 8.9 3.4a9 9 0 1 0 11.7 11.7Z"/>
+          </svg>
+          <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
   {content}
