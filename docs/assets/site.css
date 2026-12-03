@@ -566,13 +566,14 @@ img.card-image {
   place-items: center;
   inline-size: 1.65rem;
   block-size: 1.65rem;
-  border: 1px solid #c1cbff54;
+  border: 1px solid var(--line);
   border-radius: 0.21rem;
-  background: #0d1428ed;
+  background: var(--surface);
 }
 
-.card-role .role-icon {
-  filter: none;
+:root[data-theme="dark"] .card-role {
+  border-color: #c1cbff54;
+  background: #0d1428ed;
 }
 
 .empty-state,
