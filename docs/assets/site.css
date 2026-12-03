@@ -616,6 +616,7 @@ img.card-image {
   width: auto;
   margin-inline-end: clamp(0.75rem, 2vw, 1.4rem);
   object-fit: contain;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
 .detail-profile {
