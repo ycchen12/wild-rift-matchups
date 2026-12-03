@@ -558,10 +558,15 @@ img.card-image {
   line-height: 1.25;
 }
 
+.card-zh,
+.match-zh {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
 .card-zh {
   padding-block: 0.12rem 0.5rem;
-  color: var(--muted);
-  font-size: 0.74rem;
   line-height: 1.3;
 }
 
@@ -859,7 +864,6 @@ img.card-image {
   font-weight: 730;
 }
 
-.match-zh,
 .match-role {
   color: var(--muted);
   font-size: 0.74rem;
