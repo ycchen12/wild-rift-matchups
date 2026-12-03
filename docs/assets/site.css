@@ -12,22 +12,19 @@
   --brass: #785322;
   --selected-border: #727fbc;
   --selected-surface: #dee5fb;
-  --masthead-glow: #d7def4;
-  --masthead-start: #f8f9fe;
-  --masthead-middle: #e8edf9;
-  --masthead-end: #ecf0fa;
+  --detail-glow: #d7def4;
   --portrait-outline: #dce4f5;
   --role-icon-filter: brightness(0) opacity(0.8);
-  --tier-s-plus: #7c4616;
-  --tier-s-plus-surface: #f9ead1;
-  --tier-s: #614091;
-  --tier-s-surface: #ece3f9;
-  --tier-a: #294b8b;
-  --tier-a-surface: #e1eafe;
-  --tier-b: #235a51;
-  --tier-b-surface: #d9f1ec;
-  --tier-c: #454f63;
-  --tier-c-surface: #e3eaf4;
+  --tier-s-plus: #9c2835;
+  --tier-s-plus-surface: #fce1e3;
+  --tier-s: #765400;
+  --tier-s-surface: #fff0be;
+  --tier-a: #23613a;
+  --tier-a-surface: #dcf0df;
+  --tier-b: #284f9c;
+  --tier-b-surface: #dae7ff;
+  --tier-c: #664292;
+  --tier-c-surface: #eee1fa;
   --counters: #2653a2;
   --countered-by: #973e46;
   --synergies: #1d665f;
@@ -52,22 +49,19 @@
   --brass: #e8bd77;
   --selected-border: #697bd0;
   --selected-surface: #252f51;
-  --masthead-glow: #2e3760;
-  --masthead-start: #101627;
-  --masthead-middle: #181f39;
-  --masthead-end: #131a30;
+  --detail-glow: #2e3760;
   --portrait-outline: #11182bcc;
   --role-icon-filter: none;
-  --tier-s-plus: #ffda94;
-  --tier-s-plus-surface: #5b4228;
-  --tier-s: #d1b9ff;
-  --tier-s-surface: #473665;
-  --tier-a: #b4cdff;
-  --tier-a-surface: #334a73;
-  --tier-b: #9be1d6;
-  --tier-b-surface: #2b504b;
-  --tier-c: #c0cde4;
-  --tier-c-surface: #424b5f;
+  --tier-s-plus: #ffabb3;
+  --tier-s-plus-surface: #56262f;
+  --tier-s: #ffe28a;
+  --tier-s-surface: #51401c;
+  --tier-a: #9de6a8;
+  --tier-a-surface: #254b36;
+  --tier-b: #a8cbff;
+  --tier-b-surface: #29456b;
+  --tier-c: #d2b3ff;
+  --tier-c-surface: #493461;
   --counters: #91b8ff;
   --countered-by: #f0aeae;
   --synergies: #8bded4;
@@ -239,25 +233,8 @@ ol {
   text-decoration: underline;
 }
 
-.masthead {
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-  background:
-    radial-gradient(ellipse at 75% 105%, var(--masthead-glow) 0, transparent 54%),
-    linear-gradient(110deg, var(--masthead-start) 20%, var(--masthead-middle) 77%, var(--masthead-end));
-}
-
-.masthead-inner {
-  position: relative;
-  display: grid;
-  align-items: center;
-  min-height: 19.5rem;
-}
-
-.masthead-copy {
-  width: min(61%, 42rem);
-  padding-block: clamp(2.4rem, 5vw, 4.4rem);
+.catalog-intro {
+  padding-block: clamp(1rem, 2.3vw, 1.75rem) 0.9rem;
 }
 
 .eyebrow,
@@ -271,11 +248,9 @@ ol {
   text-transform: uppercase;
 }
 
-.hero-title,
+.catalog-title,
 .detail-title {
-  margin-block: 0.6rem 0;
   color: var(--text);
-  font-size: clamp(2.8rem, 6.1vw, 5.3rem);
   font-weight: 835;
   letter-spacing: -0.07em;
   line-height: 0.97;
@@ -283,28 +258,21 @@ ol {
   text-wrap: balance;
 }
 
-.hero-description {
-  max-width: 32rem;
-  margin-top: 1.35rem;
+.catalog-title {
+  margin-top: 0.3rem;
+  font-size: clamp(1.75rem, 4.4vw, 2.85rem);
+  line-height: 1.05;
+}
+
+.catalog-description {
+  margin-top: 0.4rem;
   color: var(--muted);
-  font-size: clamp(0.92rem, 1.4vw, 1.08rem);
-  line-height: 1.7;
+  font-size: 0.94rem;
   text-wrap: pretty;
 }
 
-.masthead-art {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: min(75%, 80rem);
-  height: 100%;
-  pointer-events: none;
-  object-fit: cover;
-  object-position: center 15%;
-  mask-image: linear-gradient(90deg, transparent 5%, #0004 24%, #000 62%);
-}
-
 .catalog {
-  padding-block: 1.65rem 4rem;
+  padding-block: 0.4rem 4rem;
 }
 
 .catalog-tools {
@@ -454,7 +422,7 @@ ol {
 }
 
 .tier-row {
-  --tier: var(--purple);
+  --tier: var(--muted);
   --tier-tint: var(--surface-raised);
   display: grid;
   grid-template-columns: 6.35rem minmax(0, 1fr);
@@ -596,19 +564,13 @@ img.card-image {
   position: absolute;
   top: 0.32rem;
   left: 0.32rem;
-  display: flex;
-  align-items: center;
-  gap: 0.2rem;
-  max-width: calc(100% - 0.64rem);
-  padding: 0.13rem 0.38rem;
+  display: grid;
+  place-items: center;
+  inline-size: 1.65rem;
+  block-size: 1.65rem;
   border: 1px solid #c1cbff54;
   border-radius: 0.21rem;
   background: #0d1428ed;
-  color: #e9edff;
-  font-size: 0.64rem;
-  font-weight: 730;
-  line-height: 1.25;
-  white-space: nowrap;
 }
 
 .card-role .role-icon {
@@ -638,34 +600,32 @@ img.card-image {
 
 .detail-hero {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   isolation: isolate;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 0.75rem;
-  background: radial-gradient(ellipse at 15% 35%, var(--masthead-glow), var(--surface-deep) 76%);
+  background: radial-gradient(ellipse at 15% 35%, var(--detail-glow), var(--surface-deep) 76%);
 }
 
 .detail-banner {
   display: block;
-  grid-area: 1 / 1;
+  grid-area: 1 / 2;
   align-self: center;
-  justify-self: end;
-  width: min(60%, 36rem);
   height: clamp(9rem, 16vw, 13rem);
-  object-fit: cover;
-  object-position: center 24%;
-  mask-image: linear-gradient(90deg, transparent, #0006 24%, #000 52%);
+  width: auto;
+  margin-inline-end: clamp(0.75rem, 2vw, 1.4rem);
+  object-fit: contain;
 }
 
 .detail-profile {
-  z-index: 1;
   grid-area: 1 / 1;
   align-self: center;
   justify-self: start;
   display: flex;
   align-items: center;
   gap: clamp(0.9rem, 2.4vw, 1.8rem);
-  width: min(57%, 42rem);
+  width: min(100%, 42rem);
   padding: clamp(0.65rem, 1.25vw, 1rem) clamp(1rem, 3vw, 2.15rem);
 }
 
@@ -925,28 +885,6 @@ img.card-image {
 }
 
 @media (max-width: 710px) {
-  .masthead-inner {
-    min-height: auto;
-  }
-
-  .masthead-copy {
-    width: min(85%, 30rem);
-  }
-
-  .masthead-art {
-    width: 73%;
-    object-position: center 25%;
-    mask-image: linear-gradient(90deg, transparent 8%, #0006 39%, #000 78%);
-  }
-
-  .hero-description {
-    max-width: 50vw;
-  }
-
-  .catalog {
-    padding-top: 1.25rem;
-  }
-
   .tier-row {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -986,10 +924,15 @@ img.card-image {
     flex-basis: auto;
   }
 
+  .detail-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .detail-banner {
-    width: 100%;
+    grid-area: 1 / 1;
+    justify-self: center;
     height: clamp(6rem, 29vw, 9.5rem);
-    mask-image: none;
+    margin-inline-end: 0;
   }
 
   .detail-profile {
@@ -997,7 +940,7 @@ img.card-image {
     width: 100%;
     padding: 0.65rem 0.9rem;
     border-top: 1px solid var(--line);
-    background: linear-gradient(115deg, var(--masthead-glow), var(--surface-deep) 75%);
+    background: linear-gradient(115deg, var(--detail-glow), var(--surface-deep) 75%);
   }
 
   .detail-portrait {
@@ -1027,10 +970,6 @@ img.card-image {
   .header-link {
     line-height: 1.2;
     text-align: right;
-  }
-
-  .hero-title {
-    font-size: 2.7rem;
   }
 
   .role-filter,
