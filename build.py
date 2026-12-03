@@ -5,7 +5,7 @@ from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 
 ROOT = Path(__file__).resolve().parent
@@ -20,6 +20,12 @@ KINDS = {
     'counteredBy': ('Countered By', '被誰克制'),
     'synergies': ('Synergizes With', '推薦隊友'),
 }
+MATCHUP_SOURCES = {
+    'fire': 'Wild Rift Fire',
+    'guides': 'Wild Rift Guides',
+    'guides-community': 'Wild Rift Guides · 社群',
+}
+KAYN_FORMS = {'shadow-assassin': 'Shadow Assassin', 'rhaast': 'Rhaast'}
 TIER_CLASSES = {'S+': 's-plus', 'S': 's', 'A': 'a', 'B': 'b', 'C': 'c', '未評級': 'unrated'}
 
 
@@ -88,7 +94,7 @@ def shell(title, description, prefix, content, *, current=False):
   {content}
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p>評級、對戰資料與英雄頭像參考 <a href="https://www.wildriftfire.com/tier-list">WildRiftFire</a>。英雄橫幅取自 <a href="https://wildrift.leagueoflegends.com/zh-tw/champions/">Riot Games 官網</a>。</p>
+      <p>評級、對戰資料與英雄頭像參考 <a href="https://www.wildriftfire.com/tier-list">Wild Rift Fire</a>。對戰資料亦參考 <a href="https://www.wildriftguides.com/">Wild Rift Guides</a>。英雄橫幅取自 <a href="https://wildrift.leagueoflegends.com/zh-tw/champions/">Riot Games 官網</a>。</p>
       <p lang="en">Rift Matchups was created under Riot Games’ <a href="https://www.riotgames.com/en/legal">Legal Jibber Jabber</a> policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
     </div>
   </footer>
@@ -161,9 +167,16 @@ def matchup_card(entry, champions, prefix):
     name, zh = escape(champion['name']), escape(champion['zh'])
     label = role_symbol(prefix, entry['role'], entry.get('label') or '')
     position = f'<span class="match-role">{label}</span>' if label else ''
-    return f'''<li><a class="matchup-card" href="{champion_href(champion['slug'], prefix, entry['role'])}">
+    sources = []
+    for source in entry.get('sources', ('fire',)):
+        note = ' title="原攻略列出英雄，未標對手或隊友的位置"' if source != 'fire' else ''
+        sources.append(f'<span class="match-source" data-source="{source}"{note}>{MATCHUP_SOURCES[source]}</span>')
+    link_role = entry.get('linkRole', entry['role'])
+    return f'''<li><a class="matchup-card" href="{champion_href(champion['slug'], prefix, link_role)}">
       {avatar(prefix, champion['slug'], classes='match-avatar', size=64)}
-      <span class="match-copy"><span class="match-name">{name}</span><span class="match-zh">{zh}</span>{position}</span>
+      <span class="match-copy"><span class="match-name">{name}</span><span class="match-zh">{zh}</span>{position}
+        <span class="match-sources">{''.join(sources)}</span>
+      </span>
     </a></li>'''
 
 
@@ -193,8 +206,13 @@ def champion_page(champion, champions):
     for position in positions:
         panels = '\n'.join(matchup_panel(position, kind, champions, prefix) for kind in KINDS)
         heading = role_symbol(prefix, position['role'], position['label'])
+        guide_links = ''.join(f'<a class="position-source" href="{escape(url)}">{MATCHUP_SOURCES[source]} 攻略</a>'
+                              for source, url in position.get('guideLinks', ()))
         rows.append(f'''<section class="matchup-position" data-position="{position['role'] or 'unknown'}">
-      <h2 class="position-heading">{heading}</h2>
+      <div class="position-header">
+        <h2 class="position-heading">{heading}</h2>
+        <div class="position-sources">{guide_links}</div>
+      </div>
       <div class="matchup-panels">{panels}</div>
     </section>''')
     slug = champion['slug']
@@ -206,7 +224,7 @@ def champion_page(champion, champions):
         {portrait}
         <div class="detail-intro">
           <h1 class="detail-title">{name} <span class="detail-subtitle">{zh}</span></h1>
-          <a class="source-link" href="{escape(champion['sourceUrl'])}">WildRiftFire 原攻略</a>
+          <a class="source-link" href="{escape(champion['sourceUrl'])}">{MATCHUP_SOURCES['fire']} 原攻略</a>
         </div>
       </div>
     </div>
@@ -238,6 +256,59 @@ def check_data(champions, rank_data, image_sources, patch):
                         raise ValueError(f'Missing matchup target: {entry["slug"]}')
 
 
+def merge_guides(champions, guides):
+    seen_guides = set()
+    for guide in guides:
+        slug, role = guide['slug'], guide['role']
+        source_url = guide['sourceUrl']
+        url = urlsplit(source_url)
+        form = guide.get('form')
+        guide_key = (source_url, form)
+        community = guide.get('community', False)
+        route = '/community-guides/' if community else '/champion/'
+        source = 'guides-community' if community else 'guides'
+        if (slug not in champions or role not in ROLES or guide_key in seen_guides
+                or url.scheme != 'https' or url.netloc != 'www.wildriftguides.com'
+                or not url.path.startswith(route) or url.query or url.fragment):
+            raise ValueError(f'Invalid Wild Rift Guides position: {slug}/{role}')
+        if form is not None and ((slug, role) != ('kayn', 'jungle') or form not in KAYN_FORMS):
+            raise ValueError(f'Invalid Wild Rift Guides form: {slug}/{role}/{form}')
+        seen_guides.add(guide_key)
+        positions = champions[slug]['positions']
+        name = ROLES[role]
+        labels = (name, f'{name}（僅反查）', f'{name}（Fire 僅反查）', f'{name}（形態未標）')
+        if form:
+            name = f'{name}（{KAYN_FORMS[form]}）'
+            labels = (name,)
+        position = next((item for item in positions if item['role'] == role and item['label'] in labels), None)
+        if position is None:
+            position = {'role': role, 'label': name, **{kind: [] for kind in KINDS}}
+            positions.append(position)
+        position['label'] = position['label'].replace('（僅反查）', '（Fire 僅反查）')
+        guide_url = source_url if community else f'{source_url}#matchups'
+        position.setdefault('guideLinks', []).append((source, guide_url))
+
+        for kind in KINDS:
+            entries = position[kind]
+            existing = {(entry['slug'], entry['role'], entry['label']): entry for entry in entries}
+            for target in guide[kind]:
+                target_slug, link_role = target['slug'], target.get('linkedRole')
+                if target_slug not in champions or (link_role is not None and link_role not in ROLES):
+                    raise ValueError(f'Invalid Wild Rift Guides target: {target_slug}/{link_role}')
+                # Guides chooses a target link for navigation. Its matchup entry specifies only the champion.
+                link_key = (target_slug, link_role, ROLES.get(link_role))
+                unknown_key = (target_slug, None, None)
+                entry = existing.get(link_key) or existing.get(unknown_key)
+                if entry is not None:
+                    sources = entry.setdefault('sources', ['fire'])
+                    if source not in sources:
+                        sources.append(source)
+                else:
+                    entry = {'slug': target_slug, 'role': None, 'label': None, 'linkRole': link_role, 'sources': [source]}
+                    existing[unknown_key] = entry
+                    entries.append(entry)
+
+
 def main():
     data, ranks = load('matchups'), load('tiers')
     image_sources = {'avatars': load('avatar-sources'), 'banners': load('banner-sources')}
@@ -245,6 +316,7 @@ def main():
     if len(champions) != len(data['champions']):
         raise ValueError('Duplicate hero slug')
     check_data(champions, ranks, image_sources, data['patch'])
+    merge_guides(champions, load('guides-matchups')['guides'])
     (OUTPUT / '.nojekyll').touch()
     (OUTPUT / 'index.html').write_text(tier_page(champions, ranks), encoding='utf-8')
     for slug, record in champions.items():

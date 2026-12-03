@@ -1,0 +1,8830 @@
+{
+  "scope": "Public champion guides and community guides listed in the Wild Rift Guides sitemaps",
+  "patch": "7.3g",
+  "sitemap": "https://www.wildriftguides.com/sitemap.xml",
+  "guides": [
+    {
+      "slug": "aatrox",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/aatrox/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "shen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "teemo",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "kennen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "aatrox",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/aatrox/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "warwick",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nocturne",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "olaf",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "ahri",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ahri/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "velkoz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "aurelion-sol",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "akali",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/akali/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "orianna",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "mel",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "galio",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kennen",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "twisted-fate",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "akshan",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/akshan/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "viktor",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yone",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ryze",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "alistar",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/alistar/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "sona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "yuumi",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "samira",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "tristana",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "ambessa",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ambessa/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "aatrox",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "shen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "mordekaiser",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "jayce",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "camille",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "ambessa",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ambessa/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "viego",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "kayn",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "vi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "amumu",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/amumu/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "talon",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rengar",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "viego",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "nidalee",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "fiddlesticks",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "annie",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/annie/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "twisted-fate",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "taliyah",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vladimir",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "orianna",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "mel",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "galio",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "ashe",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ashe/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "samira",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kaisa",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kalista",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "tristana",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "lucian",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "zilean",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "aurelion-sol",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/aurelion-sol/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "annie",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "orianna",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "katarina",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ahri",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "aurora",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/aurora/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "orianna",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "mel",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "velkoz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "katarina",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "twisted-fate",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "bard",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/bard/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "sona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "soraka",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "yuumi",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nami",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "milio",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "pyke",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rakan",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "ezreal",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "sivir",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "blitzcrank",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/blitzcrank/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "sona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "soraka",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "yuumi",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "seraphine",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "zyra",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "brand",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/brand/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "annie",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "swain",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "irelia",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "viktor",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "brand",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/brand/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "soraka",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "seraphine",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "galio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "zyra",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "ashe",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "braum",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/braum/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "pyke",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zyra",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "karma",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "lucian",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "jinx",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kogmaw",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "caitlyn",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/caitlyn/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "zeri",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kaisa",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "ezreal",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "sivir",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "morgana",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "karma",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "camille",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/camille/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "yone",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "ornn",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "kayle",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "camille",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/camille/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "kindred",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "shyvana",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "xin-zhao",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "olaf",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "chogath",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/cho-gath/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "nasus",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "tryndamere",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "gwen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "chogath",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/cho-gath/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "evelynn",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "gwen",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "olaf",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "kindred",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "corki",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/corki/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "tristana",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kogmaw",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "ashe",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "smolder",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "nami",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "karma",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rakan",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "darius",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/darius/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "shen",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "jayce",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "urgot",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "wukong",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "darius",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/darius/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "fiddlesticks",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "shyvana",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "kindred",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nidalee",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "diana",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/diana/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "graves",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nidalee",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "hecarim",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "vi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "taliyah",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "diana",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/diana/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "galio",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "lissandra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ryze",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "swain",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "dr-mundo",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/dr-mundo/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "ornn",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "shen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "vayne",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "gwen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "camille",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "dr-mundo",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/dr-mundo/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "gragas",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "pantheon",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "gwen",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "kindred",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "draven",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/draven/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "sivir",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "twitch",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kalista",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "ashe",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "ekko",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ekko/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "taliyah",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nocturne",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "pantheon",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "ekko",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ekko/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "aurelion-sol",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "galio",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "diana",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "evelynn",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/evelynn/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "graves",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "talon",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nidalee",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "rengar",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "vi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "pantheon",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "ezreal",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ezreal/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "samira",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "kalista",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "tristana",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "corki",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "yuumi",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nami",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "bard",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "fiddlesticks",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/fiddlesticks/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "shyvana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "graves",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nidalee",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "talon",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "olaf",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "fiora",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/fiora/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "yone",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "mordekaiser",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "aatrox",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sett",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "fizz",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/fizz/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "taliyah",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nidalee",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "warwick",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "fizz",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/fizz/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "twisted-fate",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "norra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "diana",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "galio",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "lissandra",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "galio",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/galio/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "velkoz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "katarina",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "irelia",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "swain",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ryze",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "jayce",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "galio",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/galio/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "lux",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "seraphine",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "zyra",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "xayah",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "jinx",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "garen",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/garen/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "yasuo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "ksante",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "camille",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "kayle",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "gnar",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/gnar/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "gwen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "irelia",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "camille",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "gragas",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/gragas/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "tryndamere",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "riven",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "gwen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "aatrox",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "kennen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "gragas",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/gragas/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "kindred",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "warwick",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zed",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "diana",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "gragas",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/gragas/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "alistar",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rell",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "pyke",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "karma",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "zyra",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "samira",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "xayah",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "graves",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/graves/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "shyvana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "gwen",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/gwen/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "mordekaiser",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "yone",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "tryndamere",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "shen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "wukong",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "gwen",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/gwen/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "chogath",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "xin-zhao",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "tryndamere",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "hecarim",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/hecarim/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "talon",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "warwick",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "jarvan-iv",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "heimerdinger",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/heimerdinger/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "annie",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "brand",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "twisted-fate",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ahri",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "hwei",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/hwei/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "swain",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "twisted-fate",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ryze",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "irelia",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/irelia/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "kayle",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "gnar",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "irelia",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/irelia/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "annie",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lissandra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "diana",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "janna",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/janna/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rell",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "alistar",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "maokai",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lux",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "zyra",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "sona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "senna",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "vayne",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "jinx",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "smolder",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "jarvan-iv",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/jarvan-iv/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "hecarim",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "xin-zhao",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "wukong",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "ekko",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "graves",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "jax",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/jax/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "yasuo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "kayle",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "gnar",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "camille",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "urgot",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "ornn",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "jax",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/jax/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "tryndamere",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "volibear",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "xin-zhao",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "gwen",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "gragas",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "jayce",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/jayce/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "mordekaiser",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "camille",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "teemo",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "wukong",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "jayce",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/jayce/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "ryze",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vladimir",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "katarina",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "irelia",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "lissandra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "swain",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "velkoz",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "jhin",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/jhin/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "twitch",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "tristana",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kogmaw",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "morgana",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zyra",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nami",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "jinx",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/jinx/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "samira",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kaisa",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "smolder",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "ezreal",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "kaisa",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kai-sa/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "sivir",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "smolder",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kalista",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zeri",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "xayah",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "varus",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rell",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "kalista",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kalista/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "ezreal",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kogmaw",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "sivir",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "tristana",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "lucian",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rakan",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "karma",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/karma/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "soraka",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "yuumi",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rakan",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rell",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "ezreal",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "zeri",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "kassadin",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kassadin/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "brand",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "velkoz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vladimir",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yone",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "jayce",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "katarina",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/katarina/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "orianna",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "velkoz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "diana",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "lissandra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "galio",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "kayle",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kayle/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "gnar",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "wukong",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "nasus",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "kayle",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kayle/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "viktor",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "orianna",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "kayn",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kayn/jungle",
+      "patch": "7.3g",
+      "form": "shadow-assassin",
+      "synergies": [],
+      "counters": [
+        {
+          "slug": "taliyah",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "diana",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
+        }
+      ]
+    },
+    {
+      "slug": "kayn",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kayn/jungle",
+      "patch": "7.3g",
+      "form": "rhaast",
+      "synergies": [],
+      "counters": [
+        {
+          "slug": "shyvana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "volibear",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "taliyah",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nidalee",
+          "linkedRole": "jungle"
+        }
+      ]
+    },
+    {
+      "slug": "kennen",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kennen/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "aatrox",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "yone",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "irelia",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "wukong",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "kennen",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kennen/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "annie",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "mel",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ryze",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ahri",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "galio",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "khazix",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/khazix/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "kindred",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "taliyah",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nidalee",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "skarner",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "kindred",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kindred/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "warwick",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "shyvana",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "hecarim",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "kogmaw",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kogmaw/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "twitch",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "sivir",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "smolder",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "milio",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "ksante",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ksante/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "camille",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "nasus",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "volibear",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "jayce",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "teemo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "lee-sin",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/lee-sin/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "fiddlesticks",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "evelynn",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "taliyah",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "leona",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/leona/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "seraphine",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "sona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "yuumi",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "milio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "tristana",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "lillia",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/lillia/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "skarner",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "rengar",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "lissandra",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/lissandra/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "katarina",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yone",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "velkoz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "lucian",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/lucian/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "samira",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "twitch",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "smolder",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "nami",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "lulu",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/lulu/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "yuumi",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "milio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "pyke",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "alistar",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "jinx",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kogmaw",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "yunara",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "lux",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/lux/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "annie",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "brand",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ryze",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "mel",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "katarina",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "lux",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/lux/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "senna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "pyke",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rell",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "varus",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "malphite",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/malphite/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "tryndamere",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jayce",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "shen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "maokai",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/maokai/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "evelynn",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rengar",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "olaf",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "graves",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "kindred",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "shyvana",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "maokai",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/maokai/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "nami",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "soraka",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "pyke",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "milio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "galio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "twitch",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kogmaw",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "master-yi",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/master-yi/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "xin-zhao",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nocturne",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "jarvan-iv",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "vi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "mel",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/mel/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "ahri",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "irelia",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "viktor",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "aurelion-sol",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "milio",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/milio/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "seraphine",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "zilean",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "pyke",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "senna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "kogmaw",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "lucian",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "ashe",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "miss-fortune",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/miss-fortune/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "jinx",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "vayne",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "ezreal",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "lucian",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "zyra",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "mordekaiser",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/mordekaiser/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "ornn",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "teemo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "riven",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "gwen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "ambessa",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "morgana",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/morgana/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "skarner",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "vi",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rengar",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "morgana",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/morgana/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "annie",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "twisted-fate",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "galio",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "katarina",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "aurelion-sol",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "morgana",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/morgana/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rakan",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "alistar",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zyra",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "soraka",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "senna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "milio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nami",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "nami",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nami/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "yuumi",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "soraka",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "pyke",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "sona",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "lucian",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "ezreal",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "corki",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "nasus",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nasus/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "kayle",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "tryndamere",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "teemo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jayce",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "nasus",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nasus/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yone",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kayle",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "heimerdinger",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zyra",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "orianna",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ahri",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akshan",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "jayce",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "nautilus",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nautilus/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "kennen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "tryndamere",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "gwen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "mordekaiser",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "nautilus",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nautilus/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "lux",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "sona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "soraka",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "pyke",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rell",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "kaisa",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "samira",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "tristana",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "nidalee",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nidalee/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "shyvana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "graves",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "rengar",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "vi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "diana",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "nilah",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nilah/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "warwick",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nocturne",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "hecarim",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "nocturne",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nocturne/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "taliyah",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "norra",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/norra/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "annie",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "orianna",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "mel",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "ekko",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "nunu-amp-willump",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nunu-willump/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "wukong",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "warwick",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "viego",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "olaf",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "fiddlesticks",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "evelynn",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "olaf",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/olaf/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "wukong",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "fiddlesticks",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "kindred",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nidalee",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "orianna",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/orianna/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "annie",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "galio",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "katarina",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zyra",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "ornn",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ornn/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sett",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "camille",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "ambessa",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "ornn",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ornn/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "alistar",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rell",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "zyra",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "samira",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "varus",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "xayah",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "pantheon",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/pantheon/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "evelynn",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "shyvana",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "poppy",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/poppy/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "irelia",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jayce",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "riven",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "shen",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "pyke",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/pyke/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "seraphine",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "sona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "senna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "yuumi",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zilean",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rakan",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "samira",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "lucian",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "rakan",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/rakan/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "soraka",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "yuumi",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "sona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "seraphine",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "zyra",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "galio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "maokai",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "rammus",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/rammus/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "talon",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "graves",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "diana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "rell",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/rell/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "yuumi",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "sona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rakan",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "samira",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kaisa",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "renekton",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/renekton/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "camille",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sett",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "riven",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "wukong",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "poppy",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "rengar",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/rengar/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "zed",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nidalee",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "evelynn",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "wukong",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "riven",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/riven/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "nasus",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "mordekaiser",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "kayle",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "aatrox",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "teemo",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "wukong",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jayce",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "riven",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/riven/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "viego",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "talon",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "vi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "rumble",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/rumble/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "teemo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "riven",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "jayce",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "camille",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "tryndamere",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "ambessa",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "ryze",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ryze/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "mel",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "aurelion-sol",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "samira",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/samira/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "varus",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kaisa",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "ashe",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "rell",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "alistar",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "senna",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/senna/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "seraphine",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "sona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "soraka",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "milio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "nasus",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "galio",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "seraphine",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/seraphine/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "milio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "jinx",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "twitch",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "sett",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/sett/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "yasuo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "teemo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "riven",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "ambessa",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "shen",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/shen/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "camille",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "sett",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "mordekaiser",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "poppy",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "shen",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/shen/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "tryndamere",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "xin-zhao",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "viego",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "shyvana",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "olaf",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "graves",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nidalee",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "shyvana",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/shyvana/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "wukong",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nocturne",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "singed",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/singed/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "irelia",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "camille",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "aatrox",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "gnar",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jayce",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "sion",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/sion/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "tryndamere",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "teemo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "kennen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "camille",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "gwen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "yone",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "sivir",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/sivir/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "lucian",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "jinx",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "xayah",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rakan",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "zilean",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "skarner",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/skarner/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "wukong",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "talon",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "nidalee",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "smolder",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/smolder/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "corki",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "twitch",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "jinx",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "ezreal",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kogmaw",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "sona",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/sona/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "yuumi",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "milio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "seraphine",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rell",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "ezreal",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "jinx",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "soraka",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/soraka/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "milio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "pyke",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rell",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kogmaw",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "tristana",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "swain",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/swain/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ahri",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "brand",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "viktor",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "velkoz",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "swain",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/swain/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "alistar",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rell",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "maokai",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "karma",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "brand",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "velkoz",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "ashe",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "varus",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "samira",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "sylas",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/sylas/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "fiddlesticks",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "evelynn",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "xin-zhao",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "kindred",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "olaf",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "graves",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "sylas",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/sylas/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "twisted-fate",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "aurelion-sol",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ahri",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "galio",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "taliyah",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akshan",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "syndra",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/syndra/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ryze",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "annie",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "aurelion-sol",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ekko",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "taliyah",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/taliyah/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "diana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "graves",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "ekko",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "evelynn",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "taliyah",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/taliyah/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "diana",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ahri",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "norra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "annie",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "talon",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/talon/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "morgana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "hecarim",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "warwick",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "teemo",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/teemo/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "nasus",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "tryndamere",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "yone",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "wukong",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "kennen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "aatrox",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "mordekaiser",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "teemo",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/teemo/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yone",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vladimir",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "orianna",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "heimerdinger",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "thresh",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/thresh/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "soraka",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "sona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "galio",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kalista",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "jinx",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "tristana",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/tristana/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "kaisa",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "twitch",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "xayah",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "alistar",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "tryndamere",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/tryndamere/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "kayle",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "mordekaiser",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "riven",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "urgot",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "wukong",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "tryndamere",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/tryndamere/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "gwen",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "evelynn",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "shyvana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "jax",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "gragas",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "volibear",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "twisted-fate",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/twisted-fate/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "norra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "twitch",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/twitch/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "jinx",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "vayne",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "sivir",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lucian",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "xayah",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "yuumi",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "twitch",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/twitch/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "shyvana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "chogath",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "xin-zhao",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rengar",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nidalee",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "urgot",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/urgot/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "yone",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "kayle",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "teemo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "varus",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/varus/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "tristana",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "jinx",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "twitch",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "karma",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "milio",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "vayne",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/vayne/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "ornn",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "volibear",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "teemo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jayce",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "vayne",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/vayne/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "ezreal",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "sivir",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kalista",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "tristana",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "janna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "veigar",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/veigar/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "lissandra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ahri",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "katarina",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "norra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vladimir",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "veigar",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/veigar/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "sona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "pyke",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "galio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "karma",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "ashe",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "velkoz",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/vel-koz/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "annie",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "orianna",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ryze",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "katarina",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "norra",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "velkoz",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/vel-koz/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "alistar",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "senna",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "sona",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "pyke",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "rakan",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "karma",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "varus",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "ashe",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "vex",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/vex/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yone",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "diana",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "akali",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "orianna",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "norra",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "vi",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/vi/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nidalee",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "taliyah",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "viego",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/viego/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "xin-zhao",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "skarner",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "taliyah",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "viktor",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/viktor/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "annie",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "mel",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "aurora",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "katarina",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "vladimir",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/vladimir/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "brand",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "twisted-fate",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "morgana",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ryze",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "swain",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "volibear",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/volibear/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "tryndamere",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "wukong",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "vayne",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "gnar",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "shen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "garen",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "volibear",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/volibear/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "xin-zhao",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "wukong",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rengar",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "tryndamere",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "kindred",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "gwen",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "olaf",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "warwick",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/warwick/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "nocturne",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "graves",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "wukong",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/wukong/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "gnar",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "shen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "volibear",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "wukong",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/wukong/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "nidalee",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "xayah",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/xayah/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "twitch",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kalista",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kaisa",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "ashe",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "rakan",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nami",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "xin-zhao",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/xin-zhao/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "wukong",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "shyvana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "yasuo",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/yasuo/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "kayle",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "gnar",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "nasus",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "darius",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "yasuo",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/yasuo/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "velkoz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "heimerdinger",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "lissandra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "taliyah",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "aurelion-sol",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "yone",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/yone/baron",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "sion",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "gnar",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "kayle",
+          "linkedRole": "baron"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "riven",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "fiora",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "sett",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "renekton",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jayce",
+          "linkedRole": "baron"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "yone",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/yone/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "dr-mundo",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "shyvana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "twitch",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lee-sin",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "xin-zhao",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "yone",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/yone/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "viktor",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "aurelion-sol",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "velkoz",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lissandra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ryze",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "swain",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "yunara",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/yunara/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "jinx",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kogmaw",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "sivir",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "lucian",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "milio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        }
+      ]
+    },
+    {
+      "slug": "yuumi",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/yuumi/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "soraka",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lux",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "seraphine",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nautilus",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "alistar",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "twitch",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "zeri",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "ezreal",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "zed",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/zed/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "morgana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "viego",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "talon",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "rengar",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "pantheon",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "vi",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "zed",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/zed/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "lux",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ziggs",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "twisted-fate",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "diana",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ekko",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "lissandra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "swain",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "zeri",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/zeri/dragon",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "ezreal",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kaisa",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "ashe",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "kalista",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "corki",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "caitlyn",
+          "linkedRole": "duo"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "ziggs",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ziggs/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vex",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "mel",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "katarina",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yone",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ahri",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "zilean",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/zilean/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "blitzcrank",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "senna",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "thresh",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "milio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "karma",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "soraka",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "ashe",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "sivir",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "zeri",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "zoe",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/zoe/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vladimir",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "aurelion-sol",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "orianna",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "irelia",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "diana",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "zyra",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/zyra/mid",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vladimir",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "aurelion-sol",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ahri",
+          "linkedRole": "mid"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "katarina",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "irelia",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "yasuo",
+          "linkedRole": "mid"
+        }
+      ],
+      "synergies": []
+    },
+    {
+      "slug": "zyra",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/zyra/support",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "seraphine",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "karma",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "veigar",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "alistar",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "galio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "nami",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "soraka",
+          "linkedRole": "support"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "jhin",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "varus",
+          "linkedRole": "duo"
+        }
+      ]
+    },
+    {
+      "slug": "draven",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/community-guides/37aabe7a-c752-4657-88c2-593b0cf77ba6",
+      "community": true,
+      "counters": [
+        {
+          "slug": "kogmaw"
+        },
+        {
+          "slug": "jinx"
+        },
+        {
+          "slug": "caitlyn"
+        },
+        {
+          "slug": "kaisa"
+        },
+        {
+          "slug": "sivir"
+        },
+        {
+          "slug": "vayne"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "jhin"
+        },
+        {
+          "slug": "smolder"
+        },
+        {
+          "slug": "alistar"
+        },
+        {
+          "slug": "braum"
+        },
+        {
+          "slug": "leona"
+        }
+      ],
+      "synergies": [],
+      "patch": "7.2d"
+    },
+    {
+      "slug": "yuumi",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/community-guides/c17d7269-4977-4149-ab35-c926f339b10d",
+      "community": true,
+      "counters": [
+        {
+          "slug": "veigar"
+        },
+        {
+          "slug": "caitlyn"
+        },
+        {
+          "slug": "lux"
+        },
+        {
+          "slug": "soraka"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "leona"
+        },
+        {
+          "slug": "mordekaiser"
+        },
+        {
+          "slug": "nautilus"
+        },
+        {
+          "slug": "zilean"
+        },
+        {
+          "slug": "rell"
+        }
+      ],
+      "synergies": [],
+      "patch": "7.2e"
+    }
+  ],
+  "verifiedOn": "2026-12-04",
+  "communitySitemap": "https://www.wildriftguides.com/community-sitemap.xml"
+}

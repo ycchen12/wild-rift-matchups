@@ -693,8 +693,16 @@ img.card-image {
   margin-top: 1.4rem;
 }
 
-.position-heading {
+.position-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
   margin-bottom: 0.85rem;
+}
+
+.position-heading {
   color: var(--text);
   font-size: clamp(1.08rem, 2.5vw, 1.35rem);
   font-weight: 780;
@@ -704,6 +712,23 @@ img.card-image {
 .position-heading .role-icon {
   width: 1.5rem;
   height: 1.5rem;
+}
+
+.position-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.85rem;
+}
+
+.position-sources:empty {
+  display: none;
+}
+
+.position-source {
+  color: var(--purple);
+  font-size: 0.78rem;
+  font-weight: 670;
+  text-underline-offset: 0.18em;
 }
 
 .matchup-panels {
@@ -829,6 +854,31 @@ img.card-image {
   margin-inline-start: auto;
   line-height: 1.25;
   overflow-wrap: anywhere;
+}
+
+.match-sources {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: 0.22rem;
+  margin-top: 0.24rem;
+}
+
+.match-source {
+  padding: 0.08rem 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 0.23rem;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.69rem;
+  font-weight: 680;
+  line-height: 1.25;
+}
+
+.match-source[data-source^="guides"] {
+  border-color: var(--selected-border);
+  background: var(--selected-surface);
+  color: var(--purple);
 }
 
 .no-matchups {
