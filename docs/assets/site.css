@@ -12,7 +12,6 @@
   --brass: #785322;
   --selected-border: #727fbc;
   --selected-surface: #dee5fb;
-  --detail-glow: #d7def4;
   --portrait-outline: #dce4f5;
   --role-icon-filter: brightness(0) opacity(0.8);
   --tier-s-plus: #9c2835;
@@ -49,7 +48,6 @@
   --brass: #e8bd77;
   --selected-border: #697bd0;
   --selected-surface: #252f51;
-  --detail-glow: #2e3760;
   --portrait-outline: #11182bcc;
   --role-icon-filter: none;
   --tier-s-plus: #ffabb3;
@@ -599,6 +597,7 @@ img.card-image {
 }
 
 .detail-hero {
+  --detail-art-width: 40%;
   position: relative;
   display: grid;
   min-height: clamp(9rem, 16vw, 13rem);
@@ -606,31 +605,18 @@ img.card-image {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 0.75rem;
-  background: radial-gradient(ellipse at 15% 35%, var(--detail-glow), var(--surface-deep) 76%);
-}
-
-@media (width > 710px) {
-  .detail-hero::before {
-    position: absolute;
-    inset: -1.25rem;
-    background: var(--detail-art) center 38% / cover no-repeat;
-    filter: blur(1.25rem);
-    mask-image: linear-gradient(90deg, #0002, #0009 68%, #000);
-    opacity: 0.28;
-    content: "";
-    pointer-events: none;
-  }
+  background: var(--surface-deep);
 }
 
 .detail-banner {
   position: absolute;
   inset-block: 0;
-  inset-inline-end: clamp(0.5rem, 4vw, 3rem);
+  inset-inline-end: 0;
   width: auto;
+  max-width: var(--detail-art-width);
   height: 100%;
   object-fit: contain;
   object-position: right center;
-  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 88%, transparent);
   pointer-events: none;
 }
 
@@ -641,7 +627,7 @@ img.card-image {
   display: flex;
   align-items: center;
   gap: clamp(0.9rem, 2.4vw, 1.8rem);
-  width: min(100%, 42rem);
+  width: min(calc(100% - var(--detail-art-width)), 42rem);
   padding: clamp(0.65rem, 1.25vw, 1rem) clamp(1rem, 3vw, 2.15rem);
 }
 
@@ -941,36 +927,37 @@ img.card-image {
   }
 
   .detail-hero {
+    --detail-art-width: clamp(34%, calc(100% - 13.25rem), 40%);
     min-height: clamp(8.5rem, 34vw, 10rem);
   }
 
-  .detail-hero::after {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, var(--detail-glow), color-mix(in srgb, var(--surface-deep) 87%, transparent) 63%, transparent);
-    content: "";
-    pointer-events: none;
-  }
-
-  .detail-banner {
-    inset-inline-end: 0;
-  }
-
   .detail-profile {
-    padding: 0.75rem 0.9rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.15rem 0.55rem;
+    padding: 0.75rem 0.6rem 0.75rem 0.9rem;
+  }
+
+  .detail-intro {
+    display: contents;
   }
 
   .detail-portrait {
-    width: clamp(3rem, 12vw, 4.5rem);
+    width: clamp(2.35rem, 10vw, 4.5rem);
   }
 
   .detail-title {
-    font-size: clamp(1.55rem, 5.8vw, 2.5rem);
+    font-size: clamp(1.35rem, 5.25vw, 2.5rem);
   }
 
   .detail-subtitle,
   .source-link {
     margin-top: 0.2rem;
+  }
+
+  .source-link {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 }
 

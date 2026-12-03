@@ -199,10 +199,9 @@ def champion_page(champion, champions):
     </section>''')
     slug = champion['slug']
     portrait = avatar(prefix, slug, classes='detail-portrait', lazy=False)
-    banner = f'{prefix}assets/banners/{slug}.webp'
     content = f'''<main id="main" class="shell detail-page" data-champion-page>
-    <div class="detail-hero" style="--detail-art: url('{banner}')">
-      <img class="detail-banner" src="{banner}" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+    <div class="detail-hero">
+      <img class="detail-banner" src="{prefix}assets/banners/{slug}.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
       <div class="detail-profile">
         {portrait}
         <div class="detail-intro">
