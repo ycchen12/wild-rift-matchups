@@ -21,5 +21,6 @@ GitHub Pages 可從 `main` 分支的 `/docs` 發布。網站以靜態 HTML、CSS
 - Rek’Sai 有打野攻略，未列於來源評級頁，因此標為未評級。Kayn 的評級按打野列一次，詳細頁保留形態。
 - 中文名採用 [《激鬥峽谷》台灣官網](https://wildrift.leagueoflegends.com/zh-tw/champions/)。方形頭像使用 WildRiftFire 各英雄攻略引用的圖，來源記錄於 `data/avatar-sources.json`。英雄頁的橫幅採用 Riot 官網的原始造型插畫，來源記錄於 `data/banner-sources.json`。
 - 雷珂煞的橫幅暫用 [Riot《英雄聯盟》英雄頁](https://www.leagueoflegends.com/zh-tw/champions/reksai/) 的官方插畫，因《激鬥峽谷》官網尚未收錄他的英雄頁。
+- 位置圖示使用 [WildRiftFire Tier List](https://www.wildriftfire.com/tier-list) 的位置圖示。
 
 Rift Matchups was created under Riot Games’ [Legal Jibber Jabber](https://www.riotgames.com/en/legal) policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.

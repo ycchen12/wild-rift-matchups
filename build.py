@@ -30,6 +30,24 @@ def avatar(prefix, slug, *, classes='', size=144, lazy=True):
             f'alt="" width="{size}" height="{size}" decoding="async"{loading}>')
 
 
+def role_symbol(prefix, role, label='', *, decorative=False):
+    name = ROLES.get(role)
+    if not name:
+        return escape(label)
+    suffix = label.removeprefix(name) if label else ''
+    alt = '' if decorative else name
+    return (f'<span class="role-symbol" title="{escape(label or name)}">'
+            f'<img class="role-icon" src="{prefix}assets/roles/{role}.png" alt="{alt}" '
+            f'width="24" height="24">{escape(suffix)}</span>')
+
+
+def role_button(prefix, role, class_name, filter_attribute):
+    name = ROLES.get(role, '未標位置')
+    return (f'<button class="{class_name}" type="button" {filter_attribute}="{role}" '
+            f'aria-pressed="false" aria-label="{name}" title="{name}">'
+            f'{role_symbol(prefix, role, name, decorative=True)}</button>')
+
+
 def shell(title, description, prefix, content, *, current=False):
     page = ' aria-current="page"' if current else ''
     return f'''<!doctype html>
@@ -77,7 +95,7 @@ def tier_card(champion, role):
         <span class="card-image">{avatar('', slug)}</span>
         <span class="card-name">{name}</span>
         <span class="card-zh">{zh}</span>
-        <span class="card-role">{ROLES[role]}</span>
+        <span class="card-role">{role_symbol('', role)}</span>
       </a>
     </li>'''
 
@@ -97,8 +115,7 @@ def tier_page(champions, rank_data):
         buckets[entry['tier']].append(entry)
     buckets['未評級'] = rank_data['unrated']
     rows = '\n'.join(tier_row(tier, buckets[tier], champions) for tier in TIER_CLASSES if buckets[tier])
-    roles = ''.join(f'<button class="role-filter" type="button" data-filter="{key}" aria-pressed="false">{label}</button>'
-                    for key, label in ROLES.items())
+    roles = ''.join(role_button('', role, 'role-filter', 'data-filter') for role in ROLES)
     art = ''.join(avatar('', slug, classes='hero-art-panel', lazy=False)
                   for slug in ('ambessa', 'rammus', 'hwei'))
     patch = escape(rank_data['patch'])
@@ -134,8 +151,8 @@ def tier_page(champions, rank_data):
 def matchup_card(entry, champions, prefix):
     champion = champions[entry['slug']]
     name, zh = escape(champion['name']), escape(champion['zh'])
-    label = entry.get('label')
-    position = f'<span class="match-role">{escape(label)}</span>' if label else ''
+    label = role_symbol(prefix, entry['role'], entry.get('label') or '')
+    position = f'<span class="match-role">{label}</span>' if label else ''
     return f'''<li><a class="matchup-card" href="{champion_href(champion['slug'], prefix, entry['role'])}">
       {avatar(prefix, champion['slug'], classes='match-avatar', size=64)}
       <span class="match-copy"><span class="match-name">{name}</span><span class="match-zh">{zh}</span>{position}</span>
@@ -159,16 +176,17 @@ def champion_page(champion, champions):
     options = dict.fromkeys(position['role'] or 'unknown' for position in positions)
     position_nav = ''
     if len(options) > 1:
-        buttons = ''.join(f'''<button class="position-button" type="button" data-position-filter="{key}" aria-pressed="false">{ROLES.get(key, '未標位置')}</button>'''
-                          for key in options)
+        buttons = ''.join(role_button(prefix, role, 'position-button', 'data-position-filter')
+                          for role in options)
         position_nav = f'''<div class="position-nav" role="group" aria-label="英雄位置篩選" hidden data-position-nav>
       <button class="position-button" type="button" data-position-filter="all" aria-pressed="true">全部位置</button>{buttons}
     </div>'''
     rows = []
     for position in positions:
         panels = '\n'.join(matchup_panel(position, kind, champions, prefix) for kind in KINDS)
+        heading = role_symbol(prefix, position['role'], position['label'])
         rows.append(f'''<section class="matchup-position" data-position="{position['role'] or 'unknown'}">
-      <h2 class="position-heading">{escape(position['label'])}</h2>
+      <h2 class="position-heading">{heading}</h2>
       <div class="matchup-panels">{panels}</div>
     </section>''')
     slug = champion['slug']
@@ -198,6 +216,8 @@ def check_data(champions, rank_data, image_sources, patch):
         saved = {path.stem for path in (OUTPUT / 'assets' / folder).glob('*.webp')}
         if slugs != set(sources) or slugs != saved:
             raise ValueError(f'{folder} do not cover the champion data')
+    if any(not (OUTPUT / 'assets' / 'roles' / f'{role}.png').is_file() for role in ROLES):
+        raise ValueError('Missing role icon assets')
     tier_roles = {(entry['id'], entry['role'].lower()) for entry in rank_data['entries'] + rank_data['unrated']}
     guide_roles = {(champion['slug'], role) for champion in champions.values() for role in champion['roles']}
     if tier_roles != guide_roles:
