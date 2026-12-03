@@ -294,8 +294,7 @@ def merge_guides(champions, guides):
             position = {'role': role, 'label': name, **{kind: [] for kind in KINDS}}
             positions.append(position)
         position['label'] = position['label'].replace('（僅反查）', '（Fire 僅反查）')
-        guide_url = source_url if community else f'{source_url}#matchups'
-        position.setdefault('guideLinks', []).append((source, guide_url))
+        position.setdefault('guideLinks', []).append((source, source_url))
 
         for kind in KINDS:
             entries = position[kind]
