@@ -836,40 +836,54 @@ img.card-image {
 }
 
 .match-copy {
-  display: flex;
   min-width: 0;
   flex: 1;
-  flex-wrap: wrap;
+}
+
+.match-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.match-names {
+  display: flex;
   align-items: baseline;
-  column-gap: 0.5rem;
+  gap: 0.4rem;
+  min-width: 0;
+  flex: 1;
 }
 
 .match-name,
-.match-zh {
-  overflow-wrap: anywhere;
+.match-zh,
+.match-role .role-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   line-height: 1.25;
 }
 
 .match-name {
+  flex-shrink: 2;
   color: var(--text);
   font-size: 0.89rem;
   font-weight: 730;
 }
 
 .match-role {
+  flex: none;
+  max-width: 45%;
   color: var(--muted);
   font-size: 0.74rem;
 }
 
-.match-role {
-  margin-inline-start: auto;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
+.match-role .role-symbol {
+  max-width: 100%;
 }
 
 .match-sources {
   display: flex;
-  flex-basis: 100%;
   flex-wrap: wrap;
   gap: 0.22rem;
   margin-top: 0.24rem;
@@ -947,10 +961,6 @@ img.card-image {
   .matchup-card {
     gap: 0.45rem;
   }
-
-  .match-role {
-    flex-basis: 100%;
-  }
 }
 
 @media (max-width: 710px) {
@@ -987,10 +997,6 @@ img.card-image {
 
   .matchup-list {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
-  }
-
-  .match-role {
-    flex-basis: auto;
   }
 
   .detail-hero {

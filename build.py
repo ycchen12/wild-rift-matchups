@@ -44,10 +44,11 @@ def role_symbol(prefix, role, label='', *, decorative=False):
     if not name:
         return escape(label)
     suffix = label.removeprefix(name) if label else ''
+    extra = f'<span class="role-label">{escape(suffix)}</span>' if suffix else ''
     alt = '' if decorative else name
     return (f'<span class="role-symbol" title="{escape(label or name)}">'
             f'<img class="role-icon" src="{prefix}assets/roles/{role}.png" alt="{alt}" '
-            f'width="24" height="24">{escape(suffix)}</span>')
+            f'width="24" height="24">{extra}</span>')
 
 
 def role_button(prefix, role, class_name, filter_attribute):
@@ -166,7 +167,7 @@ def matchup_card(entry, champions, prefix):
     champion = champions[entry['slug']]
     name, zh = escape(champion['name']), escape(champion['zh'])
     label = role_symbol(prefix, entry['role'], entry.get('label') or '')
-    position = f'<span class="match-role">{label}</span>' if label else ''
+    position = f'\n          <span class="match-role">{label}</span>' if label else ''
     sites = defaultdict(list)
     for source in entry.get('sources', ('fire',)):
         site = source.split('-', 1)[0]
@@ -180,7 +181,10 @@ def matchup_card(entry, champions, prefix):
     link_role = entry.get('linkRole', entry['role'])
     return f'''<li><a class="matchup-card" href="{champion_href(champion['slug'], prefix, link_role)}">
       {avatar(prefix, champion['slug'], classes='match-avatar', size=64)}
-      <span class="match-copy"><span class="match-name">{name}</span><span class="match-zh">{zh}</span>{position}
+      <span class="match-copy">
+        <span class="match-heading">
+          <span class="match-names" title="{name} {zh}"><span class="match-name">{name}</span> <span class="match-zh">{zh}</span></span>{position}
+        </span>
         <span class="match-sources">{''.join(badges)}</span>
       </span>
     </a></li>'''
