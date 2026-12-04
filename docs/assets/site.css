@@ -500,13 +500,13 @@ ol {
 }
 
 .tier-cards {
-  --tier-card-width: 7rem;
+  --tier-card-min-width: 6.875rem;
+  --tier-card-gap: 0.9rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill, min(100%, var(--tier-card-width)));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tier-card-min-width)), 1fr));
   align-items: stretch;
-  justify-content: center;
-  gap: 0.9rem;
-  padding: 0.65rem;
+  gap: var(--tier-card-gap);
+  padding: var(--tier-card-gap);
   list-style: none;
 }
 
@@ -963,7 +963,7 @@ img.card-image {
   }
 
   .tier-cards {
-    --tier-card-width: 6.5rem;
+    --tier-card-min-width: 6rem;
   }
 
   .matchup-panels {
@@ -997,9 +997,8 @@ img.card-image {
   }
 
   .tier-cards {
-    --tier-card-width: 6.125rem;
-    gap: 0.75rem;
-    padding: 0.48rem;
+    --tier-card-min-width: 5.75rem;
+    --tier-card-gap: 0.75rem;
   }
 
   .matchup-panels {
