@@ -211,11 +211,12 @@ def champion_page(champion, champions):
     )
     show_guide_roles = len({role for role, _, _ in guide_sources}) > 1
     fire_url = escape(champion['sourceUrl'])
-    source_links = [f'<a class="source-link" href="{fire_url}">{MATCHUP_SOURCES["fire"]}</a>']
+    source_links = [f'<a class="source-link" href="{fire_url}">'
+                    f'<span class="source-link-label">{MATCHUP_SOURCES["fire"]}</span></a>']
     for role, source, url in guide_sources:
         icon = role_symbol(prefix, role) if show_guide_roles else ''
         source_links.append(f'<a class="source-link" data-guide-role="{role}" href="{escape(url)}">'
-                            f'{MATCHUP_SOURCES[source]}{icon}</a>')
+                            f'{icon}<span class="source-link-label">{MATCHUP_SOURCES[source]}</span></a>')
     sources_html = '\n            '.join(source_links)
     position_nav = ''
     if len(options) > 1:
