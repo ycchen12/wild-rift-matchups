@@ -1,8 +1,48 @@
 const normalize = (value) => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
+function setupRoleFilters(scope, roleAttribute, render, syncParams = () => {}) {
+  const options = [...scope.querySelectorAll(`[${roleAttribute}]`)].map((button) => ({
+    button,
+    role: button.getAttribute(roleAttribute),
+  }));
+  const available = new Set(options.map((option) => option.role));
+  available.delete('all');
+  const requested = new URLSearchParams(location.search).getAll('role');
+  const selected = new Set(requested.filter((role) => available.has(role)));
+  const matchesRole = (role) => selected.size === 0 || selected.has(role);
+  const refresh = () => render(matchesRole);
+
+  function updateLocation() {
+    const url = new URL(location.href);
+    url.searchParams.delete('role');
+    for (const role of selected) url.searchParams.append('role', role);
+    syncParams(url.searchParams);
+    history.replaceState(null, '', url);
+  }
+
+  function applySelection() {
+    for (const { button, role } of options) {
+      const pressed = role === 'all' ? selected.size === 0 : selected.has(role);
+      button.setAttribute('aria-pressed', String(pressed));
+    }
+    refresh();
+  }
+
+  for (const { button, role } of options) {
+    button.addEventListener('click', () => {
+      if (role === 'all') selected.clear();
+      else if (selected.has(role)) selected.delete(role);
+      else selected.add(role);
+      applySelection();
+      updateLocation();
+    });
+  }
+  applySelection();
+  return { refresh, updateLocation };
+}
+
 function setupTierList(root) {
   const tools = root.querySelector('[data-catalog-tools]');
-  const buttons = [...root.querySelectorAll('[data-filter]')];
   const search = root.querySelector('[data-champion-search]');
   const rows = [...root.querySelectorAll('.tier-row')].map((row) => ({
     element: row,
@@ -14,85 +54,52 @@ function setupTierList(root) {
   }));
   const status = root.querySelector('[data-count]');
   const empty = root.querySelector('[data-empty]');
-  const parameters = new URLSearchParams(location.search);
-  const role = parameters.get('role');
-  let selected = buttons.some((button) => button.dataset.filter === role) ? role : 'all';
-  search.value = parameters.get('q') ?? '';
+  search.value = new URLSearchParams(location.search).get('q') ?? '';
 
-  function update() {
+  function update(matchesRole) {
     const query = normalize(search.value);
     let visible = 0;
     for (const { element, cards } of rows) {
       let rowCount = 0;
       for (const card of cards) {
-        const match = (selected === 'all' || card.role === selected) && card.terms.includes(query);
+        const match = matchesRole(card.role) && card.terms.includes(query);
         card.element.hidden = !match;
         rowCount += Number(match);
       }
       element.hidden = rowCount === 0;
       visible += rowCount;
     }
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.filter === selected));
-    }
     status.textContent = `${visible} 筆英雄位置紀錄`;
     empty.hidden = visible !== 0;
   }
 
-  function updateLocation() {
-    const url = new URL(location.href);
-    if (selected === 'all') url.searchParams.delete('role');
-    else url.searchParams.set('role', selected);
-    if (search.value.trim()) url.searchParams.set('q', search.value.trim());
-    else url.searchParams.delete('q');
-    history.replaceState(null, '', url);
+  function syncSearch(parameters) {
+    const query = search.value.trim();
+    if (query) parameters.set('q', query);
+    else parameters.delete('q');
   }
 
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      selected = button.dataset.filter;
-      update();
-      updateLocation();
-    });
-  }
-  search.addEventListener('input', update);
+  const { refresh, updateLocation } = setupRoleFilters(tools, 'data-filter', update, syncSearch);
+  search.addEventListener('input', refresh);
   search.addEventListener('change', updateLocation);
   tools.hidden = false;
-  update();
 }
 
 function setupChampion(root) {
   const navigation = root.querySelector('[data-position-nav]');
   if (!navigation) return;
   const rows = [...root.querySelectorAll('[data-position]')];
-  const buttons = [...navigation.querySelectorAll('[data-position-filter]')];
   const guideLinks = [...root.querySelectorAll('[data-guide-role]')];
 
-  function select(role) {
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.positionFilter === role));
-    }
+  setupRoleFilters(navigation, 'data-position-filter', (matchesRole) => {
     for (const row of rows) {
-      row.hidden = role !== 'all' && row.dataset.position !== role;
+      row.hidden = !matchesRole(row.dataset.position);
     }
     for (const link of guideLinks) {
-      link.hidden = role !== 'all' && link.dataset.guideRole !== role;
+      link.hidden = !matchesRole(link.dataset.guideRole);
     }
-  }
-
-  const role = new URLSearchParams(location.search).get('role');
-  select(rows.some((row) => row.dataset.position === role) ? role : 'all');
-  navigation.hidden = false;
-  navigation.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-position-filter]');
-    if (!button) return;
-    const picked = button.dataset.positionFilter;
-    select(picked);
-    const url = new URL(location.href);
-    if (picked === 'all') url.searchParams.delete('role');
-    else url.searchParams.set('role', picked);
-    history.replaceState(null, '', url);
   });
+  navigation.hidden = false;
 }
 
 const tierList = document.querySelector('[data-tier-page]');
