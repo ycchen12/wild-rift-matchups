@@ -428,16 +428,31 @@ ol {
 }
 
 .tier-board {
+  --tier-label-width: 6.35rem;
+  --tier-card-width: 6.375rem;
+  --tier-card-gap: 0.9rem;
+  --tier-border-width: 1px;
   display: grid;
   gap: 0.85rem;
+}
+
+@supports (inline-size: round(down, calc(100% - 1px), 1px)) {
+  .tier-board {
+    --tier-card-step: calc(var(--tier-card-width) + var(--tier-card-gap));
+    --tier-frame-width: calc(var(--tier-label-width) + var(--tier-border-width) * 2 + var(--tier-card-gap));
+    --tier-columns-width: round(down, calc(100% - var(--tier-frame-width)), var(--tier-card-step));
+    /* Fit whole card columns while keeping the same gap at both edges. */
+    inline-size: min(100%, calc(var(--tier-frame-width) + max(var(--tier-card-step), var(--tier-columns-width))));
+    margin-inline: auto;
+  }
 }
 
 .tier-row {
   --tier: var(--muted);
   --tier-tint: var(--surface-raised);
   display: grid;
-  grid-template-columns: 6.35rem minmax(0, 1fr);
-  border: 1px solid var(--line);
+  grid-template-columns: var(--tier-label-width) minmax(0, 1fr);
+  border: var(--tier-border-width) solid var(--line);
   border-radius: 0.65rem;
   overflow: hidden;
   background: var(--surface-deep);
@@ -500,10 +515,9 @@ ol {
 }
 
 .tier-cards {
-  --tier-card-min-width: 6.875rem;
-  --tier-card-gap: 0.9rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tier-card-min-width)), 1fr));
+  /* Allow for subpixel rounding where the last column meets the frame. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--tier-card-width) - 0.5px)), 1fr));
   align-items: stretch;
   gap: var(--tier-card-gap);
   padding: var(--tier-card-gap);
@@ -554,7 +568,7 @@ img.card-image {
 .card-name,
 .card-zh {
   display: block;
-  padding-inline: 0.6rem;
+  padding-inline: 0.45rem;
   overflow-wrap: anywhere;
 }
 
@@ -958,12 +972,14 @@ img.card-image {
     flex: 1 1 18rem;
   }
 
-  .tier-row {
-    grid-template-columns: 5rem minmax(0, 1fr);
+  .tier-board {
+    --tier-label-width: 5rem;
+    --tier-card-width: 5.75rem;
   }
 
-  .tier-cards {
-    --tier-card-min-width: 6rem;
+  .card-name,
+  .card-zh {
+    padding-inline: 0.3rem;
   }
 
   .matchup-panels {
@@ -976,6 +992,12 @@ img.card-image {
 }
 
 @media (max-width: 710px) {
+  .tier-board {
+    --tier-label-width: 0px;
+    --tier-card-width: 5.625rem;
+    --tier-card-gap: 0.75rem;
+  }
+
   .tier-row {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -996,9 +1018,8 @@ img.card-image {
     font-size: 1.42rem;
   }
 
-  .tier-cards {
-    --tier-card-min-width: 5.75rem;
-    --tier-card-gap: 0.75rem;
+  .card-name {
+    font-size: 0.8rem;
   }
 
   .matchup-panels {
@@ -1071,11 +1092,6 @@ img.card-image {
   .role-filter,
   .position-button {
     padding-inline: 0.65rem;
-  }
-
-  .card-name,
-  .card-zh {
-    padding-inline: 0.42rem;
   }
 }
 
