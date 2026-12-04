@@ -280,6 +280,9 @@ ol {
 }
 
 .catalog {
+  --tier-label-width: 6.35rem;
+  --tier-card-width: 6.375rem;
+  --tier-target-gap: 1.8rem;
   padding-block: 0.4rem 4rem;
 }
 
@@ -360,6 +363,7 @@ ol {
   align-items: center;
   flex: 0 1 22rem;
   gap: 0.7rem;
+  min-width: 0;
   min-height: 2.75rem;
   padding-inline: 0.8rem;
   border: 1px solid var(--line);
@@ -428,23 +432,8 @@ ol {
 }
 
 .tier-board {
-  --tier-label-width: 6.35rem;
-  --tier-card-width: 6.375rem;
-  --tier-card-gap: 0.9rem;
-  --tier-border-width: 1px;
   display: grid;
   gap: 0.85rem;
-}
-
-@supports (inline-size: round(down, calc(100% - 1px), 1px)) {
-  .tier-board {
-    --tier-card-step: calc(var(--tier-card-width) + var(--tier-card-gap));
-    --tier-frame-width: calc(var(--tier-label-width) + var(--tier-border-width) * 2 + var(--tier-card-gap));
-    --tier-columns-width: round(down, calc(100% - var(--tier-frame-width)), var(--tier-card-step));
-    /* Fit whole card columns while keeping the same gap at both edges. */
-    inline-size: min(100%, calc(var(--tier-frame-width) + max(var(--tier-card-step), var(--tier-columns-width))));
-    margin-inline: auto;
-  }
 }
 
 .tier-row {
@@ -452,7 +441,7 @@ ol {
   --tier-tint: var(--surface-raised);
   display: grid;
   grid-template-columns: var(--tier-label-width) minmax(0, 1fr);
-  border: var(--tier-border-width) solid var(--line);
+  border: 1px solid var(--line);
   border-radius: 0.65rem;
   overflow: hidden;
   background: var(--surface-deep);
@@ -516,12 +505,32 @@ ol {
 
 .tier-cards {
   display: grid;
-  /* Allow for subpixel rounding where the last column meets the frame. */
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--tier-card-width) - 0.5px)), 1fr));
+  grid-template-columns: repeat(auto-fill, min(100%, var(--tier-card-width)));
   align-items: stretch;
-  gap: var(--tier-card-gap);
-  padding: var(--tier-card-gap);
+  justify-content: space-evenly;
+  gap: var(--tier-target-gap);
+  padding: var(--tier-target-gap);
   list-style: none;
+}
+
+@supports (width: 1cqi) and (grid-template-columns: repeat(round(nearest, tan(atan2(2px, 1px)), 1), 1fr)) {
+  .tier-row {
+    container-type: inline-size;
+  }
+
+  .tier-cards {
+    --tier-available-width: calc(100cqi - var(--tier-label-width));
+    --tier-card-step: calc(var(--tier-card-width) + var(--tier-target-gap));
+    /* Convert the ratio of available width to one column's width to a number. */
+    --tier-columns-fit: tan(atan2(calc(var(--tier-available-width) - var(--tier-target-gap)), var(--tier-card-step)));
+    --tier-columns: max(1, round(nearest, var(--tier-columns-fit), 1));
+    /* Divide leftover width among the gaps and both outer edges. */
+    --tier-card-gap: max(0px, calc((var(--tier-available-width) - var(--tier-columns) * var(--tier-card-width)) / (var(--tier-columns) + 1)));
+    grid-template-columns: repeat(var(--tier-columns), minmax(0, 1fr));
+    justify-content: normal;
+    gap: var(--tier-card-gap);
+    padding: var(--tier-card-gap);
+  }
 }
 
 .tier-card {
@@ -972,7 +981,7 @@ img.card-image {
     flex: 1 1 18rem;
   }
 
-  .tier-board {
+  .catalog {
     --tier-label-width: 5rem;
     --tier-card-width: 5.75rem;
   }
@@ -992,10 +1001,10 @@ img.card-image {
 }
 
 @media (max-width: 710px) {
-  .tier-board {
+  .catalog {
     --tier-label-width: 0px;
     --tier-card-width: 5.625rem;
-    --tier-card-gap: 0.75rem;
+    --tier-target-gap: 1.5rem;
   }
 
   .tier-row {
