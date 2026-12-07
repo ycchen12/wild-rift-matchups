@@ -205,30 +205,35 @@ def matchup_panel(position, kind, champions, prefix):
 
 
 def build_option(entry):
-    icon = ''
-    if entry.get('image'):
-        icon = (f'<img class="build-icon" src="{escape(entry["image"])}" alt="" '
-                'width="40" height="40" loading="lazy" decoding="async">')
     name = entry['name']
     if replaces := entry.get('replaces'):
         name = f'{replaces} → {name}'
-    condition = (f'<small class="build-condition">{escape(entry["condition"])}</small>'
-                 if entry.get('condition') else '')
-    return f'<li class="build-option">{icon}<span>{escape(name)}{condition}</span></li>'
+    if condition := entry.get('condition'):
+        name = f'{name} · {condition}'
+    label = escape(name)
+    if image := entry.get('image'):
+        return (f'<li class="build-option" title="{label}"><img class="build-icon" '
+                f'src="{escape(image)}" alt="{label}" width="40" height="40" '
+                'loading="lazy" decoding="async"></li>')
+    return f'<li class="build-option">{label}</li>'
 
 
-def build_groups(entries, default_label):
+def build_groups(entries, default_label, *, first_row=()):
     if not entries:
         return f'<p class="build-missing"><span lang="en">{default_label}</span> 未列出</p>'
 
     groups = defaultdict(list)
     for entry in entries:
         groups[entry.get('group') or default_label].append(build_option(entry))
-    return '\n'.join(
-        f'<div class="build-group" lang="en"><h5>{escape(label)}</h5>'
+    sections = {
+        label: f'<div class="build-group" lang="en"><h5>{escape(label)}</h5>'
         f'<ul class="build-options">{"".join(options)}</ul></div>'
         for label, options in groups.items()
-    )
+    }
+    paired = ''.join(sections.pop(label, '') for label in first_row)
+    if paired:
+        return '\n'.join([f'<div class="build-group-row">{paired}</div>', *sections.values()])
+    return '\n'.join(sections.values())
 
 
 def build_source_panel(source, recommendations):
@@ -248,7 +253,7 @@ def build_source_panel(source, recommendations):
           </div>
           <div class="build-category">
             <h4 lang="en">Item Build</h4>
-            {build_groups(record['items'], 'Items')}
+            {build_groups(record['items'], 'Items', first_row=('Starting Item', 'Boots'))}
           </div>
           <div class="build-category">
             <h4 lang="en">Spells &amp; Runes</h4>

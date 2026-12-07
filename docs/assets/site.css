@@ -1020,6 +1020,13 @@ img.card-image {
   margin-top: 0.65rem;
 }
 
+.build-group-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 1rem;
+}
+
 .build-group h5 {
   margin: 0 0 0.35rem;
   color: var(--muted);
@@ -1035,11 +1042,10 @@ img.card-image {
 }
 
 .build-option {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.4rem;
   max-width: 100%;
-  padding: 0.2rem 0.45rem 0.2rem 0.2rem;
+  padding: 0.2rem;
   border: 1px solid var(--line);
   border-radius: 0.32rem;
   background: var(--surface-deep);
@@ -1058,20 +1064,11 @@ img.card-image {
   object-fit: contain;
 }
 
-.build-condition,
 .build-missing {
+  margin: 0.45rem 0 0;
   color: var(--muted);
   font-size: 0.78rem;
   font-weight: 500;
-}
-
-.build-condition {
-  display: block;
-  margin-top: 0.12rem;
-}
-
-.build-missing {
-  margin: 0.45rem 0 0;
 }
 
 .site-footer {
