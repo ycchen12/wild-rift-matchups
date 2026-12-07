@@ -1052,8 +1052,8 @@ img.card-image {
 
 .build-icon {
   flex: none;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 0.18rem;
   object-fit: contain;
 }

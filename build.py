@@ -208,7 +208,7 @@ def build_option(entry):
     icon = ''
     if entry.get('image'):
         icon = (f'<img class="build-icon" src="{escape(entry["image"])}" alt="" '
-                'width="28" height="28" loading="lazy" decoding="async">')
+                'width="40" height="40" loading="lazy" decoding="async">')
     name = entry['name']
     if replaces := entry.get('replaces'):
         name = f'{replaces} → {name}'
