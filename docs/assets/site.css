@@ -951,6 +951,129 @@ img.card-image {
   padding: 0.95rem 1rem 1rem;
 }
 
+.build-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.build-source {
+  --build-accent: var(--brass);
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.build-source[data-build-source="guides"] {
+  --build-accent: var(--muted);
+}
+
+.build-source-heading {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--build-accent) 12%, var(--surface));
+  color: var(--build-accent);
+  font-size: 1.02rem;
+  font-weight: 770;
+}
+
+.build-profile {
+  padding: 0.65rem 0.9rem 0.95rem;
+}
+
+.build-profile + .build-profile,
+.build-category + .build-category {
+  border-top: 1px solid var(--line);
+}
+
+.build-origin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.build-origin .source-link {
+  min-height: 1.85rem;
+}
+
+.build-category + .build-category {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+}
+
+.build-category h4 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 760;
+}
+
+.build-group {
+  margin-top: 0.65rem;
+}
+
+.build-group h5 {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 690;
+}
+
+.build-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+}
+
+.build-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.2rem 0.45rem 0.2rem 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.32rem;
+  background: var(--surface-deep);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.build-icon {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.18rem;
+  object-fit: contain;
+}
+
+.build-condition,
+.build-missing {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.build-condition {
+  display: block;
+  margin-top: 0.12rem;
+}
+
+.build-missing {
+  margin: 0.45rem 0 0;
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   background: var(--bar);
@@ -1031,7 +1154,8 @@ img.card-image {
     font-size: 0.8rem;
   }
 
-  .matchup-panels {
+  .matchup-panels,
+  .build-compare {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.85rem;
   }

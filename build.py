@@ -25,6 +25,10 @@ MATCHUP_SOURCES = {
     'guides': 'Wild Rift Guides',
     'guides-community': 'Wild Rift Guides · 社群',
 }
+BUILD_SOURCES = {
+    'fire': ('Fire 推薦', 'www.wildriftfire.com'),
+    'guides': ('Guides 推薦', 'www.wildriftguides.com'),
+}
 KAYN_FORMS = {'shadow-assassin': 'Shadow Assassin', 'rhaast': 'Rhaast'}
 TIER_CLASSES = {'S+': 's-plus', 'S': 's', 'A': 'a', 'B': 'b', 'C': 'c', '未評級': 'unrated'}
 
@@ -95,7 +99,7 @@ def shell(title, description, prefix, content, *, current=False):
   {content}
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p>評級、對戰資料與英雄頭像參考 <a href="https://www.wildriftfire.com/tier-list">Wild Rift Fire</a>。對戰資料亦參考 <a href="https://www.wildriftguides.com/">Wild Rift Guides</a>。英雄橫幅取自 <a href="https://wildrift.leagueoflegends.com/zh-tw/champions/">Riot Games 官網</a>。 <a href="https://github.com/ycchen12/wild-rift-matchups">GitHub 原始碼</a>。</p>
+      <p>評級、對戰、配置與英雄頭像參考 <a href="https://www.wildriftfire.com/tier-list">Wild Rift Fire</a>。對戰與配置亦參考 <a href="https://www.wildriftguides.com/">Wild Rift Guides</a>。英雄橫幅取自 <a href="https://wildrift.leagueoflegends.com/zh-tw/champions/">Riot Games 官網</a>。 <a href="https://github.com/ycchen12/wild-rift-matchups">GitHub 原始碼</a>。</p>
       <p lang="en">Rift Matchups was created under Riot Games’ <a href="https://www.riotgames.com/en/legal">Legal Jibber Jabber</a> policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
     </div>
   </footer>
@@ -200,6 +204,65 @@ def matchup_panel(position, kind, champions, prefix):
     </section>'''
 
 
+def build_option(entry):
+    icon = ''
+    if entry.get('image'):
+        icon = (f'<img class="build-icon" src="{escape(entry["image"])}" alt="" '
+                'width="28" height="28" loading="lazy" decoding="async">')
+    name = entry['name']
+    if replaces := entry.get('replaces'):
+        name = f'{replaces} → {name}'
+    condition = (f'<small class="build-condition">{escape(entry["condition"])}</small>'
+                 if entry.get('condition') else '')
+    return f'<li class="build-option">{icon}<span>{escape(name)}{condition}</span></li>'
+
+
+def build_groups(entries, default_label):
+    if not entries:
+        return f'<p class="build-missing"><span lang="en">{default_label}</span> 未列出</p>'
+
+    groups = defaultdict(list)
+    for entry in entries:
+        groups[entry.get('group') or default_label].append(build_option(entry))
+    return '\n'.join(
+        f'<div class="build-group" lang="en"><h5>{escape(label)}</h5>'
+        f'<ul class="build-options">{"".join(options)}</ul></div>'
+        for label, options in groups.items()
+    )
+
+
+def build_source_panel(source, recommendations):
+    label, _ = BUILD_SOURCES[source]
+    profiles = []
+    for record in recommendations:
+        detail = ' · '.join(filter(None, (
+            record.get('title'),
+            f'Patch {record["patch"]}' if record.get('patch') else '',
+            '社群攻略' if record.get('community') else '',
+        )))
+        source_url = escape(record['sourceUrl'])
+        profiles.append(f'''<div class="build-profile">
+          <div class="build-origin">
+            <span>{escape(detail)}</span>
+            <a class="source-link" href="{source_url}" aria-label="{MATCHUP_SOURCES[source]} 原攻略"><span class="source-link-label">原攻略</span></a>
+          </div>
+          <div class="build-category">
+            <h4 lang="en">Item Build</h4>
+            {build_groups(record['items'], 'Items')}
+          </div>
+          <div class="build-category">
+            <h4 lang="en">Spells &amp; Runes</h4>
+            {build_groups(record['spells'], 'Summoner Spells')}
+            {build_groups(record['runes'], 'Runes')}
+          </div>
+        </div>''')
+    body = '\n'.join(profiles) or '<p class="build-missing build-profile">此位置未列出配置推薦。</p>'
+    return f'''<section class="build-source" data-build-source="{source}">
+        <h3 class="build-source-heading">{label}</h3>
+        {body}
+      </section>'''
+
+
 def champion_page(champion, champions):
     prefix = '../../'
     name, zh = escape(champion['name']), escape(champion['zh'])
@@ -209,6 +272,10 @@ def champion_page(champion, champions):
         (position['role'], source, url)
         for position in positions for source, url in position.get('guideLinks', ())
     )
+    for position in positions:
+        for record in position.get('builds', {}).get('guides', ()):
+            source = 'guides-community' if record.get('community') else 'guides'
+            guide_sources.setdefault((position['role'], source, record['sourceUrl']))
     show_guide_roles = len({role for role, _, _ in guide_sources}) > 1
     fire_url = escape(champion['sourceUrl'])
     source_links = [f'<a class="source-link" href="{fire_url}">'
@@ -227,11 +294,19 @@ def champion_page(champion, champions):
     </div>'''
     rows = []
     for position in positions:
-        panels = '\n'.join(matchup_panel(position, kind, champions, prefix) for kind in KINDS)
+        position_parts = []
+        if all(kind in position for kind in KINDS):
+            panels = '\n'.join(matchup_panel(position, kind, champions, prefix) for kind in KINDS)
+            position_parts.append(f'<div class="matchup-panels">{panels}</div>')
+        if recommendations := position.get('builds'):
+            panels = '\n'.join(build_source_panel(source, recommendations.get(source, ()))
+                               for source in BUILD_SOURCES)
+            position_parts.append(f'<div class="build-compare">{panels}</div>')
+        position_content = '\n      '.join(position_parts)
         heading = role_symbol(prefix, position['role'], position['label'])
         rows.append(f'''<section class="matchup-position" data-position="{position['role'] or 'unknown'}">
       <h2 class="position-heading">{heading}</h2>
-      <div class="matchup-panels">{panels}</div>
+      {position_content}
     </section>''')
     slug = champion['slug']
     portrait = avatar(prefix, slug, classes='detail-portrait', lazy=False)
@@ -251,7 +326,7 @@ def champion_page(champion, champions):
 {position_nav}
     {''.join(rows)}
   </main>'''
-    return shell(f'{champion["name"]} {champion["zh"]}', '剋制、被剋制與推薦搭配。', prefix, content)
+    return shell(f'{champion["name"]} {champion["zh"]}', '對戰、推薦隊友、裝備、召喚師技能與符文。', prefix, content)
 
 
 def check_data(champions, rank_data, image_sources, patch):
@@ -328,6 +403,39 @@ def merge_guides(champions, guides):
                     entries.append(entry)
 
 
+def merge_builds(champions, source, snapshot):
+    _, host = BUILD_SOURCES[source]
+    for slug, roles in snapshot['champions'].items():
+        positions = champions[slug]['positions']
+        for role, recommendations in roles.items():
+            for record in recommendations:
+                source_url = urlsplit(record['sourceUrl'])
+                form = record.get('form')
+                if (source_url.scheme != 'https' or source_url.netloc != host
+                        or (form and ((slug, role) != ('kayn', 'jungle') or form not in KAYN_FORMS))):
+                    raise ValueError(f'Invalid {source} build for {slug}/{role}')
+                for category in ('items', 'spells', 'runes'):
+                    for entry in record[category]:
+                        image_url = urlsplit(entry.get('image') or '')
+                        if (not entry['name'] or (entry.get('image')
+                                and (image_url.scheme != 'https' or not image_url.hostname))):
+                            raise ValueError(f'Invalid {source} {category} for {slug}/{role}')
+
+                label = ROLES[role]
+                if form:
+                    label = f'{label}（{KAYN_FORMS[form]}）'
+                    labels = (label,)
+                else:
+                    labels = (label, f'{label}（形態未標）', f'{label}（Fire 僅反查）', f'{label}（僅反查）')
+                position = next((item for item in positions if item['role'] == role and item['label'] in labels), None)
+                if position is None:
+                    position = {'role': role, 'label': label}
+                    positions.append(position)
+                position.setdefault('builds', {}).setdefault(source, []).append({
+                    'patch': snapshot.get('patch'), **record,
+                })
+
+
 def main():
     data, ranks = load('matchups'), load('tiers')
     image_sources = {'avatars': load('avatar-sources'), 'banners': load('banner-sources')}
@@ -336,6 +444,8 @@ def main():
         raise ValueError('Duplicate hero slug')
     check_data(champions, ranks, image_sources, data['patch'])
     merge_guides(champions, load('guides-matchups')['guides'])
+    for source in BUILD_SOURCES:
+        merge_builds(champions, source, load(f'{source}-builds'))
     (OUTPUT / '.nojekyll').touch()
     (OUTPUT / 'index.html').write_text(tier_page(champions, ranks), encoding='utf-8')
     for slug, record in champions.items():
