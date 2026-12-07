@@ -5,39 +5,35 @@ function setupRoleFilters(scope, roleAttribute, render, syncParams = () => {}) {
     button,
     role: button.getAttribute(roleAttribute),
   }));
-  const available = new Set(options.map((option) => option.role));
-  available.delete('all');
   const requested = new URLSearchParams(location.search).getAll('role');
-  const selected = new Set(requested.filter((role) => available.has(role)));
-  const matchesRole = (role) => selected.size === 0 || selected.has(role);
+  let selected = requested.find((role) => role !== 'all' && options.some((option) => option.role === role)) ?? 'all';
+  const matchesRole = (role) => selected === 'all' || selected === role;
   const refresh = () => render(matchesRole);
 
   function updateLocation() {
     const url = new URL(location.href);
-    url.searchParams.delete('role');
-    for (const role of selected) url.searchParams.append('role', role);
+    if (selected === 'all') url.searchParams.delete('role');
+    else url.searchParams.set('role', selected);
     syncParams(url.searchParams);
     history.replaceState(null, '', url);
   }
 
   function applySelection() {
     for (const { button, role } of options) {
-      const pressed = role === 'all' ? selected.size === 0 : selected.has(role);
-      button.setAttribute('aria-pressed', String(pressed));
+      button.setAttribute('aria-pressed', String(role === selected));
     }
     refresh();
   }
 
   for (const { button, role } of options) {
     button.addEventListener('click', () => {
-      if (role === 'all') selected.clear();
-      else if (selected.has(role)) selected.delete(role);
-      else selected.add(role);
+      selected = role;
       applySelection();
       updateLocation();
     });
   }
   applySelection();
+  if (requested.length > 1) updateLocation();
   return { refresh, updateLocation };
 }
 
