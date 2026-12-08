@@ -1,29 +1,45 @@
 # Rift Matchups
 
-[開啟 Rift Matchups 網站](https://ycchen12.github.io/wild-rift-matchups/)
+Rift Matchups 是《英雄聯盟：激鬥峽谷》的非官方繁體中文查詢網站。選角時，可以依位置找英雄，看看他擅長對付誰、容易被誰剋制，以及適合和哪些隊友搭配。選好英雄後，也能在同一頁比較 Wild Rift Fire 和 Wild Rift Guides 的出裝、召喚師技能與符文推薦。
 
-《英雄聯盟：激鬥峽谷》的非官方靜態索引。首頁依 WildRiftFire 評級及位置排列英雄。英雄頁顯示剋制、被剋制、推薦隊友，並依位置比較 Wild Rift Fire 和 Wild Rift Guides 的出裝、召喚師技能與符文。
+**[開啟 Rift Matchups 網站](https://ycchen12.github.io/wild-rift-matchups/)**
 
-## 本機預覽
+## 怎麼用
 
-在此資料夾執行以下指令，再打開 `http://127.0.0.1:4173/`。
+1. 在首頁用中文或英文搜尋英雄，也可以依上路、打野、中路、雙人路或輔助篩選。首頁採用 Wild Rift Fire 的分級，同一位英雄可能在不同位置有不同評級。
+2. 點英雄卡進入詳細頁。從首頁選了哪個位置，英雄頁就會先顯示該位置。有多個位置的英雄可以在頁內切換，也可以點「全部位置」。
+3. 先看對戰和隊友，再往下比較 **Fire 推薦**與 **Guides 推薦**。兩區各自列出 **Item Build**（出裝）和 **Spells & Runes**（召喚師技能與符文），附上版本與原攻略連結。 [看加里歐輔助頁範例](https://ycchen12.github.io/wild-rift-matchups/champions/galio/index.html?role=support)
+
+## 對戰區塊怎麼看
+
+三個區塊都以你正在查看的英雄為主。
+
+| 英雄頁區塊 | 可以查到什麼 |
+| --- | --- |
+| **Counters** | 這位英雄比較擅長對付的敵方英雄。 |
+| **Countered By** | 容易剋制這位英雄的敵方英雄。 |
+| **Synergizes With** | 適合和這位英雄搭配的隊友。 |
+
+對戰卡片上的 `fire` 和 `guides` 分別代表 Wild Rift Fire 和 Wild Rift Guides。兩站的對戰方向有差異時，頁面會保留各自的推薦。只有一站提供配置時，另一區會顯示「此位置未列出配置推薦」。
+
+## 資料來源
+
+本網站使用儲存在此儲存庫的資料快照。首頁評級和兩站配置採用 **7.3g**，共收錄 **144 位英雄**。雷珂煞有打野攻略，因來源分級表未列入而標為未評級。慨影在首頁以打野列出，英雄頁分開顯示兩種形態。
+
+- **Wild Rift Fire 對戰。** 從其他英雄的「被誰剋制」名單反查本頁英雄能剋制誰。推薦隊友合併原攻略與其他英雄的反向推薦，依英雄與位置去除重複。評級和位置圖示也來自該站。 [Wild Rift Fire 分級表](https://www.wildriftfire.com/tier-list)
+- **Wild Rift Guides 對戰。** [對戰快照](data/guides-matchups.json)於 2026-12-04 查核，收錄 187 份 7.3g 的英雄位置攻略（含慨影雙形態）及 2 份公開社群攻略（達瑞文 7.2d、悠咪 7.2e）。原站的 `Good Matchups`、`英雄名 Counters` 和 `Synergies` 分別對應本網站的 `Counters`、`Countered By` 和 `Synergizes With`。對手或隊友的位置圖示依 Wild Rift Fire 資料顯示。 [位置攻略清單](https://www.wildriftguides.com/sitemap.xml) · [公開社群攻略清單](https://www.wildriftguides.com/community-sitemap.xml)
+- **出裝、技能與符文。** [Fire 配置快照](data/fire-builds.json)與 [Guides 配置快照](data/guides-builds.json)各涵蓋 144 位英雄，以原站收錄的位置為準。保留各組內的推薦順序、分類、圖示和攻略網址。 [Fire 原攻略範例](https://www.wildriftfire.com/guide/galio) · [Guides 原攻略範例](https://www.wildriftguides.com/champion/galio/support)
+- **中文名與圖片。** 中文英雄名採用 Riot 台灣官網。方形頭像使用 Wild Rift Fire 攻略引用的圖，英雄橫幅採用 Riot 官方插畫。雷珂煞的橫幅目前使用 Riot《英雄聯盟》版本的插畫。 [台灣英雄名單](https://wildrift.leagueoflegends.com/zh-tw/champions/) · [頭像來源](data/avatar-sources.json) · [橫幅來源](data/banner-sources.json)
+
+## 本機重建與預覽
+
+使用 Python 3.9 或更新版本，在儲存庫根目錄執行下列指令。第一行將 `data/` 的資料快照產生為 `docs/` 的靜態網頁，第二行啟動本機伺服器。
 
 ```sh
 python3 build.py
 python3 -m http.server 4173 --bind 127.0.0.1 --directory docs
 ```
 
-GitHub Pages 可從 `main` 分支的 `/docs` 發布。網站以靜態 HTML、CSS 和 JavaScript 運作。
-
-## 資料來源
-
-- 評級及原始對戰名單使用 [WildRiftFire 7.3g](https://www.wildriftfire.com/tier-list)。剋制的對手來自其他攻略的被剋制名單。推薦隊友合併直接與反查推薦，依英雄與位置去重。
-- `data/guides-matchups.json` 收錄 2026-12-04 查核的 Wild Rift Guides 對戰名單，涵蓋 [187 份英雄位置攻略](https://www.wildriftguides.com/sitemap.xml)（7.3g，含慨影的兩種形態）與 [2 份公開社群攻略](https://www.wildriftguides.com/community-sitemap.xml)（達瑞文 7.2d、悠咪 7.2e）。Good Matchups 對應剋制誰，英雄名稱加 Counters 對應被誰克制，Synergies 對應推薦隊友。
-- 對戰卡片逐筆標出來源。Wild Rift Guides 的目標角色連結只用於導覽，卡片上的對手或隊友位置圖示來自 Wild Rift Fire 資料。兩站方向不同的推薦會分別保留。收錄 Wild Rift Guides 資料的位置提供原攻略連結。
-- `data/fire-builds.json` 與 `data/guides-builds.json` 分別記錄 [Wild Rift Fire](https://www.wildriftfire.com/guide/galio) 和 [Wild Rift Guides](https://www.wildriftguides.com/champion/galio/support) 的 7.3g 配置。兩份資料各涵蓋 144 位英雄，保留原站的項目順序、分類、圖示和攻略網址。慨影的兩種形態分別列出。
-- Rek’Sai 有打野攻略，未列於來源評級頁，因此標為未評級。Kayn 的評級按打野列一次，詳細頁保留形態。
-- 中文名採用 [《激鬥峽谷》台灣官網](https://wildrift.leagueoflegends.com/zh-tw/champions/)。方形頭像使用 WildRiftFire 各英雄攻略引用的圖，來源記錄於 `data/avatar-sources.json`。英雄頁的橫幅採用 Riot 官網的原始造型插畫，來源記錄於 `data/banner-sources.json`。
-- 雷珂煞的橫幅暫用 [Riot《英雄聯盟》英雄頁](https://www.leagueoflegends.com/zh-tw/champions/reksai/) 的官方插畫，因《激鬥峽谷》官網尚未收錄他的英雄頁。
-- 位置圖示使用 [WildRiftFire Tier List](https://www.wildriftfire.com/tier-list) 的位置圖示。
+在瀏覽器開啟 [本機首頁](http://127.0.0.1:4173/)。公開網站透過 GitHub Pages 從 `main` 分支的 `docs/` 發布。
 
 Rift Matchups was created under Riot Games’ [Legal Jibber Jabber](https://www.riotgames.com/en/legal) policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.
