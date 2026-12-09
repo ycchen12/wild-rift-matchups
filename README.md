@@ -1,6 +1,6 @@
 # Rift Matchups
 
-Rift Matchups 是《英雄聯盟：激鬥峽谷》的非官方繁體中文查詢網站。選角時，可以依位置找英雄，看看他擅長對付誰、容易被誰剋制，以及適合和哪些隊友搭配。選好英雄後，也能在同一頁比較 Wild Rift Fire 和 Wild Rift Guides 的出裝、召喚師技能與符文推薦。
+Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽谷》）的非官方繁體中文查詢網站。選角時，可以依位置找英雄，看看他擅長對付誰、容易被誰剋制，以及適合和哪些隊友搭配。選好英雄後，也能在同一頁比較 Wild Rift Fire 和 Wild Rift Guides 的出裝、召喚師技能與符文推薦。
 
 **[開啟 Rift Matchups 網站](https://ycchen12.github.io/wild-rift-matchups/)**
 

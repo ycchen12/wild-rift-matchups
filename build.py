@@ -10,6 +10,7 @@ from urllib.parse import urlencode, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / 'docs'
+GAME_TITLE = 'League of Legends: Wild Rift'
 ASSET_VERSIONS = {
     name: sha256((OUTPUT / 'assets' / name).read_bytes()).hexdigest()[:12]
     for name in ('site.css', 'site.js', 'theme.js')
@@ -69,7 +70,7 @@ def shell(title, description, prefix, content, *, current=False):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{escape(description)}">
+  <meta name="description" content="{escape(GAME_TITLE)} · {escape(description)}">
   <meta name="theme-color" content="#ffffff">
   <title>{escape(title)} · Rift Matchups</title>
   <link rel="icon" href="{prefix}assets/favicon.png" type="image/png" sizes="64x64">
@@ -100,7 +101,7 @@ def shell(title, description, prefix, content, *, current=False):
   <footer class="site-footer">
     <div class="shell footer-inner">
       <p>評級、對戰、配置與英雄頭像參考 <a href="https://www.wildriftfire.com/tier-list">Wild Rift Fire</a>。對戰與配置亦參考 <a href="https://www.wildriftguides.com/">Wild Rift Guides</a>。英雄橫幅取自 <a href="https://wildrift.leagueoflegends.com/zh-tw/champions/">Riot Games 官網</a>。 <a href="https://github.com/ycchen12/wild-rift-matchups">GitHub 原始碼</a>。</p>
-      <p lang="en">Rift Matchups was created under Riot Games’ <a href="https://www.riotgames.com/en/legal">Legal Jibber Jabber</a> policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
+      <p lang="en">Rift Matchups is an unofficial {escape(GAME_TITLE)} fan site created under Riot Games’ <a href="https://www.riotgames.com/en/legal">Legal Jibber Jabber</a> policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
     </div>
   </footer>
 </body>
@@ -147,7 +148,7 @@ def tier_page(champions, rank_data):
     <div class="shell catalog-intro">
       <p class="eyebrow">PATCH {patch.upper()}</p>
       <h1 class="catalog-title">Champion Tier List</h1>
-      <p class="catalog-description">依位置瀏覽 {len(champions)} 位英雄的評級與剋制搭配。</p>
+      <p class="catalog-description"><span lang="en">{escape(GAME_TITLE)}</span> 的非官方查詢站，依位置瀏覽 {len(champions)} 位英雄的評級與剋制搭配。</p>
     </div>
     <div class="shell catalog">
       <div class="catalog-tools" hidden data-catalog-tools>
@@ -164,7 +165,7 @@ def tier_page(champions, rank_data):
       <p class="empty-state" data-empty hidden>找不到符合條件的英雄。</p>
     </div>
   </main>'''
-    return shell('Champion Tier List', 'Wild Rift 英雄分級、剋制對手與隊友搭配。', '', content, current=True)
+    return shell('Champion Tier List', '英雄分級、剋制對手與隊友搭配。', '', content, current=True)
 
 
 def matchup_card(entry, champions, prefix):
