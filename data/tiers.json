@@ -1,5 +1,5 @@
 {
-  "patch": "7.3g",
+  "patch": "7.3h",
   "source": "https://www.wildriftfire.com/tier-list",
   "roles": [
     "Baron",
@@ -1436,6 +1436,10 @@
   "unrated": [
     {
       "id": "reksai",
+      "role": "Jungle"
+    },
+    {
+      "id": "sylas",
       "role": "Jungle"
     }
   ]

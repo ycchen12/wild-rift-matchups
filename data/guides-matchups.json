@@ -5306,6 +5306,57 @@
       "synergies": []
     },
     {
+      "slug": "reksai",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/reksai/jungle",
+      "patch": "7.3g",
+      "counters": [
+        {
+          "slug": "evelynn",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "twitch",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "shyvana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "fiddlesticks",
+          "linkedRole": "jungle"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nunu-amp-willump",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "olaf",
+          "linkedRole": "jungle"
+        }
+      ],
+      "synergies": []
+    },
+    {
       "slug": "rell",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/rell/support",
@@ -8825,6 +8876,6 @@
       "patch": "7.2e"
     }
   ],
-  "verifiedOn": "2026-12-04",
+  "verifiedOn": "2026-12-10",
   "communitySitemap": "https://www.wildriftguides.com/community-sitemap.xml"
 }
