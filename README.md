@@ -24,12 +24,12 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 
 ## 資料來源
 
-本網站收錄 **144 位英雄**。2026-12-10 查核時，首頁評級與 Wild Rift Fire 對戰、配置均已採用 **7.3h**。Wild Rift Guides 的英雄攻略仍標示 **7.3g**，較早的社群攻略沿用原攻略版本。 [Riot 7.3h 版本公告](https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/)
+本網站收錄 **144 位英雄**。首頁評級與 Wild Rift Fire 對戰、配置採用 **7.3h**。Wild Rift Guides 的英雄對戰與配置於 2026-12-11 同步至 **7.3h**，社群攻略沿用各自的版本。 [Riot 7.3h 版本公告](https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/)
 
 賽勒斯和雷珂煞的打野位置已有攻略，首頁依 Fire 分級表標為未評級。慨影在首頁以打野列出，英雄頁分開顯示兩種形態。
 
 - **Wild Rift Fire 對戰。** 從其他英雄的「被誰剋制」名單反查本頁英雄能剋制誰。推薦隊友合併原攻略與其他英雄的反向推薦，依英雄與位置去除重複。評級和位置圖示也來自該站。 [Wild Rift Fire 分級表](https://www.wildriftfire.com/tier-list)
-- **Wild Rift Guides 對戰。** 收錄 188 份 7.3g 的英雄位置攻略（含雷珂煞打野與慨影雙形態）及 2 份公開社群攻略（達瑞文 7.2d、悠咪 7.2e）。原站的 `Good Matchups`、`英雄名 Counters` 和 `Synergies` 分別對應本網站的 `Counters`、`Countered By` 和 `Synergizes With`。對手或隊友的位置圖示依 Wild Rift Fire 資料顯示。 [對戰快照](data/guides-matchups.json) · [位置攻略清單](https://www.wildriftguides.com/sitemap.xml) · [公開社群攻略清單](https://www.wildriftguides.com/community-sitemap.xml)
+- **Wild Rift Guides 對戰。** 收錄 188 份 7.3h 的英雄位置攻略（含雷珂煞打野與慨影雙形態）及 2 份公開社群攻略（達瑞文 7.2d、悠咪 7.2e）。原站的 `Good Matchups`、`英雄名 Counters` 和 `Synergies` 分別對應本網站的 `Counters`、`Countered By` 和 `Synergizes With`。對手或隊友的位置圖示依 Wild Rift Fire 資料顯示。 [對戰快照](data/guides-matchups.json) · [位置攻略清單](https://www.wildriftguides.com/sitemap.xml) · [公開社群攻略清單](https://www.wildriftguides.com/community-sitemap.xml)
 - **出裝、技能與符文。** [Fire 配置快照](data/fire-builds.json)與 [Guides 配置快照](data/guides-builds.json)各涵蓋 144 位英雄，以原站收錄的位置為準。保留各組內的推薦順序、分類、圖示和攻略網址。 [Fire 原攻略範例](https://www.wildriftfire.com/guide/galio) · [Guides 原攻略範例](https://www.wildriftguides.com/champion/galio/support)
 - **中文名與圖片。** 中文英雄名與英雄橫幅採用 Riot《激鬥峽谷》官網資料，方形頭像使用 Wild Rift Fire 攻略引用的圖。 [台灣英雄名單](https://wildrift.leagueoflegends.com/zh-tw/champions/) · [頭像來源](data/avatar-sources.json) · [橫幅來源](data/banner-sources.json)
 

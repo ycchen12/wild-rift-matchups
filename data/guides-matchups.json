@@ -1,13 +1,13 @@
 {
   "scope": "Public champion guides and community guides listed in the Wild Rift Guides sitemaps",
-  "patch": "7.3g",
+  "patch": "7.3h",
   "sitemap": "https://www.wildriftguides.com/sitemap.xml",
   "guides": [
     {
       "slug": "aatrox",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/aatrox/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "shen",
@@ -54,7 +54,7 @@
       "slug": "aatrox",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/aatrox/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "warwick",
@@ -89,7 +89,7 @@
       "slug": "ahri",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/ahri/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "lux",
@@ -132,7 +132,7 @@
       "slug": "akali",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/akali/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "orianna",
@@ -179,7 +179,7 @@
       "slug": "akshan",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/akshan/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "veigar",
@@ -222,7 +222,7 @@
       "slug": "alistar",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/alistar/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "sona",
@@ -274,7 +274,7 @@
       "slug": "ambessa",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/ambessa/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "aatrox",
@@ -321,7 +321,7 @@
       "slug": "ambessa",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/ambessa/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "nunu-amp-willump",
@@ -352,7 +352,7 @@
       "slug": "amumu",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/amumu/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "talon",
@@ -387,7 +387,7 @@
       "slug": "annie",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/annie/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "twisted-fate",
@@ -434,7 +434,7 @@
       "slug": "ashe",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/ashe/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "samira",
@@ -482,7 +482,7 @@
       "slug": "aurelion-sol",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/aurelion-sol/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "veigar",
@@ -533,7 +533,7 @@
       "slug": "aurora",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/aurora/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "orianna",
@@ -576,7 +576,7 @@
       "slug": "bard",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/bard/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "sona",
@@ -636,7 +636,7 @@
       "slug": "blitzcrank",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/blitzcrank/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "sona",
@@ -700,7 +700,7 @@
       "slug": "brand",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/brand/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "annie",
@@ -743,7 +743,7 @@
       "slug": "brand",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/brand/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "soraka",
@@ -791,7 +791,7 @@
       "slug": "braum",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/braum/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "blitzcrank",
@@ -851,7 +851,7 @@
       "slug": "caitlyn",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/caitlyn/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "zeri",
@@ -899,7 +899,7 @@
       "slug": "camille",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/camille/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "garen",
@@ -946,7 +946,7 @@
       "slug": "camille",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/camille/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "kindred",
@@ -997,7 +997,7 @@
       "slug": "chogath",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/cho-gath/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "sion",
@@ -1040,7 +1040,7 @@
       "slug": "chogath",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/cho-gath/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "master-yi",
@@ -1091,7 +1091,7 @@
       "slug": "corki",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/corki/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "draven",
@@ -1139,7 +1139,7 @@
       "slug": "darius",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/darius/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "garen",
@@ -1182,7 +1182,7 @@
       "slug": "darius",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/darius/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "amumu",
@@ -1217,7 +1217,7 @@
       "slug": "diana",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/diana/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "graves",
@@ -1252,7 +1252,7 @@
       "slug": "diana",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/diana/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "lux",
@@ -1299,7 +1299,7 @@
       "slug": "dr-mundo",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/dr-mundo/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "jax",
@@ -1346,7 +1346,7 @@
       "slug": "dr-mundo",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/dr-mundo/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "amumu",
@@ -1397,7 +1397,7 @@
       "slug": "draven",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/draven/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "sivir",
@@ -1445,7 +1445,7 @@
       "slug": "ekko",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/ekko/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "taliyah",
@@ -1476,7 +1476,7 @@
       "slug": "ekko",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/ekko/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "veigar",
@@ -1527,7 +1527,7 @@
       "slug": "evelynn",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/evelynn/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "graves",
@@ -1562,7 +1562,7 @@
       "slug": "ezreal",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/ezreal/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "draven",
@@ -1610,7 +1610,7 @@
       "slug": "fiddlesticks",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/fiddlesticks/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "shyvana",
@@ -1645,7 +1645,7 @@
       "slug": "fiora",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/fiora/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "sion",
@@ -1692,7 +1692,7 @@
       "slug": "fizz",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/fizz/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "taliyah",
@@ -1727,7 +1727,7 @@
       "slug": "fizz",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/fizz/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "twisted-fate",
@@ -1778,7 +1778,7 @@
       "slug": "galio",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/galio/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "velkoz",
@@ -1829,7 +1829,7 @@
       "slug": "galio",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/galio/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "lux",
@@ -1881,7 +1881,7 @@
       "slug": "garen",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/garen/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "yasuo",
@@ -1928,7 +1928,7 @@
       "slug": "gnar",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/gnar/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "sion",
@@ -1971,7 +1971,7 @@
       "slug": "gragas",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/gragas/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "jax",
@@ -2022,7 +2022,7 @@
       "slug": "gragas",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/gragas/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "master-yi",
@@ -2057,7 +2057,7 @@
       "slug": "gragas",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/gragas/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "leona",
@@ -2129,7 +2129,7 @@
       "slug": "graves",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/graves/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "shyvana",
@@ -2164,7 +2164,7 @@
       "slug": "gwen",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/gwen/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "dr-mundo",
@@ -2207,7 +2207,7 @@
       "slug": "gwen",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/gwen/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "dr-mundo",
@@ -2258,7 +2258,7 @@
       "slug": "hecarim",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/hecarim/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "talon",
@@ -2293,7 +2293,7 @@
       "slug": "heimerdinger",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/heimerdinger/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "annie",
@@ -2336,7 +2336,7 @@
       "slug": "hwei",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/hwei/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "veigar",
@@ -2383,7 +2383,7 @@
       "slug": "irelia",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/irelia/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "kayle",
@@ -2422,7 +2422,7 @@
       "slug": "irelia",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/irelia/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "ziggs",
@@ -2469,7 +2469,7 @@
       "slug": "janna",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/janna/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "leona",
@@ -2533,7 +2533,7 @@
       "slug": "jarvan-iv",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/jarvan-iv/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "hecarim",
@@ -2568,7 +2568,7 @@
       "slug": "jax",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/jax/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "yasuo",
@@ -2615,7 +2615,7 @@
       "slug": "jax",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/jax/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "master-yi",
@@ -2666,7 +2666,7 @@
       "slug": "jayce",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/jayce/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "darius",
@@ -2709,7 +2709,7 @@
       "slug": "jayce",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/jayce/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "ryze",
@@ -2756,7 +2756,7 @@
       "slug": "jhin",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/jhin/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "caitlyn",
@@ -2804,7 +2804,7 @@
       "slug": "jinx",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/jinx/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "samira",
@@ -2852,7 +2852,7 @@
       "slug": "kaisa",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/kai-sa/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "sivir",
@@ -2900,7 +2900,7 @@
       "slug": "kalista",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/kalista/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "ezreal",
@@ -2948,7 +2948,7 @@
       "slug": "karma",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/karma/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "soraka",
@@ -3004,7 +3004,7 @@
       "slug": "kassadin",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/kassadin/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "veigar",
@@ -3055,7 +3055,7 @@
       "slug": "katarina",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/katarina/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "veigar",
@@ -3106,7 +3106,7 @@
       "slug": "kayle",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/kayle/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "darius",
@@ -3145,7 +3145,7 @@
       "slug": "kayle",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/kayle/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "fizz",
@@ -3184,7 +3184,7 @@
       "slug": "kayn",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/kayn/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "form": "shadow-assassin",
       "synergies": [],
       "counters": [
@@ -3216,7 +3216,7 @@
       "slug": "kayn",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/kayn/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "form": "rhaast",
       "synergies": [],
       "counters": [
@@ -3248,7 +3248,7 @@
       "slug": "kennen",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/kennen/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "aatrox",
@@ -3295,7 +3295,7 @@
       "slug": "kennen",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/kennen/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "ziggs",
@@ -3346,7 +3346,7 @@
       "slug": "khazix",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/khazix/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "kindred",
@@ -3377,7 +3377,7 @@
       "slug": "kindred",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/kindred/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "warwick",
@@ -3408,7 +3408,7 @@
       "slug": "kogmaw",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/kogmaw/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "twitch",
@@ -3456,7 +3456,7 @@
       "slug": "ksante",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/ksante/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "camille",
@@ -3499,7 +3499,7 @@
       "slug": "lee-sin",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/lee-sin/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "khazix",
@@ -3530,7 +3530,7 @@
       "slug": "leona",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/leona/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "seraphine",
@@ -3594,7 +3594,7 @@
       "slug": "lillia",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/lillia/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "nunu-amp-willump",
@@ -3625,7 +3625,7 @@
       "slug": "lissandra",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/lissandra/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "zed",
@@ -3672,7 +3672,7 @@
       "slug": "lucian",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/lucian/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "miss-fortune",
@@ -3720,7 +3720,7 @@
       "slug": "lulu",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/lulu/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "yuumi",
@@ -3780,7 +3780,7 @@
       "slug": "lux",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/lux/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "veigar",
@@ -3831,7 +3831,7 @@
       "slug": "lux",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/lux/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "lulu",
@@ -3891,7 +3891,7 @@
       "slug": "malphite",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/malphite/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "tryndamere",
@@ -3946,7 +3946,7 @@
       "slug": "maokai",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/maokai/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "evelynn",
@@ -3997,7 +3997,7 @@
       "slug": "maokai",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/maokai/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "nami",
@@ -4057,7 +4057,7 @@
       "slug": "master-yi",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/master-yi/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "xin-zhao",
@@ -4092,7 +4092,7 @@
       "slug": "mel",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/mel/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "ahri",
@@ -4131,7 +4131,7 @@
       "slug": "milio",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/milio/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "seraphine",
@@ -4191,7 +4191,7 @@
       "slug": "miss-fortune",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/miss-fortune/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "caitlyn",
@@ -4239,7 +4239,7 @@
       "slug": "mordekaiser",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/mordekaiser/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "ornn",
@@ -4278,7 +4278,7 @@
       "slug": "morgana",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/morgana/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "amumu",
@@ -4313,7 +4313,7 @@
       "slug": "morgana",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/morgana/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "annie",
@@ -4364,7 +4364,7 @@
       "slug": "morgana",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/morgana/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "leona",
@@ -4428,7 +4428,7 @@
       "slug": "nami",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/nami/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "yuumi",
@@ -4492,7 +4492,7 @@
       "slug": "nasus",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/nasus/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "kayle",
@@ -4535,7 +4535,7 @@
       "slug": "nasus",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/nasus/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "yasuo",
@@ -4590,7 +4590,7 @@
       "slug": "nautilus",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/nautilus/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "malphite",
@@ -4641,7 +4641,7 @@
       "slug": "nautilus",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/nautilus/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "lux",
@@ -4701,7 +4701,7 @@
       "slug": "nidalee",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/nidalee/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "amumu",
@@ -4736,7 +4736,7 @@
       "slug": "nilah",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/nilah/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "master-yi",
@@ -4771,7 +4771,7 @@
       "slug": "nocturne",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/nocturne/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "taliyah",
@@ -4806,7 +4806,7 @@
       "slug": "norra",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/norra/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "annie",
@@ -4857,7 +4857,7 @@
       "slug": "nunu-amp-willump",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/nunu-willump/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "wukong",
@@ -4892,7 +4892,7 @@
       "slug": "olaf",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/olaf/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "nunu-amp-willump",
@@ -4927,7 +4927,7 @@
       "slug": "orianna",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/orianna/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "lux",
@@ -4974,7 +4974,7 @@
       "slug": "ornn",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/ornn/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "renekton",
@@ -5013,7 +5013,7 @@
       "slug": "ornn",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/ornn/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "leona",
@@ -5085,7 +5085,7 @@
       "slug": "pantheon",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/pantheon/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "evelynn",
@@ -5120,7 +5120,7 @@
       "slug": "poppy",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/poppy/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "irelia",
@@ -5167,7 +5167,7 @@
       "slug": "pyke",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/pyke/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "seraphine",
@@ -5231,7 +5231,7 @@
       "slug": "rakan",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/rakan/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "soraka",
@@ -5274,7 +5274,7 @@
       "slug": "rammus",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/rammus/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "master-yi",
@@ -5309,7 +5309,7 @@
       "slug": "reksai",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/reksai/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "evelynn",
@@ -5360,7 +5360,7 @@
       "slug": "rell",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/rell/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "yuumi",
@@ -5416,7 +5416,7 @@
       "slug": "renekton",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/renekton/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "camille",
@@ -5459,7 +5459,7 @@
       "slug": "rengar",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/rengar/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "zed",
@@ -5490,7 +5490,7 @@
       "slug": "riven",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/riven/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "nasus",
@@ -5541,7 +5541,7 @@
       "slug": "riven",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/riven/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "master-yi",
@@ -5572,7 +5572,7 @@
       "slug": "rumble",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/rumble/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "teemo",
@@ -5623,7 +5623,7 @@
       "slug": "ryze",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/ryze/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "mel",
@@ -5662,7 +5662,7 @@
       "slug": "samira",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/samira/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "varus",
@@ -5710,7 +5710,7 @@
       "slug": "senna",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/senna/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "seraphine",
@@ -5774,7 +5774,7 @@
       "slug": "seraphine",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/seraphine/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "braum",
@@ -5830,7 +5830,7 @@
       "slug": "sett",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/sett/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "yasuo",
@@ -5873,7 +5873,7 @@
       "slug": "shen",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/shen/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "malphite",
@@ -5916,7 +5916,7 @@
       "slug": "shen",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/shen/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "master-yi",
@@ -5967,7 +5967,7 @@
       "slug": "shyvana",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/shyvana/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "wukong",
@@ -6002,7 +6002,7 @@
       "slug": "singed",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/singed/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "irelia",
@@ -6045,7 +6045,7 @@
       "slug": "sion",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/sion/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "tryndamere",
@@ -6096,7 +6096,7 @@
       "slug": "sivir",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/sivir/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "lucian",
@@ -6144,7 +6144,7 @@
       "slug": "skarner",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/skarner/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "wukong",
@@ -6179,7 +6179,7 @@
       "slug": "smolder",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/smolder/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "corki",
@@ -6214,7 +6214,7 @@
       "slug": "sona",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/sona/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "yuumi",
@@ -6278,7 +6278,7 @@
       "slug": "soraka",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/soraka/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "braum",
@@ -6342,7 +6342,7 @@
       "slug": "swain",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/swain/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "vex",
@@ -6389,7 +6389,7 @@
       "slug": "swain",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/swain/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "leona",
@@ -6461,7 +6461,7 @@
       "slug": "sylas",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/sylas/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "amumu",
@@ -6512,7 +6512,7 @@
       "slug": "sylas",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/sylas/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "twisted-fate",
@@ -6555,7 +6555,7 @@
       "slug": "syndra",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/syndra/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "vex",
@@ -6602,7 +6602,7 @@
       "slug": "taliyah",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/taliyah/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "diana",
@@ -6637,7 +6637,7 @@
       "slug": "taliyah",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/taliyah/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "akali",
@@ -6684,7 +6684,7 @@
       "slug": "talon",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/talon/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "morgana",
@@ -6719,7 +6719,7 @@
       "slug": "teemo",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/teemo/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "nasus",
@@ -6770,7 +6770,7 @@
       "slug": "teemo",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/teemo/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "yasuo",
@@ -6813,7 +6813,7 @@
       "slug": "thresh",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/thresh/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "soraka",
@@ -6869,7 +6869,7 @@
       "slug": "tristana",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/tristana/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "kaisa",
@@ -6917,7 +6917,7 @@
       "slug": "tryndamere",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/tryndamere/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "kayle",
@@ -6960,7 +6960,7 @@
       "slug": "tryndamere",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/tryndamere/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "gwen",
@@ -7011,7 +7011,7 @@
       "slug": "twisted-fate",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/twisted-fate/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "norra",
@@ -7054,7 +7054,7 @@
       "slug": "twitch",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/twitch/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "jinx",
@@ -7102,7 +7102,7 @@
       "slug": "twitch",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/twitch/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "amumu",
@@ -7153,7 +7153,7 @@
       "slug": "urgot",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/urgot/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "darius",
@@ -7200,7 +7200,7 @@
       "slug": "varus",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/varus/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "tristana",
@@ -7248,7 +7248,7 @@
       "slug": "vayne",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/vayne/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "darius",
@@ -7291,7 +7291,7 @@
       "slug": "vayne",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/vayne/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "ezreal",
@@ -7339,7 +7339,7 @@
       "slug": "veigar",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/veigar/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "lissandra",
@@ -7386,7 +7386,7 @@
       "slug": "veigar",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/veigar/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "sona",
@@ -7446,7 +7446,7 @@
       "slug": "velkoz",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/vel-koz/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "annie",
@@ -7497,7 +7497,7 @@
       "slug": "velkoz",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/vel-koz/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "braum",
@@ -7569,7 +7569,7 @@
       "slug": "vex",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/vex/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "yasuo",
@@ -7620,7 +7620,7 @@
       "slug": "vi",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/vi/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "master-yi",
@@ -7655,7 +7655,7 @@
       "slug": "viego",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/viego/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "khazix",
@@ -7690,7 +7690,7 @@
       "slug": "viktor",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/viktor/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "veigar",
@@ -7737,7 +7737,7 @@
       "slug": "vladimir",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/vladimir/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "lux",
@@ -7780,7 +7780,7 @@
       "slug": "volibear",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/volibear/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "tryndamere",
@@ -7823,7 +7823,7 @@
       "slug": "volibear",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/volibear/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "master-yi",
@@ -7874,7 +7874,7 @@
       "slug": "warwick",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/warwick/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "nocturne",
@@ -7909,7 +7909,7 @@
       "slug": "wukong",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/wukong/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "gnar",
@@ -7952,7 +7952,7 @@
       "slug": "wukong",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/wukong/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "nidalee",
@@ -7983,7 +7983,7 @@
       "slug": "xayah",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/xayah/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "twitch",
@@ -8031,7 +8031,7 @@
       "slug": "xin-zhao",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/xin-zhao/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "lee-sin",
@@ -8066,7 +8066,7 @@
       "slug": "yasuo",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/yasuo/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "kayle",
@@ -8113,7 +8113,7 @@
       "slug": "yasuo",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/yasuo/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "ziggs",
@@ -8160,7 +8160,7 @@
       "slug": "yone",
       "role": "baron",
       "sourceUrl": "https://www.wildriftguides.com/champion/yone/baron",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "sion",
@@ -8207,7 +8207,7 @@
       "slug": "yone",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/yone/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "dr-mundo",
@@ -8258,7 +8258,7 @@
       "slug": "yone",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/yone/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "viktor",
@@ -8301,7 +8301,7 @@
       "slug": "yunara",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/yunara/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "jinx",
@@ -8349,7 +8349,7 @@
       "slug": "yuumi",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/yuumi/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "soraka",
@@ -8413,7 +8413,7 @@
       "slug": "zed",
       "role": "jungle",
       "sourceUrl": "https://www.wildriftguides.com/champion/zed/jungle",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "morgana",
@@ -8448,7 +8448,7 @@
       "slug": "zed",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/zed/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "lux",
@@ -8495,7 +8495,7 @@
       "slug": "zeri",
       "role": "duo",
       "sourceUrl": "https://www.wildriftguides.com/champion/zeri/dragon",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "ezreal",
@@ -8530,7 +8530,7 @@
       "slug": "ziggs",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/ziggs/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "veigar",
@@ -8577,7 +8577,7 @@
       "slug": "zilean",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/zilean/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "blitzcrank",
@@ -8637,7 +8637,7 @@
       "slug": "zoe",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/zoe/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "veigar",
@@ -8684,7 +8684,7 @@
       "slug": "zyra",
       "role": "mid",
       "sourceUrl": "https://www.wildriftguides.com/champion/zyra/mid",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "veigar",
@@ -8731,7 +8731,7 @@
       "slug": "zyra",
       "role": "support",
       "sourceUrl": "https://www.wildriftguides.com/champion/zyra/support",
-      "patch": "7.3g",
+      "patch": "7.3h",
       "counters": [
         {
           "slug": "seraphine",
@@ -8876,6 +8876,6 @@
       "patch": "7.2e"
     }
   ],
-  "verifiedOn": "2026-12-10",
+  "verifiedOn": "2026-12-11",
   "communitySitemap": "https://www.wildriftguides.com/community-sitemap.xml"
 }
