@@ -301,26 +301,6 @@ ol {
   gap: 0.4rem;
 }
 
-.role-multi {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 2.75rem;
-  padding-inline: 0.25rem;
-  color: var(--muted);
-  font-size: 0.87rem;
-  font-weight: 670;
-  cursor: pointer;
-}
-
-.role-multi input {
-  width: 1rem;
-  height: 1rem;
-  margin: 0;
-  accent-color: var(--brass);
-  cursor: inherit;
-}
-
 .role-symbol {
   display: inline-flex;
   align-items: center;
@@ -338,7 +318,8 @@ ol {
 }
 
 .role-filter,
-.position-button {
+.position-button,
+.role-multi {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -357,19 +338,43 @@ ol {
   transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
 }
 
+.role-multi {
+  flex: none;
+  gap: 0.3rem;
+  padding-inline: 0.55rem;
+  cursor: pointer;
+}
+
+.role-multi input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--brass);
+  cursor: inherit;
+}
+
 .role-filter:hover,
-.position-button:hover {
+.position-button:hover,
+.role-multi:hover {
   border-color: var(--selected-border);
   background: var(--selected-surface);
   color: var(--text);
 }
 
-.role-filter[aria-pressed="true"],
-.position-button[aria-pressed="true"] {
+:is(.role-filter[aria-pressed="true"], .position-button[aria-pressed="true"], .role-multi:has(input:checked)) {
   border-color: var(--position-selected-border);
   background: color-mix(in srgb, var(--gold) 24%, var(--surface-deep));
   color: var(--brass);
   box-shadow: inset 0 -2px 0 var(--gold);
+}
+
+.role-multi:has(input:focus-visible) {
+  outline: 2px solid var(--brass);
+  outline-offset: 4px;
+}
+
+.role-multi:has(input:focus-visible) input {
+  outline: none;
 }
 
 .role-filter .role-icon,
