@@ -282,7 +282,7 @@ ol {
 .catalog {
   --tier-label-width: 6.35rem;
   --tier-card-width: 6.375rem;
-  --tier-target-gap: 1.8rem;
+  --tier-card-gap: 0.5rem;
   padding-block: 0.4rem 4rem;
 }
 
@@ -505,31 +505,32 @@ ol {
 
 .tier-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, min(100%, var(--tier-card-width)));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Leave room for three cards and their gaps on narrow screens. */
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(100% / 3 - var(--tier-card-gap)), var(--tier-card-width)), 1fr));
   align-items: stretch;
-  justify-content: space-evenly;
-  gap: var(--tier-target-gap);
-  padding: var(--tier-target-gap);
+  gap: var(--tier-card-gap);
+  padding: var(--tier-card-gap);
   list-style: none;
 }
 
 @supports (width: 1cqi) and (grid-template-columns: repeat(round(nearest, tan(atan2(2px, 1px)), 1), 1fr)) {
-  .tier-row {
-    container-type: inline-size;
-  }
+  @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+    .tier-row {
+      container-type: inline-size;
+    }
 
-  .tier-cards {
-    --tier-available-width: calc(100cqi - var(--tier-label-width));
-    --tier-card-step: calc(var(--tier-card-width) + var(--tier-target-gap));
-    /* Convert the ratio of available width to one column's width to a number. */
-    --tier-columns-fit: tan(atan2(calc(var(--tier-available-width) - var(--tier-target-gap)), var(--tier-card-step)));
-    --tier-columns: max(1, round(nearest, var(--tier-columns-fit), 1));
-    /* Divide leftover width among the gaps and both outer edges. */
-    --tier-card-gap: max(0px, calc((var(--tier-available-width) - var(--tier-columns) * var(--tier-card-width)) / (var(--tier-columns) + 1)));
-    grid-template-columns: repeat(var(--tier-columns), minmax(0, 1fr));
-    justify-content: normal;
-    gap: var(--tier-card-gap);
-    padding: var(--tier-card-gap);
+    .tier-cards {
+      --tier-target-gap: 1.8rem;
+      --tier-available-width: calc(100cqi - var(--tier-label-width));
+      --tier-card-step: calc(var(--tier-card-width) + var(--tier-target-gap));
+      /* Convert the ratio of available width to one column's width to a number. */
+      --tier-columns-fit: tan(atan2(calc(var(--tier-available-width) - var(--tier-target-gap)), var(--tier-card-step)));
+      --tier-columns: max(3, round(nearest, var(--tier-columns-fit), 1));
+      /* Divide leftover width among the gaps and both outer edges. */
+      --tier-card-gap: max(0px, calc((var(--tier-available-width) - var(--tier-columns) * var(--tier-card-width)) / (var(--tier-columns) + 1)));
+      grid-template-columns: repeat(var(--tier-columns), minmax(0, 1fr));
+    }
   }
 }
 
@@ -1129,15 +1130,6 @@ img.card-image {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .tier-cards {
-    --tier-card-gap: 0.5rem;
-    /* Allow three cards and two gaps to fit on narrow phones. */
-    grid-template-columns: repeat(auto-fill, minmax(min(30%, var(--tier-card-width)), 1fr));
-    justify-content: normal;
-    gap: var(--tier-card-gap);
-    padding: var(--tier-card-gap);
-  }
-
   .tier-label {
     display: flex;
     align-items: baseline;
@@ -1233,6 +1225,11 @@ img.card-image {
 }
 
 @media (max-width: 350px) {
+  .header-inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
   .card-name,
   .card-zh {
     padding-inline: 0.2rem;
