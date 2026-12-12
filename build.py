@@ -63,6 +63,12 @@ def role_button(prefix, role, class_name, filter_attribute):
             f'{role_symbol(prefix, role, name, decorative=True)}</button>')
 
 
+def role_filter_controls(prefix, roles, class_name, filter_attribute):
+    buttons = ''.join(role_button(prefix, role, class_name, filter_attribute) for role in roles)
+    return f'''<button class="{class_name}" type="button" lang="en" {filter_attribute}="all" aria-pressed="true">All</button>{buttons}
+          <label class="role-multi"><input type="checkbox" autocomplete="off" data-role-multi>多選</label>'''
+
+
 def shell(title, description, prefix, content, *, current=False):
     page = ' aria-current="page"' if current else ''
     return f'''<!doctype html>
@@ -142,7 +148,7 @@ def tier_page(champions, rank_data):
         buckets[entry['tier']].append(entry)
     buckets['未評級'] = rank_data['unrated']
     rows = '\n'.join(tier_row(tier, buckets[tier], champions) for tier in TIER_CLASSES if buckets[tier])
-    roles = ''.join(role_button('', role, 'role-filter', 'data-filter') for role in ROLES)
+    filters = role_filter_controls('', ROLES, 'role-filter', 'data-filter')
     patch = escape(rank_data['patch'])
     content = f'''<main id="main" data-tier-page>
     <div class="shell catalog-intro">
@@ -153,7 +159,7 @@ def tier_page(champions, rank_data):
     <div class="shell catalog">
       <div class="catalog-tools" hidden data-catalog-tools>
         <div class="role-filters" role="group" aria-label="位置篩選">
-          <button class="role-filter" type="button" data-filter="all" aria-pressed="true">全部位置</button>{roles}
+          {filters}
         </div>
         <label class="search-field">
           <span class="search-icon" aria-hidden="true"></span>
@@ -294,10 +300,9 @@ def champion_page(champion, champions):
     sources_html = '\n            '.join(source_links)
     position_nav = ''
     if len(options) > 1:
-        buttons = ''.join(role_button(prefix, role, 'position-button', 'data-position-filter')
-                          for role in options)
+        filters = role_filter_controls(prefix, options, 'position-button', 'data-position-filter')
         position_nav = f'''<div class="position-nav" role="group" aria-label="英雄位置篩選" hidden data-position-nav>
-      <button class="position-button" type="button" data-position-filter="all" aria-pressed="true">全部位置</button>{buttons}
+      {filters}
     </div>'''
     rows = []
     for position in positions:

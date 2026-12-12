@@ -301,6 +301,26 @@ ol {
   gap: 0.4rem;
 }
 
+.role-multi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding-inline: 0.25rem;
+  color: var(--muted);
+  font-size: 0.87rem;
+  font-weight: 670;
+  cursor: pointer;
+}
+
+.role-multi input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--brass);
+  cursor: inherit;
+}
+
 .role-symbol {
   display: inline-flex;
   align-items: center;
@@ -1244,9 +1264,18 @@ img.card-image {
     font-size: clamp(1.15rem, 5.7vw, 1.35rem);
   }
 
+  .role-filters,
+  .position-nav {
+    column-gap: 0.25rem;
+  }
+
   .role-filter,
   .position-button {
     padding-inline: 0.65rem;
+  }
+
+  .role-multi {
+    padding-inline: 0.125rem;
   }
 }
 

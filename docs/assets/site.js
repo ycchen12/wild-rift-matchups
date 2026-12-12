@@ -5,35 +5,49 @@ function setupRoleFilters(scope, roleAttribute, render, syncParams = () => {}) {
     button,
     role: button.getAttribute(roleAttribute),
   }));
-  const requested = new URLSearchParams(location.search).getAll('role');
-  let selected = requested.find((role) => role !== 'all' && options.some((option) => option.role === role)) ?? 'all';
-  const matchesRole = (role) => selected === 'all' || selected === role;
+  const multi = scope.querySelector('[data-role-multi]');
+  const available = new Set(options.map((option) => option.role));
+  available.delete('all');
+  const parameters = new URLSearchParams(location.search);
+  let selected = new Set(parameters.getAll('role').filter((role) => available.has(role)));
+  multi.checked = parameters.get('multi') === '1' || selected.size > 1;
+  const matchesRole = (role) => selected.size === 0 || selected.has(role);
   const refresh = () => render(matchesRole);
 
   function updateLocation() {
     const url = new URL(location.href);
-    if (selected === 'all') url.searchParams.delete('role');
-    else url.searchParams.set('role', selected);
+    url.searchParams.delete('role');
+    for (const role of selected) url.searchParams.append('role', role);
+    if (multi.checked) url.searchParams.set('multi', '1');
+    else url.searchParams.delete('multi');
     syncParams(url.searchParams);
     history.replaceState(null, '', url);
   }
 
   function applySelection() {
     for (const { button, role } of options) {
-      button.setAttribute('aria-pressed', String(role === selected));
+      const pressed = role === 'all' ? selected.size === 0 : selected.has(role);
+      button.setAttribute('aria-pressed', String(pressed));
     }
     refresh();
   }
 
   for (const { button, role } of options) {
     button.addEventListener('click', () => {
-      selected = role;
+      if (role === 'all') selected.clear();
+      else if (!multi.checked) selected = new Set([role]);
+      else if (selected.has(role)) selected.delete(role);
+      else selected.add(role);
       applySelection();
       updateLocation();
     });
   }
+  multi.addEventListener('change', () => {
+    if (!multi.checked) selected = new Set([...selected].slice(-1));
+    applySelection();
+    updateLocation();
+  });
   applySelection();
-  if (requested.length > 1) updateLocation();
   return { refresh, updateLocation };
 }
 
