@@ -1122,13 +1122,20 @@ img.card-image {
 
 @media (max-width: 710px) {
   .catalog {
-    --tier-label-width: 0px;
     --tier-card-width: 5.625rem;
-    --tier-target-gap: 1.5rem;
   }
 
   .tier-row {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tier-cards {
+    --tier-card-gap: 0.5rem;
+    /* Allow three cards and two gaps to fit on narrow phones. */
+    grid-template-columns: repeat(auto-fill, minmax(min(30%, var(--tier-card-width)), 1fr));
+    justify-content: normal;
+    gap: var(--tier-card-gap);
+    padding: var(--tier-card-gap);
   }
 
   .tier-label {
@@ -1222,6 +1229,17 @@ img.card-image {
   .role-filter,
   .position-button {
     padding-inline: 0.65rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .card-name,
+  .card-zh {
+    padding-inline: 0.2rem;
+  }
+
+  .card-name {
+    font-size: 0.775rem;
   }
 }
 
