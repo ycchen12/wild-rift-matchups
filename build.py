@@ -219,7 +219,7 @@ def build_option(entry):
     return f'<li class="build-option">{label}</li>'
 
 
-def build_groups(entries, default_label, *, first_row=()):
+def build_groups(entries, default_label, *, first_row=(), first_row_class='build-group-row'):
     if not entries:
         return f'<p class="build-missing"><span lang="en">{default_label}</span> 未列出</p>'
 
@@ -231,14 +231,15 @@ def build_groups(entries, default_label, *, first_row=()):
         f'<ul class="build-options">{"".join(options)}</ul></div>'
         for label, options in groups.items()
     }
-    paired = ''.join(sections.pop(label, '') for label in first_row)
-    if paired:
-        return '\n'.join([f'<div class="build-group-row">{paired}</div>', *sections.values()])
+    row = ''.join(sections.pop(label, '') for label in first_row)
+    if row:
+        return '\n'.join([f'<div class="{first_row_class}">{row}</div>', *sections.values()])
     return '\n'.join(sections.values())
 
 
 def build_source_panel(source, recommendations):
     label, _ = BUILD_SOURCES[source]
+    rune_row = ('Keystone', 'Primary', 'Secondary') if source == 'guides' else ()
     profiles = []
     for record in recommendations:
         detail = ' · '.join(filter(None, (
@@ -259,7 +260,7 @@ def build_source_panel(source, recommendations):
           <div class="build-category">
             <h4 lang="en">Spells &amp; Runes</h4>
             {build_groups(record['spells'], 'Summoner Spells')}
-            {build_groups(record['runes'], 'Runes')}
+            {build_groups(record['runes'], 'Runes', first_row=rune_row, first_row_class='build-rune-row')}
           </div>
         </div>''')
     body = '\n'.join(profiles) or '<p class="build-missing build-profile">此位置未列出配置推薦。</p>'

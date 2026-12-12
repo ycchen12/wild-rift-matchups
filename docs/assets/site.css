@@ -1028,6 +1028,13 @@ img.card-image {
   column-gap: 1rem;
 }
 
+.build-rune-row {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(min-content, max-content));
+  column-gap: 0.35rem;
+}
+
 .build-group h5 {
   margin: 0 0 0.35rem;
   color: var(--muted);
@@ -1040,6 +1047,13 @@ img.card-image {
   flex-wrap: wrap;
   gap: 0.35rem;
   list-style: none;
+}
+
+.build-rune-row .build-options {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, max-content);
+  gap: 0.2rem;
 }
 
 .build-option {
@@ -1057,12 +1071,24 @@ img.card-image {
   overflow-wrap: anywhere;
 }
 
+.build-rune-row .build-option {
+  padding: 0.1rem;
+}
+
 .build-icon {
   flex: none;
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 0.18rem;
   object-fit: contain;
+}
+
+.build-rune-row .build-icon {
+  /* Reserve room for the side headings and gaps before sizing the three Primary icons. */
+  width: clamp(1.25rem, calc((100cqi - 9.5rem) / 3), 2.5rem);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
 }
 
 .build-missing {
