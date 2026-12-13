@@ -220,7 +220,6 @@ ol {
   display: none;
 }
 
-.wordmark:hover,
 .site-footer a:hover {
   color: var(--text);
   text-decoration: underline;
