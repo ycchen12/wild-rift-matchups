@@ -46,4 +46,8 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory docs
 
 在瀏覽器開啟 [本機首頁](http://127.0.0.1:4173/)。公開網站透過 GitHub Pages 從 `main` 分支的 `docs/` 發布。
 
+## 驗證對戰資料
+
+重建後執行 `python3 scripts/verify_site.py`，核對英雄頁的雙向剋制、來源、位置、形態與判定標籤。更新時把產生的 `docs/` 一起提交。PR 的 `validate-site` 檢查會重建網站、重跑驗證，並檢查提交的頁面是否與重建結果一致。
+
 Rift Matchups was created under Riot Games’ [Legal Jibber Jabber](https://www.riotgames.com/en/legal) policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.
