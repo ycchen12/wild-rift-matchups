@@ -1,5 +1,5 @@
 {
-  "scope": "Public champion guides and community guides listed in the Wild Rift Guides sitemaps",
+  "scope": "Public champion guides listed in the Wild Rift Guides sitemap",
   "patch": "7.3h",
   "sitemap": "https://www.wildriftguides.com/sitemap.xml",
   "guides": [
@@ -8790,92 +8790,7 @@
           "linkedRole": "duo"
         }
       ]
-    },
-    {
-      "slug": "draven",
-      "role": "duo",
-      "sourceUrl": "https://www.wildriftguides.com/community-guides/37aabe7a-c752-4657-88c2-593b0cf77ba6",
-      "community": true,
-      "counters": [
-        {
-          "slug": "kogmaw"
-        },
-        {
-          "slug": "jinx"
-        },
-        {
-          "slug": "caitlyn"
-        },
-        {
-          "slug": "kaisa"
-        },
-        {
-          "slug": "sivir"
-        },
-        {
-          "slug": "vayne"
-        }
-      ],
-      "counteredBy": [
-        {
-          "slug": "jhin"
-        },
-        {
-          "slug": "smolder"
-        },
-        {
-          "slug": "alistar"
-        },
-        {
-          "slug": "braum"
-        },
-        {
-          "slug": "leona"
-        }
-      ],
-      "synergies": [],
-      "patch": "7.2d"
-    },
-    {
-      "slug": "yuumi",
-      "role": "support",
-      "sourceUrl": "https://www.wildriftguides.com/community-guides/c17d7269-4977-4149-ab35-c926f339b10d",
-      "community": true,
-      "counters": [
-        {
-          "slug": "veigar"
-        },
-        {
-          "slug": "caitlyn"
-        },
-        {
-          "slug": "lux"
-        },
-        {
-          "slug": "soraka"
-        }
-      ],
-      "counteredBy": [
-        {
-          "slug": "leona"
-        },
-        {
-          "slug": "mordekaiser"
-        },
-        {
-          "slug": "nautilus"
-        },
-        {
-          "slug": "zilean"
-        },
-        {
-          "slug": "rell"
-        }
-      ],
-      "synergies": [],
-      "patch": "7.2e"
     }
   ],
-  "verifiedOn": "2026-12-11",
-  "communitySitemap": "https://www.wildriftguides.com/community-sitemap.xml"
+  "verifiedOn": "2026-12-11"
 }

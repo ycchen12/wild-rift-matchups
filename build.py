@@ -25,7 +25,6 @@ COUNTER_INVERSES = {'counters': 'counteredBy', 'counteredBy': 'counters'}
 MATCHUP_SOURCES = {
     'fire': 'Wild Rift Fire',
     'guides': 'Wild Rift Guides',
-    'guides-community': 'Wild Rift Guides · 社群',
 }
 BUILD_SOURCES = {
     'fire': ('Fire 推薦', 'www.wildriftfire.com'),
@@ -255,7 +254,6 @@ def build_source_panel(source, recommendations):
         detail = ' · '.join(filter(None, (
             record.get('title'),
             f'Patch {record["patch"]}' if record.get('patch') else '',
-            '社群攻略' if record.get('community') else '',
         )))
         source_url = escape(record['sourceUrl'])
         profiles.append(f'''<div class="build-profile">
@@ -291,8 +289,7 @@ def champion_page(champion, champions):
     )
     for position in positions:
         for record in position.get('builds', {}).get('guides', ()):
-            source = 'guides-community' if record.get('community') else 'guides'
-            guide_sources.setdefault((position['role'], source, record['sourceUrl']))
+            guide_sources.setdefault((position['role'], 'guides', record['sourceUrl']))
     show_guide_roles = len({role for role, _, _ in guide_sources}) > 1
     fire_url = escape(champion['sourceUrl'])
     source_links = [f'<a class="source-link" href="{fire_url}">'
@@ -373,14 +370,13 @@ def merge_guides(champions, guides):
         slug, role = guide['slug'], guide['role']
         source_url = guide['sourceUrl']
         url = urlsplit(source_url)
+        if guide.get('community') or url.path.startswith('/community-guides/'):
+            continue
         form = guide.get('form')
         guide_key = (source_url, form)
-        community = guide.get('community', False)
-        route = '/community-guides/' if community else '/champion/'
-        source = 'guides-community' if community else 'guides'
         if (slug not in champions or role not in ROLES or guide_key in seen_guides
                 or url.scheme != 'https' or url.netloc != 'www.wildriftguides.com'
-                or not url.path.startswith(route) or url.query or url.fragment):
+                or not url.path.startswith('/champion/') or url.query or url.fragment):
             raise ValueError(f'Invalid Wild Rift Guides position: {slug}/{role}')
         if form is not None and ((slug, role) != ('kayn', 'jungle') or form not in KAYN_FORMS):
             raise ValueError(f'Invalid Wild Rift Guides form: {slug}/{role}/{form}')
@@ -396,7 +392,7 @@ def merge_guides(champions, guides):
             position = {'role': role, 'label': name, **{kind: [] for kind in KINDS}}
             positions.append(position)
         position['label'] = position['label'].replace('（僅反查）', '（Fire 僅反查）')
-        position.setdefault('guideLinks', []).append((source, source_url))
+        position.setdefault('guideLinks', []).append(('guides', source_url))
 
         for kind in KINDS:
             entries = position[kind]
@@ -411,10 +407,10 @@ def merge_guides(champions, guides):
                 entry = existing.get(link_key) or existing.get(unknown_key)
                 if entry is not None:
                     sources = entry.setdefault('sources', ['fire'])
-                    if source not in sources:
-                        sources.append(source)
+                    if 'guides' not in sources:
+                        sources.append('guides')
                 else:
-                    entry = {'slug': target_slug, 'role': None, 'label': None, 'linkRole': link_role, 'sources': [source]}
+                    entry = {'slug': target_slug, 'role': None, 'label': None, 'linkRole': link_role, 'sources': ['guides']}
                     existing[unknown_key] = entry
                     entries.append(entry)
 
@@ -426,6 +422,8 @@ def merge_builds(champions, source, snapshot):
         for role, recommendations in roles.items():
             for record in recommendations:
                 source_url = urlsplit(record['sourceUrl'])
+                if record.get('community') or source_url.path.startswith('/community-guides/'):
+                    continue
                 form = record.get('form')
                 if (source_url.scheme != 'https' or source_url.netloc != host
                         or (form and ((slug, role) != ('kayn', 'jungle') or form not in KAYN_FORMS))):
