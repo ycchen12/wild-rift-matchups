@@ -8,8 +8,8 @@
   <title>Kindred 鏡爪 · Rift Matchups</title>
   <link rel="icon" href="../../assets/favicon.png" type="image/png" sizes="64x64">
   <script src="../../assets/theme.js?v=cd4bdaa42958"></script>
-  <link rel="stylesheet" href="../../assets/site.css?v=40b81fe99ecc">
-  <script src="../../assets/site.js?v=fa2fccbda7a4" defer></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=ca1d1b571e61">
+  <script src="../../assets/site.js?v=be43e7f583c3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -45,9 +45,15 @@
       </div>
     </div>
 
-    <section class="matchup-position" data-position="jungle">
+    <nav class="detail-jumps" aria-label="頁內跳轉">
+      <div class="detail-jump-group" data-jump-sections>
+        <span class="detail-jump-label">跳到</span>
+        <a class="detail-jump-link" data-jump-section="counters" href="#position-jungle-counters">克制誰</a> <a class="detail-jump-link" data-jump-section="counteredBy" href="#position-jungle-counteredBy">被誰克制</a> <a class="detail-jump-link" data-jump-section="synergies" href="#position-jungle-synergies">推薦隊友</a> <a class="detail-jump-link" data-jump-section="builds" href="#position-jungle-builds">出裝</a>
+      </div>
+    </nav>
+    <section class="matchup-position" id="position-jungle" data-position="jungle" tabindex="-1">
       <h2 class="position-heading"><span class="role-symbol" title="打野"><img class="role-icon" src="../../assets/roles/jungle.png" alt="打野" width="24" height="24"></span></h2>
-      <div class="matchup-panels"><section class="matchup-panel" data-kind="counters">
+      <div class="matchup-panels"><section class="matchup-panel" id="position-jungle-counters" data-kind="counters" tabindex="-1">
       <h3 class="panel-heading"><span class="panel-kicker">克制誰</span>Counters</h3>
       <ul class="matchup-list"><li><a class="matchup-card" href="../../champions/chogath/index.html?role=jungle">
       <img class="match-avatar" src="../../assets/avatars/chogath.webp" alt="" width="64" height="64" decoding="async" loading="lazy">
@@ -142,7 +148,7 @@
       </span>
     </a></li></ul>
     </section>
-<section class="matchup-panel" data-kind="counteredBy">
+<section class="matchup-panel" id="position-jungle-counteredBy" data-kind="counteredBy" tabindex="-1">
       <h3 class="panel-heading"><span class="panel-kicker">被誰克制</span>Countered By</h3>
       <ul class="matchup-list"><li><a class="matchup-card" href="../../champions/rammus/index.html?role=jungle">
       <img class="match-avatar" src="../../assets/avatars/rammus.webp" alt="" width="64" height="64" decoding="async" loading="lazy">
@@ -211,7 +217,7 @@
       </span>
     </a></li></ul>
     </section>
-<section class="matchup-panel" data-kind="synergies">
+<section class="matchup-panel" id="position-jungle-synergies" data-kind="synergies" tabindex="-1">
       <h3 class="panel-heading"><span class="panel-kicker">推薦隊友</span>Synergizes With</h3>
       <ul class="matchup-list"><li><a class="matchup-card" href="../../champions/shen/index.html?role=baron">
       <img class="match-avatar" src="../../assets/avatars/shen.webp" alt="" width="64" height="64" decoding="async" loading="lazy">
@@ -244,7 +250,7 @@
       </span>
     </a></li></ul>
     </section></div>
-      <div class="build-compare"><section class="build-source" data-build-source="fire">
+      <div class="build-compare" id="position-jungle-builds" role="region" aria-label="出裝推薦" tabindex="-1"><section class="build-source" data-build-source="fire">
         <h3 class="build-source-heading">Fire 推薦</h3>
         <div class="build-profile">
           <div class="build-origin">

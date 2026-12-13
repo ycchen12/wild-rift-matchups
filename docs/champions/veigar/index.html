@@ -8,8 +8,8 @@
   <title>Veigar 維迦 · Rift Matchups</title>
   <link rel="icon" href="../../assets/favicon.png" type="image/png" sizes="64x64">
   <script src="../../assets/theme.js?v=cd4bdaa42958"></script>
-  <link rel="stylesheet" href="../../assets/site.css?v=40b81fe99ecc">
-  <script src="../../assets/site.js?v=fa2fccbda7a4" defer></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=ca1d1b571e61">
+  <script src="../../assets/site.js?v=be43e7f583c3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -49,9 +49,15 @@
       <button class="position-button" type="button" lang="en" data-position-filter="all" aria-pressed="true">All</button><button class="position-button" type="button" data-position-filter="mid" aria-pressed="false" aria-label="中路" title="中路"><span class="role-symbol" title="中路"><img class="role-icon" src="../../assets/roles/mid.png" alt="" width="24" height="24"></span></button><button class="position-button" type="button" data-position-filter="support" aria-pressed="false" aria-label="輔助" title="輔助"><span class="role-symbol" title="輔助"><img class="role-icon" src="../../assets/roles/support.png" alt="" width="24" height="24"></span></button>
           <label class="role-multi"><input type="checkbox" autocomplete="off" data-role-multi>多選</label>
     </div>
-    <section class="matchup-position" data-position="mid">
+    <nav class="detail-jumps" aria-label="頁內跳轉">
+      <div class="detail-jump-group" data-jump-sections>
+        <span class="detail-jump-label">跳到</span>
+        <a class="detail-jump-link" data-jump-section="counters" href="#position-mid-counters">克制誰</a> <a class="detail-jump-link" data-jump-section="counteredBy" href="#position-mid-counteredBy">被誰克制</a> <a class="detail-jump-link" data-jump-section="synergies" href="#position-mid-synergies">推薦隊友</a> <a class="detail-jump-link" data-jump-section="builds" href="#position-mid-builds">出裝</a>
+      </div>
+    </nav>
+    <section class="matchup-position" id="position-mid" data-position="mid" tabindex="-1">
       <h2 class="position-heading"><span class="role-symbol" title="中路"><img class="role-icon" src="../../assets/roles/mid.png" alt="中路" width="24" height="24"></span></h2>
-      <div class="matchup-panels"><section class="matchup-panel" data-kind="counters">
+      <div class="matchup-panels"><section class="matchup-panel" id="position-mid-counters" data-kind="counters" tabindex="-1">
       <h3 class="panel-heading"><span class="panel-kicker">克制誰</span>Counters</h3>
       <ul class="matchup-list"><li><a class="matchup-card" href="../../champions/zoe/index.html?role=mid">
       <img class="match-avatar" src="../../assets/avatars/zoe.webp" alt="" width="64" height="64" decoding="async" loading="lazy">
@@ -118,7 +124,7 @@
       </span>
     </a></li></ul>
     </section>
-<section class="matchup-panel" data-kind="counteredBy">
+<section class="matchup-panel" id="position-mid-counteredBy" data-kind="counteredBy" tabindex="-1">
       <h3 class="panel-heading"><span class="panel-kicker">被誰克制</span>Countered By</h3>
       <ul class="matchup-list"><li><a class="matchup-card" href="../../champions/syndra/index.html?role=mid">
       <img class="match-avatar" src="../../assets/avatars/syndra.webp" alt="" width="64" height="64" decoding="async" loading="lazy">
@@ -304,7 +310,7 @@
       </span>
     </a></li></ul>
     </section>
-<section class="matchup-panel" data-kind="synergies">
+<section class="matchup-panel" id="position-mid-synergies" data-kind="synergies" tabindex="-1">
       <h3 class="panel-heading"><span class="panel-kicker">推薦隊友</span>Synergizes With</h3>
       <ul class="matchup-list"><li><a class="matchup-card" href="../../champions/gnar/index.html?role=baron">
       <img class="match-avatar" src="../../assets/avatars/gnar.webp" alt="" width="64" height="64" decoding="async" loading="lazy">
@@ -347,7 +353,7 @@
       </span>
     </a></li></ul>
     </section></div>
-      <div class="build-compare"><section class="build-source" data-build-source="fire">
+      <div class="build-compare" id="position-mid-builds" role="region" aria-label="出裝推薦" tabindex="-1"><section class="build-source" data-build-source="fire">
         <h3 class="build-source-heading">Fire 推薦</h3>
         <div class="build-profile">
           <div class="build-origin">
@@ -388,9 +394,9 @@
           </div>
         </div>
       </section></div>
-    </section><section class="matchup-position" data-position="support">
+    </section><section class="matchup-position" id="position-support" data-position="support" tabindex="-1">
       <h2 class="position-heading"><span class="role-symbol" title="輔助"><img class="role-icon" src="../../assets/roles/support.png" alt="輔助" width="24" height="24"></span></h2>
-      <div class="matchup-panels"><section class="matchup-panel" data-kind="counters">
+      <div class="matchup-panels"><section class="matchup-panel" id="position-support-counters" data-kind="counters" tabindex="-1">
       <h3 class="panel-heading"><span class="panel-kicker">克制誰</span>Counters</h3>
       <ul class="matchup-list"><li><a class="matchup-card" href="../../champions/sona/index.html?role=support">
       <img class="match-avatar" src="../../assets/avatars/sona.webp" alt="" width="64" height="64" decoding="async" loading="lazy">
@@ -447,7 +453,7 @@
       </span>
     </a></li></ul>
     </section>
-<section class="matchup-panel" data-kind="counteredBy">
+<section class="matchup-panel" id="position-support-counteredBy" data-kind="counteredBy" tabindex="-1">
       <h3 class="panel-heading"><span class="panel-kicker">被誰克制</span>Countered By</h3>
       <ul class="matchup-list"><li><a class="matchup-card" href="../../champions/blitzcrank/index.html?role=support">
       <img class="match-avatar" src="../../assets/avatars/blitzcrank.webp" alt="" width="64" height="64" decoding="async" loading="lazy">
@@ -531,7 +537,7 @@
       </span>
     </a></li></ul>
     </section>
-<section class="matchup-panel" data-kind="synergies">
+<section class="matchup-panel" id="position-support-synergies" data-kind="synergies" tabindex="-1">
       <h3 class="panel-heading"><span class="panel-kicker">推薦隊友</span>Synergizes With</h3>
       <ul class="matchup-list"><li><a class="matchup-card" href="../../champions/jhin/index.html?role=duo">
       <img class="match-avatar" src="../../assets/avatars/jhin.webp" alt="" width="64" height="64" decoding="async" loading="lazy">
@@ -561,7 +567,7 @@
       </span>
     </a></li></ul>
     </section></div>
-      <div class="build-compare"><section class="build-source" data-build-source="fire">
+      <div class="build-compare" id="position-support-builds" role="region" aria-label="出裝推薦" tabindex="-1"><section class="build-source" data-build-source="fire">
         <h3 class="build-source-heading">Fire 推薦</h3>
         <p class="build-missing build-profile">此位置未列出配置推薦。</p>
       </section>

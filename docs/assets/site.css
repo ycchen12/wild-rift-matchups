@@ -816,6 +816,60 @@ img.card-image {
   margin-block: 1.35rem;
 }
 
+.detail-jumps {
+  display: grid;
+  gap: 0.45rem;
+  margin-block: 1rem;
+}
+
+.detail-jump-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.4rem;
+}
+
+.detail-jump-label {
+  margin-inline-end: 0.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.detail-jump-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: var(--surface);
+  color: var(--purple);
+  font-size: 0.85rem;
+  font-weight: 690;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+.detail-jump-link:hover,
+.detail-jump-link:focus-visible {
+  border-color: var(--selected-border);
+  background: var(--selected-surface);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.detail-jump-link:focus-visible {
+  outline-offset: 2px;
+}
+
+:is(.matchup-panel, .build-compare, .matchup-position)[id] {
+  scroll-margin-block-start: 1rem;
+}
+
 .matchup-position {
   margin-top: 1.4rem;
 }
@@ -1229,6 +1283,11 @@ img.card-image {
 }
 
 @media (max-width: 710px) {
+  .detail-jump-label {
+    flex-basis: 100%;
+    margin-inline-end: 0;
+  }
+
   .catalog {
     --tier-card-width: 5.625rem;
   }
