@@ -804,6 +804,23 @@ img.card-image {
   height: 1.5rem;
 }
 
+.matchup-versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.matchup-versions span {
+  white-space: nowrap;
+}
+
+.matchup-versions strong {
+  color: var(--text);
+}
+
 .matchup-panels {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

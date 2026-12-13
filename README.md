@@ -26,6 +26,8 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 
 本網站收錄 **144 位英雄**。首頁評級與 Wild Rift Fire 對戰、配置採用 **7.3h**。Wild Rift Guides 的英雄對戰與配置於 2026-12-11 同步至 **7.3h**。 [Riot 7.3h 版本公告](https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/)
 
+首頁的版本標示對應 Fire 評級。英雄頁在對戰區分別標示 Fire 和 Guides 的資料版本，兩站版本不同時仍會顯示雙方的紀錄。出裝區則標示各份配置的版本。
+
 賽勒斯和雷珂煞的打野位置已有攻略，首頁依 Fire 分級表標為未評級。慨影在首頁以打野列出，英雄頁分開顯示兩種形態。
 
 - **Wild Rift Fire 對戰。** 從其他英雄的「被誰剋制」名單反查本頁英雄能剋制誰。推薦隊友合併原攻略與其他英雄的反向推薦，依英雄與位置去除重複。評級和位置圖示也來自該站。 [Wild Rift Fire 分級表](https://www.wildriftfire.com/tier-list)

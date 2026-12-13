@@ -152,7 +152,7 @@ def tier_page(champions, rank_data):
     patch = escape(rank_data['patch'])
     content = f'''<main id="main" data-tier-page>
     <div class="shell catalog-intro">
-      <p class="eyebrow">PATCH {patch.upper()}</p>
+      <p class="eyebrow">Fire 評級 · Patch {patch}</p>
       <h1 class="catalog-title">Champion Tier List</h1>
       <p class="catalog-description"><span lang="en">{escape(GAME_TITLE)}</span> 的非官方查詢站，依位置瀏覽 {len(champions)} 位英雄的評級與剋制搭配。</p>
     </div>
@@ -288,7 +288,7 @@ def build_source_panel(source, recommendations):
       </section>'''
 
 
-def champion_page(champion, champions):
+def champion_page(champion, champions, matchup_patches):
     prefix = '../../'
     name, zh = escape(champion['name']), escape(champion['zh'])
     positions = champion['positions']
@@ -316,11 +316,16 @@ def champion_page(champion, champions):
       {filters}
     </div>'''
     rows = []
+    matchup_versions = ' '.join(
+        f'<span>{source} <strong>{escape(matchup_patches[key] or "版本未標")}</strong></span>'
+        for key, source in (('fire', 'Fire'), ('guides', 'Guides'))
+    )
     for position in positions:
         position_parts = []
         if all(kind in position for kind in KINDS):
             panels = '\n'.join(matchup_panel(position, kind, champions, prefix) for kind in KINDS)
-            position_parts.append(f'<div class="matchup-panels">{panels}</div>')
+            position_parts.append(f'<p class="matchup-versions">對戰版本 {matchup_versions}</p>\n'
+                                  f'      <div class="matchup-panels">{panels}</div>')
         if recommendations := position.get('builds'):
             panels = '\n'.join(build_source_panel(source, recommendations.get(source, ()))
                                for source in BUILD_SOURCES)
@@ -549,12 +554,14 @@ def reverse_counters(champions):
 
 def main():
     data, ranks = load('matchups'), load('tiers')
+    guides = load('guides-matchups')
+    matchup_patches = {'fire': data['patch'], 'guides': guides.get('patch')}
     image_sources = {'avatars': load('avatar-sources'), 'banners': load('banner-sources')}
     champions = {entry['slug']: entry for entry in data['champions']}
     if len(champions) != len(data['champions']):
         raise ValueError('Duplicate hero slug')
     check_data(champions, ranks, image_sources, data['patch'])
-    merge_guides(champions, load('guides-matchups')['guides'])
+    merge_guides(champions, guides['guides'])
     for source in BUILD_SOURCES:
         merge_builds(champions, source, load(f'{source}-builds'))
     reverse_counters(champions)
@@ -563,7 +570,7 @@ def main():
     for slug, record in champions.items():
         directory = OUTPUT / 'champions' / slug
         directory.mkdir(parents=True, exist_ok=True)
-        (directory / 'index.html').write_text(champion_page(record, champions), encoding='utf-8')
+        (directory / 'index.html').write_text(champion_page(record, champions, matchup_patches), encoding='utf-8')
     print(f'Built one tier list and {len(champions)} champion pages in docs/')
 
 
