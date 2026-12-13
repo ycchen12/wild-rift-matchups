@@ -8,7 +8,7 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 
 1. 在首頁用中文或英文搜尋英雄，也可以依上路、打野、中路、雙人路或輔助篩選。首頁採用 Wild Rift Fire 的分級，同一位英雄可能在不同位置有不同評級。
 2. 點英雄卡進入詳細頁，英雄頁會先顯示卡片標示的位置。首頁和有多個位置的英雄頁預設為單選，勾選「多選」可同時篩選幾個位置。點 **All** 顯示所有位置。
-3. 先看對戰和隊友，再往下比較 **Fire 推薦**與 **Guides 推薦**。兩區各自列出 **Item Build**（出裝）和 **Spells & Runes**（召喚師技能與符文），附上版本與原攻略連結。 [看加里歐輔助頁範例](https://ycchen12.github.io/wild-rift-matchups/champions/galio/index.html?role=support)
+3. 先看對戰和隊友，再往下比較 **Fire 推薦**與 **Guides 推薦**。兩區各自列出 **Item Build**（出裝）和 **Spells & Runes**（召喚師技能與符文），附上原攻略連結。 [看加里歐輔助頁範例](https://ycchen12.github.io/wild-rift-matchups/champions/galio/index.html?role=support)
 
 ## 對戰區塊怎麼看
 
@@ -26,7 +26,7 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 
 本網站收錄 **144 位英雄**。首頁評級與 Wild Rift Fire 對戰、配置採用 **7.3h**。Wild Rift Guides 的英雄對戰與配置於 2026-12-11 同步至 **7.3h**。 [Riot 7.3h 版本公告](https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/)
 
-首頁的版本標示對應 Fire 評級。英雄頁在對戰區分別標示 Fire 和 Guides 的資料版本，兩站版本不同時仍會顯示雙方的紀錄。出裝區則標示各份配置的版本。
+首頁集中標示評級、對戰和出裝的資料版本，並分別列出 Fire 和 Guides。兩站版本不同時仍會顯示雙方的紀錄。
 
 賽勒斯和雷珂煞的打野位置已有攻略，首頁依 Fire 分級表標為未評級。慨影在首頁以打野列出，英雄頁分開顯示兩種形態。
 
