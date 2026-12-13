@@ -270,14 +270,14 @@ def build_source_panel(source, recommendations):
     profiles = []
     for record in recommendations:
         title = record.get('title')
-        detail = f'<span>{escape(title)}</span>\n            ' if title else ''
+        detail = f'\n          <p class="build-profile-title">{escape(title)}</p>' if title else ''
         source_url = escape(record['sourceUrl'])
-        profiles.append(f'''<div class="build-profile">
-          <div class="build-origin">
-            {detail}<a class="source-link" href="{source_url}" aria-label="{MATCHUP_SOURCES[source]} 原攻略"><span class="source-link-label">原攻略</span></a>
-          </div>
+        profiles.append(f'''<div class="build-profile">{detail}
           <div class="build-category">
-            <h4 lang="en">Item Build</h4>
+            <div class="build-category-header">
+              <h4 lang="en">Item Build</h4>
+              <a class="source-link" href="{source_url}" aria-label="{MATCHUP_SOURCES[source]} 原攻略"><span class="source-link-label">原攻略</span></a>
+            </div>
             {build_groups(record['items'], 'Items', first_row=('Starting Item', 'Boots'))}
           </div>
           <div class="build-category">

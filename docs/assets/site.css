@@ -1056,16 +1056,20 @@ img.card-image {
   border-top: 1px solid var(--line);
 }
 
-.build-origin {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 0.6rem;
+.build-profile-title {
+  margin: 0;
   color: var(--muted);
   font-size: 0.78rem;
 }
 
-.build-origin .source-link {
+.build-category-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.6rem;
+}
+
+.build-category-header .source-link {
   min-height: 1.85rem;
   margin-inline-start: auto;
 }
