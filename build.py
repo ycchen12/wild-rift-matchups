@@ -21,6 +21,7 @@ KINDS = {
     'counteredBy': ('Countered By', '被誰克制'),
     'synergies': ('Synergizes With', '推薦隊友'),
 }
+COUNTER_INVERSES = {'counters': 'counteredBy', 'counteredBy': 'counters'}
 MATCHUP_SOURCES = {
     'fire': 'Wild Rift Fire',
     'guides': 'Wild Rift Guides',
@@ -182,7 +183,10 @@ def matchup_card(entry, champions, prefix):
     sites = defaultdict(list)
     for source in entry.get('sources', ('fire',)):
         site = source.split('-', 1)[0]
-        sites[site].append(MATCHUP_SOURCES[source])
+        source_name = MATCHUP_SOURCES[source]
+        if source in entry.get('reverseSources', ()):
+            source_name += '（由對手頁反查）'
+        sites[site].append(source_name)
     badges = []
     for site, source_names in sites.items():
         title = '、'.join(source_names)
@@ -448,6 +452,66 @@ def merge_builds(champions, source, snapshot):
                 })
 
 
+def position_form(position):
+    return next((form for form in KAYN_FORMS.values()
+                 if position['label'].endswith(f'（{form}）')), '')
+
+
+def reverse_counters(champions):
+    positions = {}
+    # Collect source records before adding any inferred cards.
+    originals = []
+    for slug, champion in champions.items():
+        for position in champion['positions']:
+            role, form = position['role'], position_form(position)
+            positions[slug, role, form] = position
+            for kind, inverse in COUNTER_INVERSES.items():
+                for entry in position.get(kind, ()):
+                    for source in entry.get('sources', ('fire',)):
+                        originals.append((slug, role, form, inverse, entry, source))
+
+    for slug, role, form, inverse, entry, source in originals:
+        target = entry['slug']
+        target_role = entry.get('linkRole', entry['role'])
+        target_form = (entry['label'] or '').partition('／')[2] if source == 'fire' else ''
+        key = (target, target_role, target_form)
+        if key not in positions:
+            label = ROLES.get(target_role, '未標位置')
+            if target_form:
+                label += f'（{target_form}）'
+            position = {'role': target_role, 'label': label}
+            champions[target]['positions'].append(position)
+            positions[key] = position
+
+        position = positions[key]
+        for kind in KINDS:
+            position.setdefault(kind, [])
+        cards = position[inverse]
+        if source == 'fire':
+            label = ROLES.get(role)
+            if form:
+                label += f'／{form}'
+            reverse = {'slug': slug, 'role': role, 'label': label}
+            matches = [card for card in cards
+                       if (card['slug'], card['role'], card['label']) == (slug, role, label)]
+        else:
+            # A Guides role in the link controls navigation without labeling the opponent.
+            reverse = {'slug': slug, 'role': None, 'label': None, 'linkRole': role}
+            matches = [card for card in cards if card['slug'] == slug
+                       and card.get('linkRole', card['role']) == role
+                       and '／' not in (card['label'] or '')]
+
+        if any(source in card.get('sources', ('fire',)) for card in matches):
+            continue
+        if matches:
+            card = matches[0]
+        else:
+            card = {**reverse, 'sources': []}
+            cards.append(card)
+        card.setdefault('sources', ['fire']).append(source)
+        card.setdefault('reverseSources', []).append(source)
+
+
 def main():
     data, ranks = load('matchups'), load('tiers')
     image_sources = {'avatars': load('avatar-sources'), 'banners': load('banner-sources')}
@@ -458,6 +522,7 @@ def main():
     merge_guides(champions, load('guides-matchups')['guides'])
     for source in BUILD_SOURCES:
         merge_builds(champions, source, load(f'{source}-builds'))
+    reverse_counters(champions)
     (OUTPUT / '.nojekyll').touch()
     (OUTPUT / 'index.html').write_text(tier_page(champions, ranks), encoding='utf-8')
     for slug, record in champions.items():
