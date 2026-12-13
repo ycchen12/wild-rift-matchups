@@ -225,11 +225,11 @@ def matchup_card(entry, champions, prefix):
     </a></li>'''
 
 
-def matchup_panel(position, kind, champions, prefix, target_id):
+def matchup_panel(position, kind, champions, prefix):
     english, chinese = KINDS[kind]
     cards = '\n'.join(matchup_card(entry, champions, prefix) for entry in position[kind])
     body = f'<ul class="matchup-list">{cards}</ul>' if cards else '<p class="no-matchups">資料未列出</p>'
-    return f'''<section class="matchup-panel" id="{target_id}" data-kind="{kind}" tabindex="-1">
+    return f'''<section class="matchup-panel" data-kind="{kind}">
       <h3 class="panel-heading"><span class="panel-kicker">{chinese}</span>{english}</h3>
       {body}
     </section>'''
@@ -296,29 +296,6 @@ def build_source_panel(source, recommendations):
       </section>'''
 
 
-def detail_jump_nav(targets, forms):
-    if not targets and not forms:
-        return ''
-    sections = {kind: chinese for kind, (_, chinese) in KINDS.items()}
-    sections['builds'] = '出裝'
-    links = ' '.join(f'<a class="detail-jump-link" data-jump-section="{kind}" href="#{targets[kind]}">{label}</a>'
-                     for kind, label in sections.items() if kind in targets)
-    form_group = ''
-    if forms:
-        form_links = ' '.join(f'<a class="detail-jump-link" data-jump-form lang="en" href="#{target}">{escape(form)}</a>'
-                              for form, target in forms.items())
-        form_group = f'''\n      <div class="detail-jump-group" data-jump-forms>
-        <span class="detail-jump-label">形態</span>
-        {form_links}
-      </div>'''
-    return f'''<nav class="detail-jumps" aria-label="頁內跳轉">
-      <div class="detail-jump-group" data-jump-sections>
-        <span class="detail-jump-label">跳到</span>
-        {links}
-      </div>{form_group}
-    </nav>'''
-
-
 def champion_page(champion, champions):
     prefix = '../../'
     name, zh = escape(champion['name']), escape(champion['zh'])
@@ -347,31 +324,18 @@ def champion_page(champion, champions):
       {filters}
     </div>'''
     rows = []
-    jump_targets, form_targets = {}, {}
     for position in positions:
-        role = position['role'] or 'unknown'
-        position_id = f'position-{role}'
-        if form := position_form(position):
-            position_id = f'{position_id}-{form.lower().replace(" ", "-")}'
-            form_targets[form] = position_id
         position_parts = []
         if all(kind in position for kind in KINDS):
-            panels = []
-            for kind in KINDS:
-                target_id = f'{position_id}-{kind}'
-                jump_targets.setdefault(kind, target_id)
-                panels.append(matchup_panel(position, kind, champions, prefix, target_id))
-            position_parts.append('<div class="matchup-panels">' + '\n'.join(panels) + '</div>')
+            panels = '\n'.join(matchup_panel(position, kind, champions, prefix) for kind in KINDS)
+            position_parts.append(f'<div class="matchup-panels">{panels}</div>')
         if recommendations := position.get('builds'):
-            target_id = f'{position_id}-builds'
-            jump_targets.setdefault('builds', target_id)
             panels = '\n'.join(build_source_panel(source, recommendations.get(source, ()))
                                for source in BUILD_SOURCES)
-            position_parts.append(f'<div class="build-compare" id="{target_id}" role="region" '
-                                  f'aria-label="出裝推薦" tabindex="-1">{panels}</div>')
+            position_parts.append(f'<div class="build-compare">{panels}</div>')
         position_content = '\n      '.join(position_parts)
         heading = role_symbol(prefix, position['role'], position['label'])
-        rows.append(f'''<section class="matchup-position" id="{position_id}" data-position="{role}" tabindex="-1">
+        rows.append(f'''<section class="matchup-position" data-position="{position['role'] or 'unknown'}">
       <h2 class="position-heading">{heading}</h2>
       {position_content}
     </section>''')
@@ -391,7 +355,6 @@ def champion_page(champion, champions):
       </div>
     </div>
 {position_nav}
-    {detail_jump_nav(jump_targets, form_targets)}
     {''.join(rows)}
   </main>'''
     return shell(f'{champion["name"]} {champion["zh"]}', '對戰、推薦隊友、裝備、召喚師技能與符文。', prefix, content)

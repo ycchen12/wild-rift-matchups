@@ -8,7 +8,7 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 
 1. 在首頁用中文或英文搜尋英雄，也可以依上路、打野、中路、雙人路或輔助篩選。首頁採用 Wild Rift Fire 的分級，同一位英雄可能在不同位置有不同評級。
 2. 點英雄卡進入詳細頁，英雄頁會先顯示卡片標示的位置。首頁和有多個位置的英雄頁預設為單選，勾選「多選」可同時篩選幾個位置。點 **All** 顯示所有位置。
-3. 用英雄頁的捷徑直接跳到剋制、被剋制、隊友或出裝。慨影頁也有兩個形態的捷徑。出裝區可比較 **Fire 推薦**與 **Guides 推薦**的裝備、召喚師技能和符文，並附上原攻略連結。 [看加里歐輔助頁範例](https://ycchen12.github.io/wild-rift-matchups/champions/galio/index.html?role=support)
+3. 先看對戰和隊友，再往下比較 **Fire 推薦**與 **Guides 推薦**。兩區各自列出 **Item Build**（出裝）和 **Spells & Runes**（召喚師技能與符文），附上原攻略連結。 [看加里歐輔助頁範例](https://ycchen12.github.io/wild-rift-matchups/champions/galio/index.html?role=support)
 
 ## 對戰區塊怎麼看
 
@@ -45,6 +45,10 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory docs
 ```
 
 在瀏覽器開啟 [本機首頁](http://127.0.0.1:4173/)。公開網站透過 GitHub Pages 從 `main` 分支的 `docs/` 發布。
+
+## TODO
+
+- [ ] 重新設計更省空間的英雄頁捷徑，包含剋制、被剋制、推薦隊友、出裝，以及慨影的形態入口。
 
 ## 驗證對戰資料
 
