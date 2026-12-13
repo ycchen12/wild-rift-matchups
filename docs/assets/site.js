@@ -1,6 +1,6 @@
 const normalize = (value) => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
-function setupRoleFilters(scope, roleAttribute, render, syncUrl = () => {}) {
+function setupRoleFilters(scope, roleAttribute, render, syncParams = () => {}) {
   const options = [...scope.querySelectorAll(`[${roleAttribute}]`)].map((button) => ({
     button,
     role: button.getAttribute(roleAttribute),
@@ -8,7 +8,9 @@ function setupRoleFilters(scope, roleAttribute, render, syncUrl = () => {}) {
   const multi = scope.querySelector('[data-role-multi]');
   const available = new Set(options.map((option) => option.role));
   available.delete('all');
-  let selected;
+  const parameters = new URLSearchParams(location.search);
+  let selected = new Set(parameters.getAll('role').filter((role) => available.has(role)));
+  multi.checked = parameters.get('multi') === '1' || selected.size > 1;
   const matchesRole = (role) => selected.size === 0 || selected.has(role);
   const refresh = () => render(matchesRole);
 
@@ -18,7 +20,7 @@ function setupRoleFilters(scope, roleAttribute, render, syncUrl = () => {}) {
     for (const role of selected) url.searchParams.append('role', role);
     if (multi.checked) url.searchParams.set('multi', '1');
     else url.searchParams.delete('multi');
-    syncUrl(url);
+    syncParams(url.searchParams);
     history.replaceState(null, '', url);
   }
 
@@ -45,15 +47,8 @@ function setupRoleFilters(scope, roleAttribute, render, syncUrl = () => {}) {
     applySelection();
     updateLocation();
   });
-  function restoreSelection() {
-    const parameters = new URLSearchParams(location.search);
-    selected = new Set(parameters.getAll('role').filter((role) => available.has(role)));
-    multi.checked = parameters.get('multi') === '1' || selected.size > 1;
-    applySelection();
-  }
-
-  restoreSelection();
-  return { refresh, updateLocation, restoreSelection };
+  applySelection();
+  return { refresh, updateLocation };
 }
 
 function setupTierList(root) {
@@ -88,10 +83,10 @@ function setupTierList(root) {
     empty.hidden = visible !== 0;
   }
 
-  function syncSearch(url) {
+  function syncSearch(parameters) {
     const query = search.value.trim();
-    if (query) url.searchParams.set('q', query);
-    else url.searchParams.delete('q');
+    if (query) parameters.set('q', query);
+    else parameters.delete('q');
   }
 
   const { refresh, updateLocation } = setupRoleFilters(tools, 'data-filter', update, syncSearch);
@@ -102,51 +97,19 @@ function setupTierList(root) {
 
 function setupChampion(root) {
   const navigation = root.querySelector('[data-position-nav]');
+  if (!navigation) return;
   const rows = [...root.querySelectorAll('[data-position]')];
   const guideLinks = [...root.querySelectorAll('[data-guide-role]')];
-  const sectionLinks = [...root.querySelectorAll('[data-jump-section]')];
-  const formLinks = [...root.querySelectorAll('[data-jump-form]')];
-  const jumpGroups = root.querySelectorAll('[data-jump-sections], [data-jump-forms]');
-  const positionFor = (hash) => document.getElementById(hash.slice(1))?.closest('[data-position]');
 
-  function updateJumps() {
-    const current = positionFor(location.hash);
-    const visible = rows.filter((row) => !row.hidden && row !== current);
-    if (current && !current.hidden) visible.unshift(current);
-    for (const link of sectionLinks) {
-      const suffix = `-${link.dataset.jumpSection}`;
-      const target = visible.find((row) => document.getElementById(row.id + suffix));
-      link.hidden = !target;
-      if (target) link.setAttribute('href', `#${target.id}${suffix}`);
-    }
-    for (const link of formLinks) {
-      link.hidden = Boolean(positionFor(link.hash)?.hidden);
-    }
-    for (const group of jumpGroups) {
-      group.hidden = !group.querySelector('a:not([hidden])');
-    }
-  }
-
-  function update(matchesRole) {
+  setupRoleFilters(navigation, 'data-position-filter', (matchesRole) => {
     for (const row of rows) {
       row.hidden = !matchesRole(row.dataset.position);
     }
     for (const link of guideLinks) {
       link.hidden = !matchesRole(link.dataset.guideRole);
     }
-    updateJumps();
-  }
-
-  if (navigation) {
-    const { restoreSelection } = setupRoleFilters(navigation, 'data-position-filter', update, (url) => {
-      if (positionFor(url.hash)?.hidden) url.hash = '';
-    });
-    window.addEventListener('popstate', restoreSelection);
-    navigation.hidden = false;
-  } else {
-    updateJumps();
-  }
-  window.addEventListener('hashchange', updateJumps);
+  });
+  navigation.hidden = false;
 }
 
 const tierList = document.querySelector('[data-tier-page]');
