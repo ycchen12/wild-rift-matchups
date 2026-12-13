@@ -193,6 +193,16 @@ def matchup_card(entry, champions, prefix):
             title += '。原攻略列出英雄，未標對手或隊友的位置'
         badges.append(f'<span class="match-source" data-source="{site}" title="{escape(title)}">{site}</span>')
     link_role = entry.get('linkRole', entry['role'])
+    notes = sorted(entry.get('counterNotes', ()))
+    context = entry.get('opponentForm')
+    if not context and not position and ('scope', '位置不同') in notes:
+        context = ROLES.get(link_role)
+    if context:
+        badges.append(f'<span class="match-context">{escape(context)}</span>')
+    for kind, text in notes:
+        symbol = {'fire': '↔', 'sources': '⇄', 'scope': '≠'}[kind]
+        badges.append(f'<span class="match-note" data-matchup-note="{kind}">'
+                      f'<span aria-hidden="true">{symbol}</span> {escape(text)}</span>')
     return f'''<li><a class="matchup-card" href="{champion_href(champion['slug'], prefix, link_role)}">
       {avatar(prefix, champion['slug'], classes='match-avatar', size=64)}
       <span class="match-copy">
@@ -455,10 +465,29 @@ def position_form(position):
                  if position['label'].endswith(f'（{form}）')), '')
 
 
+def counter_notes(claims):
+    hero_pairs = {(winner[0], loser[0]) for winner, loser in claims}
+    role_pairs = {(winner[:2], loser[:2]) for winner, loser in claims}
+    matching_pairs = {(winner[0], loser[0]) for winner, loser in claims if (loser, winner) in claims}
+    notes = {}
+    for (winner, loser), sources in claims.items():
+        opposite = claims.get((loser, winner))
+        if opposite:
+            if 'fire' in sources & opposite:
+                notes[winner, loser] = ('fire', 'Fire 判定互相剋制')
+            elif (sources | opposite) == {'fire', 'guides'}:
+                notes[winner, loser] = ('sources', 'Fire 與 Guides 判定相反')
+        elif (loser[0], winner[0]) in hero_pairs and (winner[0], loser[0]) not in matching_pairs:
+            text = '形態不同' if (loser[:2], winner[:2]) in role_pairs else '位置不同'
+            notes[winner, loser] = ('scope', text)
+    return notes
+
+
 def reverse_counters(champions):
     positions = {}
     # Collect source records before adding any inferred cards.
     originals = []
+    claims = defaultdict(set)
     for slug, champion in champions.items():
         for position in champion['positions']:
             role, form = position['role'], position_form(position)
@@ -466,13 +495,18 @@ def reverse_counters(champions):
             for kind, inverse in COUNTER_INVERSES.items():
                 for entry in position.get(kind, ()):
                     for source in entry.get('sources', ('fire',)):
-                        originals.append((slug, role, form, inverse, entry, source))
+                        origin = (slug, role, form)
+                        if source == 'fire':
+                            target = (entry['slug'], entry['role'], (entry['label'] or '').partition('／')[2])
+                        else:
+                            target = (entry['slug'], entry.get('linkRole', entry['role']), '')
+                        direction = (origin, target) if kind == 'counters' else (target, origin)
+                        claims[direction].add(source)
+                        originals.append((origin, target, inverse, entry, source, direction))
 
-    for slug, role, form, inverse, entry, source in originals:
-        target = entry['slug']
-        target_role = entry.get('linkRole', entry['role'])
-        target_form = (entry['label'] or '').partition('／')[2] if source == 'fire' else ''
-        key = (target, target_role, target_form)
+    notes = counter_notes(claims)
+    for (slug, role, form), key, inverse, entry, source, direction in originals:
+        target, target_role, target_form = key
         if key not in positions:
             label = ROLES.get(target_role, '未標位置')
             if target_form:
@@ -495,19 +529,22 @@ def reverse_counters(champions):
         else:
             # A Guides role in the link controls navigation without labeling the opponent.
             reverse = {'slug': slug, 'role': None, 'label': None, 'linkRole': role}
+            if form:
+                reverse['opponentForm'] = form
             matches = [card for card in cards if card['slug'] == slug
                        and card.get('linkRole', card['role']) == role
-                       and '／' not in (card['label'] or '')]
+                       and card.get('opponentForm', (card['label'] or '').partition('／')[2]) == form]
 
-        if any(source in card.get('sources', ('fire',)) for card in matches):
-            continue
-        if matches:
-            card = matches[0]
-        else:
-            card = {**reverse, 'sources': []}
-            cards.append(card)
-        card.setdefault('sources', ['fire']).append(source)
-        card.setdefault('reverseSources', []).append(source)
+        card = next((match for match in matches if source in match.get('sources', ('fire',))), None)
+        if card is None:
+            card = matches[0] if matches else {**reverse, 'sources': []}
+            if not matches:
+                cards.append(card)
+            card.setdefault('sources', ['fire']).append(source)
+            card.setdefault('reverseSources', []).append(source)
+        if note := notes.get(direction):
+            entry.setdefault('counterNotes', set()).add(note)
+            card.setdefault('counterNotes', set()).add(note)
 
 
 def main():

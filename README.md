@@ -20,7 +20,7 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 | **Countered By** | 容易剋制這位英雄的敵方英雄。 |
 | **Synergizes With** | 適合和這位英雄搭配的隊友。 |
 
-對戰卡片上的 `fire` 和 `guides` 分別代表 Wild Rift Fire 和 Wild Rift Guides。若 A 的 **Counters** 列出 B，B 的 **Countered By** 也會列出 A，反向亦然。補上的紀錄保留原資料來源，來源標籤會註明「由對手頁反查」。Guides 的英雄連結可用來定位反向紀錄的頁面區塊。沒有指定位置連結的反向紀錄會列在「未標位置」。兩站的對戰方向有差異時，頁面會保留各自的推薦。只有一站提供配置時，另一區會顯示「此位置未列出配置推薦」。
+對戰卡片上的 `fire` 和 `guides` 分別代表 Wild Rift Fire 和 Wild Rift Guides。若 A 的 **Counters** 列出 B，B 的 **Countered By** 也會列出 A，反向亦然。補上的紀錄保留原資料來源，來源標籤會註明「由對手頁反查」。Guides 的英雄連結可用來定位反向紀錄的頁面區塊。沒有指定位置連結的反向紀錄會列在「未標位置」。兩個剋制方向都出現時，相關卡片會標明是 Fire 互列剋制、兩站判定相反，或位置或形態不同。只有一站提供配置時，另一區會顯示「此位置未列出配置推薦」。
 
 ## 資料來源
 

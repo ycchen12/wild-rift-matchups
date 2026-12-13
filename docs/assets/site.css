@@ -946,11 +946,13 @@ img.card-image {
 .match-sources {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.22rem;
   margin-top: 0.24rem;
 }
 
-.match-source {
+.match-source,
+.match-note {
   padding: 0.08rem 0.35rem;
   border: 1px solid var(--line);
   border-radius: 0.23rem;
@@ -971,6 +973,31 @@ img.card-image {
   border-color: #626368;
   background: #333438;
   color: #dbdcdf;
+}
+
+.match-note {
+  border-color: color-mix(in srgb, var(--note-color) 36%, var(--line));
+  background: color-mix(in srgb, var(--note-color) 11%, var(--surface));
+  color: var(--note-color);
+}
+
+.match-note[data-matchup-note="fire"] {
+  --note-color: var(--countered-by);
+}
+
+.match-note[data-matchup-note="sources"] {
+  --note-color: var(--brass);
+}
+
+.match-note[data-matchup-note="scope"] {
+  --note-color: var(--purple);
+}
+
+.match-context {
+  color: var(--muted);
+  font-size: 0.69rem;
+  font-weight: 680;
+  line-height: 1.25;
 }
 
 .no-matchups {
