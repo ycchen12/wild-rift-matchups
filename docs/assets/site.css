@@ -1149,6 +1149,14 @@ img.card-image {
   padding-inline-end: 0.5rem;
 }
 
+.build-replacement-icons {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--muted);
+}
+
 .build-icon {
   flex: none;
   width: 2.5rem;

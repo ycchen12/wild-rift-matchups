@@ -238,9 +238,13 @@ def build_option(entry):
         name = f'{replaces} → {name}'
     condition = entry.get('condition')
     if condition and replaces and entry.get('group') in ('Situational Items', 'Situational Runes'):
-        icon = (f'<img class="build-icon" src="{escape(image)}" alt="" width="40" height="40" '
-                'loading="lazy" decoding="async">') if (image := entry.get('image')) else ''
-        return (f'<li class="build-option build-option-situation">{icon}'
+        icons = '<span aria-hidden="true">→</span>'.join(
+            f'<img class="build-icon" src="{escape(image)}" alt="" width="40" height="40" '
+            'loading="lazy" decoding="async">'
+            for image in (entry.get('replacesImage'), entry.get('image')) if image
+        )
+        comparison = f'<span class="build-replacement-icons" aria-hidden="true">{icons}</span>' if icons else ''
+        return (f'<li class="build-option build-option-situation">{comparison}'
                 f'<span><strong>{escape(condition)}</strong><br>{escape(name)}</span></li>')
     if condition:
         name = f'{name} · {condition}'
@@ -453,9 +457,8 @@ def merge_builds(champions, source, snapshot):
                     raise ValueError(f'Invalid {source} build for {slug}/{role}')
                 for category in ('items', 'spells', 'runes'):
                     for entry in record[category]:
-                        image_url = urlsplit(entry.get('image') or '')
-                        if (not entry['name'] or (entry.get('image')
-                                and (image_url.scheme != 'https' or not image_url.hostname))):
+                        images = (urlsplit(entry[key]) for key in ('image', 'replacesImage') if entry.get(key))
+                        if not entry['name'] or any(url.scheme != 'https' or not url.hostname for url in images):
                             raise ValueError(f'Invalid {source} {category} for {slug}/{role}')
 
                 label = ROLES[role]
