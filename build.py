@@ -234,18 +234,20 @@ def matchup_panel(position, kind, champions, prefix):
 
 def build_option(entry):
     name = entry['name']
-    if replaces := entry.get('replaces'):
-        name = f'{replaces} → {name}'
+    replaces = entry.get('replaces')
     condition = entry.get('condition')
     if condition and replaces and entry.get('group') in ('Situational Items', 'Situational Runes'):
         icons = '<span aria-hidden="true">→</span>'.join(
-            f'<img class="build-icon" src="{escape(image)}" alt="" width="40" height="40" '
+            f'<img class="build-icon" src="{escape(image)}" alt="{escape(label)}" title="{escape(label)}" '
+            'width="40" height="40" '
             'loading="lazy" decoding="async">'
-            for image in (entry.get('replacesImage'), entry.get('image')) if image
+            for image, label in ((entry.get('replacesImage'), replaces), (entry.get('image'), name)) if image
         )
-        comparison = f'<span class="build-replacement-icons" aria-hidden="true">{icons}</span>' if icons else ''
+        comparison = f'<span class="build-replacement-icons">{icons}</span>' if icons else ''
         return (f'<li class="build-option build-option-situation">{comparison}'
-                f'<span><strong>{escape(condition)}</strong><br>{escape(name)}</span></li>')
+                f'<strong>{escape(condition)}</strong></li>')
+    if replaces:
+        name = f'{replaces} → {name}'
     if condition:
         name = f'{name} · {condition}'
     label = escape(name)
