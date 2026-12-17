@@ -1143,6 +1143,12 @@ img.card-image {
   padding: 0.1rem;
 }
 
+.build-option-situation {
+  gap: 0.45rem;
+  font-weight: 500;
+  padding-inline-end: 0.5rem;
+}
+
 .build-icon {
   flex: none;
   width: 2.5rem;

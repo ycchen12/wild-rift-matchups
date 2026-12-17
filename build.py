@@ -236,7 +236,13 @@ def build_option(entry):
     name = entry['name']
     if replaces := entry.get('replaces'):
         name = f'{replaces} → {name}'
-    if condition := entry.get('condition'):
+    condition = entry.get('condition')
+    if condition and replaces and entry.get('group') in ('Situational Items', 'Situational Runes'):
+        icon = (f'<img class="build-icon" src="{escape(image)}" alt="" width="40" height="40" '
+                'loading="lazy" decoding="async">') if (image := entry.get('image')) else ''
+        return (f'<li class="build-option build-option-situation">{icon}'
+                f'<span><strong>{escape(condition)}</strong><br>{escape(name)}</span></li>')
+    if condition:
         name = f'{name} · {condition}'
     label = escape(name)
     if image := entry.get('image'):
