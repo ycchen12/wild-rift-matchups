@@ -1088,13 +1088,13 @@
               "group": "Boots"
             },
             {
-              "name": "Sunfire Aegis",
-              "image": "https://www.wildriftguides.com/assets/items/sunfire-aegis.png",
+              "name": "Liandry's Torment",
+              "image": "https://www.wildriftguides.com/assets/items/liandrys-torment.png",
               "group": "Core Build"
             },
             {
-              "name": "Liandry's Torment",
-              "image": "https://www.wildriftguides.com/assets/items/liandrys-torment.png",
+              "name": "Unending Despair",
+              "image": "https://www.wildriftguides.com/assets/items/unending-despair.png",
               "group": "Core Build"
             },
             {
@@ -3331,18 +3331,18 @@
               "group": "Boots"
             },
             {
-              "name": "Trinity Force",
-              "image": "https://www.wildriftguides.com/assets/items/trinity-force.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Dead Man's Plate",
-              "image": "https://www.wildriftguides.com/assets/items/dead-mans-plate.png",
+              "name": "Stridebreaker",
+              "image": "https://www.wildriftguides.com/assets/items/stridebreaker.png",
               "group": "Core Build"
             },
             {
               "name": "Sterak's Gage",
               "image": "https://www.wildriftguides.com/assets/items/steraks-gage.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Sundered Sky",
+              "image": "https://www.wildriftguides.com/assets/items/sundered-sky.png",
               "group": "Core Build"
             },
             {
@@ -3358,11 +3358,6 @@
             {
               "name": "Galeforce",
               "image": "https://www.wildriftguides.com/assets/items/galeforce.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Stridebreaker",
-              "image": "https://www.wildriftguides.com/assets/items/stridebreaker.png",
               "group": "Situational Items"
             },
             {
@@ -3393,11 +3388,6 @@
             {
               "name": "Black Cleaver",
               "image": "https://www.wildriftguides.com/assets/items/black-cleaver.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Sundered Sky",
-              "image": "https://www.wildriftguides.com/assets/items/sundered-sky.png",
               "group": "Situational Items"
             },
             {
@@ -8571,29 +8561,24 @@
               "group": "Core Build"
             },
             {
-              "name": "Echoes of Helia",
-              "image": "https://www.wildriftguides.com/assets/items/echoes-of-helia.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Imperial Mandate",
-              "image": "https://www.wildriftguides.com/assets/items/imperial-mandate.png",
-              "group": "Core Build"
-            },
-            {
               "name": "Ardent Censer",
               "image": "https://www.wildriftguides.com/assets/items/ardent-censer.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Harmonic Echo",
+              "image": "https://www.wildriftguides.com/assets/items/harmonic-echo.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Echoes of Helia",
+              "image": "https://www.wildriftguides.com/assets/items/echoes-of-helia.png",
               "group": "Core Build"
             },
             {
               "name": "Redemption",
               "image": "https://www.wildriftguides.com/assets/items/redemption.png",
               "group": "Core Build"
-            },
-            {
-              "name": "Harmonic Echo",
-              "image": "https://www.wildriftguides.com/assets/items/harmonic-echo.png",
-              "group": "Situational Items"
             },
             {
               "name": "Shurelya's Battlesong",
@@ -8694,8 +8679,8 @@
               "group": "Starting Item"
             },
             {
-              "name": "Boots of Mana",
-              "image": "https://www.wildriftguides.com/assets/items/boots-of-mana.png",
+              "name": "Spellslinger's Shoes",
+              "image": "https://www.wildriftguides.com/assets/items/spellslingers-shoes.png",
               "group": "Boots"
             },
             {
@@ -8746,11 +8731,6 @@
             {
               "name": "Cryptbloom",
               "image": "https://www.wildriftguides.com/assets/items/cryptbloom.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Spellslinger's Shoes",
-              "image": "https://www.wildriftguides.com/assets/items/spellslingers-shoes.png",
               "group": "Situational Items"
             },
             {
@@ -9315,8 +9295,13 @@
               "group": "Core Build"
             },
             {
-              "name": "Black Cleaver",
-              "image": "https://www.wildriftguides.com/assets/items/black-cleaver.png",
+              "name": "Serpent's Fang",
+              "image": "https://www.wildriftguides.com/assets/items/serpents-fang.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Serylda's Grudge",
+              "image": "https://www.wildriftguides.com/assets/items/seryldas-grudge.png",
               "group": "Core Build"
             },
             {
@@ -9325,28 +9310,23 @@
               "group": "Core Build"
             },
             {
-              "name": "Spear of Shojin",
-              "image": "https://www.wildriftguides.com/assets/items/spear-of-shojin.png",
-              "group": "Core Build"
-            },
-            {
               "name": "Guardian Angel",
               "image": "https://www.wildriftguides.com/assets/items/guardian-angel.png",
               "group": "Core Build"
             },
             {
-              "name": "Serpent's Fang",
-              "image": "https://www.wildriftguides.com/assets/items/serpents-fang.png",
+              "name": "Black Cleaver",
+              "image": "https://www.wildriftguides.com/assets/items/black-cleaver.png",
+              "group": "Situational Items"
+            },
+            {
+              "name": "Spear of Shojin",
+              "image": "https://www.wildriftguides.com/assets/items/spear-of-shojin.png",
               "group": "Situational Items"
             },
             {
               "name": "Maw of Malmortius",
               "image": "https://www.wildriftguides.com/assets/items/maw-of-malmortius.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Serylda's Grudge",
-              "image": "https://www.wildriftguides.com/assets/items/seryldas-grudge.png",
               "group": "Situational Items"
             },
             {
@@ -9694,18 +9674,18 @@
               "group": "Core Build"
             },
             {
-              "name": "Duskblade of Draktharr",
-              "image": "https://www.wildriftguides.com/assets/items/duskblade-of-draktharr.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Serylda's Grudge",
-              "image": "https://www.wildriftguides.com/assets/items/seryldas-grudge.png",
+              "name": "Serpent's Fang",
+              "image": "https://www.wildriftguides.com/assets/items/serpents-fang.png",
               "group": "Core Build"
             },
             {
               "name": "Edge of Night",
               "image": "https://www.wildriftguides.com/assets/items/edge-of-night.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Serylda's Grudge",
+              "image": "https://www.wildriftguides.com/assets/items/seryldas-grudge.png",
               "group": "Core Build"
             },
             {
@@ -9716,11 +9696,6 @@
             {
               "name": "Eclipse",
               "image": "https://www.wildriftguides.com/assets/items/eclipse.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Serpent's Fang",
-              "image": "https://www.wildriftguides.com/assets/items/serpents-fang.png",
               "group": "Situational Items"
             }
           ],
@@ -10136,18 +10111,18 @@
               "group": "Boots"
             },
             {
-              "name": "Youmuu's Ghostblade",
-              "image": "https://www.wildriftguides.com/assets/items/youmuus-ghostblade.png",
+              "name": "Eclipse",
+              "image": "https://www.wildriftguides.com/assets/items/eclipse.png",
               "group": "Core Build"
             },
             {
-              "name": "Trinity Force",
-              "image": "https://www.wildriftguides.com/assets/items/trinity-force.png",
+              "name": "Mortal Reminder",
+              "image": "https://www.wildriftguides.com/assets/items/mortal-reminder.png",
               "group": "Core Build"
             },
             {
-              "name": "Serylda's Grudge",
-              "image": "https://www.wildriftguides.com/assets/items/seryldas-grudge.png",
+              "name": "Sundered Sky",
+              "image": "https://www.wildriftguides.com/assets/items/sundered-sky.png",
               "group": "Core Build"
             },
             {
@@ -10166,11 +10141,6 @@
               "group": "Situational Items"
             },
             {
-              "name": "Eclipse",
-              "image": "https://www.wildriftguides.com/assets/items/eclipse.png",
-              "group": "Situational Items"
-            },
-            {
               "name": "Serpent's Fang",
               "image": "https://www.wildriftguides.com/assets/items/serpents-fang.png",
               "group": "Situational Items"
@@ -10178,11 +10148,6 @@
             {
               "name": "Maw of Malmortius",
               "image": "https://www.wildriftguides.com/assets/items/maw-of-malmortius.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Sundered Sky",
-              "image": "https://www.wildriftguides.com/assets/items/sundered-sky.png",
               "group": "Situational Items"
             },
             {
@@ -10274,13 +10239,13 @@
               "group": "Core Build"
             },
             {
-              "name": "Sunfire Aegis",
-              "image": "https://www.wildriftguides.com/assets/items/sunfire-aegis.png",
+              "name": "Heartsteel",
+              "image": "https://www.wildriftguides.com/assets/items/heartsteel.png",
               "group": "Core Build"
             },
             {
-              "name": "Dawnshroud",
-              "image": "https://www.wildriftguides.com/assets/items/dawnshroud.png",
+              "name": "Radiant Virtue",
+              "image": "https://www.wildriftguides.com/assets/items/radiant-virtue.png",
               "group": "Core Build"
             },
             {
@@ -10294,11 +10259,6 @@
               "group": "Core Build"
             },
             {
-              "name": "Heartsteel",
-              "image": "https://www.wildriftguides.com/assets/items/heartsteel.png",
-              "group": "Situational Items"
-            },
-            {
               "name": "Gargoyle Stoneplate",
               "image": "https://www.wildriftguides.com/assets/items/gargoyle-stoneplate.png",
               "group": "Situational Items"
@@ -10306,11 +10266,6 @@
             {
               "name": "Frozen Heart",
               "image": "https://www.wildriftguides.com/assets/items/frozen-heart.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Radiant Virtue",
-              "image": "https://www.wildriftguides.com/assets/items/radiant-virtue.png",
               "group": "Situational Items"
             },
             {
@@ -13698,8 +13653,18 @@
               "group": "Boots"
             },
             {
-              "name": "Sunfire Aegis",
-              "image": "https://www.wildriftguides.com/assets/items/sunfire-aegis.png",
+              "name": "Heartsteel",
+              "image": "https://www.wildriftguides.com/assets/items/heartsteel.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Radiant Virtue",
+              "image": "https://www.wildriftguides.com/assets/items/radiant-virtue.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Amaranth's Twinguard",
+              "image": "https://www.wildriftguides.com/assets/items/amaranths-twinguard.png",
               "group": "Core Build"
             },
             {
@@ -13710,16 +13675,6 @@
             {
               "name": "Force of Nature",
               "image": "https://www.wildriftguides.com/assets/items/force-of-nature.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Frozen Heart",
-              "image": "https://www.wildriftguides.com/assets/items/frozen-heart.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Amaranth's Twinguard",
-              "image": "https://www.wildriftguides.com/assets/items/amaranths-twinguard.png",
               "group": "Core Build"
             },
             {
@@ -14976,18 +14931,8 @@
               "group": "Boots"
             },
             {
-              "name": "Stridebreaker",
-              "image": "https://www.wildriftguides.com/assets/items/stridebreaker.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Black Cleaver",
-              "image": "https://www.wildriftguides.com/assets/items/black-cleaver.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Death's Dance",
-              "image": "https://www.wildriftguides.com/assets/items/deaths-dance.jpeg",
+              "name": "Eclipse",
+              "image": "https://www.wildriftguides.com/assets/items/eclipse.png",
               "group": "Core Build"
             },
             {
@@ -14996,23 +14941,23 @@
               "group": "Core Build"
             },
             {
+              "name": "Sterak's Gage",
+              "image": "https://www.wildriftguides.com/assets/items/steraks-gage.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Death's Dance",
+              "image": "https://www.wildriftguides.com/assets/items/deaths-dance.jpeg",
+              "group": "Core Build"
+            },
+            {
               "name": "Guardian Angel",
               "image": "https://www.wildriftguides.com/assets/items/guardian-angel.png",
               "group": "Core Build"
             },
             {
-              "name": "Eclipse",
-              "image": "https://www.wildriftguides.com/assets/items/eclipse.png",
-              "group": "Situational Items"
-            },
-            {
               "name": "Mortal Reminder",
               "image": "https://www.wildriftguides.com/assets/items/mortal-reminder.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Sterak's Gage",
-              "image": "https://www.wildriftguides.com/assets/items/steraks-gage.png",
               "group": "Situational Items"
             },
             {
@@ -15227,18 +15172,18 @@
               "group": "Boots"
             },
             {
-              "name": "Blade of the Ruined King",
-              "image": "https://www.wildriftguides.com/assets/items/blade-of-the-ruined-king.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Experimental Hexplate",
-              "image": "https://www.wildriftguides.com/assets/items/experimental-hexplate.png",
-              "group": "Core Build"
-            },
-            {
               "name": "Hullbreaker",
               "image": "https://www.wildriftguides.com/assets/items/hullbreaker.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Radiant Virtue",
+              "image": "https://www.wildriftguides.com/assets/items/radiant-virtue.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Amaranth's Twinguard",
+              "image": "https://www.wildriftguides.com/assets/items/amaranths-twinguard.png",
               "group": "Core Build"
             },
             {
@@ -15264,11 +15209,6 @@
             {
               "name": "Sterak's Gage",
               "image": "https://www.wildriftguides.com/assets/items/steraks-gage.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Radiant Virtue",
-              "image": "https://www.wildriftguides.com/assets/items/radiant-virtue.png",
               "group": "Situational Items"
             },
             {
@@ -15400,23 +15340,23 @@
               "group": "Boots"
             },
             {
-              "name": "Essence Reaver",
-              "image": "https://www.wildriftguides.com/assets/items/essence-reaver.webp",
-              "group": "Core Build"
-            },
-            {
               "name": "The Collector",
               "image": "https://www.wildriftguides.com/assets/items/the-collector.png",
               "group": "Core Build"
             },
             {
-              "name": "Infinity Edge",
-              "image": "https://www.wildriftguides.com/assets/items/infinity-edge.png",
+              "name": "Essence Reaver",
+              "image": "https://www.wildriftguides.com/assets/items/essence-reaver.webp",
               "group": "Core Build"
             },
             {
               "name": "Lord Dominik's Regard",
               "image": "https://www.wildriftguides.com/assets/items/lord-dominiks-regard.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Infinity Edge",
+              "image": "https://www.wildriftguides.com/assets/items/infinity-edge.png",
               "group": "Core Build"
             },
             {
@@ -15812,13 +15752,13 @@
               "group": "Core Build"
             },
             {
-              "name": "Riftmaker",
-              "image": "https://www.wildriftguides.com/assets/items/riftmaker.png",
+              "name": "Stormsurge",
+              "image": "https://www.wildriftguides.com/assets/items/stormsurge.png",
               "group": "Core Build"
             },
             {
-              "name": "Bloodletter's Curse",
-              "image": "https://www.wildriftguides.com/assets/items/bloodletters-curse.png",
+              "name": "Void Staff",
+              "image": "https://www.wildriftguides.com/assets/items/void-staff.png",
               "group": "Core Build"
             },
             {
@@ -15830,11 +15770,6 @@
               "name": "Rabadon's Deathcap",
               "image": "https://www.wildriftguides.com/assets/items/rabadons-deathcap.png",
               "group": "Core Build"
-            },
-            {
-              "name": "Void Staff",
-              "image": "https://www.wildriftguides.com/assets/items/void-staff.png",
-              "group": "Situational Items"
             },
             {
               "name": "Hextech Rocketbelt",
@@ -16226,18 +16161,18 @@
               "group": "Boots"
             },
             {
-              "name": "Statikk Shiv",
-              "image": "https://www.wildriftguides.com/assets/items/statikk-shiv.png",
+              "name": "Black Mist Scythe",
+              "image": "https://www.wildriftguides.com/assets/items/black-mist-scythe.png",
               "group": "Core Build"
             },
             {
-              "name": "Black Cleaver",
-              "image": "https://www.wildriftguides.com/assets/items/black-cleaver.png",
+              "name": "Iceborn Gauntlet",
+              "image": "https://www.wildriftguides.com/assets/items/iceborn-gauntlet.png",
               "group": "Core Build"
             },
             {
-              "name": "Hexoptics C44",
-              "image": "https://www.wildriftguides.com/assets/items/hexoptics-c44.png",
+              "name": "Mortal Reminder",
+              "image": "https://www.wildriftguides.com/assets/items/mortal-reminder.png",
               "group": "Core Build"
             },
             {
@@ -16334,8 +16269,8 @@
           "sourceUrl": "https://www.wildriftguides.com/champion/seraphine/support",
           "items": [
             {
-              "name": "Relic Shield",
-              "image": "https://www.wildriftguides.com/assets/items/relic-shield.png",
+              "name": "Spectral Sickle",
+              "image": "https://www.wildriftguides.com/assets/items/spectral-sickle.png",
               "group": "Starting Item"
             },
             {
@@ -16344,18 +16279,18 @@
               "group": "Boots"
             },
             {
-              "name": "Bulwark of the Mountain",
-              "image": "https://www.wildriftguides.com/assets/items/bulwark-of-the-mountain.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Echoes of Helia",
-              "image": "https://www.wildriftguides.com/assets/items/echoes-of-helia.png",
+              "name": "Black Mist Scythe",
+              "image": "https://www.wildriftguides.com/assets/items/black-mist-scythe.png",
               "group": "Core Build"
             },
             {
               "name": "Whispering Circlet",
               "image": "https://www.wildriftguides.com/assets/items/whispering-circlet.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Imperial Mandate",
+              "image": "https://www.wildriftguides.com/assets/items/imperial-mandate.png",
               "group": "Core Build"
             },
             {
@@ -17446,8 +17381,8 @@
               "group": "Boots"
             },
             {
-              "name": "Heartsteel",
-              "image": "https://www.wildriftguides.com/assets/items/heartsteel.png",
+              "name": "Winter's Approach",
+              "image": "https://www.wildriftguides.com/assets/items/winters-approach.png",
               "group": "Core Build"
             },
             {
@@ -17456,8 +17391,8 @@
               "group": "Core Build"
             },
             {
-              "name": "Thornmail",
-              "image": "https://www.wildriftguides.com/assets/items/thornmail.png",
+              "name": "Warmog's Armor",
+              "image": "https://www.wildriftguides.com/assets/items/warmogs-armor.png",
               "group": "Core Build"
             },
             {
@@ -17667,8 +17602,8 @@
           "sourceUrl": "https://www.wildriftguides.com/champion/sona/support",
           "items": [
             {
-              "name": "Spectral Sickle",
-              "image": "https://www.wildriftguides.com/assets/items/spectral-sickle.png",
+              "name": "Relic Shield",
+              "image": "https://www.wildriftguides.com/assets/items/relic-shield.png",
               "group": "Starting Item"
             },
             {
@@ -17677,18 +17612,18 @@
               "group": "Boots"
             },
             {
-              "name": "Black Mist Scythe",
-              "image": "https://www.wildriftguides.com/assets/items/black-mist-scythe.png",
+              "name": "Bulwark of the Mountain",
+              "image": "https://www.wildriftguides.com/assets/items/bulwark-of-the-mountain.png",
               "group": "Core Build"
             },
             {
-              "name": "Echoes of Helia",
-              "image": "https://www.wildriftguides.com/assets/items/echoes-of-helia.png",
+              "name": "Archangel's Staff",
+              "image": "https://www.wildriftguides.com/assets/items/archangels-staff.png",
               "group": "Core Build"
             },
             {
-              "name": "Whispering Circlet",
-              "image": "https://www.wildriftguides.com/assets/items/whispering-circlet.png",
+              "name": "Ardent Censer",
+              "image": "https://www.wildriftguides.com/assets/items/ardent-censer.png",
               "group": "Core Build"
             },
             {
@@ -17700,16 +17635,6 @@
               "name": "Staff of Flowing Waters",
               "image": "https://www.wildriftguides.com/assets/items/staff-of-flowing-waters.png",
               "group": "Core Build"
-            },
-            {
-              "name": "Archangel's Staff",
-              "image": "https://www.wildriftguides.com/assets/items/archangels-staff.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Ardent Censer",
-              "image": "https://www.wildriftguides.com/assets/items/ardent-censer.png",
-              "group": "Situational Items"
             },
             {
               "name": "Banshee's Veil",
@@ -17835,18 +17760,18 @@
               "group": "Core Build"
             },
             {
-              "name": "Harmonic Echo",
-              "image": "https://www.wildriftguides.com/assets/items/harmonic-echo.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Ardent Censer",
-              "image": "https://www.wildriftguides.com/assets/items/ardent-censer.png",
+              "name": "Whispering Circlet",
+              "image": "https://www.wildriftguides.com/assets/items/whispering-circlet.png",
               "group": "Core Build"
             },
             {
               "name": "Staff of Flowing Waters",
               "image": "https://www.wildriftguides.com/assets/items/staff-of-flowing-waters.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Harmonic Echo",
+              "image": "https://www.wildriftguides.com/assets/items/harmonic-echo.png",
               "group": "Core Build"
             },
             {
@@ -17867,6 +17792,11 @@
             {
               "name": "Armored Advance",
               "image": "https://www.wildriftguides.com/assets/items/armored-advance.png",
+              "group": "Situational Items"
+            },
+            {
+              "name": "Ardent Censer",
+              "image": "https://www.wildriftguides.com/assets/items/ardent-censer.png",
               "group": "Situational Items"
             }
           ],
@@ -18393,18 +18323,18 @@
               "group": "Boots"
             },
             {
-              "name": "Hextech Rocketbelt",
-              "image": "https://www.wildriftguides.com/assets/items/hextech-rocketbelt.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Riftmaker",
-              "image": "https://www.wildriftguides.com/assets/items/riftmaker.png",
+              "name": "Lich Bane",
+              "image": "https://www.wildriftguides.com/assets/items/lich-bane.png",
               "group": "Core Build"
             },
             {
               "name": "Rabadon's Deathcap",
               "image": "https://www.wildriftguides.com/assets/items/rabadons-deathcap.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Zhonya's Hourglass",
+              "image": "https://www.wildriftguides.com/assets/items/zhonyas-hourglass.png",
               "group": "Core Build"
             },
             {
@@ -18418,18 +18348,8 @@
               "group": "Core Build"
             },
             {
-              "name": "Zhonya's Hourglass",
-              "image": "https://www.wildriftguides.com/assets/items/zhonyas-hourglass.png",
-              "group": "Situational Items"
-            },
-            {
               "name": "Cosmic Drive",
               "image": "https://www.wildriftguides.com/assets/items/cosmic-drive.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Lich Bane",
-              "image": "https://www.wildriftguides.com/assets/items/lich-bane.png",
               "group": "Situational Items"
             },
             {
@@ -18795,13 +18715,13 @@
               "group": "Boots"
             },
             {
-              "name": "Blackfire Torch",
-              "image": "https://www.wildriftguides.com/assets/items/blackfire-torch.png",
+              "name": "Luden's Echo",
+              "image": "https://www.wildriftguides.com/assets/items/ludens-echo.png",
               "group": "Core Build"
             },
             {
-              "name": "Infinity Orb",
-              "image": "https://www.wildriftguides.com/assets/items/infinity-orb.png",
+              "name": "Stormsurge",
+              "image": "https://www.wildriftguides.com/assets/items/stormsurge.png",
               "group": "Core Build"
             },
             {
@@ -18822,11 +18742,6 @@
             {
               "name": "Liandry's Torment",
               "image": "https://www.wildriftguides.com/assets/items/liandrys-torment.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Luden's Echo",
-              "image": "https://www.wildriftguides.com/assets/items/ludens-echo.png",
               "group": "Situational Items"
             },
             {
@@ -19187,13 +19102,13 @@
               "group": "Core Build"
             },
             {
-              "name": "Nashor's Tooth",
-              "image": "https://www.wildriftguides.com/assets/items/nashors-tooth.png",
+              "name": "Statikk Shiv",
+              "image": "https://www.wildriftguides.com/assets/items/statikk-shiv.png",
               "group": "Core Build"
             },
             {
-              "name": "Infinity Orb",
-              "image": "https://www.wildriftguides.com/assets/items/infinity-orb.png",
+              "name": "Nashor's Tooth",
+              "image": "https://www.wildriftguides.com/assets/items/nashors-tooth.png",
               "group": "Core Build"
             },
             {
@@ -19229,11 +19144,6 @@
             {
               "name": "Cryptbloom",
               "image": "https://www.wildriftguides.com/assets/items/cryptbloom.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Statikk Shiv",
-              "image": "https://www.wildriftguides.com/assets/items/statikk-shiv.png",
               "group": "Situational Items"
             },
             {
@@ -19330,13 +19240,13 @@
               "group": "Core Build"
             },
             {
-              "name": "Warmog's Armor",
-              "image": "https://www.wildriftguides.com/assets/items/warmogs-armor.png",
+              "name": "Mantle of the Twelfth Hour",
+              "image": "https://www.wildriftguides.com/assets/items/mantle-of-the-twelfth-hour.png",
               "group": "Core Build"
             },
             {
-              "name": "Iceborn Gauntlet",
-              "image": "https://www.wildriftguides.com/assets/items/iceborn-gauntlet.png",
+              "name": "Radiant Virtue",
+              "image": "https://www.wildriftguides.com/assets/items/radiant-virtue.png",
               "group": "Core Build"
             },
             {
@@ -20340,64 +20250,39 @@
           "sourceUrl": "https://www.wildriftguides.com/champion/varus/dragon",
           "items": [
             {
-              "name": "Long Sword",
-              "image": "https://www.wildriftguides.com/assets/items/long-sword.png",
+              "name": "Amplifying Tome",
+              "image": "https://www.wildriftguides.com/assets/items/amplifying-tome.png",
               "group": "Starting Item"
             },
             {
-              "name": "Gunmetal Greaves",
-              "image": "https://www.wildriftguides.com/assets/items/gunmetal-greaves.png",
+              "name": "Spellslinger's Shoes",
+              "image": "https://www.wildriftguides.com/assets/items/spellslingers-shoes.png",
               "group": "Boots"
-            },
-            {
-              "name": "Statikk Shiv",
-              "image": "https://www.wildriftguides.com/assets/items/statikk-shiv.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Guinsoo's Rageblade",
-              "image": "https://www.wildriftguides.com/assets/items/guinsoos-rageblade.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Terminus",
-              "image": "https://www.wildriftguides.com/assets/items/terminus.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Runaan's Hurricane",
-              "image": "https://www.wildriftguides.com/assets/items/runaans-hurricane.webp",
-              "group": "Core Build"
-            },
-            {
-              "name": "Amaranth's Twinguard",
-              "image": "https://www.wildriftguides.com/assets/items/amaranths-twinguard.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Kraken Slayer",
-              "image": "https://www.wildriftguides.com/assets/items/kraken-slayer.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Blade of the Ruined King",
-              "image": "https://www.wildriftguides.com/assets/items/blade-of-the-ruined-king.png",
-              "group": "Situational Items"
             },
             {
               "name": "Dusk and Dawn",
               "image": "https://www.wildriftguides.com/assets/items/dusk-and-dawn.png",
-              "group": "Situational Items"
+              "group": "Core Build"
             },
             {
               "name": "Nashor's Tooth",
               "image": "https://www.wildriftguides.com/assets/items/nashors-tooth.png",
-              "group": "Situational Items"
+              "group": "Core Build"
             },
             {
-              "name": "Wit's End",
-              "image": "https://www.wildriftguides.com/assets/items/wits-end.png",
-              "group": "Situational Items"
+              "name": "Infinity Orb",
+              "image": "https://www.wildriftguides.com/assets/items/infinity-orb.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Rabadon's Deathcap",
+              "image": "https://www.wildriftguides.com/assets/items/rabadons-deathcap.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Void Staff",
+              "image": "https://www.wildriftguides.com/assets/items/void-staff.png",
+              "group": "Core Build"
             },
             {
               "name": "Armored Advance",
@@ -20407,6 +20292,16 @@
             {
               "name": "Mercurial Scimitar",
               "image": "https://www.wildriftguides.com/assets/items/mercurial-scimitar.png",
+              "group": "Situational Items"
+            },
+            {
+              "name": "Zhonya's Hourglass",
+              "image": "https://www.wildriftguides.com/assets/items/zhonyas-hourglass.png",
+              "group": "Situational Items"
+            },
+            {
+              "name": "Banshee's Veil",
+              "image": "https://www.wildriftguides.com/assets/items/banshees-veil.png",
               "group": "Situational Items"
             }
           ],
@@ -20752,8 +20647,8 @@
               "group": "Boots"
             },
             {
-              "name": "Hextech Rocketbelt",
-              "image": "https://www.wildriftguides.com/assets/items/hextech-rocketbelt.png",
+              "name": "Luden's Echo",
+              "image": "https://www.wildriftguides.com/assets/items/ludens-echo.png",
               "group": "Core Build"
             },
             {
@@ -20772,9 +20667,14 @@
               "group": "Core Build"
             },
             {
+              "name": "Banshee's Veil",
+              "image": "https://www.wildriftguides.com/assets/items/banshees-veil.png",
+              "group": "Core Build"
+            },
+            {
               "name": "Void Staff",
               "image": "https://www.wildriftguides.com/assets/items/void-staff.png",
-              "group": "Core Build"
+              "group": "Situational Items"
             },
             {
               "name": "Mejai's Soulstealer",
@@ -20787,18 +20687,8 @@
               "group": "Situational Items"
             },
             {
-              "name": "Luden's Echo",
-              "image": "https://www.wildriftguides.com/assets/items/ludens-echo.png",
-              "group": "Situational Items"
-            },
-            {
               "name": "Oceanid's Trident",
               "image": "https://www.wildriftguides.com/assets/items/oceanids-trident.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Banshee's Veil",
-              "image": "https://www.wildriftguides.com/assets/items/banshees-veil.png",
               "group": "Situational Items"
             },
             {
@@ -20878,14 +20768,19 @@
           "sourceUrl": "https://www.wildriftguides.com/champion/veigar/support",
           "items": [
             {
-              "name": "Amplifying Tome",
-              "image": "https://www.wildriftguides.com/assets/items/amplifying-tome.png",
+              "name": "Spectral Sickle",
+              "image": "https://www.wildriftguides.com/assets/items/spectral-sickle.png",
               "group": "Starting Item"
             },
             {
               "name": "Spellslinger's Shoes",
               "image": "https://www.wildriftguides.com/assets/items/spellslingers-shoes.png",
               "group": "Boots"
+            },
+            {
+              "name": "Black Mist Scythe",
+              "image": "https://www.wildriftguides.com/assets/items/black-mist-scythe.png",
+              "group": "Core Build"
             },
             {
               "name": "Hextech Rocketbelt",
@@ -20910,7 +20805,7 @@
             {
               "name": "Void Staff",
               "image": "https://www.wildriftguides.com/assets/items/void-staff.png",
-              "group": "Core Build"
+              "group": "Situational Items"
             },
             {
               "name": "Mejai's Soulstealer",
@@ -21001,18 +20896,18 @@
               "group": "Boots"
             },
             {
-              "name": "Blackfire Torch",
-              "image": "https://www.wildriftguides.com/assets/items/blackfire-torch.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Horizon Focus",
-              "image": "https://www.wildriftguides.com/assets/items/horizon-focus.png",
+              "name": "Stormsurge",
+              "image": "https://www.wildriftguides.com/assets/items/stormsurge.png",
               "group": "Core Build"
             },
             {
               "name": "Rabadon's Deathcap",
               "image": "https://www.wildriftguides.com/assets/items/rabadons-deathcap.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Infinity Orb",
+              "image": "https://www.wildriftguides.com/assets/items/infinity-orb.png",
               "group": "Core Build"
             },
             {
@@ -21033,11 +20928,6 @@
             {
               "name": "Luden's Echo",
               "image": "https://www.wildriftguides.com/assets/items/ludens-echo.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Infinity Orb",
-              "image": "https://www.wildriftguides.com/assets/items/infinity-orb.png",
               "group": "Situational Items"
             },
             {
@@ -21285,8 +21175,8 @@
               "group": "Core Build"
             },
             {
-              "name": "Infinity Orb",
-              "image": "https://www.wildriftguides.com/assets/items/infinity-orb.png",
+              "name": "Zhonya's Hourglass",
+              "image": "https://www.wildriftguides.com/assets/items/zhonyas-hourglass.png",
               "group": "Core Build"
             },
             {
@@ -21317,11 +21207,6 @@
             {
               "name": "Banshee's Veil",
               "image": "https://www.wildriftguides.com/assets/items/banshees-veil.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Zhonya's Hourglass",
-              "image": "https://www.wildriftguides.com/assets/items/zhonyas-hourglass.png",
               "group": "Situational Items"
             }
           ],
@@ -21684,13 +21569,13 @@
               "group": "Boots"
             },
             {
-              "name": "Blackfire Torch",
-              "image": "https://www.wildriftguides.com/assets/items/blackfire-torch.png",
+              "name": "Lich Bane",
+              "image": "https://www.wildriftguides.com/assets/items/lich-bane.png",
               "group": "Core Build"
             },
             {
-              "name": "Liandry's Torment",
-              "image": "https://www.wildriftguides.com/assets/items/liandrys-torment.png",
+              "name": "Stormsurge",
+              "image": "https://www.wildriftguides.com/assets/items/stormsurge.png",
               "group": "Core Build"
             },
             {
@@ -21709,18 +21594,8 @@
               "group": "Core Build"
             },
             {
-              "name": "Stormsurge",
-              "image": "https://www.wildriftguides.com/assets/items/stormsurge.png",
-              "group": "Situational Items"
-            },
-            {
               "name": "Luden's Echo",
               "image": "https://www.wildriftguides.com/assets/items/ludens-echo.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Lich Bane",
-              "image": "https://www.wildriftguides.com/assets/items/lich-bane.png",
               "group": "Situational Items"
             },
             {
@@ -21837,13 +21712,13 @@
               "group": "Boots"
             },
             {
-              "name": "Hextech Rocketbelt",
-              "image": "https://www.wildriftguides.com/assets/items/hextech-rocketbelt.png",
+              "name": "Cosmic Drive",
+              "image": "https://www.wildriftguides.com/assets/items/cosmic-drive.png",
               "group": "Core Build"
             },
             {
-              "name": "Riftmaker",
-              "image": "https://www.wildriftguides.com/assets/items/riftmaker.png",
+              "name": "Stormsurge",
+              "image": "https://www.wildriftguides.com/assets/items/stormsurge.png",
               "group": "Core Build"
             },
             {
@@ -21857,14 +21732,9 @@
               "group": "Core Build"
             },
             {
-              "name": "Cosmic Drive",
-              "image": "https://www.wildriftguides.com/assets/items/cosmic-drive.png",
+              "name": "Riftmaker",
+              "image": "https://www.wildriftguides.com/assets/items/riftmaker.png",
               "group": "Core Build"
-            },
-            {
-              "name": "Stormsurge",
-              "image": "https://www.wildriftguides.com/assets/items/stormsurge.png",
-              "group": "Situational Items"
             },
             {
               "name": "Cryptbloom",
@@ -22543,8 +22413,8 @@
               "group": "Core Build"
             },
             {
-              "name": "Serylda's Grudge",
-              "image": "https://www.wildriftguides.com/assets/items/seryldas-grudge.png",
+              "name": "Black Cleaver",
+              "image": "https://www.wildriftguides.com/assets/items/black-cleaver.png",
               "group": "Core Build"
             },
             {
@@ -22556,11 +22426,6 @@
               "name": "Guardian Angel",
               "image": "https://www.wildriftguides.com/assets/items/guardian-angel.png",
               "group": "Core Build"
-            },
-            {
-              "name": "Black Cleaver",
-              "image": "https://www.wildriftguides.com/assets/items/black-cleaver.png",
-              "group": "Situational Items"
             },
             {
               "name": "Serpent's Fang",
@@ -22814,23 +22679,23 @@
               "group": "Boots"
             },
             {
+              "name": "Youmuu's Ghostblade",
+              "image": "https://www.wildriftguides.com/assets/items/youmuus-ghostblade.png",
+              "group": "Core Build"
+            },
+            {
               "name": "Trinity Force",
               "image": "https://www.wildriftguides.com/assets/items/trinity-force.png",
               "group": "Core Build"
             },
             {
-              "name": "Sundered Sky",
-              "image": "https://www.wildriftguides.com/assets/items/sundered-sky.png",
+              "name": "Lord Dominik's Regard",
+              "image": "https://www.wildriftguides.com/assets/items/lord-dominiks-regard.png",
               "group": "Core Build"
             },
             {
               "name": "Death's Dance",
               "image": "https://www.wildriftguides.com/assets/items/deaths-dance.jpeg",
-              "group": "Core Build"
-            },
-            {
-              "name": "Mortal Reminder",
-              "image": "https://www.wildriftguides.com/assets/items/mortal-reminder.png",
               "group": "Core Build"
             },
             {
@@ -23352,8 +23217,8 @@
               "group": "Core Build"
             },
             {
-              "name": "Immortal Shieldbow",
-              "image": "https://www.wildriftguides.com/assets/items/immortal-shieldbow.png",
+              "name": "Lord Dominik's Regard",
+              "image": "https://www.wildriftguides.com/assets/items/lord-dominiks-regard.png",
               "group": "Core Build"
             },
             {
@@ -23367,8 +23232,8 @@
               "group": "Core Build"
             },
             {
-              "name": "Lord Dominik's Regard",
-              "image": "https://www.wildriftguides.com/assets/items/lord-dominiks-regard.png",
+              "name": "Guardian Angel",
+              "image": "https://www.wildriftguides.com/assets/items/guardian-angel.png",
               "group": "Core Build"
             },
             {
@@ -23379,11 +23244,6 @@
             {
               "name": "Bloodthirster",
               "image": "https://www.wildriftguides.com/assets/items/bloodthirster.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Guardian Angel",
-              "image": "https://www.wildriftguides.com/assets/items/guardian-angel.png",
               "group": "Situational Items"
             },
             {
@@ -23591,18 +23451,13 @@
               "group": "Boots"
             },
             {
-              "name": "Yun Tal Wildarrows",
-              "image": "https://www.wildriftguides.com/assets/items/yun-tal-wildarrows.png",
+              "name": "Kraken Slayer",
+              "image": "https://www.wildriftguides.com/assets/items/kraken-slayer.png",
               "group": "Core Build"
             },
             {
-              "name": "Hexoptics C44",
-              "image": "https://www.wildriftguides.com/assets/items/hexoptics-c44.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Infinity Edge",
-              "image": "https://www.wildriftguides.com/assets/items/infinity-edge.png",
+              "name": "Runaan's Hurricane",
+              "image": "https://www.wildriftguides.com/assets/items/runaans-hurricane.webp",
               "group": "Core Build"
             },
             {
@@ -23611,14 +23466,14 @@
               "group": "Core Build"
             },
             {
-              "name": "Bloodthirster",
-              "image": "https://www.wildriftguides.com/assets/items/bloodthirster.png",
+              "name": "Infinity Edge",
+              "image": "https://www.wildriftguides.com/assets/items/infinity-edge.png",
               "group": "Core Build"
             },
             {
-              "name": "Kraken Slayer",
-              "image": "https://www.wildriftguides.com/assets/items/kraken-slayer.png",
-              "group": "Situational Items"
+              "name": "Bloodthirster",
+              "image": "https://www.wildriftguides.com/assets/items/bloodthirster.png",
+              "group": "Core Build"
             },
             {
               "name": "Phantom Dancer",
@@ -24174,13 +24029,13 @@
               "group": "Boots"
             },
             {
-              "name": "Luden's Echo",
-              "image": "https://www.wildriftguides.com/assets/items/ludens-echo.png",
+              "name": "Blackfire Torch",
+              "image": "https://www.wildriftguides.com/assets/items/blackfire-torch.png",
               "group": "Core Build"
             },
             {
-              "name": "Horizon Focus",
-              "image": "https://www.wildriftguides.com/assets/items/horizon-focus.png",
+              "name": "Infinity Orb",
+              "image": "https://www.wildriftguides.com/assets/items/infinity-orb.png",
               "group": "Core Build"
             },
             {
@@ -24194,14 +24049,9 @@
               "group": "Core Build"
             },
             {
-              "name": "Infinity Orb",
-              "image": "https://www.wildriftguides.com/assets/items/infinity-orb.png",
+              "name": "Zhonya's Hourglass",
+              "image": "https://www.wildriftguides.com/assets/items/zhonyas-hourglass.png",
               "group": "Core Build"
-            },
-            {
-              "name": "Blackfire Torch",
-              "image": "https://www.wildriftguides.com/assets/items/blackfire-torch.png",
-              "group": "Situational Items"
             },
             {
               "name": "Liandry's Torment",
@@ -24221,11 +24071,6 @@
             {
               "name": "Oceanid's Trident",
               "image": "https://www.wildriftguides.com/assets/items/oceanids-trident.png",
-              "group": "Situational Items"
-            },
-            {
-              "name": "Zhonya's Hourglass",
-              "image": "https://www.wildriftguides.com/assets/items/zhonyas-hourglass.png",
               "group": "Situational Items"
             },
             {
@@ -24307,23 +24152,23 @@
               "group": "Core Build"
             },
             {
+              "name": "Whispering Circlet",
+              "image": "https://www.wildriftguides.com/assets/items/whispering-circlet.png",
+              "group": "Core Build"
+            },
+            {
+              "name": "Echoes of Helia",
+              "image": "https://www.wildriftguides.com/assets/items/echoes-of-helia.png",
+              "group": "Core Build"
+            },
+            {
               "name": "Harmonic Echo",
               "image": "https://www.wildriftguides.com/assets/items/harmonic-echo.png",
               "group": "Core Build"
             },
             {
-              "name": "Ardent Censer",
-              "image": "https://www.wildriftguides.com/assets/items/ardent-censer.png",
-              "group": "Core Build"
-            },
-            {
               "name": "Staff of Flowing Waters",
               "image": "https://www.wildriftguides.com/assets/items/staff-of-flowing-waters.png",
-              "group": "Core Build"
-            },
-            {
-              "name": "Banshee's Veil",
-              "image": "https://www.wildriftguides.com/assets/items/banshees-veil.png",
               "group": "Core Build"
             },
             {
