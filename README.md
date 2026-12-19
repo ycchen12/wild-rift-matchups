@@ -44,14 +44,43 @@ python3 build.py
 python3 -m http.server 4173 --bind 127.0.0.1 --directory docs
 ```
 
-在瀏覽器開啟 [本機首頁](http://127.0.0.1:4173/)。公開網站透過 GitHub Pages 從 `main` 分支的 `docs/` 發布。
+在瀏覽器開啟 [本機首頁](http://127.0.0.1:4173/)。
 
 ## TODO
 
 - [ ] 重新設計更省空間的英雄頁捷徑，包含剋制、被剋制、推薦隊友、出裝，以及慨影的形態入口。
 
-## 驗證對戰資料
+## 自動驗證與發布
 
-重建後執行 `python3 scripts/verify_site.py`，核對英雄頁的雙向剋制、來源、位置、形態與判定標籤。更新時把產生的 `docs/` 一起提交。PR 的 `validate-site` 檢查會重建網站、重跑驗證，並檢查提交的頁面是否與重建結果一致。
+[Site validation](https://github.com/ycchen12/wild-rift-matchups/actions/workflows/validate-site.yml) 使用 Python 3.12。要讓驗證失敗時保留上一版網站，必須在 [Settings → Pages](https://github.com/ycchen12/wild-rift-matchups/settings/pages) 將 Source 設成 **GitHub Actions**。若選擇 **Deploy from a branch**，GitHub 仍會獨立發布該分支的內容。
+
+| 觸發時機 | 檢查內容 | 是否發布 |
+| --- | --- | --- |
+| PR 送往 `main` | 測試、重建、比對快照和產生的網頁 | 否 |
+| 每天台灣時間 04:17（可能排隊延後）或手動 Run workflow | 同上，另比對兩個原站 | 否 |
+| 推送或合併至 `main` | 同上，另比對兩個原站 | 全部通過且仍是最新提交，才發布這次驗證的 `docs/` |
+
+在執行紀錄的 **Summary** 查看原站差異。`-` 是儲存庫的資料，`+` 是原站的資料，`#` 表示清單內的順序。完整紀錄在 **Compare live Fire and Guides data** 步驟。每項差異代表一個比對欄位，例如一個位置的整組符文。原站逾時、限流或伺服器錯誤會重試兩次。無法下載、無法解析或內容不符都會使驗證失敗。
+
+CI 不會改寫快照。若資料有變動，請檢查原攻略和版本、更新 `data/`、重建並一起提交 `docs/`。若只是原站暫時無法連線，可等原站恢復後，重新執行最新 `main` 推送的失敗工作。排程或手動檢查成功仍不會觸發部署。
+
+### 驗證範圍
+
+- 比對兩站的公開攻略清單、英雄位置、慨影形態、版本和攻略連結。Fire 尚標為 TBD 且沒有對戰區塊的預告頁會列在報告供參考。評級依 Fire，慨影兩種形態評級相同時，首頁合併為一張卡片。
+- 依各站定義核對剋制、被剋制、推薦隊友，再核對網站的反向紀錄、來源與判定標註。兩站各自比對，允許兩站意見不同。
+- 比對網站收錄的裝備、召喚師技能、符文的順序、分類、名稱和圖示網址。Fire 另核對附魔隱藏規則、替換對象與條件。Guides 以詳細攻略的購買項目和情境推薦為準，只收錄換入選項。圖片檔內容及 Riot 的中文譯名不在原站比對範圍。
+
+### 在本機執行
+
+建議在虛擬環境中執行。只有最後一行會讀取即時攻略。
+
+```sh
+python3 -m pip install -r scripts/requirements-ci.txt
+python3 -m unittest discover -s scripts
+python3 build.py
+python3 scripts/verify_site.py
+python3 scripts/verify_rendered.py
+python3 scripts/verify_sources.py
+```
 
 Rift Matchups was created under Riot Games’ [Legal Jibber Jabber](https://www.riotgames.com/en/legal) policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.
