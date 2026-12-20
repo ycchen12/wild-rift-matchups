@@ -1149,6 +1149,21 @@ img.card-image {
   padding-inline-end: 0.5rem;
 }
 
+/* Keep Guides' long lists of swaps aligned, even when a condition wraps. */
+[data-build-source="guides"] :is(.build-item-swaps, .build-rune-swaps) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-build-source="guides"] .build-item-swaps {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+}
+
+[data-build-source="guides"] .build-option-situation strong {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 .build-replacement-icons {
   display: inline-flex;
   flex: none;

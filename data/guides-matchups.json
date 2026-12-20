@@ -61,10 +61,6 @@
           "linkedRole": "jungle"
         },
         {
-          "slug": "khazix",
-          "linkedRole": "jungle"
-        },
-        {
           "slug": "nocturne",
           "linkedRole": "jungle"
         }
@@ -80,6 +76,10 @@
         },
         {
           "slug": "lillia",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
           "linkedRole": "jungle"
         }
       ],
@@ -106,6 +106,14 @@
         {
           "slug": "aurelion-sol",
           "linkedRole": "mid"
+        },
+        {
+          "slug": "fizz",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "kassadin",
+          "linkedRole": "mid"
         }
       ],
       "counteredBy": [
@@ -115,14 +123,6 @@
         },
         {
           "slug": "zed",
-          "linkedRole": "mid"
-        },
-        {
-          "slug": "fizz",
-          "linkedRole": "mid"
-        },
-        {
-          "slug": "kassadin",
           "linkedRole": "mid"
         }
       ],
@@ -287,10 +287,6 @@
         {
           "slug": "mordekaiser",
           "linkedRole": "baron"
-        },
-        {
-          "slug": "jax",
-          "linkedRole": "baron"
         }
       ],
       "counteredBy": [
@@ -313,6 +309,10 @@
         {
           "slug": "renekton",
           "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
+          "linkedRole": "baron"
         }
       ],
       "synergies": []
@@ -324,25 +324,25 @@
       "patch": "7.3h",
       "counters": [
         {
-          "slug": "nunu-amp-willump",
-          "linkedRole": "jungle"
-        },
-        {
           "slug": "viego",
           "linkedRole": "jungle"
         },
         {
           "slug": "kayn",
           "linkedRole": "jungle"
+        },
+        {
+          "slug": "vi",
+          "linkedRole": "jungle"
         }
       ],
       "counteredBy": [
         {
-          "slug": "vi",
+          "slug": "rammus",
           "linkedRole": "jungle"
         },
         {
-          "slug": "rammus",
+          "slug": "nunu-amp-willump",
           "linkedRole": "jungle"
         }
       ],
@@ -365,13 +365,13 @@
         {
           "slug": "viego",
           "linkedRole": "jungle"
-        }
-      ],
-      "counteredBy": [
+        },
         {
           "slug": "nidalee",
           "linkedRole": "jungle"
-        },
+        }
+      ],
+      "counteredBy": [
         {
           "slug": "lillia",
           "linkedRole": "jungle"
@@ -391,10 +391,6 @@
       "counters": [
         {
           "slug": "twisted-fate",
-          "linkedRole": "mid"
-        },
-        {
-          "slug": "vex",
           "linkedRole": "mid"
         },
         {
@@ -425,6 +421,10 @@
         },
         {
           "slug": "galio",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "vex",
           "linkedRole": "mid"
         }
       ],
@@ -489,10 +489,6 @@
           "linkedRole": "mid"
         },
         {
-          "slug": "annie",
-          "linkedRole": "mid"
-        },
-        {
           "slug": "orianna",
           "linkedRole": "mid"
         },
@@ -524,6 +520,10 @@
         },
         {
           "slug": "ahri",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "annie",
           "linkedRole": "mid"
         }
       ],
@@ -812,12 +812,6 @@
         {
           "slug": "leona",
           "linkedRole": "support"
-        }
-      ],
-      "counteredBy": [
-        {
-          "slug": "zyra",
-          "linkedRole": "support"
         },
         {
           "slug": "karma",
@@ -829,6 +823,12 @@
         },
         {
           "slug": "lulu",
+          "linkedRole": "support"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "zyra",
           "linkedRole": "support"
         }
       ],
@@ -1100,10 +1100,6 @@
         {
           "slug": "tristana",
           "linkedRole": "duo"
-        },
-        {
-          "slug": "kogmaw",
-          "linkedRole": "duo"
         }
       ],
       "counteredBy": [
@@ -1117,6 +1113,10 @@
         },
         {
           "slug": "smolder",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kogmaw",
           "linkedRole": "duo"
         }
       ],
@@ -1152,10 +1152,6 @@
         {
           "slug": "sion",
           "linkedRole": "baron"
-        },
-        {
-          "slug": "shen",
-          "linkedRole": "baron"
         }
       ],
       "counteredBy": [
@@ -1174,6 +1170,10 @@
         {
           "slug": "dr-mundo",
           "linkedRole": "baron"
+        },
+        {
+          "slug": "shen",
+          "linkedRole": "baron"
         }
       ],
       "synergies": []
@@ -1184,10 +1184,6 @@
       "sourceUrl": "https://www.wildriftguides.com/champion/darius/jungle",
       "patch": "7.3h",
       "counters": [
-        {
-          "slug": "amumu",
-          "linkedRole": "jungle"
-        },
         {
           "slug": "fiddlesticks",
           "linkedRole": "jungle"
@@ -1208,6 +1204,10 @@
         },
         {
           "slug": "nidalee",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "amumu",
           "linkedRole": "jungle"
         }
       ],
@@ -1367,15 +1367,15 @@
         {
           "slug": "pantheon",
           "linkedRole": "jungle"
+        },
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
         }
       ],
       "counteredBy": [
         {
           "slug": "gwen",
-          "linkedRole": "jungle"
-        },
-        {
-          "slug": "master-yi",
           "linkedRole": "jungle"
         },
         {
@@ -1400,15 +1400,7 @@
       "patch": "7.3h",
       "counters": [
         {
-          "slug": "sivir",
-          "linkedRole": "duo"
-        },
-        {
           "slug": "twitch",
-          "linkedRole": "duo"
-        },
-        {
-          "slug": "kalista",
           "linkedRole": "duo"
         }
       ],
@@ -1423,6 +1415,14 @@
         },
         {
           "slug": "caitlyn",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "sivir",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "kalista",
           "linkedRole": "duo"
         }
       ],
@@ -1458,15 +1458,15 @@
         {
           "slug": "nocturne",
           "linkedRole": "jungle"
+        },
+        {
+          "slug": "master-yi",
+          "linkedRole": "jungle"
         }
       ],
       "counteredBy": [
         {
           "slug": "pantheon",
-          "linkedRole": "jungle"
-        },
-        {
-          "slug": "master-yi",
           "linkedRole": "jungle"
         }
       ],
@@ -1613,10 +1613,6 @@
       "patch": "7.3h",
       "counters": [
         {
-          "slug": "shyvana",
-          "linkedRole": "jungle"
-        },
-        {
           "slug": "graves",
           "linkedRole": "jungle"
         },
@@ -1636,6 +1632,10 @@
         },
         {
           "slug": "olaf",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "shyvana",
           "linkedRole": "jungle"
         }
       ],
@@ -1939,10 +1939,6 @@
           "linkedRole": "baron"
         },
         {
-          "slug": "gwen",
-          "linkedRole": "baron"
-        },
-        {
           "slug": "dr-mundo",
           "linkedRole": "baron"
         }
@@ -1962,6 +1958,10 @@
         },
         {
           "slug": "malphite",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "gwen",
           "linkedRole": "baron"
         }
       ],
@@ -2218,10 +2218,6 @@
           "linkedRole": "jungle"
         },
         {
-          "slug": "rammus",
-          "linkedRole": "jungle"
-        },
-        {
           "slug": "amumu",
           "linkedRole": "jungle"
         },
@@ -2249,6 +2245,10 @@
         },
         {
           "slug": "jax",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
           "linkedRole": "jungle"
         }
       ],
@@ -2589,15 +2589,15 @@
         {
           "slug": "camille",
           "linkedRole": "baron"
+        },
+        {
+          "slug": "urgot",
+          "linkedRole": "baron"
         }
       ],
       "counteredBy": [
         {
           "slug": "garen",
-          "linkedRole": "baron"
-        },
-        {
-          "slug": "urgot",
           "linkedRole": "baron"
         },
         {
@@ -2913,12 +2913,6 @@
         {
           "slug": "sivir",
           "linkedRole": "duo"
-        }
-      ],
-      "counteredBy": [
-        {
-          "slug": "tristana",
-          "linkedRole": "duo"
         },
         {
           "slug": "lucian",
@@ -2926,6 +2920,12 @@
         },
         {
           "slug": "draven",
+          "linkedRole": "duo"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "tristana",
           "linkedRole": "duo"
         }
       ],
@@ -2959,10 +2959,6 @@
           "linkedRole": "support"
         },
         {
-          "slug": "braum",
-          "linkedRole": "support"
-        },
-        {
           "slug": "veigar",
           "linkedRole": "support"
         }
@@ -2982,6 +2978,10 @@
         },
         {
           "slug": "rell",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
           "linkedRole": "support"
         }
       ],
@@ -3227,10 +3227,6 @@
         {
           "slug": "volibear",
           "linkedRole": "jungle"
-        },
-        {
-          "slug": "rammus",
-          "linkedRole": "jungle"
         }
       ],
       "counteredBy": [
@@ -3240,6 +3236,10 @@
         },
         {
           "slug": "nidalee",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
           "linkedRole": "jungle"
         }
       ]
@@ -3316,6 +3316,10 @@
         {
           "slug": "mel",
           "linkedRole": "mid"
+        },
+        {
+          "slug": "ahri",
+          "linkedRole": "mid"
         }
       ],
       "counteredBy": [
@@ -3329,10 +3333,6 @@
         },
         {
           "slug": "ryze",
-          "linkedRole": "mid"
-        },
-        {
-          "slug": "ahri",
           "linkedRole": "mid"
         },
         {
@@ -3355,10 +3355,6 @@
         {
           "slug": "taliyah",
           "linkedRole": "jungle"
-        },
-        {
-          "slug": "nidalee",
-          "linkedRole": "jungle"
         }
       ],
       "counteredBy": [
@@ -3368,6 +3364,10 @@
         },
         {
           "slug": "skarner",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "nidalee",
           "linkedRole": "jungle"
         }
       ],
@@ -3386,13 +3386,13 @@
         {
           "slug": "shyvana",
           "linkedRole": "jungle"
-        }
-      ],
-      "counteredBy": [
+        },
         {
           "slug": "hecarim",
           "linkedRole": "jungle"
-        },
+        }
+      ],
+      "counteredBy": [
         {
           "slug": "rammus",
           "linkedRole": "jungle"
@@ -3421,9 +3421,7 @@
         {
           "slug": "smolder",
           "linkedRole": "duo"
-        }
-      ],
-      "counteredBy": [
+        },
         {
           "slug": "draven",
           "linkedRole": "duo"
@@ -3431,7 +3429,9 @@
         {
           "slug": "miss-fortune",
           "linkedRole": "duo"
-        },
+        }
+      ],
+      "counteredBy": [
         {
           "slug": "vayne",
           "linkedRole": "duo"
@@ -3787,10 +3787,6 @@
           "linkedRole": "mid"
         },
         {
-          "slug": "annie",
-          "linkedRole": "mid"
-        },
-        {
           "slug": "brand",
           "linkedRole": "mid"
         },
@@ -3823,6 +3819,10 @@
         {
           "slug": "katarina",
           "linkedRole": "mid"
+        },
+        {
+          "slug": "annie",
+          "linkedRole": "mid"
         }
       ],
       "synergies": []
@@ -3835,10 +3835,6 @@
       "counters": [
         {
           "slug": "lulu",
-          "linkedRole": "support"
-        },
-        {
-          "slug": "braum",
           "linkedRole": "support"
         },
         {
@@ -3869,6 +3865,10 @@
         },
         {
           "slug": "blitzcrank",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
           "linkedRole": "support"
         }
       ],
@@ -4062,14 +4062,6 @@
         {
           "slug": "xin-zhao",
           "linkedRole": "jungle"
-        },
-        {
-          "slug": "nocturne",
-          "linkedRole": "jungle"
-        },
-        {
-          "slug": "khazix",
-          "linkedRole": "jungle"
         }
       ],
       "counteredBy": [
@@ -4084,6 +4076,14 @@
         {
           "slug": "rammus",
           "linkedRole": "jungle"
+        },
+        {
+          "slug": "nocturne",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
+          "linkedRole": "jungle"
         }
       ],
       "synergies": []
@@ -4096,10 +4096,6 @@
       "counters": [
         {
           "slug": "ahri",
-          "linkedRole": "mid"
-        },
-        {
-          "slug": "syndra",
           "linkedRole": "mid"
         },
         {
@@ -4123,6 +4119,10 @@
         {
           "slug": "aurelion-sol",
           "linkedRole": "mid"
+        },
+        {
+          "slug": "syndra",
+          "linkedRole": "mid"
         }
       ],
       "synergies": []
@@ -4139,10 +4139,6 @@
         },
         {
           "slug": "leona",
-          "linkedRole": "support"
-        },
-        {
-          "slug": "zilean",
           "linkedRole": "support"
         },
         {
@@ -4169,6 +4165,10 @@
         },
         {
           "slug": "blitzcrank",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "zilean",
           "linkedRole": "support"
         }
       ],
@@ -4704,10 +4704,6 @@
       "patch": "7.3h",
       "counters": [
         {
-          "slug": "amumu",
-          "linkedRole": "jungle"
-        },
-        {
           "slug": "shyvana",
           "linkedRole": "jungle"
         },
@@ -4727,6 +4723,10 @@
         },
         {
           "slug": "diana",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "amumu",
           "linkedRole": "jungle"
         }
       ],
@@ -5377,15 +5377,15 @@
         {
           "slug": "nautilus",
           "linkedRole": "support"
+        },
+        {
+          "slug": "rakan",
+          "linkedRole": "support"
         }
       ],
       "counteredBy": [
         {
           "slug": "janna",
-          "linkedRole": "support"
-        },
-        {
-          "slug": "rakan",
           "linkedRole": "support"
         },
         {
@@ -5593,6 +5593,10 @@
         {
           "slug": "riven",
           "linkedRole": "baron"
+        },
+        {
+          "slug": "tryndamere",
+          "linkedRole": "baron"
         }
       ],
       "counteredBy": [
@@ -5602,10 +5606,6 @@
         },
         {
           "slug": "camille",
-          "linkedRole": "baron"
-        },
-        {
-          "slug": "tryndamere",
           "linkedRole": "baron"
         },
         {
@@ -5626,10 +5626,6 @@
       "patch": "7.3h",
       "counters": [
         {
-          "slug": "mel",
-          "linkedRole": "mid"
-        },
-        {
           "slug": "akali",
           "linkedRole": "mid"
         },
@@ -5640,19 +5636,23 @@
         {
           "slug": "fizz",
           "linkedRole": "mid"
-        }
-      ],
-      "counteredBy": [
+        },
         {
           "slug": "kassadin",
           "linkedRole": "mid"
-        },
+        }
+      ],
+      "counteredBy": [
         {
           "slug": "aurelion-sol",
           "linkedRole": "mid"
         },
         {
           "slug": "veigar",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "mel",
           "linkedRole": "mid"
         }
       ],
@@ -5675,13 +5675,13 @@
         {
           "slug": "jhin",
           "linkedRole": "duo"
-        }
-      ],
-      "counteredBy": [
+        },
         {
           "slug": "draven",
           "linkedRole": "duo"
-        },
+        }
+      ],
+      "counteredBy": [
         {
           "slug": "miss-fortune",
           "linkedRole": "duo"
@@ -5777,19 +5777,11 @@
       "patch": "7.3h",
       "counters": [
         {
-          "slug": "braum",
-          "linkedRole": "support"
-        },
-        {
           "slug": "janna",
           "linkedRole": "support"
         },
         {
           "slug": "lulu",
-          "linkedRole": "support"
-        },
-        {
-          "slug": "morgana",
           "linkedRole": "support"
         }
       ],
@@ -5808,6 +5800,14 @@
         },
         {
           "slug": "leona",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "morgana",
           "linkedRole": "support"
         }
       ],
@@ -6019,6 +6019,10 @@
         {
           "slug": "aatrox",
           "linkedRole": "baron"
+        },
+        {
+          "slug": "jayce",
+          "linkedRole": "baron"
         }
       ],
       "counteredBy": [
@@ -6032,10 +6036,6 @@
         },
         {
           "slug": "garen",
-          "linkedRole": "baron"
-        },
-        {
-          "slug": "jayce",
           "linkedRole": "baron"
         }
       ],
@@ -6062,10 +6062,6 @@
         {
           "slug": "kennen",
           "linkedRole": "baron"
-        },
-        {
-          "slug": "camille",
-          "linkedRole": "baron"
         }
       ],
       "counteredBy": [
@@ -6087,6 +6083,10 @@
         },
         {
           "slug": "vayne",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "camille",
           "linkedRole": "baron"
         }
       ],
@@ -6151,10 +6151,6 @@
           "linkedRole": "jungle"
         },
         {
-          "slug": "talon",
-          "linkedRole": "jungle"
-        },
-        {
           "slug": "khazix",
           "linkedRole": "jungle"
         }
@@ -6170,6 +6166,10 @@
         },
         {
           "slug": "amumu",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "talon",
           "linkedRole": "jungle"
         }
       ],
@@ -6192,9 +6192,7 @@
         {
           "slug": "jinx",
           "linkedRole": "duo"
-        }
-      ],
-      "counteredBy": [
+        },
         {
           "slug": "jhin",
           "linkedRole": "duo"
@@ -6202,7 +6200,9 @@
         {
           "slug": "ezreal",
           "linkedRole": "duo"
-        },
+        }
+      ],
+      "counteredBy": [
         {
           "slug": "kogmaw",
           "linkedRole": "duo"
@@ -6289,10 +6289,6 @@
           "linkedRole": "support"
         },
         {
-          "slug": "janna",
-          "linkedRole": "support"
-        },
-        {
           "slug": "morgana",
           "linkedRole": "support"
         }
@@ -6320,6 +6316,10 @@
         },
         {
           "slug": "thresh",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "janna",
           "linkedRole": "support"
         }
       ],
@@ -6402,14 +6402,6 @@
         {
           "slug": "rell",
           "linkedRole": "support"
-        },
-        {
-          "slug": "braum",
-          "linkedRole": "support"
-        },
-        {
-          "slug": "maokai",
-          "linkedRole": "support"
         }
       ],
       "counteredBy": [
@@ -6431,6 +6423,14 @@
         },
         {
           "slug": "velkoz",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "maokai",
           "linkedRole": "support"
         }
       ],
@@ -6464,14 +6464,6 @@
       "patch": "7.3h",
       "counters": [
         {
-          "slug": "amumu",
-          "linkedRole": "jungle"
-        },
-        {
-          "slug": "rammus",
-          "linkedRole": "jungle"
-        },
-        {
           "slug": "fiddlesticks",
           "linkedRole": "jungle"
         },
@@ -6504,6 +6496,14 @@
         {
           "slug": "graves",
           "linkedRole": "jungle"
+        },
+        {
+          "slug": "amumu",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
         }
       ],
       "synergies": []
@@ -6520,10 +6520,6 @@
         },
         {
           "slug": "aurelion-sol",
-          "linkedRole": "mid"
-        },
-        {
-          "slug": "ahri",
           "linkedRole": "mid"
         },
         {
@@ -6546,6 +6542,10 @@
         },
         {
           "slug": "akshan",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ahri",
           "linkedRole": "mid"
         }
       ],
@@ -6787,6 +6787,10 @@
         {
           "slug": "vladimir",
           "linkedRole": "mid"
+        },
+        {
+          "slug": "zed",
+          "linkedRole": "mid"
         }
       ],
       "counteredBy": [
@@ -6796,10 +6800,6 @@
         },
         {
           "slug": "orianna",
-          "linkedRole": "mid"
-        },
-        {
-          "slug": "zed",
           "linkedRole": "mid"
         },
         {
@@ -6924,10 +6924,6 @@
           "linkedRole": "baron"
         },
         {
-          "slug": "mordekaiser",
-          "linkedRole": "baron"
-        },
-        {
           "slug": "riven",
           "linkedRole": "baron"
         },
@@ -6951,6 +6947,10 @@
         },
         {
           "slug": "wukong",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "mordekaiser",
           "linkedRole": "baron"
         }
       ],
@@ -7109,10 +7109,6 @@
           "linkedRole": "jungle"
         },
         {
-          "slug": "rammus",
-          "linkedRole": "jungle"
-        },
-        {
           "slug": "shyvana",
           "linkedRole": "jungle"
         },
@@ -7145,6 +7141,10 @@
         {
           "slug": "nidalee",
           "linkedRole": "jungle"
+        },
+        {
+          "slug": "rammus",
+          "linkedRole": "jungle"
         }
       ],
       "synergies": []
@@ -7157,10 +7157,6 @@
       "counters": [
         {
           "slug": "darius",
-          "linkedRole": "baron"
-        },
-        {
-          "slug": "jax",
           "linkedRole": "baron"
         },
         {
@@ -7191,6 +7187,10 @@
         },
         {
           "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
           "linkedRole": "baron"
         }
       ],
@@ -7304,15 +7304,15 @@
         {
           "slug": "kalista",
           "linkedRole": "duo"
+        },
+        {
+          "slug": "draven",
+          "linkedRole": "duo"
         }
       ],
       "counteredBy": [
         {
           "slug": "caitlyn",
-          "linkedRole": "duo"
-        },
-        {
-          "slug": "draven",
           "linkedRole": "duo"
         },
         {
@@ -7389,10 +7389,6 @@
       "patch": "7.3h",
       "counters": [
         {
-          "slug": "sona",
-          "linkedRole": "support"
-        },
-        {
           "slug": "lulu",
           "linkedRole": "support"
         },
@@ -7424,6 +7420,10 @@
         },
         {
           "slug": "morgana",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "sona",
           "linkedRole": "support"
         }
       ],
@@ -7463,10 +7463,6 @@
         {
           "slug": "orianna",
           "linkedRole": "mid"
-        },
-        {
-          "slug": "ryze",
-          "linkedRole": "mid"
         }
       ],
       "counteredBy": [
@@ -7488,6 +7484,10 @@
         },
         {
           "slug": "norra",
+          "linkedRole": "mid"
+        },
+        {
+          "slug": "ryze",
           "linkedRole": "mid"
         }
       ],
@@ -7590,6 +7590,10 @@
         {
           "slug": "akali",
           "linkedRole": "mid"
+        },
+        {
+          "slug": "norra",
+          "linkedRole": "mid"
         }
       ],
       "counteredBy": [
@@ -7607,10 +7611,6 @@
         },
         {
           "slug": "syndra",
-          "linkedRole": "mid"
-        },
-        {
-          "slug": "norra",
           "linkedRole": "mid"
         }
       ],
@@ -7658,10 +7658,6 @@
       "patch": "7.3h",
       "counters": [
         {
-          "slug": "khazix",
-          "linkedRole": "jungle"
-        },
-        {
           "slug": "lee-sin",
           "linkedRole": "jungle"
         },
@@ -7681,6 +7677,10 @@
         },
         {
           "slug": "taliyah",
+          "linkedRole": "jungle"
+        },
+        {
+          "slug": "khazix",
           "linkedRole": "jungle"
         }
       ],
@@ -7754,15 +7754,15 @@
         {
           "slug": "twisted-fate",
           "linkedRole": "mid"
+        },
+        {
+          "slug": "ryze",
+          "linkedRole": "mid"
         }
       ],
       "counteredBy": [
         {
           "slug": "morgana",
-          "linkedRole": "mid"
-        },
-        {
-          "slug": "ryze",
           "linkedRole": "mid"
         },
         {
@@ -7793,10 +7793,6 @@
         {
           "slug": "malphite",
           "linkedRole": "baron"
-        },
-        {
-          "slug": "jax",
-          "linkedRole": "baron"
         }
       ],
       "counteredBy": [
@@ -7814,6 +7810,10 @@
         },
         {
           "slug": "garen",
+          "linkedRole": "baron"
+        },
+        {
+          "slug": "jax",
           "linkedRole": "baron"
         }
       ],
@@ -8314,13 +8314,13 @@
         {
           "slug": "sivir",
           "linkedRole": "duo"
-        }
-      ],
-      "counteredBy": [
+        },
         {
           "slug": "draven",
           "linkedRole": "duo"
-        },
+        }
+      ],
+      "counteredBy": [
         {
           "slug": "lucian",
           "linkedRole": "duo"
@@ -8366,10 +8366,6 @@
         {
           "slug": "seraphine",
           "linkedRole": "support"
-        },
-        {
-          "slug": "braum",
-          "linkedRole": "support"
         }
       ],
       "counteredBy": [
@@ -8391,6 +8387,10 @@
         },
         {
           "slug": "alistar",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
           "linkedRole": "support"
         }
       ],
@@ -8596,7 +8596,7 @@
           "linkedRole": "support"
         },
         {
-          "slug": "senna",
+          "slug": "milio",
           "linkedRole": "support"
         }
       ],
@@ -8606,15 +8606,15 @@
           "linkedRole": "support"
         },
         {
-          "slug": "milio",
-          "linkedRole": "support"
-        },
-        {
           "slug": "karma",
           "linkedRole": "support"
         },
         {
           "slug": "soraka",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "senna",
           "linkedRole": "support"
         }
       ],
