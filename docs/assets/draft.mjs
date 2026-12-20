@@ -55,6 +55,40 @@ function saveDraft(state) {
   history.replaceState(null, '', url);
 }
 
+// Work on copies until the player confirms both teams. Only the slot that
+// opened the dialog may replace an existing pick. Later picks fill vacancies.
+export function createDraftEditor(state, side, index) {
+  const teams = { allies: [...state.allies], enemies: [...state.enemies] };
+  const next = { allies: teams.allies.indexOf(''), enemies: teams.enemies.indexOf('') };
+  next[side] = index;
+
+  function canPick(side, slug) {
+    const other = side === 'allies' ? 'enemies' : 'allies';
+    return !teams[other].includes(slug) && (next[side] !== -1 || teams[side].includes(slug));
+  }
+
+  function toggle(side, slug) {
+    if (!canPick(side, slug)) return;
+    const team = teams[side];
+    const selected = team.indexOf(slug);
+    if (selected !== -1) {
+      team[selected] = '';
+      next[side] = selected;
+      return;
+    }
+    const slot = next[side];
+    team[slot] = slug;
+    const following = team.indexOf('', slot + 1);
+    next[side] = following === -1 ? team.indexOf('') : following;
+  }
+
+  return { teams, next, canPick, toggle };
+}
+
+export function recommendedCount(ranked) {
+  return ranked.filter((result) => result.score > 0).length || ranked.length;
+}
+
 function recommendation(result, champions, showScore) {
   const { slug, form, tiers, role, score } = result;
   const hero = champions[slug];
@@ -108,8 +142,12 @@ export function setupDraft(rankDraft) {
   // Leave the champion grid visible above the fold on touch devices.
   search.autofocus = matchMedia('(pointer: fine)').matches;
   const filters = [...document.querySelectorAll('[data-picker-role]')];
+  const sides = [...document.querySelectorAll('[data-picker-side]')];
+  const lineup = byId('picker-lineup');
   const more = byId('show-more');
-  let editing;
+  let editor;
+  let activeSide;
+  let originSlot;
   let filterRole = 'all';
   let expanded = false;
 
@@ -120,12 +158,7 @@ export function setupDraft(rankDraft) {
       icon.loading = 'lazy';
       const choice = button('choice', name, icon, node('span', '', hero.zh));
       choice.dataset.slug = slug;
-      choice.addEventListener('click', () => {
-        const { side, index } = editing;
-        state[side][index] = slug;
-        picker.close();
-        refresh(side, index);
-      });
+      choice.addEventListener('click', () => togglePick(slug));
       grid.append(choice);
       return { choice, slug, hero, key: [hero.zh, hero.name, slug].map(searchKey).join(' ') };
     });
@@ -140,21 +173,67 @@ export function setupDraft(rankDraft) {
     grid.scrollTop = 0;
   }
 
-  function openPicker(side, index) {
-    editing = { side, index };
-    byId('picker-title').textContent = (state[side][index] ? '更換' : '選擇') + sideNames[side];
+  function drawPicker() {
+    const { teams, next } = editor;
+    const team = teams[activeSide];
+    const slot = next[activeSide];
+    picker.dataset.side = activeSide;
+    for (const tab of sides) {
+      const side = tab.dataset.pickerSide;
+      tab.setAttribute('aria-pressed', String(side === activeSide));
+      tab.querySelector('span').textContent = teams[side].filter(Boolean).length + ' / ' + teams[side].length;
+    }
+    lineup.replaceChildren();
+    team.forEach((slug, index) => {
+      const thumb = slug
+        ? button('picker-thumb', '移除' + champions[slug].zh, picture('avatars', slug))
+        : node('span', 'picker-thumb', '+');
+      if (slug) thumb.addEventListener('click', () => togglePick(slug));
+      else thumb.setAttribute('aria-hidden', 'true');
+      if (index === slot) thumb.classList.add('next-pick');
+      lineup.append(thumb);
+    });
+    const status = byId('picker-status');
+    if (slot === -1) status.textContent = '已選滿';
+    else if (team[slot]) status.textContent = '更換' + champions[team[slot]].zh;
+    else status.textContent = '可再選 ' + team.filter((slug) => !slug).length + ' 位';
+    for (const { choice, slug } of choices) {
+      const picked = teams.allies.includes(slug) ? '我方' : teams.enemies.includes(slug) ? '敵方' : '';
+      choice.disabled = !editor.canPick(activeSide, slug);
+      choice.setAttribute('aria-pressed', String(team.includes(slug)));
+      if (picked) choice.dataset.picked = picked;
+      else delete choice.dataset.picked;
+    }
+  }
+
+  function togglePick(slug) {
+    editor.toggle(activeSide, slug);
+    drawPicker();
+    // Preserve the grid position for consecutive taps, but clear a name search.
+    if (search.value) {
+      search.value = '';
+      filterChoices();
+      if (search.autofocus) search.focus();
+    }
+  }
+
+  function selectSide(side) {
+    activeSide = side;
     filterRole = 'all';
     search.value = '';
-    for (const { choice, slug } of choices) {
-      const picked = state.allies.includes(slug) ? '我方' : state.enemies.includes(slug) ? '敵方' : '';
-      choice.disabled = !!picked;
-      choice.dataset.picked = picked;
-    }
+    drawPicker();
     filterChoices();
+  }
+
+  function openPicker(side, index) {
+    originSlot = { side, index };
+    editor = createDraftEditor(state, side, index);
+    selectSide(side);
     picker.showModal();
     grid.scrollTop = 0;
   }
 
+  for (const tab of sides) tab.addEventListener('click', () => selectSide(tab.dataset.pickerSide));
   search.addEventListener('input', filterChoices);
   search.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' || event.isComposing || !searchKey(search.value)) return;
@@ -169,6 +248,11 @@ export function setupDraft(rankDraft) {
     filterChoices();
   });
   byId('close-picker').addEventListener('click', () => picker.close());
+  byId('apply-picker').addEventListener('click', () => {
+    Object.assign(state, editor.teams);
+    picker.close();
+    refresh(originSlot.side, originSlot.index);
+  });
   picker.addEventListener('click', (event) => {
     if (event.target !== picker) return;
     const box = picker.getBoundingClientRect();
@@ -221,18 +305,16 @@ export function setupDraft(rankDraft) {
     const enemies = state.enemies.filter(Boolean);
     const active = allies.length + enemies.length > 0;
     const ranked = rankDraft(data, state.role, allies, enemies);
-    const positive = ranked.filter((r) => r.score > 0).length;
-    const count = Math.min(6, positive || ranked.length);
-    title.textContent = roles.get(state.role) + (positive ? '推薦' : '英雄');
+    const count = recommendedCount(ranked);
+    const hasRecommendations = ranked[0]?.score > 0;
+    title.textContent = roles.get(state.role) + (hasRecommendations ? '推薦' : '英雄');
     if (!active) status.textContent = '目前依評級排序。加入隊友或對手後，會改依陣容推薦。';
-    else if (!positive) status.textContent = '目前沒有正分英雄，以下列出可選英雄供參考。';
-    else status.textContent = !expanded && positive > count
-      ? '共 ' + positive + ' 位，顯示前 ' + count + ' 位。'
-      : '共 ' + positive + ' 位符合陣容。';
+    else if (!hasRecommendations) status.textContent = '目前沒有正分英雄，以下列出可選英雄供參考。';
+    else status.textContent = '共 ' + count + ' 位符合陣容。';
 
     const shown = expanded ? ranked : ranked.slice(0, count);
     for (const [i, result] of shown.entries()) {
-      if (positive && i === positive) results.append(node('h3', 'other-choices', '其他可選英雄'));
+      if (i === count) results.append(node('h3', 'other-choices', '其他可選英雄'));
       results.append(recommendation(result, champions, active));
     }
     more.hidden = count >= ranked.length;
@@ -247,7 +329,7 @@ export function setupDraft(rankDraft) {
     byId('my-role-label').textContent = roles.get(state.role);
     byId('reset-draft').disabled = !state.role;
     byId('draft-hint').textContent = state.role
-      ? '點位置換路，點 ＋ 加入英雄。'
+      ? '點位置換路，點 ＋ 可連選多位英雄。'
       : '先點左下方「我的位置」選路。';
     drawLineup('allies');
     drawLineup('enemies');
