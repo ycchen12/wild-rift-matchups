@@ -43,6 +43,10 @@ def verify_option(label, entry, option):
     if 'replacesImage' in entry:
         icons = [(entry['replaces'], entry['replacesImage']), (name, entry['image'])]
         text = f'→{condition}'
+    elif entry.get('buildEarly'):
+        # Guides "Build early" cards have a condition but no outgoing purchase.
+        icons = [(name, entry['image'])]
+        text = condition + ' · Build early'
     else:
         # Situational spells have a single icon and a combined tooltip.
         if entry.get('replaces'):
@@ -51,11 +55,14 @@ def verify_option(label, entry, option):
             name += f' · {condition}'
         icons = [(name, entry['image'])] if entry.get('image') else []
         text = '' if icons else name
+    if option.xpath('self::*[@hidden] | .//*[@hidden]'):
+        raise ValueError(f'{label}: hidden option content')
     check(f'{label} text', text, ''.join(part.strip() for part in option.itertext()))
     images = option.xpath('.//img')
     check(f'{label} icons', icons, [(i.get('alt'), i.get('src')) for i in images])
+    fallback = None if text else option.get('title')
     check(f'{label} tooltips', [name for name, _ in icons],
-          [i.get('title', option.get('title')) for i in images])
+          [i.get('title', fallback) for i in images])
 
 
 def verify_profile(label, record, profile):

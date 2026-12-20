@@ -37,26 +37,72 @@ class GuideSourceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             kayn_forms(root, lambda _: '')
 
-    def test_build_options_keep_only_the_incoming_choice(self):
+    def test_build_options_pair_swaps_and_keep_early_items(self):
         root = html.fromstring('''<section id="build">
             <section id="items"><h4>Core build</h4>
               <a aria-label="First"><img src="/first"></a>
               <a><img src="/auto">Transforms automatically</a></section>
             <section id="swaps">
-              <a data-out="first"><img src="/first"></a>
-              <a data-in="second"><img src="/second"><span data-item-name>Second</span></a>
+              <div data-option="second"><div><span>Physical damage</span><span>123 gold</span></div>
+                <a data-out="first"><span>Replace</span><img src="/first"><span>First</span></a>
+                <a data-in="second"><img src="/second"><span data-item-name>Second</span></a>
+              </div>
+              <div data-option="early"><div><span>Shields</span></div>
+                <a data-in="early" data-early="true"><img src="/early">
+                  <span data-item-name>Early</span></a>
+              </div>
             </section>
             <section id="runes"><h4>Minor rune</h4>
               <a aria-label="Old"><img src="/old"></a>
               <h4>Situational runes</h4>
-              <div data-rune-change="minor"><a data-rune="old"><img src="/old">Old</a>
-                <a data-rune="new"><img src="/new">New</a></div>
+              <section data-rune-swap="minor">
+                <div data-rune-change="minor">
+                  <a data-rune="old"><img src="/old"><span>Old</span></a>
+                  <a data-rune="new"><img src="/new"><span>New</span></a>
+                </div>
+                <p data-rune-note="new">Take this <strong data-rune-condition>when New helps</strong></p>
+              </section>
             </section>
             <section id="spells"><h4>Main spells</h4>
               <div><div><img src="/Summoner Spells/flash"></div><p>Flash</p></div>
             </section></section>''')
         options = build_options(root, '')
-        self.assertEqual([x['name'] for x in options['items']], ['First', 'Second'])
+        self.assertEqual([x['name'] for x in options['items']], ['First', 'Second', 'Early'])
+        self.assertEqual(options['items'][1]['condition'], 'Physical damage')
+        self.assertEqual(options['items'][1]['replaces'], 'First')
+        self.assertEqual(options['items'][1]['replacesImage'], HOST + '/first')
+        self.assertEqual(options['items'][2]['condition'], 'Shields')
+        self.assertTrue(options['items'][2]['buildEarly'])
+        self.assertNotIn('replaces', options['items'][2])
+        self.assertEqual(options['runes'][1]['condition'], 'when this rune helps')
+        self.assertEqual(options['runes'][1]['replacesImage'], HOST + '/old')
         self.assertEqual([(x['group'], x['name']) for x in options['runes']],
                          [('Secondary', 'Old'), ('Situational Runes', 'New')])
         self.assertEqual(options['spells'][0]['image'], HOST + '/Summoner%20Spells/flash')
+
+    def test_tree_notes_are_matched_by_rune_and_minor_change_by_heading(self):
+        tree = ''.join(f'''<div data-rune-change="tree">
+            <a data-rune="out{i}"><img src="/out{i}"><span>Old {i}</span></a>
+            <a data-rune="in{i}"><img src="/in{i}"><span>New {i}</span></a></div>'''
+                       for i in (1, 2, 3))
+        notes = ''.join(f'<p data-rune-note="in{i}"><strong data-rune-condition>vs {i}</strong></p>'
+                        for i in (3, 1, 2))
+        root = html.fromstring(f'''<section id="build">
+            <section id="items"></section><section id="swaps"></section>
+            <section id="runes"><h4>Situational runes</h4>
+              <section data-rune-swap="tree">
+                <h5>Primary tree swap<span>All 3 slots</span></h5>{tree}
+                <h6>Required minor rune swap</h6>
+                <div data-rune-change="minor">
+                  <a data-rune="a"><img src="/a"><span>A</span></a>
+                  <a data-rune="b"><img src="/b"><span>B</span></a>
+                </div>{notes}
+              </section></section><section id="spells"></section></section>''')
+        options = build_options(root, '')['runes']
+        self.assertEqual([x['condition'] for x in options], [
+            'Primary tree (1/3) · vs 1', 'Primary tree (2/3) · vs 2',
+            'Primary tree (3/3) · vs 3', 'Primary tree swap · Required minor rune swap',
+        ])
+        root.xpath('//*[@data-rune-note]')[0].drop_tree()
+        with self.assertRaises(ValueError):
+            build_options(root, '')

@@ -8,6 +8,31 @@ from verify_rendered import verify_home, verify_option
 
 
 class RenderedTests(unittest.TestCase):
+    def test_early_item_has_a_visible_condition_and_one_icon(self):
+        entry = dict(group='Situational Items', name='Executioner', image='early.png',
+                     condition='Healing', buildEarly=True)
+        option = html.fromstring('''<li><span>
+            <img src="early.png" alt="Executioner" title="Executioner"></span>
+            <strong>Healing · Build early</strong></li>''')
+        verify_option('Guides', entry, option)
+        option.find('strong').set('hidden', '')
+        with self.assertRaisesRegex(ValueError, 'hidden'):
+            verify_option('Guides', entry, option)
+        del option.find('strong').attrib['hidden']
+        option.find('span').append(html.fromstring('<img src="extra.png">'))
+        with self.assertRaisesRegex(ValueError, 'icons'):
+            verify_option('Guides', entry, option)
+
+    def test_situational_spell_preserves_combined_tooltip(self):
+        entry = dict(group='Situational Spells', name='Barrier', image='barrier.png',
+                     replaces='Ignite', condition='vs burst')
+        option = html.fromstring('''<li title="Ignite → Barrier · vs burst">
+            <img src="barrier.png" alt="Ignite → Barrier · vs burst"></li>''')
+        verify_option('Fire', entry, option)
+        option.set('title', 'Barrier')
+        with self.assertRaisesRegex(ValueError, 'tooltips'):
+            verify_option('Fire', entry, option)
+
     def test_swap_icons_keep_original_first_and_names_on_hover(self):
         entry = dict(name='New', image='new.png', replaces='Old', replacesImage='old.png',
                      condition='vs AP')

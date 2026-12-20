@@ -68,6 +68,65 @@ def kayn_forms(root, fetch):
     return result
 
 
+def image_url(element):
+    return urljoin(HOST, element.attrib['src'].replace(' ', '%20'))
+
+
+def replacement(old, condition):
+    # The item link also contains a "Replace" caption. Only the span after the
+    # icon names the old choice, both for items and for runes.
+    icon, = old.xpath('./img')
+    label, = old.xpath('./img/following-sibling::span[1]')
+    name = label.text_content().strip()
+    if not name or not condition:
+        raise ValueError('Missing replacement name or condition')
+    return dict(condition=condition, replaces=name, replacesImage=image_url(icon))
+
+
+def item_swap(new):
+    option, = new.xpath('ancestor::*[@data-option][1]')
+    title, = option.xpath('./div[1]/span[1]')
+    condition = title.text_content().strip()
+    if not condition or option.attrib['data-option'] != new.attrib['data-in']:
+        raise ValueError('Invalid situational item')
+    old = option.xpath('.//a[@data-out]')
+    if new.get('data-early') == 'true':
+        if old:
+            raise ValueError('Early purchase also lists an outgoing item')
+        return dict(condition=condition, buildEarly=True)
+    previous, = old
+    return replacement(previous, condition)
+
+
+def rune_swap(old, new):
+    # A tree swap can have multiple rows, each with its own note. Match the
+    # incoming rune's ID within this swap, not the note's position on the page.
+    section, = new.xpath('ancestor::*[@data-rune-swap][1]')
+    notes = section.xpath('.//*[@data-rune-note=$rune]', rune=new.attrib['data-rune'])
+    if (not notes and section.get('data-rune-swap') == 'tree'
+            and new.getparent().get('data-rune-change') == 'minor'):
+        # Sett's required minor change is linked to his primary tree switch.
+        # Its only labels are the group and subheading, with no separate note.
+        heading, = section.xpath('./h5/text()')
+        requirement, = section.xpath('./h6')
+        condition = heading.strip() + ' · ' + requirement.text_content().strip()
+    else:
+        note, = notes
+        label, = note.xpath('.//*[@data-rune-condition]')
+        condition = label.text_content().strip()
+        # Keep the two rune names on hover, including when a note names one.
+        for link in (old, new):
+            name = link.text_content().strip()
+            if name:
+                condition = re.sub(r'\b' + re.escape(name) + r'\b', 'this rune', condition)
+        if new.getparent().get('data-rune-change') == 'tree':
+            rows = section.xpath('.//*[@data-rune-change="tree"]')
+            if len(rows) != 3 or not condition:
+                raise ValueError('Incomplete primary tree swap')
+            condition = f'Primary tree ({rows.index(new.getparent()) + 1}/3) · {condition}'
+    return replacement(old, condition)
+
+
 def build_options(root, form):
     """Follow the visible expert build order, excluding quick stats and skill icons."""
     options = {'items': [], 'runes': [], 'spells': []}
@@ -83,7 +142,8 @@ def build_options(root, form):
                 continue
             parent = element.getparent()
             source = element.attrib['src'].replace(' ', '%20')
-            image = urljoin(HOST, source)
+            image = image_url(element)
+            extra = {}
             name = parent.get('aria-label')
             if part == 'items':
                 # Kassadin's Tear is a purchase before Rod of Ages. Automatic
@@ -100,17 +160,18 @@ def build_options(root, form):
                 if 'data-out' in parent.attrib:
                     continue
                 name, = parent.xpath('.//*[@data-item-name]/text()')
-            elif part == 'runes' and not name:
-                # Guides lists only the incoming rune on this site.
+                extra = item_swap(parent)
+            elif part == 'runes' and group == 'Situational Runes':
                 old, new = parent.getparent().xpath('./a[@data-rune]')
                 if parent == old:
                     continue
                 name = new.text_content()
+                extra = rune_swap(old, new)
             elif part == 'spells':
                 name = parent.getparent().find('p').text_content()
             if not group or not name or not source:
                 raise ValueError(f'Unknown {part} option {source}')
-            entries.append(dict(name=name.strip(), image=image, group=group))
+            entries.append(dict(name=name.strip(), image=image, group=group, **extra))
     return options
 
 
