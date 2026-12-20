@@ -282,6 +282,26 @@ def build_groups(entries, default_label, *, first_row=(), first_row_class='build
     return '\n'.join(sections.values())
 
 
+def skill_order(skills):
+    if sorted(skill['slot'] for skill in skills) != [1, 2, 3]:
+        raise ValueError('Expected each basic skill exactly once')
+    icons = []
+    for skill in skills:
+        name = escape(skill['name'])
+        image = urlsplit(skill['image'])
+        if not name or image.scheme != 'https' or not image.hostname:
+            raise ValueError(f'Invalid skill: {skill}')
+        icons.append(
+            f'<li title="{name}"><img class="build-icon" src="{escape(skill["image"])}" '
+            f'alt="{name}" width="40" height="40" loading="lazy" decoding="async">'
+            f'<span class="skill-slot">{skill["slot"]}</span></li>'
+        )
+    return f'''<div class="build-category skill-order">
+            <h4 lang="en">Skill Order</h4>
+            <ol aria-label="技能點滿優先順序">{"".join(icons)}</ol>
+          </div>'''
+
+
 def build_source_panel(source, recommendations):
     label, _ = BUILD_SOURCES[source]
     rune_row = ('Keystone', 'Primary', 'Secondary') if source == 'guides' else ()
@@ -291,6 +311,7 @@ def build_source_panel(source, recommendations):
         detail = f'\n          <p class="build-profile-title">{escape(title)}</p>' if title else ''
         source_url = escape(record['sourceUrl'])
         profiles.append(f'''<div class="build-profile">{detail}
+          {skill_order(record['skillOrder'])}
           <div class="build-category">
             <div class="build-category-header">
               <h4 lang="en">Item Build</h4>

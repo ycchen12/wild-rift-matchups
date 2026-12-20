@@ -1,6 +1,6 @@
 # Rift Matchups
 
-Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽谷》）的非官方繁體中文查詢網站。選角時，可以依位置找英雄，看看他擅長對付誰、容易被誰剋制，以及適合和哪些隊友搭配。選好英雄後，也能在同一頁比較 Wild Rift Fire 和 Wild Rift Guides 的出裝、召喚師技能與符文推薦。
+Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽谷》）的非官方繁體中文查詢網站。選角時，可以依位置找英雄，看看他擅長對付誰、容易被誰剋制，以及適合和哪些隊友搭配。選好英雄後，也能在同一頁比較 Wild Rift Fire 和 Wild Rift Guides 的技能加點、出裝、召喚師技能與符文推薦。
 
 **[開啟 Rift Matchups 網站](https://ycchen12.github.io/wild-rift-matchups/)**
 
@@ -8,7 +8,8 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 
 1. 在首頁用中文或英文搜尋英雄，也可以依上路、打野、中路、雙人路或輔助篩選。首頁採用 Wild Rift Fire 的分級，同一位英雄可能在不同位置有不同評級。
 2. 點英雄卡進入詳細頁，英雄頁會先顯示卡片標示的位置。英雄名稱下方的 **Fire** 和 **Guides** 攻略連結旁會顯示該位置的評級。若其中一站沒有為該位置評級，該站會顯示「未評級」。首頁和有多個位置的英雄頁預設為單選，勾選「多選」可同時篩選幾個位置。點 **All** 顯示所有位置。比較多個位置時，評級旁的圖示會標示對應分路。
-3. 先看對戰和隊友，再往下比較 **Fire 推薦**與 **Guides 推薦**。兩區各自列出 **Item Build**（出裝）和 **Spells & Runes**（召喚師技能與符文），附上原攻略連結。 [看加里歐輔助頁範例](https://ycchen12.github.io/wild-rift-matchups/champions/galio/index.html?role=support)
+3. 先看對戰和隊友，再往下比較 **Fire 推薦**與 **Guides 推薦**。每區的 **Skill Order** 由左至右列出三個基本技能的點滿優先順序。例如 `1 > 3 > 2` 表示優先點滿一技，再點滿三技，最後點滿二技。圖示角落的數字代表技能編號，滑鼠移到圖示上可查看名稱。
+4. 技能順序下方列出 **Item Build**（出裝）和 **Spells & Runes**（召喚師技能與符文），附上原攻略連結。 [看加里歐輔助頁範例](https://ycchen12.github.io/wild-rift-matchups/champions/galio/index.html?role=support)
 
 ## 對戰區塊怎麼看
 
@@ -70,6 +71,7 @@ CI 不會改寫快照。若資料有變動，請檢查原攻略和版本、更�
 - 比對兩站的公開攻略清單、英雄位置、慨影形態、版本和攻略連結。Fire 尚標為 TBD 且沒有對戰區塊的預告頁會列在報告供參考。
 - 比對兩站分級表與各自的評級快照，另核對 Guides 每份攻略上的評級。逐頁檢查首頁的 Fire 排名，以及英雄頁各位置的 Fire 和 Guides 評級與「未評級」標示。
 - 依各站定義核對剋制、被剋制、推薦隊友，再核對網站的反向紀錄、來源與判定標註。兩站各自比對，允許兩站意見不同。
+- 依分路和形態核對 Fire 的 Quick Skill Order 與 Guides 的 Max order，檢查技能優先順序、編號、名稱和圖示網址。
 - 比對網站收錄的裝備、召喚師技能、符文的順序、分類、名稱和圖示網址。兩站都核對情境裝備與符文的替換對象和條件。Fire 另核對附魔隱藏規則。Guides 依 Expert Build 核對配置，並區分提早購買與替換。圖片檔內容及 Riot 的中文譯名不在原站比對範圍。
 
 ### 在本機執行

@@ -95,6 +95,26 @@ def image_url(element):
     return urljoin(HOST, element.attrib['src'].replace(' ', '%20'))
 
 
+def skill_order(root, form):
+    """Use Max order for priority. The rows supply only names and icons."""
+    section_id = f'{form}-skill-order' if form else 'skill-order'
+    section, = root.xpath('//*[@id="build"]//section[@id=$id]', id=section_id)
+    order, = section.xpath('.//ol[@aria-label="Max abilities in this order"]')
+    skills = {}
+    for slot, (key, ordinal) in enumerate(zip('QWE', ('1st', '2nd', '3rd')), 1):
+        row, = section.xpath('.//*[@data-ability=$key]', key=key)
+        label, title = row.xpath('./div[1]/span')
+        icon, = row.xpath('.//img')
+        name = title.text_content().strip()
+        if label.text_content().strip() != ordinal or not name or not icon.get('src'):
+            raise ValueError(f'Invalid Guides skill {key}')
+        skills[f'{ordinal} Ability'] = dict(slot=slot, name=name, image=image_url(icon))
+    priority = [item.text_content().strip() for item in order.xpath('./li')]
+    if sorted(priority) != sorted(skills):
+        raise ValueError(f'Invalid Guides Max order: {priority}')
+    return [skills[label] for label in priority]
+
+
 def replacement(old, condition):
     # The item link also contains a "Replace" caption. Only the span after the
     # icon names the old choice, both for items and for runes.
@@ -253,5 +273,6 @@ def verify(pages, matchups, builds, tiers, check, on_error, fetch):
                 check(key + '/title', record.get('title'), forms[form][0])
                 for category, entries in build_options(root, form).items():
                     check(key + '/' + category, record[category], entries)
+                check(key + '/skillOrder', record.get('skillOrder'), skill_order(root, form))
         except (ValueError, KeyError, AttributeError, IndexError, OSError, HTTPException, etree.ParserError) as error:
             on_error(label + '/parse', f'Cannot parse {url} ({type(error).__name__}: {error})')
