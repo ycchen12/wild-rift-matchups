@@ -4,8 +4,8 @@ import unittest
 
 from lxml import html
 
-from verify_rendered import (verify_draft_links, verify_draft_role, verify_home, verify_option,
-                             verify_profile, verify_source_tiers)
+from verify_rendered import (DRAFT_ROLES, verify_draft_links, verify_draft_role, verify_home, verify_option,
+                             verify_profile, verify_source_tiers, verify_start_roles)
 
 
 class RenderedTests(unittest.TestCase):
@@ -33,6 +33,20 @@ class RenderedTests(unittest.TestCase):
                               ('</select>', '</select><select id="my-role"></select>')]:
             with self.subTest(before=before), self.assertRaises(ValueError):
                 verify_draft_role(html.fromstring(markup.replace(before, after)))
+
+    def test_both_start_role_groups_require_all_five_matching_icons_and_labels(self):
+        buttons = [f'<button type="button" data-start-role="{role}">'
+                   f'<img src="../assets/roles/{role}.png" alt="">{name}</button>'
+                   for role, name in DRAFT_ROLES.items()]
+        group = ''.join(buttons)
+        markup = '<section id="start-roles">{}</section><dialog id="role-prompt">{}</dialog>'
+        verify_start_roles(html.fromstring(markup.format(group, group)))
+        for before, after in [(buttons[0], ''), (buttons[1], buttons[1] * 2), ('中路', '打野'),
+                              ('baron.png', 'mid.png'), ('data-start-role="duo"', 'data-start-role="mid"')]:
+            changed = group.replace(before, after)
+            for groups in [(changed, group), (group, changed)]:
+                with self.subTest(before=before), self.assertRaises(ValueError):
+                    verify_start_roles(html.fromstring(markup.format(*groups)))
 
     def test_skill_order_matches_priorities_icons_slots_and_tooltips(self):
         record = dict(sourceUrl='/guide', items=[], spells=[], runes=[], skillOrder=[
