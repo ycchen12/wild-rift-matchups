@@ -18,6 +18,7 @@ ASSET_VERSIONS = {
     for name in ('site.css', 'site.js', 'theme.js', 'draft.css', 'draft.mjs', 'draft-ranking.mjs')
 }
 ROLES = {'baron': '上路', 'jungle': '打野', 'mid': '中路', 'duo': '雙人路', 'support': '輔助'}
+DRAFT_ART = {'baron': 'darius', 'jungle': 'lee-sin', 'mid': 'ahri', 'duo': 'jinx', 'support': 'thresh'}
 KINDS = {
     'counters': ('Counters', '克制誰'),
     'counteredBy': ('Countered By', '被誰克制'),
@@ -79,7 +80,7 @@ def shell(title, description, prefix, content, *, current=False, draft=False):
         nav = '<a class="page-switch" href="../index.html">英雄列表</a>'
     else:
         extra = ''
-        nav = f'''<a class="page-switch" href="{prefix}draft/index.html">
+        nav = f'''<a class="page-switch draft-link" href="{prefix}draft/index.html">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M16 16 3 3l1 5 10 10M13 20l7-7m-4 3 5 5M14.5 9.5 21 3l-1 5-3 3M10 18l1-1M4 13l7 7m-3-4-5 5"/>
         </svg>模擬選角</a>'''
@@ -164,6 +165,25 @@ def catalog_versions(patches):
     return f'<dl class="catalog-versions" aria-label="資料版本">{"".join(rows)}</dl>'
 
 
+def draft_feature():
+    roles = ''.join(f'''<a class="draft-start" data-draft-role="{role}" href="draft/index.html?role={role}"
+         aria-label="模擬選角，選擇{ROLES[role]}">
+        <img class="draft-art" src="assets/banners/{slug}.webp" alt="">
+        <span>{role_symbol('', role, decorative=True)}{ROLES[role]}</span>
+      </a>''' for role, slug in DRAFT_ART.items())
+    return f'''<nav class="draft-feature" aria-label="模擬選角">
+      <a class="draft-intro-link" href="draft/index.html">
+        <strong>模擬選角
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12h16m-7-7 7 7-7 7"/>
+          </svg>
+        </strong>
+        <span>選擇分路，依雙方陣容推薦英雄</span>
+      </a>
+      {roles}
+    </nav>'''
+
+
 def tier_page(champions, rank_data, patches):
     buckets = defaultdict(list)
     for entry in rank_data['entries']:
@@ -172,9 +192,12 @@ def tier_page(champions, rank_data, patches):
     rows = '\n'.join(tier_row(tier, buckets[tier], champions) for tier in TIER_CLASSES if buckets[tier])
     filters = role_filter_controls('', ROLES, 'role-filter', 'data-filter')
     content = f'''<main id="main" data-tier-page>
+    <div class="shell">{draft_feature()}</div>
     <div class="shell catalog-intro">
-      <h1 class="catalog-title">Champion Tier List</h1>
-      <p class="catalog-description"><span lang="en">{escape(GAME_TITLE)}</span> 的非官方查詢站，依位置瀏覽 {len(champions)} 位英雄的評級與剋制搭配。</p>
+      <div>
+        <h1 class="catalog-title">Champion Tier List</h1>
+        <p class="catalog-description">依分路查看 {len(champions)} 位英雄的評級與剋制搭配。</p>
+      </div>
       {catalog_versions(patches)}
     </div>
     <div class="shell catalog">
@@ -196,11 +219,10 @@ def tier_page(champions, rank_data, patches):
 
 
 def draft_page(champions, tiers):
-    art = {'baron': 'darius', 'jungle': 'lee-sin', 'mid': 'ahri', 'duo': 'jinx', 'support': 'thresh'}
     roles = ''.join(f'''<button type="button" class="draft-role" data-role="{role}" aria-pressed="false">
           <img class="role-art" src="../assets/banners/{slug}.webp" alt="">
           {role_symbol('../', role, decorative=True)}<span>{ROLES[role]}</span>
-        </button>''' for role, slug in art.items())
+        </button>''' for role, slug in DRAFT_ART.items())
     filters = ''.join(role_button('../', role, 'role-filter', 'data-picker-role') for role in ROLES)
     payload = json.dumps(draft_data(champions, tiers), ensure_ascii=False, separators=(',', ':'))
     payload = payload.replace('<', r'\u003c')

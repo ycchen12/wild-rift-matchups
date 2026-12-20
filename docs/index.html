@@ -8,7 +8,7 @@
   <title>Champion Tier List · Rift Matchups</title>
   <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
   <script src="assets/theme.js?v=cd4bdaa42958"></script>
-  <link rel="stylesheet" href="assets/site.css?v=19cfc9f9f894">
+  <link rel="stylesheet" href="assets/site.css?v=377fdbd756c0">
   <script src="assets/site.js?v=41ddeb4686b7" defer></script>
 </head>
 <body>
@@ -16,7 +16,7 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="wordmark" href="index.html" aria-current="page"><span class="wordmark-mark" aria-hidden="true">◈</span> Rift Matchups</a>
-      <a class="page-switch" href="draft/index.html">
+      <a class="page-switch draft-link" href="draft/index.html">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M16 16 3 3l1 5 10 10M13 20l7-7m-4 3 5 5M14.5 9.5 21 3l-1 5-3 3M10 18l1-1M4 13l7 7m-3-4-5 5"/>
         </svg>模擬選角</a>
@@ -32,9 +32,42 @@
     </div>
   </header>
   <main id="main" data-tier-page>
+    <div class="shell"><nav class="draft-feature" aria-label="模擬選角">
+      <a class="draft-intro-link" href="draft/index.html">
+        <strong>模擬選角
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12h16m-7-7 7 7-7 7"/>
+          </svg>
+        </strong>
+        <span>選擇分路，依雙方陣容推薦英雄</span>
+      </a>
+      <a class="draft-start" data-draft-role="baron" href="draft/index.html?role=baron"
+         aria-label="模擬選角，選擇上路">
+        <img class="draft-art" src="assets/banners/darius.webp" alt="">
+        <span><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="" width="24" height="24"></span>上路</span>
+      </a><a class="draft-start" data-draft-role="jungle" href="draft/index.html?role=jungle"
+         aria-label="模擬選角，選擇打野">
+        <img class="draft-art" src="assets/banners/lee-sin.webp" alt="">
+        <span><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="" width="24" height="24"></span>打野</span>
+      </a><a class="draft-start" data-draft-role="mid" href="draft/index.html?role=mid"
+         aria-label="模擬選角，選擇中路">
+        <img class="draft-art" src="assets/banners/ahri.webp" alt="">
+        <span><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="" width="24" height="24"></span>中路</span>
+      </a><a class="draft-start" data-draft-role="duo" href="draft/index.html?role=duo"
+         aria-label="模擬選角，選擇雙人路">
+        <img class="draft-art" src="assets/banners/jinx.webp" alt="">
+        <span><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="" width="24" height="24"></span>雙人路</span>
+      </a><a class="draft-start" data-draft-role="support" href="draft/index.html?role=support"
+         aria-label="模擬選角，選擇輔助">
+        <img class="draft-art" src="assets/banners/thresh.webp" alt="">
+        <span><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="" width="24" height="24"></span>輔助</span>
+      </a>
+    </nav></div>
     <div class="shell catalog-intro">
-      <h1 class="catalog-title">Champion Tier List</h1>
-      <p class="catalog-description"><span lang="en">League of Legends: Wild Rift</span> 的非官方查詢站，依位置瀏覽 144 位英雄的評級與剋制搭配。</p>
+      <div>
+        <h1 class="catalog-title">Champion Tier List</h1>
+        <p class="catalog-description">依分路查看 144 位英雄的評級與剋制搭配。</p>
+      </div>
       <dl class="catalog-versions" aria-label="資料版本"><div><dt>Fire</dt><dd><span>評級、對戰、出裝 <strong>7.3h</strong></span></dd></div><div><dt>Guides</dt><dd><span>評級、對戰、出裝 <strong>7.3h</strong></span></dd></div></dl>
     </div>
     <div class="shell catalog">

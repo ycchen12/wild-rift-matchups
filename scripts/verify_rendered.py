@@ -38,6 +38,19 @@ def verify_home(page, tiers, versions):
     require_same('Patch labels', Counter(versions), actual)
 
 
+def verify_draft_links(page):
+    roles = {'baron': '上路', 'jungle': '打野', 'mid': '中路', 'duo': '雙人路', 'support': '輔助'}
+    menus = [nav for nav in page.find_class('draft-feature') if nav.tag == 'nav']
+    check('Draft navigation count', 1, len(menus))
+    expected = Counter((role, f'draft/index.html?role={role}', name) for role, name in roles.items())
+    expected[None, 'draft/index.html', ''] = 1
+    actual = Counter()
+    for link in menus[0].iter('a'):
+        role = link.get('data-draft-role')
+        actual[role, link.get('href'), link.text_content().strip() if role else ''] += 1
+    require_same('Draft navigation links', expected, actual)
+
+
 def verify_source_tiers(page, slug, fire, guides, links):
     classes = {'S+': 's-plus', 'S': 's', 'A': 'a', 'B': 'b', 'C': 'c', '未評級': 'unrated'}
     # Fire shares one guide across roles. Guides may have no link for a role.
@@ -196,7 +209,9 @@ def verify(output):
                    for records in roles.values() for record in records}
         versions.append((source.title(), '出裝', '、'.join(sorted(patches))))
 
-    verify_home(html.fromstring((output / 'index.html').read_text(encoding='utf-8')), tiers, versions)
+    home = html.fromstring((output / 'index.html').read_text(encoding='utf-8'))
+    verify_home(home, tiers, versions)
+    verify_draft_links(home)
     profiles = 0
     for champion in matchups['champions']:
         slug = champion['slug']
