@@ -14,7 +14,7 @@
 .draft-page h1 { font-size: clamp(1.7rem, 4vw, 2.35rem); }
 .draft-page h2 { font-size: 1.25rem; }
 
-.draft-intro, .result-heading, .picker-heading, .picker-tools {
+.draft-intro, .result-heading, .picker-heading, .picker-tools, .matchup-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -27,7 +27,8 @@
   font-size: 0.91rem;
 }
 
-#reset-draft, #show-more, #close-picker, #apply-picker, #explain {
+.draft-intro > div { margin-right: auto; }
+#reset-draft, #open-matchups, #close-matchups, #show-more, #close-picker, #apply-picker, #explain {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -43,8 +44,8 @@
   white-space: nowrap;
 }
 
-#reset-draft:disabled { opacity: 0.56; cursor: default; }
-:is(#reset-draft, #show-more, #close-picker):enabled:hover { background: var(--surface-raised); }
+.draft-intro button:disabled { opacity: 0.56; cursor: default; }
+:is(#reset-draft, #close-matchups, #show-more, #close-picker):enabled:hover { background: var(--surface-raised); }
 
 .draft-board {
   display: grid;
@@ -67,8 +68,8 @@
   background: linear-gradient(color-mix(in srgb, var(--side) 8%, transparent), transparent);
 }
 
-.allies, [data-picker-side="allies"], #picker[data-side="allies"] { --side: var(--counters); }
-.enemies, [data-picker-side="enemies"], #picker[data-side="enemies"] { --side: var(--countered-by); }
+.allies, #matchup-allies, [data-picker-side="allies"], #picker[data-side="allies"] { --side: var(--counters); }
+.enemies, #matchup-enemies, [data-picker-side="enemies"], #picker[data-side="enemies"] { --side: var(--countered-by); }
 .enemies { box-shadow: inset 1px 0 var(--line); }
 .lineup h2 {
   display: flex;
@@ -198,6 +199,23 @@
 }
 
 .remove-pick:hover { color: var(--countered-by); border-color: currentColor; }
+.pick-score {
+  position: absolute;
+  top: -0.35rem;
+  left: -0.3rem;
+  min-width: 1.75rem;
+  min-height: 1.5rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--surface);
+  border-radius: 0.42rem;
+  background: var(--muted);
+  color: var(--surface);
+  box-shadow: 0 1px 3px #0003;
+  font: 700 0.95rem "Source Sans 3", sans-serif;
+}
+.pick-score[data-sign="1"] { background: var(--synergies); }
+.pick-score[data-sign="-1"] { background: var(--countered-by); }
+.pick-score:hover { outline: 2px solid var(--position-selected-border); }
 #explain { background: none; border: none; padding-inline: 0; }
 #explain:hover { text-decoration: underline; }
 #score-rules { background: var(--surface-deep); padding: 0.75rem 1rem; border-radius: 0.5rem; }
@@ -278,13 +296,10 @@
 .conflicts .relation { color: var(--brass); }
 #show-more { display: flex; margin: 1rem auto 0; }
 
-body:has(#picker[open]) { overflow: hidden; }
-#picker {
-  --picker-pad: clamp(0.75rem, 2.4vw, 1.2rem);
-  width: min(52rem, 96vw);
-  height: min(46rem, 94dvh);
+body:has(.draft-page dialog[open]) { overflow: hidden; }
+.draft-page dialog {
   max-width: 96vw;
-  max-height: 96dvh;
+  max-height: 94dvh;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 0.9rem;
@@ -293,19 +308,70 @@ body:has(#picker[open]) { overflow: hidden; }
   box-shadow: 0 1rem 6rem #06091d40;
 }
 
-#picker[open] { display: flex; flex-direction: column; }
-#picker::backdrop { background: #060d23a6; }
+.draft-page dialog[open] { display: flex; flex-direction: column; }
+.draft-page dialog::backdrop { background: #060d23a6; }
+
+#team-matchups { width: 46rem; }
+.matchup-heading { padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); }
+.matchup-scroll {
+  --pad: clamp(0.45rem, 1.5vw, 1rem);
+  padding: 0 var(--pad) var(--pad);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--ink);
+}
+.matchup-teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pad); }
+.matchup-teams h3, .matchup-hero h4 {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+}
+.matchup-teams h3 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--ink);
+  color: var(--side);
+  font-size: 1rem;
+}
+.team-total { margin-left: auto; font: 700 1.5rem "Source Sans 3", sans-serif; }
+.team-cards { display: grid; gap: 0.6rem; }
+.matchup-hero {
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  scroll-margin-block: 3.5rem 0.5rem;
+}
+.matchup-hero.is-highlighted { border-color: var(--side); box-shadow: 0 0 0 1px var(--side); }
+.matchup-hero h4 {
+  background: color-mix(in srgb, var(--side) 6%, var(--surface));
+  border-radius: 0.6rem 0.6rem 0 0;
+}
+.matchup-hero h4 img { width: 2rem; height: 2rem; border-radius: 0.38rem; }
+.matchup-hero .points { margin-left: auto; }
+.matchup-hero li .points { font-size: 1rem; }
+.no-matchups, .matchup-notes { color: var(--muted); font-size: 0.82rem; }
+.no-matchups { padding: 0.5rem 0.7rem; }
+.matchup-notes { margin-top: var(--pad); padding: 0.7rem; border-top: 1px solid var(--line); }
+
+#picker {
+  --picker-pad: clamp(0.75rem, 2.4vw, 1.2rem);
+  width: min(52rem, 96vw);
+  height: min(46rem, 94dvh);
+}
 #picker-search { font-size: 1rem; }
 .picker-heading { padding: 0.85rem var(--picker-pad) 0; gap: 0.5rem; }
 .picker-heading h2 { margin-right: auto; }
 #close-picker { background: transparent; border-color: transparent; }
-#apply-picker {
+#apply-picker, #open-matchups {
   background: var(--purple);
   border-color: var(--purple);
   color: var(--surface);
   min-width: 4.75rem;
 }
-#apply-picker:hover { filter: brightness(1.1); }
+:is(#apply-picker, #open-matchups):enabled:hover { filter: brightness(1.1); }
 .picker-sides { display: flex; gap: 0.5rem; margin-right: auto; }
 .picker-sides button {
   flex: 1;
@@ -492,6 +558,16 @@ button.picker-thumb::after {
 }
 
 @media (max-width: 520px) {
+  .draft-intro { display: grid; grid-template-columns: 1fr auto auto; gap: 0.4rem; }
+  .draft-intro > div { display: contents; }
+  .draft-intro #draft-hint { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+  #reset-draft, #open-matchups { padding-inline: 0.55rem; }
+  .matchup-teams h3, .matchup-hero h4 { padding: 0.4rem; gap: 0.35rem; font-size: 0.88rem; }
+  .matchup-hero h4 img { width: 1.65rem; height: 1.65rem; }
+  .matchup-hero h4 .points { font-size: 1.1rem; }
+  .matchup-hero .reasons, .no-matchups { padding: 0.4rem; }
+  .matchup-hero .reasons li { font-size: 0.76rem; gap: 0.25rem; }
+  .matchup-hero .reasons img { width: 1.1rem; height: 1.1rem; }
   .draft-intro p, #draft-status, #score-rules { font-size: 0.82rem; }
   .result-heading { flex-wrap: wrap; gap: 0.2rem; }
   #result-title { font-size: 1rem; }
