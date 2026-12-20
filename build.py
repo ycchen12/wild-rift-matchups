@@ -311,39 +311,46 @@ def build_source_panel(source, recommendations):
       </section>'''
 
 
-def position_tiers(role, ratings):
-    if role not in ROLES:
-        return ''
+def rated_source(prefix, source, url, ratings, guide_role=None):
+    name = MATCHUP_SOURCES[source]
+    label = f'<span>Wild Rift </span>{name.removeprefix("Wild Rift ")}'
+    if url:
+        attributes = ''
+        if guide_role:
+            attributes = f' data-guide-role="{guide_role}" aria-label="{name} · {ROLES[guide_role]}"'
+        link = (f'<a class="source-link"{attributes} href="{escape(url)}">'
+                f'<span class="source-link-label">{label}</span></a>')
+    else:
+        link = f'<span class="source-label">{label}</span>'
+
     badges = []
-    for source, name in MATCHUP_SOURCES.items():
-        tier = ratings.get(source, '未評級')
+    for role in ([guide_role] if guide_role else ratings):
+        tier = ratings[role].get(source, '未評級')
+        icon = role_symbol(prefix, role) if len(ratings) > 1 else ''
         badges.append(
-            f'<span class="position-tier" data-tier-source="{source}" data-tier="{TIER_CLASSES[tier]}" '
-            f'title="{name} · {ROLES[role]}評級">{source.title()} <strong>{tier}</strong></span>'
+            f'<span class="source-tier" data-tier-role="{role}" data-tier="{TIER_CLASSES[tier]}" '
+            f'title="{name} · {ROLES[role]}評級">{icon}<strong>{tier}</strong></span>'
         )
-    return f'<span class="position-tiers">{"".join(badges)}</span>'
+    return (f'<span class="detail-source" data-tier-source="{source}">{link}'
+            f'<span class="source-grades">{"".join(badges)}</span></span>')
 
 
 def champion_page(champion, champions, tiers):
     prefix = '../../'
+    slug = champion['slug']
     name, zh = escape(champion['name']), escape(champion['zh'])
     positions = champion['positions']
     options = dict.fromkeys(position['role'] or 'unknown' for position in positions)
-    guide_sources = dict.fromkeys(
-        (position['role'], source, url)
-        for position in positions for source, url in position.get('guideLinks', ())
-    )
+    ratings = {role: tiers.get((slug, role), {}) for role in options if role in ROLES}
+    guide_urls = {position['role']: url for position in positions
+                  for source, url in position.get('guideLinks', ()) if source == 'guides'}
     for position in positions:
         for record in position.get('builds', {}).get('guides', ()):
-            guide_sources.setdefault((position['role'], 'guides', record['sourceUrl']))
-    show_guide_roles = len({role for role, _, _ in guide_sources}) > 1
-    fire_url = escape(champion['sourceUrl'])
-    source_links = [f'<a class="source-link" href="{fire_url}">'
-                    f'<span class="source-link-label">{MATCHUP_SOURCES["fire"]}</span></a>']
-    for role, source, url in guide_sources:
-        icon = role_symbol(prefix, role) if show_guide_roles else ''
-        source_links.append(f'<a class="source-link" data-guide-role="{role}" href="{escape(url)}">'
-                            f'{icon}<span class="source-link-label">{MATCHUP_SOURCES[source]}</span></a>')
+            guide_urls.setdefault(position['role'], record['sourceUrl'])
+    # Fire has one champion guide. Each Guides link goes to a specific role.
+    source_links = [rated_source(prefix, 'fire', champion['sourceUrl'], ratings)]
+    source_links.extend(rated_source(prefix, 'guides', guide_urls.get(role), ratings, role)
+                        for role in ratings)
     sources_html = '\n            '.join(source_links)
     position_nav = ''
     if len(options) > 1:
@@ -364,12 +371,10 @@ def champion_page(champion, champions, tiers):
         position_content = '\n      '.join(position_parts)
         role = position['role']
         heading = role_symbol(prefix, role, position['label'])
-        heading += position_tiers(role, tiers.get((champion['slug'], role), {}))
         rows.append(f'''<section class="matchup-position" data-position="{position['role'] or 'unknown'}">
       <h2 class="position-heading">{heading}</h2>
       {position_content}
     </section>''')
-    slug = champion['slug']
     portrait = avatar(prefix, slug, classes='detail-portrait', lazy=False)
     content = f'''<main id="main" class="shell detail-page" data-champion-page>
     <div class="detail-hero">
@@ -378,7 +383,7 @@ def champion_page(champion, champions, tiers):
         {portrait}
         <div class="detail-intro">
           <h1 class="detail-title"><span class="detail-name" lang="en">{name}</span> <span class="detail-subtitle">{zh}</span></h1>
-          <div class="detail-sources" role="group" aria-label="原攻略">
+          <div class="detail-sources" role="group" aria-label="原攻略與評級">
             {sources_html}
           </div>
         </div>

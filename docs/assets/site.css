@@ -755,11 +755,58 @@ img.card-image {
 .detail-sources {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 0.85rem;
+  gap: 0 1.35rem;
   margin-top: 0.45rem;
 }
 
-.source-link {
+:where(.detail-source, .source-grades, .source-tier) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.source-grades {
+  flex-wrap: wrap;
+}
+
+.source-tier {
+  gap: 0.15rem;
+}
+
+.source-tier strong {
+  min-width: 1.9rem;
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.35rem;
+  background: var(--tier-tint, var(--surface-raised));
+  color: var(--tier, var(--muted));
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.source-tier[data-tier="unrated"] strong {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* When comparing roles, give Fire's shared guide its own line. */
+.detail-sources:has(.source-tier:not([hidden]) ~ .source-tier:not([hidden])) {
+  --source-role-display: inline-flex;
+  --fire-line: 100%;
+  --compact-prefix: none;
+}
+
+.source-tier .role-symbol {
+  display: var(--source-role-display, none);
+}
+
+[data-tier-source="fire"] {
+  flex-basis: var(--fire-line, auto);
+}
+
+.source-link,
+.source-label {
   display: inline-flex;
   align-items: center;
   gap: 0.28rem;
@@ -778,9 +825,9 @@ img.card-image {
   text-underline-offset: 0.22em;
 }
 
-.source-link .role-icon {
-  width: 0.9rem;
-  height: 0.9rem;
+.source-label {
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .source-link:hover {
@@ -804,10 +851,6 @@ img.card-image {
 }
 
 .position-heading {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.45rem 0.8rem;
   margin-bottom: 0.85rem;
   color: var(--text);
   font-size: clamp(1.08rem, 2.5vw, 1.35rem);
@@ -818,39 +861,6 @@ img.card-image {
 .position-heading .role-icon {
   width: 1.5rem;
   height: 1.5rem;
-}
-
-.position-tiers,
-.position-tier {
-  display: inline-flex;
-  align-items: center;
-}
-
-.position-tiers {
-  gap: 0.9rem;
-}
-
-.position-tier {
-  gap: 0.4rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 650;
-}
-
-.position-tier strong {
-  min-width: 2rem;
-  padding: 0.18rem 0.42rem;
-  border-radius: 0.35rem;
-  background: var(--tier-tint, var(--surface-raised));
-  color: var(--tier, var(--muted));
-  font-size: 1rem;
-  font-weight: 800;
-  text-align: center;
-}
-
-.position-tier[data-tier="unrated"] strong {
-  font-size: 0.8rem;
-  font-weight: 600;
 }
 
 .matchup-panels {
@@ -1321,7 +1331,7 @@ img.card-image {
   }
 
   .detail-hero {
-    --detail-art-width: clamp(34%, calc(100% - 13.25rem), 40%);
+    --detail-art-width: clamp(30%, calc(100% - 13.25rem), 40%);
     min-height: clamp(8.5rem, 34vw, 10rem);
   }
 
@@ -1353,9 +1363,42 @@ img.card-image {
     grid-column: 1 / -1;
   }
 
-  .source-link {
+  .source-link,
+  .source-label {
     min-height: 1.95rem;
     font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .detail-sources {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 0.45rem;
+  }
+
+  .detail-source:not([hidden]) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .detail-sources :is(.source-link-label, .source-label) > span {
+    display: var(--compact-prefix, inline);
+  }
+
+  .source-grades {
+    gap: 0.3rem;
+  }
+
+  .source-tier .role-icon {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .source-tier strong {
+    min-width: 1.7rem;
+    font-size: 0.875rem;
   }
 }
 

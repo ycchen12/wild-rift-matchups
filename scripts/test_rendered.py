@@ -4,28 +4,56 @@ import unittest
 
 from lxml import html
 
-from verify_rendered import verify_home, verify_option, verify_position_tiers
+from verify_rendered import verify_home, verify_option, verify_source_tiers
 
 
 class RenderedTests(unittest.TestCase):
-    def test_position_tiers_require_each_source_for_the_correct_role(self):
-        page = html.fromstring('''<main>
-            <section data-position="baron"><h2><span class="position-tiers">
-              <span data-tier-source="fire" data-tier="s-plus">Fire <strong>S+</strong></span>
-              <span data-tier-source="guides" data-tier="a">Guides <strong>A</strong></span>
-            </span></h2></section>
-            <section data-position="jungle"><h2><span class="position-tiers">
-              <span data-tier-source="fire" data-tier="s">Fire <strong>S</strong></span>
-              <span data-tier-source="guides" data-tier="unrated">Guides <strong>未評級</strong></span>
-            </span></h2></section>
-            <section data-position="unknown"><h2>未標位置</h2></section></main>''')
-        fire, guides = {'baron': 'S+', 'jungle': 'S'}, {'baron': 'A'}
-        verify_position_tiers(page, 'ambessa', fire, guides)
-        with self.assertRaisesRegex(ValueError, 'ambessa/baron tiers'):
-            verify_position_tiers(page, 'ambessa', {'baron': 'S', 'jungle': 'S+'}, guides)
-        page.xpath('.//*[@data-tier-source="guides"]')[-1].drop_tree()
-        with self.assertRaisesRegex(ValueError, 'ambessa/jungle tiers'):
-            verify_position_tiers(page, 'ambessa', fire, guides)
+    def test_source_tiers_match_each_guide_and_role_once(self):
+        page = html.fromstring('''<main><div class="detail-sources">
+            <span class="detail-source" data-tier-source="fire">
+              <a class="source-link" href="/fire"><span class="source-link-label">Wild Rift Fire</span></a>
+              <span class="source-grades">
+                <span class="source-tier" data-tier-role="baron" data-tier="s-plus"><strong>S+</strong></span>
+                <span class="source-tier" data-tier-role="jungle" data-tier="s"><strong>S</strong></span>
+              </span>
+            </span>
+            <span class="detail-source" data-tier-source="guides">
+              <a class="source-link" data-guide-role="baron" href="/baron">
+                <span class="source-link-label"><span>Wild Rift </span>Guides</span></a>
+              <span class="source-tier" data-tier-role="baron" data-tier="a"><strong>A</strong></span>
+            </span>
+            <span class="detail-source" data-tier-source="guides">
+              <span class="source-label">Wild Rift Guides</span>
+              <span class="source-tier" data-tier-role="jungle" data-tier="unrated"><strong>未評級</strong></span>
+            </span></div>
+            <section data-position="baron"></section><section data-position="jungle"></section>
+            <section data-position="jungle"></section><section data-position="unknown"></section></main>''')
+        args = ('example', {'baron': 'S+', 'jungle': 'S'}, {'baron': 'A'},
+                {(None, '/fire'), ('baron', '/baron')})
+        verify_source_tiers(page, *args)
+        for selector, attr, wrong in [
+            ('//*[@data-tier="s"]', 'data-tier', 's-plus'),
+            ('//*[@data-tier="a"]', 'data-tier-role', 'jungle'),
+            ('//*[@data-tier="s-plus"]', 'data-tier-role', 'jungle'),
+            ('//*[@data-guide-role]', 'href', '/jungle'),
+            ('//*[@data-tier-source="fire"]', 'data-tier-source', 'guides'),
+        ]:
+            with self.subTest(selector=selector, attr=attr):
+                node, = page.xpath(selector)
+                original = node.get(attr)
+                node.set(attr, wrong)
+                with self.assertRaises(ValueError):
+                    verify_source_tiers(page, *args)
+                node.set(attr, original)
+        # Both links still exist, but the Guides link is beside the wrong grade.
+        linked, unlinked = page.xpath('//*[@data-tier-source="guides"]')
+        unlinked.append(linked[0])
+        with self.assertRaises(ValueError):
+            verify_source_tiers(page, *args)
+        linked.insert(0, unlinked[-1])
+        page.xpath('//*[@data-tier="unrated"]')[0].drop_tree()
+        with self.assertRaisesRegex(ValueError, 'badge count'):
+            verify_source_tiers(page, *args)
 
     def test_early_item_has_a_visible_condition_and_one_icon(self):
         entry = dict(group='Situational Items', name='Executioner', image='early.png',
