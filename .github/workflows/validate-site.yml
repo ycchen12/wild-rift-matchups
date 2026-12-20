@@ -29,8 +29,8 @@ jobs:
           python3 -m pip install --only-binary=:all: -r scripts/requirements-ci.txt
       - name: Run regression tests
         run: python3 -m unittest discover -s scripts
-      - name: Test draft recommendations
-        run: node --test scripts/test_draft.mjs
+      - name: Test champion search and draft recommendations
+        run: node --test scripts/test_*.mjs
       - name: Rebuild the site
         run: python3 build.py
       - name: Verify matchup data and labels

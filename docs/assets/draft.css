@@ -526,7 +526,8 @@ button.picker-thumb::after {
   width: 1.1rem;
 }
 #picker-status { color: var(--side); font-weight: 650; font-size: 0.85rem; }
-.picker-tools { padding: 0 var(--picker-pad) 0.8rem; border-bottom: 1px solid var(--line); }
+.picker-tools { align-items: flex-start; padding: 0 var(--picker-pad) 0.6rem; border-bottom: 1px solid var(--line); }
+.picker-tools .champion-search { flex: 0 1 22rem; min-width: 0; }
 .picker-filters { display: flex; gap: 0.35rem; }
 .picker-filters button { padding: 0.4rem; }
 #picker-grid {
@@ -640,13 +641,24 @@ button.picker-thumb::after {
   .choice { font-size: 0.76rem; }
 }
 
+@media (max-width: 610px) and (min-height: 380px), (max-width: 459px) {
+  .picker-tools { flex-direction: column; align-items: stretch; gap: 0.5rem; padding-bottom: 0.55rem; }
+  .picker-tools .champion-search { flex: auto; }
+  .picker-filters { display: grid; grid-template-columns: repeat(6, 1fr); }
+  .picker-filters button { min-width: 0; }
+}
+
+@media (max-width: 610px) and (max-height: 379px) and (min-width: 460px) {
+  .picker-tools .search-icon { display: none; }
+  .picker-tools .search-field { padding-inline: 0.4rem; }
+  .picker-tools input::placeholder { font-size: 0.875rem; }
+  .picker-filters { gap: 0.2rem; }
+  .picker-filters button { min-width: 2.2rem; }
+}
+
 @media (max-width: 530px) and (min-height: 380px), (max-width: 459px) {
   .picker-heading { flex-wrap: wrap; padding-top: 0.55rem; }
   .picker-sides { order: 1; flex: 0 0 100%; }
-  .picker-tools { flex-direction: column; align-items: stretch; gap: 0.5rem; padding-bottom: 0.55rem; }
-  .picker-tools .search-field { flex: auto; }
-  .picker-filters { display: grid; grid-template-columns: repeat(6, 1fr); }
-  .picker-filters button { min-width: 0; }
   .picker-roster { padding-block: 0.65rem; }
   #picker-lineup { gap: 0.46rem; }
   #picker-status { font-size: 0.78rem; }

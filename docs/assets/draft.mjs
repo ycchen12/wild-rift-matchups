@@ -1,7 +1,6 @@
 const byId = (id) => document.getElementById(id);
 const sideNames = { allies: '我方隊友', enemies: '敵方英雄' };
 const relationLabels = { synergies: '搭配', counters: '克制', counteredBy: '被克制', conflicts: '雙向判定' };
-const searchKey = (text) => text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
 function node(tag, className, ...children) {
   const element = document.createElement(tag);
@@ -183,7 +182,7 @@ function recommendation(result, champions, showScore) {
   return card;
 }
 
-export function setupDraft(rankDraft, scoreLineups) {
+export function setupDraft(rankDraft, scoreLineups, championSearch) {
   const data = JSON.parse(byId('draft-data').textContent);
   const { champions } = data;
   const roleSelect = byId('my-role');
@@ -222,14 +221,14 @@ export function setupDraft(rankDraft, scoreLineups) {
       choice.dataset.slug = slug;
       choice.addEventListener('click', () => togglePick(slug));
       grid.append(choice);
-      return { choice, slug, hero, key: [hero.zh, hero.name, slug].map(searchKey).join(' ') };
+      return { choice, slug, hero };
     });
 
   function filterChoices() {
-    const query = searchKey(search.value);
+    const { matches } = championSearch(search.value);
     for (const b of filters) b.setAttribute('aria-pressed', String(filterRole === b.dataset.pickerRole));
-    for (const { choice, hero, key } of choices) {
-      choice.hidden = !(filterRole === 'all' || hero.roles.includes(filterRole)) || !key.includes(query);
+    for (const { choice, hero, slug } of choices) {
+      choice.hidden = !(filterRole === 'all' || hero.roles.includes(filterRole)) || !matches(slug);
     }
     byId('picker-empty').hidden = !!grid.querySelector('button:not([hidden])');
     grid.scrollTop = 0;
@@ -303,7 +302,7 @@ export function setupDraft(rankDraft, scoreLineups) {
   for (const tab of sides) tab.addEventListener('click', () => selectSide(tab.dataset.pickerSide));
   search.addEventListener('input', filterChoices);
   search.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' || event.isComposing || !searchKey(search.value)) return;
+    if (event.key !== 'Enter' || event.isComposing || !championSearch(search.value).query) return;
     const matches = grid.querySelectorAll('button:not([hidden]):enabled');
     if (matches.length === 1) {
       event.preventDefault();
