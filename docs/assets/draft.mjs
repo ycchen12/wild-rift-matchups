@@ -108,6 +108,32 @@ function reasonRow(champions, kind, target, points) {
   return row;
 }
 
+function inlineMatchups({ slug, reasons }, champions) {
+  const panel = node('div', 'inline-matchups');
+  const name = champions[slug].zh;
+  panel.setAttribute('role', 'group');
+  panel.setAttribute('aria-label', name + '的對戰關係');
+  if (!reasons.length) panel.append(node('span', 'no-record', '無紀錄'));
+  for (const [kind, label] of Object.entries(relationLabels)) {
+    const matches = reasons.filter((reason) => reason.kind === kind);
+    if (!matches.length) continue;
+    const targets = node('ul', '');
+    targets.style.setProperty('--target-count', matches.length);
+    for (const { target, points } of matches) {
+      const icon = picture('avatars', target);
+      icon.alt = champions[target].zh;
+      const item = node('li', '', icon);
+      item.dataset.kind = kind;
+      item.dataset.target = target;
+      item.title = name + ' ' + label + ' ' + icon.alt + '（' + signed(points) + '）';
+      targets.append(item);
+    }
+    const relation = node('span', 'relation', kind === 'conflicts' ? '雙向' : label);
+    panel.append(node('div', kind, relation, targets));
+  }
+  return panel;
+}
+
 function matchupCard({ slug, score, reasons }, champions) {
   const name = node('h4', '', picture('avatars', slug), node('span', '', champions[slug].zh), scoreText(score));
   const card = node('article', 'matchup-hero', name);
@@ -307,7 +333,10 @@ export function setupDraft(rankDraft, scoreLineups) {
 
   function drawLineup(side, report) {
     const group = byId('matchup-' + side);
-    group.querySelector('.team-total').textContent = signed(report.score);
+    const total = byId(side + '-total');
+    total.textContent = signed(report.score);
+    total.parentElement.hidden = !report.heroes.length;
+    group.querySelector('.team-total').textContent = total.textContent;
     const cards = group.querySelector('.team-cards');
     cards.replaceChildren(...report.heroes.map((hero) => matchupCard(hero, champions)));
     if (!report.heroes.length) cards.append(node('p', 'no-matchups', '尚未選擇英雄'));
@@ -325,10 +354,12 @@ export function setupDraft(rankDraft, scoreLineups) {
       pick.disabled = !state.role;
       pick.dataset.slot = index;
       pick.addEventListener('click', () => openPicker(side, index));
-      const slot = node('div', 'slot', pick);
+      const portrait = node('div', 'pick-portrait', pick);
+      const slot = node('div', 'slot', portrait);
       if (hero) {
         pick.append(picture('avatars', slug), node('span', 'picked-name', hero.zh));
-        const { score } = report.heroes.find((row) => row.slug === slug);
+        const entry = report.heroes.find((row) => row.slug === slug);
+        const { score } = entry;
         const badge = button('pick-score', hero.zh + ' ' + signed(score) + ' 分，查看對戰明細', signed(score));
         badge.dataset.sign = Math.sign(score);
         badge.setAttribute('aria-haspopup', 'dialog');
@@ -338,7 +369,8 @@ export function setupDraft(rankDraft, scoreLineups) {
           team[index] = '';
           refresh(side, index);
         });
-        slot.append(badge, remove);
+        portrait.append(badge, remove);
+        slot.append(inlineMatchups(entry, champions));
       } else {
         pick.append(node('span', 'add-pick', '+'));
       }
@@ -393,8 +425,10 @@ export function setupDraft(rankDraft, scoreLineups) {
     drawLineup('enemies', report.enemies);
     if (side) byId(side).querySelector('[data-slot="' + index + '"]').focus({ preventScroll: true });
     drawResults();
-    // The sticky teams can be edited while the top picks are offscreen.
-    if (state.role) byId('result-title').scrollIntoView({ block: 'nearest' });
+    // Return to the top suggestions after editing a sticky team, without
+    // scrolling past the teams when suggestions sit below them on phones.
+    const title = byId('result-title');
+    if (state.role && title.getBoundingClientRect().top < 0) title.scrollIntoView({ block: 'start' });
     saveDraft(state);
   }
 

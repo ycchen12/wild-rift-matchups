@@ -9,8 +9,8 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 1. 點選首頁「模擬選角」橫幅上的分路，或從右上角的金色按鈕進入，再點我方最下方的「我的位置」選路。
 2. 按「＋」開啟選角視窗，用中英文名稱搜尋或依分路篩選。可連選多位英雄，在同一視窗切換「我方」與「敵方」，最多加入 4 位隊友和 5 位對手，英雄不能重複。再點一次已選英雄即可移除。按「完成」套用兩隊陣容，按「取消」保留原陣容。
 3. 點選陣容中的頭像可換人，第一位新英雄會替換該位置，接著選的英雄會填入空格。按「×」可直接移除英雄。換路會保留陣容並重新計算推薦，按「重設」可清空選擇。複製目前網址可以分享陣容。
-4. 右側會列出該分路所有正分英雄，按「查看全部」可另外查看零分及負分英雄。尚未選人或沒有正分英雄時，會直接列出所有可選英雄。點選推薦卡片上的英雄名稱可查看該位置的完整攻略。[試試輔助範例](https://ycchen12.github.io/wild-rift-matchups/draft/index.html?role=support&allies=jinx&enemies=leona)，看看哪些輔助能搭配吉茵珂絲並克制雷歐娜。
-5. 點已選英雄頭像左上角的分數可查看該英雄的加扣分明細，按「雙方對戰」可比較兩隊的個人分數和總分。[試試雙方對戰範例](https://ycchen12.github.io/wild-rift-matchups/draft/index.html?role=duo&allies=camille,ashe,leona&enemies=chogath,samira,lux,alistar,caitlyn)，雷歐娜搭配卡蜜兒得 1 分，被亞歷斯塔克制扣 1 分，合計 0 分。
+4. 兩隊中間會列出每位已選英雄的搭配、克制、被克制及雙向判定。從大頭像往中間看，小頭像就是對應的英雄。游標移到小頭像上可看名稱和分數。點大頭像左上角的分數可看個人明細，按「雙方對戰」可比較兩隊完整計分。[試試雙方對戰範例](https://ycchen12.github.io/wild-rift-matchups/draft/index.html?role=duo&allies=camille,ashe,leona&enemies=chogath,samira,lux,alistar,caitlyn)，雷歐娜搭配卡蜜兒得 1 分，被亞歷斯塔克制扣 1 分，合計 0 分。
+5. 推薦清單在隊伍右側，窄螢幕上移到隊伍下方。清單會列出該分路所有正分英雄，按「查看全部」可另外查看零分及負分英雄。尚未選人或沒有正分英雄時，會直接列出所有可選英雄。點選推薦卡片上的英雄名稱可查看該位置的完整攻略。[試試輔助範例](https://ycchen12.github.io/wild-rift-matchups/draft/index.html?role=support&allies=jinx&enemies=leona)，看看哪些輔助能搭配吉茵珂絲並克制雷歐娜。
 
 **雙方對戰**只加總已選英雄的個人分數。搭配的兩名隊友各得 1 分，克制對手得 1 分，被克制扣 1 分。由於隊友與敵方英雄都沒有指定分路，會合併各分路與形態的紀錄。每位英雄對同一對象只計一次，雙向判定或沒有紀錄都計 0 分。你尚未選定的英雄不計入我方總分。
 
