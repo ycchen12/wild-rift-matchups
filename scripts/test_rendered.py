@@ -4,7 +4,8 @@ import unittest
 
 from lxml import html
 
-from verify_rendered import verify_draft_links, verify_home, verify_option, verify_profile, verify_source_tiers
+from verify_rendered import (verify_draft_links, verify_draft_role, verify_home, verify_option,
+                             verify_profile, verify_source_tiers)
 
 
 class RenderedTests(unittest.TestCase):
@@ -19,6 +20,19 @@ class RenderedTests(unittest.TestCase):
                               (links[1], ''), (links[2], links[2] * 2)]:
             with self.subTest(before=before), self.assertRaises(ValueError):
                 verify_draft_links(html.fromstring(markup.replace(before, after)))
+
+    def test_draft_role_selector_requires_placeholder_and_five_lanes(self):
+        markup = '''<div id="allies"><div class="self-slot"><select id="my-role">
+            <option value="" disabled>我的位置</option>
+            <option value="baron">上路</option><option value="jungle">打野</option>
+            <option value="mid">中路</option><option value="duo">雙人路</option>
+            <option value="support">輔助</option></select></div></div>'''
+        verify_draft_role(html.fromstring(markup))
+        for before, after in [('disabled', ''), ('self-slot', 'ally'), ('輔助', '中路'),
+                              ('<option value="mid">中路</option>', ''), ('value="duo"', 'value="baron"'),
+                              ('</select>', '</select><select id="my-role"></select>')]:
+            with self.subTest(before=before), self.assertRaises(ValueError):
+                verify_draft_role(html.fromstring(markup.replace(before, after)))
 
     def test_skill_order_matches_priorities_icons_slots_and_tooltips(self):
         record = dict(sourceUrl='/guide', items=[], spells=[], runes=[], skillOrder=[

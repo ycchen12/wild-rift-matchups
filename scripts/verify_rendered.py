@@ -9,6 +9,8 @@ from lxml import html
 from verify_site import (FORMS, ROOT, displayed_form, read_champion_link,
                          read_snapshot, require_same)
 
+DRAFT_ROLES = {'baron': '上路', 'jungle': '打野', 'mid': '中路', 'duo': '雙人路', 'support': '輔助'}
+
 
 def check(label, expected, actual):
     if expected != actual:
@@ -39,16 +41,30 @@ def verify_home(page, tiers, versions):
 
 
 def verify_draft_links(page):
-    roles = {'baron': '上路', 'jungle': '打野', 'mid': '中路', 'duo': '雙人路', 'support': '輔助'}
     menus = [nav for nav in page.find_class('draft-feature') if nav.tag == 'nav']
     check('Draft navigation count', 1, len(menus))
-    expected = Counter((role, f'draft/index.html?role={role}', name) for role, name in roles.items())
+    expected = Counter((role, f'draft/index.html?role={role}', name) for role, name in DRAFT_ROLES.items())
     expected[None, 'draft/index.html', ''] = 1
     actual = Counter()
     for link in menus[0].iter('a'):
         role = link.get('data-draft-role')
         actual[role, link.get('href'), link.text_content().strip() if role else ''] += 1
     require_same('Draft navigation links', expected, actual)
+
+
+def verify_draft_role(page):
+    check('Draft role selector count', 1, len(page.xpath('//*[@id="my-role"]')))
+    allies = page.xpath('//*[@id="allies"]')
+    check('Draft ally lineup count', 1, len(allies))
+    slots = allies[0].find_class('self-slot')
+    check('Draft self slot count', 1, len(slots))
+    selectors = slots[0].xpath('.//select[@id="my-role"]')
+    check('Draft role selector in self slot', 1, len(selectors))
+    expected = Counter((role, name, False) for role, name in DRAFT_ROLES.items())
+    expected['', '我的位置', True] = 1
+    actual = Counter((o.get('value'), o.text_content().strip(), 'disabled' in o.attrib)
+                     for o in selectors[0].iter('option'))
+    require_same('Draft role options', expected, actual)
 
 
 def verify_source_tiers(page, slug, fire, guides, links):
@@ -212,6 +228,7 @@ def verify(output):
     home = html.fromstring((output / 'index.html').read_text(encoding='utf-8'))
     verify_home(home, tiers, versions)
     verify_draft_links(home)
+    verify_draft_role(html.fromstring((output / 'draft/index.html').read_text(encoding='utf-8')))
     profiles = 0
     for champion in matchups['champions']:
         slug = champion['slug']
