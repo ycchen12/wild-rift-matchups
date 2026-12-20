@@ -38,22 +38,42 @@ def verify_home(page, tiers, versions):
     require_same('Patch labels', Counter(versions), actual)
 
 
-def verify_position_tiers(page, slug, fire, guides):
+def verify_source_tiers(page, slug, fire, guides, links):
     classes = {'S+': 's-plus', 'S': 's', 'A': 'a', 'B': 'b', 'C': 'c', '未評級': 'unrated'}
-    missing = set(fire) | set(guides)
-    for position in page.xpath('//section[@data-position]'):
-        role = position.get('data-position')
-        missing.discard(role)
-        expected = []
-        if role != 'unknown':
-            for source, rankings in [('fire', fire), ('guides', guides)]:
-                rank = rankings.get(role, '未評級')
-                expected.append((source, classes[rank], source.title(), rank))
-        badges = position.xpath('./h2//*[@data-tier-source]')
-        actual = [(b.get('data-tier-source'), b.get('data-tier'), (b.text or '').strip(),
-                   b.findtext('strong')) for b in badges]
-        check(f'{slug}/{role} tiers', expected, actual)
-    check(f'{slug} missing tier roles', set(), missing)
+    # Fire shares one guide across roles. Guides may have no link for a role.
+    roles = set(page.xpath('//section/@data-position')) - {'unknown'}
+    check(f'{slug} missing tier roles', set(), (set(fire) | set(guides)) - roles)
+    check(f'{slug} tiers outside header', [],
+          page.xpath('//section[@data-position]//*[@data-tier-source or @data-tier]'))
+    header, = page.find_class('detail-sources')
+    actual = Counter((a.get('data-guide-role'), a.get('href')) for a in header.xpath('.//a'))
+    require_same(f'{slug} guide links', Counter(links), actual)
+    urls = dict(links)
+    expected = {('guides', role): Counter([role]) for role in roles}
+    expected['fire', None] = Counter(roles)
+    for group in header.find_class('detail-source'):
+        source = group.get('data-tier-source')
+        badges = group.find_class('source-tier')
+        if source == 'guides':
+            check(f'{slug} Guides badge count', 1, len(badges))
+        role = badges[0].get('data-tier-role') if source == 'guides' else None
+        label = f'{slug}/{source}/{role or "all"}'
+        check(f'{label} tier roles', expected.pop((source, role), None),
+              Counter(b.get('data-tier-role') for b in badges))
+        name = f'Wild Rift {source.title()}'
+        anchors = group.xpath('.//a')
+        check(f'{label} link', [(role, urls[role])] if role in urls else [],
+              [(a.get('data-guide-role'), a.get('href')) for a in anchors])
+        captions = anchors[0].find_class('source-link-label') if anchors else group.find_class('source-label')
+        check(f'{label} label', [name], [' '.join(e.text_content().split()) for e in captions])
+        for badge in badges:
+            lane = badge.get('data-tier-role')
+            rank = (fire if source == 'fire' else guides).get(lane, '未評級')
+            check(f'{slug}/{source}/{lane} tier', (classes[rank], rank),
+                  (badge.get('data-tier'), badge.findtext('strong')))
+            for icon in badge.find_class('role-icon'):
+                check(f'{label} role icon', f'../../assets/roles/{lane}.png', icon.get('src'))
+    check(f'{slug} missing sources', [], list(expected))
 
 
 def verify_option(label, entry, option):
@@ -108,7 +128,7 @@ def verify_profile(label, record, profile):
     check(f'{label} missing groups', [], list(expected))
 
 
-def verify_champion(page, slug, builds):
+def verify_champion(page, slug, builds, fire, guides):
     expected = {}
     for source, snapshot in builds.items():
         for role, records in snapshot['champions'][slug].items():
@@ -122,9 +142,7 @@ def verify_champion(page, slug, builds):
     count = len(expected)
     links = {(role if source == 'guides' else None, record['sourceUrl'])
              for (source, role, _), record in expected.items()}
-    actual = Counter((a.get('data-guide-role'), a.get('href'))
-                     for a in page.xpath('//div[@class="detail-sources"]/a'))
-    require_same(f'{slug} guide links', Counter(links), actual)
+    verify_source_tiers(page, slug, fire, guides, links)
     for position in page.xpath('//section[@data-position]'):
         role = position.get('data-position')
         form = displayed_form(position.find('h2').text_content())
@@ -164,9 +182,8 @@ def verify(output):
         slug = champion['slug']
         path = output / 'champions' / slug / 'index.html'
         page = html.fromstring(path.read_text(encoding='utf-8'))
-        verify_position_tiers(page, slug, fire[slug], guides['champions'].get(slug, {}))
-        profiles += verify_champion(page, slug, builds)
-    print(f'Verified tier rows, position tiers, patch labels and {profiles} rendered builds.')
+        profiles += verify_champion(page, slug, builds, fire[slug], guides['champions'].get(slug, {}))
+    print(f'Verified tier rows, source tiers, patch labels and {profiles} rendered builds.')
 
 
 if __name__ == '__main__':

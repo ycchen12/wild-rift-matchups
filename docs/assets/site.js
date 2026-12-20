@@ -99,14 +99,18 @@ function setupChampion(root) {
   const navigation = root.querySelector('[data-position-nav]');
   if (!navigation) return;
   const rows = [...root.querySelectorAll('[data-position]')];
-  const guideLinks = [...root.querySelectorAll('[data-guide-role]')];
+  const tiers = [...root.querySelectorAll('[data-tier-role]')].map((badge) => ({
+    role: badge.dataset.tierRole,
+    // A Guides link is specific to its role. Fire shares one link across roles.
+    element: badge.closest('[data-tier-source="guides"]') ?? badge,
+  }));
 
   setupRoleFilters(navigation, 'data-position-filter', (matchesRole) => {
     for (const row of rows) {
       row.hidden = !matchesRole(row.dataset.position);
     }
-    for (const link of guideLinks) {
-      link.hidden = !matchesRole(link.dataset.guideRole);
+    for (const { role, element } of tiers) {
+      element.hidden = !matchesRole(role);
     }
   });
   navigation.hidden = false;
