@@ -4,10 +4,34 @@ import unittest
 
 from lxml import html
 
-from guides_source import HOST, build_options, kayn_forms, page_matchups, tier_list
+from guides_source import HOST, build_options, kayn_forms, page_matchups, skill_order, tier_list
 
 
 class GuideSourceTests(unittest.TestCase):
+    def test_skill_order_uses_max_list_and_only_the_selected_form(self):
+        root = html.fromstring('''<section id="build">
+            <section id="rhaast-skill-order"></section>
+            <section id="shadow-assassin-skill-order">
+              <ol aria-label="Max abilities in this order">
+                <li>1st<span> Ability</span></li><li>3rd Ability</li><li>2nd Ability</li>
+              </ol>
+              <div data-ability="W"><div><span>2nd</span><span>Blade's Reach</span></div>
+                <div><img src="/abilities/Kayn/W.png"><span>Level 1</span></div></div>
+              <div data-ability="Q"><div><span>1st</span><span>Reaping Slash</span></div>
+                <div><img src="/abilities/Kayn/Q.png"></div></div>
+              <div data-ability="E"><div><span>3rd</span><span>Shadow Step</span></div>
+                <div><img src="/abilities/Kayn/E.png"></div></div>
+              <div data-ability="R"></div>
+            </section></section>''')
+        order = skill_order(root, 'shadow-assassin')
+        self.assertEqual([item['slot'] for item in order], [1, 3, 2])
+        self.assertEqual(order[1], dict(slot=3, name='Shadow Step', image=HOST + '/abilities/Kayn/E.png'))
+        with self.assertRaises(ValueError):
+            skill_order(root, 'rhaast')
+        root.xpath('//li')[2].text = '3rd Ability'
+        with self.assertRaisesRegex(ValueError, 'Invalid Guides Max order'):
+            skill_order(root, 'shadow-assassin')
+
     def test_tiers_use_table_links_and_match_the_lane(self):
         entry = '<li><a href="/champion/kai-sa/dragon">Kai’Sa</a></li>'
         page = f'''<main><div>Updated for Patch <!-- -->7.3h</div>

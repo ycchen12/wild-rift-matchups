@@ -4,10 +4,39 @@ import unittest
 
 from lxml import html
 
-from fire_source import parse_guide, recommendations
+from fire_source import parse_guide, quick_skill_order, recommendations
 
 
 class FireSourceTests(unittest.TestCase):
+    def test_quick_priority_uses_icon_rows_and_checks_mobile_copy(self):
+        quick = '''<div class="skills-mod__quick__order">
+            <img src="/c.png" alt="Third"><img src="/a.png" alt="First">
+            <img src="https://www.mobafire.com/b.png" alt="Second"></div>'''
+        skills = html.fromstring(f'''<div class="skills-counters-block">
+            {quick}
+            <ul data-row="2"><li><img src="https://www.mobafire.com/b.png"></li></ul>
+            <ul data-row="1"><li><img src="/a.png"></li><li level="1" class="lit"></li></ul>
+            <ul data-row="3"><li><img src="/c.png"></li></ul>
+            <ul data-row="4"><li><img src="/ultimate.png"></li></ul>
+            {quick}</div>''')
+        self.assertEqual(quick_skill_order([skills]), [
+            {'slot': 3, 'name': 'Third', 'image': 'https://www.wildriftfire.com/c.png'},
+            {'slot': 1, 'name': 'First', 'image': 'https://www.wildriftfire.com/a.png'},
+            {'slot': 2, 'name': 'Second', 'image': 'https://www.mobafire.com/b.png'},
+        ])
+        desktop, mobile = skills.find_class('skills-mod__quick__order')
+        mobile.find('img').set('alt', 'Different')
+        with self.assertRaisesRegex(ValueError, 'conflicting'):
+            quick_skill_order([skills])
+        mobile.drop_tree()
+        for src in ('/unknown.png', '/a.png', '/ultimate.png'):
+            with self.subTest(src=src), self.assertRaises(ValueError):
+                desktop.find('img').set('src', src)
+                quick_skill_order([skills])
+        desktop.drop_tree()
+        with self.assertRaisesRegex(ValueError, 'Missing'):
+            quick_skill_order([skills])
+
     def test_hide_enchant_slot_only_and_ignore_duo_note(self):
         items = html.fromstring('''<div class="wf-champion__data__items">
             <div class="section final">

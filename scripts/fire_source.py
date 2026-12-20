@@ -56,6 +56,34 @@ def recommendations(blocks):
     return result
 
 
+def quick_skill_order(blocks):
+    skills, = [block for block in blocks if 'skills-counters-block' in block.classes]
+    # The rows identify each slot. Only the Quick Skill Order icons set the priority.
+    slots = {}
+    for row in skills.xpath('.//ul[@data-row]'):
+        src, = row.xpath('./li/img/@src')
+        if not src or src in slots:
+            raise ValueError('Ambiguous Fire skill icon')
+        slots[src] = int(row.get('data-row'))
+
+    # Fire repeats this list on mobile. Reject discrepancies between the copies.
+    orders = []
+    for quick in skills.find_class('skills-mod__quick__order'):
+        order = []
+        for icon in quick.iter('img'):
+            src = icon.get('src')
+            name = icon.get('alt', '').strip()
+            if src not in slots or not name:
+                raise ValueError(f'Unidentified Fire quick skill: {src}')
+            order.append({'slot': slots[src], 'name': name, 'image': urljoin(ORIGIN, src)})
+        if sorted(skill['slot'] for skill in order) != [1, 2, 3]:
+            raise ValueError('Incomplete or duplicate Fire quick skill slots')
+        orders.append(order)
+    if not orders or any(order != orders[0] for order in orders):
+        raise ValueError('Missing or conflicting Fire Quick Skill Order')
+    return orders[0]
+
+
 def opponents(blocks, panel):
     skills, = [block for block in blocks if 'skills-counters-block' in block.classes]
     group, = skills.xpath(f'.//div[@class="data-mod counters-mod {panel}"]')
@@ -162,6 +190,7 @@ def verify(pages, matchups, builds, check, on_error):
                         continue
                     check(f'{path}/link', record['sourceUrl'], canonical)
                     check(f'{path}/form', record.get('form', ''), form.lower().replace(' ', '-'))
+                    check(f'{path}/skillOrder', record.get('skillOrder'), quick_skill_order(blocks))
                     for category, options in recommendations(blocks).items():
                         check(f'{path}/{category}', record[category], options)
         except (AttributeError, IndexError, KeyError, ValueError, etree.ParserError) as exc:

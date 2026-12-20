@@ -1132,6 +1132,65 @@ img.card-image {
   font-weight: 760;
 }
 
+.skill-order,
+.skill-order ol {
+  display: flex;
+  align-items: center;
+}
+
+.skill-order {
+  flex-wrap: wrap;
+  gap: 0.5rem clamp(0.65rem, 3vw, 1.2rem);
+  padding-top: 0.25rem;
+}
+
+.skill-order ol {
+  --step-gap: clamp(1.25rem, 6vw, 1.75rem);
+  gap: var(--step-gap);
+  list-style: none;
+}
+
+.skill-order li {
+  position: relative;
+}
+
+.skill-order li + li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--step-gap) / -2);
+  width: 0.46rem;
+  height: 0.46rem;
+  border-top: 2px solid var(--muted);
+  border-right: 2px solid var(--muted);
+  transform: translate(-65%, -50%) rotate(45deg);
+}
+
+.skill-order .build-icon {
+  width: clamp(2.15rem, 10vw, 2.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 0.35rem;
+  background: var(--surface-deep);
+}
+
+.skill-slot {
+  position: absolute;
+  right: -0.2rem;
+  bottom: -0.2rem;
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 0.3rem;
+  background: #151c30;
+  color: #fff;
+  box-shadow: 0 0 0 1px var(--surface);
+  font-size: 0.78rem;
+  font-weight: 750;
+  line-height: 1;
+}
+
 .build-group {
   margin-top: 0.65rem;
 }

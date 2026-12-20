@@ -196,6 +196,23 @@
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "The Darkin Blade",
+              "image": "https://www.wildriftguides.com/abilities/Aatrox/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Umbral Dash",
+              "image": "https://www.wildriftguides.com/abilities/Aatrox/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Infernal Chains",
+              "image": "https://www.wildriftguides.com/abilities/Aatrox/W.png"
+            }
           ]
         }
       ],
@@ -356,6 +373,23 @@
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "The Darkin Blade",
+              "image": "https://www.wildriftguides.com/abilities/Aatrox/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Umbral Dash",
+              "image": "https://www.wildriftguides.com/abilities/Aatrox/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Infernal Chains",
+              "image": "https://www.wildriftguides.com/abilities/Aatrox/W.png"
+            }
           ]
         }
       ]
@@ -503,6 +537,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Orb of Deception",
+              "image": "https://www.wildriftguides.com/abilities/Ahri/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Fox-Fire",
+              "image": "https://www.wildriftguides.com/abilities/Ahri/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Charm",
+              "image": "https://www.wildriftguides.com/abilities/Ahri/E.png"
+            }
           ]
         }
       ]
@@ -648,6 +699,23 @@
               "condition": "against an all-in lane",
               "replaces": "Second Wind",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/second_wind.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Five Point Strike",
+              "image": "https://www.wildriftguides.com/abilities/Akali/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Shuriken Flip",
+              "image": "https://www.wildriftguides.com/abilities/Akali/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Twilight Shroud",
+              "image": "https://www.wildriftguides.com/abilities/Akali/W.png"
             }
           ]
         }
@@ -805,6 +873,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Avengerang",
+              "image": "https://www.wildriftguides.com/abilities/Akshan/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Heroic Swing",
+              "image": "https://www.wildriftguides.com/abilities/Akshan/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Going Rogue",
+              "image": "https://www.wildriftguides.com/abilities/Akshan/W.png"
+            }
           ]
         }
       ]
@@ -942,6 +1027,23 @@
               "condition": "against teams that commit several divers to a prolonged fight",
               "replaces": "Hexflash",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/hextech_flashtraption.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Pulverize",
+              "image": "https://www.wildriftguides.com/abilities/Alistar/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Headbutt",
+              "image": "https://www.wildriftguides.com/abilities/Alistar/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Trample",
+              "image": "https://www.wildriftguides.com/abilities/Alistar/E.png"
             }
           ]
         }
@@ -1142,6 +1244,23 @@
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Cunning Sweep",
+              "image": "https://www.wildriftguides.com/abilities/ambessa/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Lacerate",
+              "image": "https://www.wildriftguides.com/abilities/ambessa/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Repudiation",
+              "image": "https://www.wildriftguides.com/abilities/ambessa/W.png"
+            }
           ]
         }
       ],
@@ -1294,6 +1413,23 @@
               "replaces": "Legend: Alacrity",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_alacrity.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Cunning Sweep",
+              "image": "https://www.wildriftguides.com/abilities/ambessa/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Lacerate",
+              "image": "https://www.wildriftguides.com/abilities/ambessa/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Repudiation",
+              "image": "https://www.wildriftguides.com/abilities/ambessa/W.png"
+            }
           ]
         }
       ]
@@ -1408,6 +1544,23 @@
               "condition": "when crowd control is a bigger threat than long-term health",
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Tantrum",
+              "image": "https://www.wildriftguides.com/abilities/Amumu/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Despair",
+              "image": "https://www.wildriftguides.com/abilities/Amumu/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Bandage Toss",
+              "image": "https://www.wildriftguides.com/abilities/Amumu/Q.png"
             }
           ]
         }
@@ -1531,6 +1684,23 @@
               "condition": "in matchups where Annie can farm safely for grouped fights",
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Disintegrate",
+              "image": "https://www.wildriftguides.com/abilities/Annie/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Incinerate",
+              "image": "https://www.wildriftguides.com/abilities/Annie/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Molten Shield",
+              "image": "https://www.wildriftguides.com/abilities/Annie/E.png"
             }
           ]
         }
@@ -1696,6 +1866,23 @@
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Volley",
+              "image": "https://www.wildriftguides.com/abilities/Ashe/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Ranger's Focus",
+              "image": "https://www.wildriftguides.com/abilities/Ashe/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Hawkshot",
+              "image": "https://www.wildriftguides.com/abilities/Ashe/E.png"
+            }
           ]
         }
       ]
@@ -1838,6 +2025,23 @@
               "condition": "against teams that force repeated objective setups",
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Breath Of Light",
+              "image": "https://www.wildriftguides.com/abilities/AurelionSol/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Astral Flight",
+              "image": "https://www.wildriftguides.com/abilities/AurelionSol/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Singularity",
+              "image": "https://www.wildriftguides.com/abilities/AurelionSol/E.png"
             }
           ]
         }
@@ -1985,6 +2189,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Twofold Hex",
+              "image": "https://www.wildriftguides.com/abilities/aurora/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "The Weirding",
+              "image": "https://www.wildriftguides.com/abilities/aurora/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Across The Veil",
+              "image": "https://www.wildriftguides.com/abilities/aurora/W.png"
+            }
           ]
         }
       ]
@@ -2127,6 +2348,23 @@
               "condition": "for a utility-focused setup against repeated engage",
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Cosmic Binding",
+              "image": "https://www.wildriftguides.com/abilities/Bard/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Caretaker's Shrine",
+              "image": "https://www.wildriftguides.com/abilities/Bard/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Magical Journey",
+              "image": "https://www.wildriftguides.com/abilities/Bard/E.png"
             }
           ]
         }
@@ -2278,6 +2516,23 @@
               "condition": "when the draft favors repeated pick attempts over surprise Flash engages",
               "replaces": "Hexflash",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/hextech_flashtraption.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Rocket Grab",
+              "image": "https://www.wildriftguides.com/abilities/Blitzcrank/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Overdrive",
+              "image": "https://www.wildriftguides.com/abilities/Blitzcrank/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Power Fist",
+              "image": "https://www.wildriftguides.com/abilities/Blitzcrank/E.png"
             }
           ]
         }
@@ -2441,6 +2696,23 @@
               "replaces": "Transcendence",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/transcendence.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Pillar Of Flame",
+              "image": "https://www.wildriftguides.com/abilities/Brand/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Sear",
+              "image": "https://www.wildriftguides.com/abilities/Brand/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Conflagration",
+              "image": "https://www.wildriftguides.com/abilities/Brand/E.png"
+            }
           ]
         }
       ],
@@ -2574,6 +2846,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Pillar Of Flame",
+              "image": "https://www.wildriftguides.com/abilities/Brand/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Conflagration",
+              "image": "https://www.wildriftguides.com/abilities/Brand/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Sear",
+              "image": "https://www.wildriftguides.com/abilities/Brand/Q.png"
+            }
           ]
         }
       ]
@@ -2703,6 +2992,23 @@
               "condition": "when the enemy duo commits one big all-in",
               "replaces": "Second Wind",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/second_wind.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Winter's Bite",
+              "image": "https://www.wildriftguides.com/abilities/Braum/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Unbreakable",
+              "image": "https://www.wildriftguides.com/abilities/Braum/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Stand Behind Me",
+              "image": "https://www.wildriftguides.com/abilities/Braum/W.png"
             }
           ]
         }
@@ -2860,6 +3166,23 @@
               "condition": "when finishing enemies below 40% Health is more useful than stronger opening damage",
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Piltover Peacemaker",
+              "image": "https://www.wildriftguides.com/abilities/Caitlyn/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Yordle Snap Trap",
+              "image": "https://www.wildriftguides.com/abilities/Caitlyn/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "90 Caliber Net",
+              "image": "https://www.wildriftguides.com/abilities/Caitlyn/E.png"
             }
           ]
         }
@@ -3084,6 +3407,23 @@
               "replaces": "Scorch",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/scorch.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Tactical Sweep",
+              "image": "https://www.wildriftguides.com/abilities/Camille/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Precision Protocol",
+              "image": "https://www.wildriftguides.com/abilities/Camille/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Hookshot",
+              "image": "https://www.wildriftguides.com/abilities/Camille/E.png"
+            }
           ]
         }
       ],
@@ -3277,6 +3617,23 @@
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Precision Protocol",
+              "image": "https://www.wildriftguides.com/abilities/Camille/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Hookshot",
+              "image": "https://www.wildriftguides.com/abilities/Camille/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Tactical Sweep",
+              "image": "https://www.wildriftguides.com/abilities/Camille/W.png"
+            }
           ]
         }
       ]
@@ -3467,6 +3824,23 @@
               "replaces": "Axiom Arcanist",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/axiom_arcanist.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Vorpal Spikes",
+              "image": "https://www.wildriftguides.com/abilities/ChoGath/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Feral Scream",
+              "image": "https://www.wildriftguides.com/abilities/ChoGath/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Rupture",
+              "image": "https://www.wildriftguides.com/abilities/ChoGath/Q.png"
+            }
           ]
         }
       ],
@@ -3625,6 +3999,23 @@
               "replaces": "Legend: Haste",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_haste.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Vorpal Spikes",
+              "image": "https://www.wildriftguides.com/abilities/ChoGath/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Feral Scream",
+              "image": "https://www.wildriftguides.com/abilities/ChoGath/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Rupture",
+              "image": "https://www.wildriftguides.com/abilities/ChoGath/Q.png"
+            }
           ]
         }
       ]
@@ -3768,6 +4159,23 @@
               "condition": "for a spell-focused poke plan before objectives",
               "replaces": "Legend: Alacrity",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_alacrity.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Phosphorus Bomb",
+              "image": "https://www.wildriftguides.com/abilities/Corki/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Gatling Gun",
+              "image": "https://www.wildriftguides.com/abilities/Corki/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Valkyrie",
+              "image": "https://www.wildriftguides.com/abilities/Corki/W.png"
             }
           ]
         }
@@ -3970,6 +4378,23 @@
               "replaces": "Nimbus Cloak",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/nimbus_cloak.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Decimate",
+              "image": "https://www.wildriftguides.com/abilities/Darius/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Apprehend",
+              "image": "https://www.wildriftguides.com/abilities/Darius/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Crippling Strike",
+              "image": "https://www.wildriftguides.com/abilities/Darius/W.png"
+            }
           ]
         }
       ],
@@ -4151,6 +4576,23 @@
               "replaces": "Legend: Alacrity",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_alacrity.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Decimate",
+              "image": "https://www.wildriftguides.com/abilities/Darius/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Apprehend",
+              "image": "https://www.wildriftguides.com/abilities/Darius/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Crippling Strike",
+              "image": "https://www.wildriftguides.com/abilities/Darius/W.png"
+            }
           ]
         }
       ]
@@ -4295,6 +4737,23 @@
               "condition": "for extended skirmishes against teams that can survive the opening combo",
               "replaces": "Legend: Alacrity",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_alacrity.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Crescent Strike",
+              "image": "https://www.wildriftguides.com/abilities/Diana/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Pale Cascade",
+              "image": "https://www.wildriftguides.com/abilities/Diana/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Lunar Rush",
+              "image": "https://www.wildriftguides.com/abilities/Diana/E.png"
             }
           ]
         }
@@ -4447,6 +4906,23 @@
               "condition": "for extended skirmishes against teams that can survive the opening combo",
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Crescent Strike",
+              "image": "https://www.wildriftguides.com/abilities/Diana/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Pale Cascade",
+              "image": "https://www.wildriftguides.com/abilities/Diana/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Lunar Rush",
+              "image": "https://www.wildriftguides.com/abilities/Diana/E.png"
             }
           ]
         }
@@ -4609,6 +5085,23 @@
               "condition": "Against a lane that chains several hits in one trade",
               "replaces": "Second Wind",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/second_wind.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Infected Bonesaw",
+              "image": "https://www.wildriftguides.com/abilities/DrMundo/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Blunt Force Trauma",
+              "image": "https://www.wildriftguides.com/abilities/DrMundo/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Heart Zapper",
+              "image": "https://www.wildriftguides.com/abilities/DrMundo/W.png"
             }
           ]
         }
@@ -4792,6 +5285,23 @@
               "replaces": "Last Stand",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/last_stand.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Infected Bonesaw",
+              "image": "https://www.wildriftguides.com/abilities/DrMundo/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Blunt Force Trauma",
+              "image": "https://www.wildriftguides.com/abilities/DrMundo/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Heart Zapper",
+              "image": "https://www.wildriftguides.com/abilities/DrMundo/W.png"
+            }
           ]
         }
       ]
@@ -4930,6 +5440,23 @@
               "condition": "against squishy teams",
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Spinning Axe",
+              "image": "https://www.wildriftguides.com/abilities/Draven/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Blood Rush",
+              "image": "https://www.wildriftguides.com/abilities/Draven/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Stand Aside",
+              "image": "https://www.wildriftguides.com/abilities/Draven/E.png"
             }
           ]
         }
@@ -5083,6 +5610,23 @@
               "replaces": "Absolute Focus",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/absolute_focus.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Timewinder",
+              "image": "https://www.wildriftguides.com/abilities/Ekko/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Phase Dive",
+              "image": "https://www.wildriftguides.com/abilities/Ekko/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Parallel Convergence",
+              "image": "https://www.wildriftguides.com/abilities/Ekko/W.png"
+            }
           ]
         }
       ],
@@ -5225,6 +5769,23 @@
               "replaces": "Absolute Focus",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/absolute_focus.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Timewinder",
+              "image": "https://www.wildriftguides.com/abilities/Ekko/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Phase Dive",
+              "image": "https://www.wildriftguides.com/abilities/Ekko/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Parallel Convergence",
+              "image": "https://www.wildriftguides.com/abilities/Ekko/W.png"
+            }
           ]
         }
       ]
@@ -5346,6 +5907,23 @@
               "condition": "when you ambush from full health, which is how she should be picking targets anyway",
               "replaces": "Transcendence",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/transcendence.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Hate Spike",
+              "image": "https://www.wildriftguides.com/abilities/Evelynn/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Whiplash",
+              "image": "https://www.wildriftguides.com/abilities/Evelynn/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Allure",
+              "image": "https://www.wildriftguides.com/abilities/Evelynn/W.png"
             }
           ]
         }
@@ -5530,6 +6108,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Mystic Shot",
+              "image": "https://www.wildriftguides.com/abilities/Ezreal/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Arcane Shift",
+              "image": "https://www.wildriftguides.com/abilities/Ezreal/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Essence Flux",
+              "image": "https://www.wildriftguides.com/abilities/Ezreal/W.png"
+            }
           ]
         }
       ]
@@ -5699,6 +6294,23 @@
               "condition": "when the team plans to contest frequent objective fights",
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Bountiful Harvest",
+              "image": "https://www.wildriftguides.com/abilities/Fiddlesticks/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Terrify",
+              "image": "https://www.wildriftguides.com/abilities/Fiddlesticks/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Reap",
+              "image": "https://www.wildriftguides.com/abilities/Fiddlesticks/E.png"
             }
           ]
         }
@@ -5899,6 +6511,23 @@
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Lunge",
+              "image": "https://www.wildriftguides.com/abilities/Fiora/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Bladework",
+              "image": "https://www.wildriftguides.com/abilities/Fiora/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Riposte",
+              "image": "https://www.wildriftguides.com/abilities/Fiora/W.png"
+            }
           ]
         }
       ]
@@ -6020,6 +6649,23 @@
               "name": "Transcendence",
               "image": "https://www.wildriftguides.com/assets/Runes/transcendence.png",
               "group": "Secondary"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Playful",
+              "image": "https://www.wildriftguides.com/abilities/Fizz/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Rending Wave",
+              "image": "https://www.wildriftguides.com/abilities/Fizz/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Urchin Strike",
+              "image": "https://www.wildriftguides.com/abilities/Fizz/Q.png"
             }
           ]
         }
@@ -6164,6 +6810,23 @@
               "condition": "in poke lanes",
               "replaces": "Transcendence",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/transcendence.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Playful",
+              "image": "https://www.wildriftguides.com/abilities/Fizz/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Rending Wave",
+              "image": "https://www.wildriftguides.com/abilities/Fizz/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Urchin Strike",
+              "image": "https://www.wildriftguides.com/abilities/Fizz/Q.png"
             }
           ]
         }
@@ -6311,6 +6974,23 @@
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Winds Of War",
+              "image": "https://www.wildriftguides.com/abilities/Galio/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Shield Of Durand",
+              "image": "https://www.wildriftguides.com/abilities/Galio/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Justice Punch",
+              "image": "https://www.wildriftguides.com/abilities/Galio/E.png"
+            }
           ]
         }
       ],
@@ -6451,6 +7131,23 @@
               "condition": "against teams that need repeated control and peel during extended fights",
               "replaces": "Hexflash",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/hextech_flashtraption.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Winds Of War",
+              "image": "https://www.wildriftguides.com/abilities/Galio/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Shield Of Durand",
+              "image": "https://www.wildriftguides.com/abilities/Galio/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Justice Punch",
+              "image": "https://www.wildriftguides.com/abilities/Galio/E.png"
             }
           ]
         }
@@ -6617,6 +7314,23 @@
               "condition": "when crowd control is a bigger threat than long-term health",
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Judgment",
+              "image": "https://www.wildriftguides.com/abilities/Garen/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Decisive Strike",
+              "image": "https://www.wildriftguides.com/abilities/Garen/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Courage",
+              "image": "https://www.wildriftguides.com/abilities/Garen/W.png"
             }
           ]
         }
@@ -6799,6 +7513,23 @@
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Boomerang Throw / Boulder Toss",
+              "image": "https://www.wildriftguides.com/abilities/Gnar/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Hyper / Wallop",
+              "image": "https://www.wildriftguides.com/abilities/Gnar/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Hop / Crunch",
+              "image": "https://www.wildriftguides.com/abilities/Gnar/E.png"
+            }
           ]
         }
       ]
@@ -6958,6 +7689,23 @@
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Barrel Roll",
+              "image": "https://www.wildriftguides.com/abilities/Gragas/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Body Slam",
+              "image": "https://www.wildriftguides.com/abilities/Gragas/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Drunken Rage",
+              "image": "https://www.wildriftguides.com/abilities/Gragas/W.png"
+            }
           ]
         }
       ],
@@ -7077,6 +7825,23 @@
               "name": "Transcendence",
               "image": "https://www.wildriftguides.com/assets/Runes/transcendence.png",
               "group": "Secondary"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Barrel Roll",
+              "image": "https://www.wildriftguides.com/abilities/Gragas/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Body Slam",
+              "image": "https://www.wildriftguides.com/abilities/Gragas/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Drunken Rage",
+              "image": "https://www.wildriftguides.com/abilities/Gragas/W.png"
             }
           ]
         }
@@ -7235,6 +8000,23 @@
               "condition": "when your carry needs repeated defensive slams more than brush-based engage angles",
               "replaces": "Hexflash",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/hextech_flashtraption.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Body Slam",
+              "image": "https://www.wildriftguides.com/abilities/Gragas/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Barrel Roll",
+              "image": "https://www.wildriftguides.com/abilities/Gragas/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Drunken Rage",
+              "image": "https://www.wildriftguides.com/abilities/Gragas/W.png"
             }
           ]
         }
@@ -7397,6 +8179,23 @@
               "condition": "when crowd control is a bigger threat than long-term health",
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "End of the Line",
+              "image": "https://www.wildriftguides.com/abilities/Graves/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Quickdraw",
+              "image": "https://www.wildriftguides.com/abilities/Graves/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Smoke Screen",
+              "image": "https://www.wildriftguides.com/abilities/Graves/W.png"
             }
           ]
         }
@@ -7613,6 +8412,23 @@
               "replaces": "Second Wind",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/second_wind.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Snip Snip!",
+              "image": "https://www.wildriftguides.com/abilities/Gwen/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Skip 'N Slash",
+              "image": "https://www.wildriftguides.com/abilities/Gwen/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Hallowed Mist",
+              "image": "https://www.wildriftguides.com/abilities/Gwen/W.png"
+            }
           ]
         }
       ],
@@ -7787,6 +8603,23 @@
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Snip Snip!",
+              "image": "https://www.wildriftguides.com/abilities/Gwen/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Skip 'N Slash",
+              "image": "https://www.wildriftguides.com/abilities/Gwen/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Hallowed Mist",
+              "image": "https://www.wildriftguides.com/abilities/Gwen/W.png"
+            }
           ]
         }
       ]
@@ -7958,6 +8791,23 @@
               "replaces": "Legend: Bloodline",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_bloodline.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Rampage",
+              "image": "https://www.wildriftguides.com/abilities/Hecarim/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Spirit Of Dread",
+              "image": "https://www.wildriftguides.com/abilities/Hecarim/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Devastating Charge",
+              "image": "https://www.wildriftguides.com/abilities/Hecarim/E.png"
+            }
           ]
         }
       ]
@@ -8111,6 +8961,23 @@
               "condition": "for repeated poke and control around objectives",
               "replaces": "Battle Zeal",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/battle_zeal.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "H-28 G Evolution Turret",
+              "image": "https://www.wildriftguides.com/abilities/Heimerdinger/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Hextech Micro-Rockets",
+              "image": "https://www.wildriftguides.com/abilities/Heimerdinger/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Ch-2 Electron Storm Grenade",
+              "image": "https://www.wildriftguides.com/abilities/Heimerdinger/E.png"
             }
           ]
         }
@@ -8276,6 +9143,23 @@
               "condition": "when Hwei can give up early burst protection for more frequent spell rotations",
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Subject: Disaster",
+              "image": "https://www.wildriftguides.com/abilities/hwei/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Subject: Torment",
+              "image": "https://www.wildriftguides.com/abilities/hwei/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Subject: Serenity",
+              "image": "https://www.wildriftguides.com/abilities/hwei/W.png"
             }
           ]
         }
@@ -8474,6 +9358,23 @@
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Bladesurge",
+              "image": "https://www.wildriftguides.com/abilities/Irelia/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Flawless Duet",
+              "image": "https://www.wildriftguides.com/abilities/Irelia/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Defiant Dance",
+              "image": "https://www.wildriftguides.com/abilities/Irelia/W.png"
+            }
           ]
         }
       ],
@@ -8624,6 +9525,23 @@
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Bladesurge",
+              "image": "https://www.wildriftguides.com/abilities/Irelia/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Flawless Duet",
+              "image": "https://www.wildriftguides.com/abilities/Irelia/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Defiant Dance",
+              "image": "https://www.wildriftguides.com/abilities/Irelia/W.png"
+            }
           ]
         }
       ]
@@ -8735,6 +9653,23 @@
               "condition": "when crowd control is a bigger threat than stronger heals and shields",
               "replaces": "Revitalize",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/revitalize.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Eye Of The Storm",
+              "image": "https://www.wildriftguides.com/abilities/Janna/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Zephyr",
+              "image": "https://www.wildriftguides.com/abilities/Janna/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Howling Gale",
+              "image": "https://www.wildriftguides.com/abilities/Janna/Q.png"
             }
           ]
         }
@@ -8905,6 +9840,23 @@
               "condition": "against teams that force extended frontline fights",
               "replaces": "Triumph",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/triumph.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Dragon Strike",
+              "image": "https://www.wildriftguides.com/abilities/JarvanIV/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Demacian Standard",
+              "image": "https://www.wildriftguides.com/abilities/JarvanIV/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Golden Aegis",
+              "image": "https://www.wildriftguides.com/abilities/JarvanIV/W.png"
             }
           ]
         }
@@ -9136,6 +10088,23 @@
               "replaces": "Legend: Alacrity",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_alacrity.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Empower",
+              "image": "https://www.wildriftguides.com/abilities/Jax/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Counter Strike",
+              "image": "https://www.wildriftguides.com/abilities/Jax/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Leap Strike",
+              "image": "https://www.wildriftguides.com/abilities/Jax/Q.png"
+            }
           ]
         }
       ],
@@ -9326,6 +10295,23 @@
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Empower",
+              "image": "https://www.wildriftguides.com/abilities/Jax/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Counter Strike",
+              "image": "https://www.wildriftguides.com/abilities/Jax/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Leap Strike",
+              "image": "https://www.wildriftguides.com/abilities/Jax/Q.png"
+            }
           ]
         }
       ]
@@ -9497,6 +10483,23 @@
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "To The Skies! / Shock Blast",
+              "image": "https://www.wildriftguides.com/abilities/Jayce/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Lightning Field / Hyper Charge",
+              "image": "https://www.wildriftguides.com/abilities/Jayce/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Thundering Blow / Acceleration Gate",
+              "image": "https://www.wildriftguides.com/abilities/Jayce/E.png"
+            }
           ]
         }
       ],
@@ -9625,6 +10628,23 @@
               "condition": "for a poke-focused plan against teams you can keep at distance",
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "To The Skies! / Shock Blast",
+              "image": "https://www.wildriftguides.com/abilities/Jayce/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Lightning Field / Hyper Charge",
+              "image": "https://www.wildriftguides.com/abilities/Jayce/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Thundering Blow / Acceleration Gate",
+              "image": "https://www.wildriftguides.com/abilities/Jayce/E.png"
             }
           ]
         }
@@ -9782,6 +10802,23 @@
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Dancing Grenade",
+              "image": "https://www.wildriftguides.com/abilities/Jhin/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Deadly Flourish",
+              "image": "https://www.wildriftguides.com/abilities/Jhin/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Captive Audience",
+              "image": "https://www.wildriftguides.com/abilities/Jhin/E.png"
+            }
           ]
         }
       ]
@@ -9933,6 +10970,23 @@
               "condition": "against squishy teams",
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Switcheroo!",
+              "image": "https://www.wildriftguides.com/abilities/Jinx/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Zap!",
+              "image": "https://www.wildriftguides.com/abilities/Jinx/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Flame Chompers!",
+              "image": "https://www.wildriftguides.com/abilities/Jinx/E.png"
             }
           ]
         }
@@ -10099,6 +11153,23 @@
               "replaces": "Legend: Bloodline",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_bloodline.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Icathian Rain",
+              "image": "https://www.wildriftguides.com/abilities/kai-sa/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Supercharge",
+              "image": "https://www.wildriftguides.com/abilities/kai-sa/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Void Seeker",
+              "image": "https://www.wildriftguides.com/abilities/kai-sa/W.png"
+            }
           ]
         }
       ]
@@ -10234,6 +11305,23 @@
               "condition": "when you want damage from her constant hopping rather than protection",
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Rend",
+              "image": "https://www.wildriftguides.com/abilities/Kalista/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Pierce",
+              "image": "https://www.wildriftguides.com/abilities/Kalista/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Sentinel",
+              "image": "https://www.wildriftguides.com/abilities/Kalista/W.png"
             }
           ]
         }
@@ -10377,6 +11465,23 @@
               "condition": "against frequent stuns that could stop Karma from shielding the next target",
               "replaces": "Legend: Haste",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_haste.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Inner Flame",
+              "image": "https://www.wildriftguides.com/abilities/Karma/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Inspire",
+              "image": "https://www.wildriftguides.com/abilities/Karma/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Focused Resolve",
+              "image": "https://www.wildriftguides.com/abilities/Karma/W.png"
             }
           ]
         }
@@ -10556,6 +11661,23 @@
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Force Pulse",
+              "image": "https://www.wildriftguides.com/abilities/Kassadin/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Null Sphere",
+              "image": "https://www.wildriftguides.com/abilities/Kassadin/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Nether Blade",
+              "image": "https://www.wildriftguides.com/abilities/Kassadin/W.png"
+            }
           ]
         }
       ]
@@ -10682,6 +11804,23 @@
               "condition": "against an all-in lane",
               "replaces": "Second Wind",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/second_wind.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Bouncing Blade",
+              "image": "https://www.wildriftguides.com/abilities/Katarina/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Shunpo",
+              "image": "https://www.wildriftguides.com/abilities/Katarina/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Preparation",
+              "image": "https://www.wildriftguides.com/abilities/Katarina/W.png"
             }
           ]
         }
@@ -10811,6 +11950,23 @@
               "condition": "into low-pressure lanes where Kayle can stay above 70% health",
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Starfire Spellblade",
+              "image": "https://www.wildriftguides.com/abilities/Kayle/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Radiant Blast",
+              "image": "https://www.wildriftguides.com/abilities/Kayle/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Celestial Blessing",
+              "image": "https://www.wildriftguides.com/abilities/Kayle/W.png"
             }
           ]
         }
@@ -10957,6 +12113,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Starfire Spellblade",
+              "image": "https://www.wildriftguides.com/abilities/Kayle/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Radiant Blast",
+              "image": "https://www.wildriftguides.com/abilities/Kayle/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Celestial Blessing",
+              "image": "https://www.wildriftguides.com/abilities/Kayle/W.png"
+            }
           ]
         }
       ]
@@ -11074,7 +12247,24 @@
             }
           ],
           "title": "Shadow Assassin (Blue)",
-          "form": "shadow-assassin"
+          "form": "shadow-assassin",
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Reaping Slash",
+              "image": "https://www.wildriftguides.com/abilities/Kayn/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Blade's Reach",
+              "image": "https://www.wildriftguides.com/abilities/Kayn/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Shadow Step",
+              "image": "https://www.wildriftguides.com/abilities/Kayn/E.png"
+            }
+          ]
         },
         {
           "sourceUrl": "https://www.wildriftguides.com/champion/kayn/jungle",
@@ -11235,7 +12425,24 @@
             }
           ],
           "title": "Rhaast (Red)",
-          "form": "rhaast"
+          "form": "rhaast",
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Reaping Slash",
+              "image": "https://www.wildriftguides.com/abilities/Kayn/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Blade's Reach",
+              "image": "https://www.wildriftguides.com/abilities/Kayn/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Shadow Step",
+              "image": "https://www.wildriftguides.com/abilities/Kayn/E.png"
+            }
+          ]
         }
       ]
     },
@@ -11394,6 +12601,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Thundering Shuriken",
+              "image": "https://www.wildriftguides.com/abilities/Kennen/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Electrical Surge",
+              "image": "https://www.wildriftguides.com/abilities/Kennen/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Lightning Rush",
+              "image": "https://www.wildriftguides.com/abilities/Kennen/E.png"
+            }
           ]
         }
       ],
@@ -11530,6 +12754,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Thundering Shuriken",
+              "image": "https://www.wildriftguides.com/abilities/Kennen/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Electrical Surge",
+              "image": "https://www.wildriftguides.com/abilities/Kennen/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Lightning Rush",
+              "image": "https://www.wildriftguides.com/abilities/Kennen/E.png"
+            }
           ]
         }
       ]
@@ -11628,6 +12869,23 @@
               "condition": "against durable targets that need repeated isolated hits",
               "replaces": "Absolute Focus",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/absolute_focus.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Taste Their Fear",
+              "image": "https://www.wildriftguides.com/abilities/Khazix/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Void Spike",
+              "image": "https://www.wildriftguides.com/abilities/Khazix/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Leap",
+              "image": "https://www.wildriftguides.com/abilities/Khazix/E.png"
             }
           ]
         }
@@ -11752,6 +13010,23 @@
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Dance Of Arrows",
+              "image": "https://www.wildriftguides.com/abilities/Kindred/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Wolf's Frenzy",
+              "image": "https://www.wildriftguides.com/abilities/Kindred/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Mounting Dread",
+              "image": "https://www.wildriftguides.com/abilities/Kindred/E.png"
+            }
           ]
         }
       ]
@@ -11874,6 +13149,23 @@
               "condition": "against squishy teams",
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Bio-Arcane Barrage",
+              "image": "https://www.wildriftguides.com/abilities/kogmaw/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Caustic Spittle",
+              "image": "https://www.wildriftguides.com/abilities/kogmaw/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Void Ooze",
+              "image": "https://www.wildriftguides.com/abilities/kogmaw/E.png"
             }
           ]
         }
@@ -12027,6 +13319,23 @@
               "replaces": "Last Stand",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/last_stand.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Ntofo Strikes",
+              "image": "https://www.wildriftguides.com/abilities/ksante/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Footwork",
+              "image": "https://www.wildriftguides.com/abilities/ksante/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Path Maker",
+              "image": "https://www.wildriftguides.com/abilities/ksante/W.png"
+            }
           ]
         }
       ]
@@ -12173,6 +13482,23 @@
               "replaces": "Legend: Alacrity",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_alacrity.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Sonic Wave",
+              "image": "https://www.wildriftguides.com/abilities/LeeSin/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Safeguard",
+              "image": "https://www.wildriftguides.com/abilities/LeeSin/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Tempest",
+              "image": "https://www.wildriftguides.com/abilities/LeeSin/E.png"
+            }
           ]
         }
       ]
@@ -12316,6 +13642,23 @@
               "condition": "against durable teams that survive the opening crowd-control chain",
               "replaces": "Cheap Shot",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cheap_shot.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Eclipse",
+              "image": "https://www.wildriftguides.com/abilities/Leona/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Zenith Blade",
+              "image": "https://www.wildriftguides.com/abilities/Leona/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Shield Of Daybreak",
+              "image": "https://www.wildriftguides.com/abilities/Leona/Q.png"
             }
           ]
         }
@@ -12477,6 +13820,23 @@
               "replaces": "Transcendence",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/transcendence.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Blooming Blows",
+              "image": "https://www.wildriftguides.com/abilities/Lillia/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Watch Out! Eep!",
+              "image": "https://www.wildriftguides.com/abilities/Lillia/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Swirlseed",
+              "image": "https://www.wildriftguides.com/abilities/Lillia/E.png"
+            }
           ]
         }
       ]
@@ -12622,6 +13982,23 @@
               "condition": "for a control-focused plan against repeated dive attempts",
               "replaces": "Axiom Arcanist",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/axiom_arcanist.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Ice Shard",
+              "image": "https://www.wildriftguides.com/abilities/Lissandra/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Ring Of Frost",
+              "image": "https://www.wildriftguides.com/abilities/Lissandra/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Glacial Path",
+              "image": "https://www.wildriftguides.com/abilities/Lissandra/E.png"
             }
           ]
         }
@@ -12786,6 +14163,23 @@
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Piercing Light",
+              "image": "https://www.wildriftguides.com/abilities/Lucian/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Relentless Pursuit",
+              "image": "https://www.wildriftguides.com/abilities/Lucian/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Ardent Blaze",
+              "image": "https://www.wildriftguides.com/abilities/Lucian/W.png"
+            }
           ]
         }
       ]
@@ -12908,6 +14302,23 @@
               "condition": "when crowd control is a bigger threat than stronger heals and shields",
               "replaces": "Revitalize",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/revitalize.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Help, Pix!",
+              "image": "https://www.wildriftguides.com/abilities/Lulu/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Whimsy",
+              "image": "https://www.wildriftguides.com/abilities/Lulu/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Glitterlance",
+              "image": "https://www.wildriftguides.com/abilities/Lulu/Q.png"
             }
           ]
         }
@@ -13060,6 +14471,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Lucent Singularity",
+              "image": "https://www.wildriftguides.com/abilities/Lux/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Light Binding",
+              "image": "https://www.wildriftguides.com/abilities/Lux/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Prismatic Barrier",
+              "image": "https://www.wildriftguides.com/abilities/Lux/W.png"
+            }
           ]
         }
       ],
@@ -13201,6 +14629,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Lucent Singularity",
+              "image": "https://www.wildriftguides.com/abilities/Lux/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Prismatic Barrier",
+              "image": "https://www.wildriftguides.com/abilities/Lux/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Light Binding",
+              "image": "https://www.wildriftguides.com/abilities/Lux/Q.png"
+            }
           ]
         }
       ]
@@ -13328,6 +14773,23 @@
               "condition": "against teams that require frequent grouped engages",
               "replaces": "Manaflow Band",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/manaflow_band.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Seismic Shard",
+              "image": "https://www.wildriftguides.com/abilities/Malphite/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Ground Slam",
+              "image": "https://www.wildriftguides.com/abilities/Malphite/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Thunderclap",
+              "image": "https://www.wildriftguides.com/abilities/Malphite/W.png"
             }
           ]
         }
@@ -13492,6 +14954,23 @@
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Bramble Smash",
+              "image": "https://www.wildriftguides.com/abilities/Maokai/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Twisted Advance",
+              "image": "https://www.wildriftguides.com/abilities/Maokai/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Sapling Toss",
+              "image": "https://www.wildriftguides.com/abilities/Maokai/E.png"
+            }
           ]
         }
       ],
@@ -13653,6 +15132,23 @@
               "replaces": "Hexflash",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/hextech_flashtraption.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Bramble Smash",
+              "image": "https://www.wildriftguides.com/abilities/Maokai/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Twisted Advance",
+              "image": "https://www.wildriftguides.com/abilities/Maokai/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Sapling Toss",
+              "image": "https://www.wildriftguides.com/abilities/Maokai/E.png"
+            }
           ]
         }
       ]
@@ -13780,6 +15276,23 @@
               "condition": "when you want stronger opening damage against enemies above 60% Health",
               "replaces": "Coup de Grace",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/coup_de_grace.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Alpha Strike",
+              "image": "https://www.wildriftguides.com/abilities/MasterYi/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Wuju Style",
+              "image": "https://www.wildriftguides.com/abilities/MasterYi/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Meditate",
+              "image": "https://www.wildriftguides.com/abilities/MasterYi/W.png"
             }
           ]
         }
@@ -13929,6 +15442,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Radiant Volley",
+              "image": "https://www.wildriftguides.com/abilities/mel/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Solar Snare",
+              "image": "https://www.wildriftguides.com/abilities/mel/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Rebuttal",
+              "image": "https://www.wildriftguides.com/abilities/mel/W.png"
+            }
           ]
         }
       ]
@@ -14035,6 +15565,23 @@
               "condition": "when crowd control is a bigger threat than stronger heals and shields",
               "replaces": "Revitalize",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/revitalize.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Warm Hugs",
+              "image": "https://www.wildriftguides.com/abilities/Milio/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Cozy Campfire",
+              "image": "https://www.wildriftguides.com/abilities/Milio/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Ultra Mega Fire Kick",
+              "image": "https://www.wildriftguides.com/abilities/Milio/Q.png"
             }
           ]
         }
@@ -14165,6 +15712,23 @@
               "condition": "against squishy teams",
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Double Up",
+              "image": "https://www.wildriftguides.com/abilities/MissFortune/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Strut",
+              "image": "https://www.wildriftguides.com/abilities/MissFortune/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Make It Rain",
+              "image": "https://www.wildriftguides.com/abilities/MissFortune/E.png"
             }
           ]
         }
@@ -14386,6 +15950,23 @@
               "replaces": "Last Stand",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/last_stand.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Obliterate",
+              "image": "https://www.wildriftguides.com/abilities/Mordekaiser/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Death's Grasp",
+              "image": "https://www.wildriftguides.com/abilities/Mordekaiser/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Indestructible",
+              "image": "https://www.wildriftguides.com/abilities/Mordekaiser/W.png"
+            }
           ]
         }
       ]
@@ -14532,6 +16113,23 @@
               "replaces": "Legend: Bloodline",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_bloodline.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Tormented Shadow",
+              "image": "https://www.wildriftguides.com/abilities/Morgana/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Dark Binding",
+              "image": "https://www.wildriftguides.com/abilities/Morgana/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Black Shield",
+              "image": "https://www.wildriftguides.com/abilities/Morgana/E.png"
+            }
           ]
         }
       ],
@@ -14676,6 +16274,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Tormented Shadow",
+              "image": "https://www.wildriftguides.com/abilities/Morgana/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Dark Binding",
+              "image": "https://www.wildriftguides.com/abilities/Morgana/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Black Shield",
+              "image": "https://www.wildriftguides.com/abilities/Morgana/E.png"
+            }
           ]
         }
       ],
@@ -14795,6 +16410,23 @@
               "condition": "against teams that rely on repeated picks or extended objective fights",
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Dark Binding",
+              "image": "https://www.wildriftguides.com/abilities/Morgana/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Black Shield",
+              "image": "https://www.wildriftguides.com/abilities/Morgana/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Tormented Shadow",
+              "image": "https://www.wildriftguides.com/abilities/Morgana/W.png"
             }
           ]
         }
@@ -14987,6 +16619,23 @@
               "replaces": "Manaflow Band",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/manaflow_band.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Ebb and Flow",
+              "image": "https://www.wildriftguides.com/abilities/Nami/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Tidecaller's Blessing",
+              "image": "https://www.wildriftguides.com/abilities/Nami/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Aqua Prison",
+              "image": "https://www.wildriftguides.com/abilities/Nami/Q.png"
+            }
           ]
         }
       ]
@@ -15178,6 +16827,23 @@
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Siphoning Strike",
+              "image": "https://www.wildriftguides.com/abilities/Nasus/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Wither",
+              "image": "https://www.wildriftguides.com/abilities/Nasus/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Spirit Fire",
+              "image": "https://www.wildriftguides.com/abilities/Nasus/E.png"
+            }
           ]
         }
       ],
@@ -15368,6 +17034,23 @@
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Siphoning Strike",
+              "image": "https://www.wildriftguides.com/abilities/Nasus/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Wither",
+              "image": "https://www.wildriftguides.com/abilities/Nasus/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Spirit Fire",
+              "image": "https://www.wildriftguides.com/abilities/Nasus/E.png"
+            }
           ]
         }
       ]
@@ -15512,6 +17195,23 @@
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Riptide",
+              "image": "https://www.wildriftguides.com/abilities/Nautilus/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Titan's Wrath",
+              "image": "https://www.wildriftguides.com/abilities/Nautilus/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Dredge Line",
+              "image": "https://www.wildriftguides.com/abilities/Nautilus/Q.png"
+            }
           ]
         }
       ],
@@ -15649,6 +17349,23 @@
               "replaces": "Hexflash",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/hextech_flashtraption.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Dredge Line",
+              "image": "https://www.wildriftguides.com/abilities/Nautilus/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Titan's Wrath",
+              "image": "https://www.wildriftguides.com/abilities/Nautilus/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Riptide",
+              "image": "https://www.wildriftguides.com/abilities/Nautilus/E.png"
+            }
           ]
         }
       ]
@@ -15762,6 +17479,23 @@
               "name": "Transcendence",
               "image": "https://www.wildriftguides.com/assets/Runes/transcendence.png",
               "group": "Secondary"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Javelin Toss / Takedown",
+              "image": "https://www.wildriftguides.com/abilities/Nidalee/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Primal Surge / Swipe",
+              "image": "https://www.wildriftguides.com/abilities/Nidalee/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Bushwhack / Pounce",
+              "image": "https://www.wildriftguides.com/abilities/Nidalee/W.png"
             }
           ]
         }
@@ -15902,6 +17636,23 @@
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Formless Blade",
+              "image": "https://www.wildriftguides.com/abilities/Nilah/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Slipstream",
+              "image": "https://www.wildriftguides.com/abilities/Nilah/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Jubilant Veil",
+              "image": "https://www.wildriftguides.com/abilities/Nilah/W.png"
+            }
           ]
         }
       ]
@@ -16039,6 +17790,23 @@
               "condition": "against tankier enemy teams",
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Duskbringer",
+              "image": "https://www.wildriftguides.com/abilities/Nocturne/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Unspeakable Horror",
+              "image": "https://www.wildriftguides.com/abilities/Nocturne/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Shroud Of Darkness",
+              "image": "https://www.wildriftguides.com/abilities/Nocturne/W.png"
             }
           ]
         }
@@ -16186,6 +17954,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Memory Surge",
+              "image": "https://www.wildriftguides.com/abilities/norra/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Threads Of Homecoming",
+              "image": "https://www.wildriftguides.com/abilities/norra/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Journey To Nowhere",
+              "image": "https://www.wildriftguides.com/abilities/norra/W.png"
+            }
           ]
         }
       ]
@@ -16308,6 +18093,23 @@
               "condition": "for extended objective fights against teams that stay in range",
               "replaces": "Perseverance",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/perseverance.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Consume",
+              "image": "https://www.wildriftguides.com/abilities/Nunu/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Snowball Barrage",
+              "image": "https://www.wildriftguides.com/abilities/Nunu/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Biggest Snowball Ever!",
+              "image": "https://www.wildriftguides.com/abilities/Nunu/W.png"
             }
           ]
         }
@@ -16502,6 +18304,23 @@
               "replaces": "Nimbus Cloak",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/nimbus_cloak.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Undertow",
+              "image": "https://www.wildriftguides.com/abilities/Olaf/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Reckless Swing",
+              "image": "https://www.wildriftguides.com/abilities/Olaf/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Vicious Strikes",
+              "image": "https://www.wildriftguides.com/abilities/Olaf/W.png"
+            }
           ]
         }
       ]
@@ -16658,6 +18477,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Command: Attack",
+              "image": "https://www.wildriftguides.com/abilities/Orianna/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Command: Dissonance",
+              "image": "https://www.wildriftguides.com/abilities/Orianna/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Command: Protect",
+              "image": "https://www.wildriftguides.com/abilities/Orianna/E.png"
+            }
           ]
         }
       ]
@@ -16777,6 +18613,23 @@
               "condition": "when crowd control is a bigger threat than long-term health",
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Bellows Breath",
+              "image": "https://www.wildriftguides.com/abilities/Ornn/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Searing Charge",
+              "image": "https://www.wildriftguides.com/abilities/Ornn/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Volcanic Rupture",
+              "image": "https://www.wildriftguides.com/abilities/Ornn/Q.png"
             }
           ]
         }
@@ -16927,6 +18780,23 @@
               "condition": "when the draft calls for repeated defensive spell rotations rather than surprise brush engages",
               "replaces": "Hexflash",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/hextech_flashtraption.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Bellows Breath",
+              "image": "https://www.wildriftguides.com/abilities/Ornn/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Searing Charge",
+              "image": "https://www.wildriftguides.com/abilities/Ornn/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Volcanic Rupture",
+              "image": "https://www.wildriftguides.com/abilities/Ornn/Q.png"
             }
           ]
         }
@@ -17122,6 +18992,23 @@
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Comet Spear",
+              "image": "https://www.wildriftguides.com/abilities/Pantheon/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Shield Vault",
+              "image": "https://www.wildriftguides.com/abilities/Pantheon/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Aegis Assault",
+              "image": "https://www.wildriftguides.com/abilities/Pantheon/E.png"
+            }
           ]
         }
       ]
@@ -17273,6 +19160,23 @@
               "replaces": "Scorch",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/scorch.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Hammer Shock",
+              "image": "https://www.wildriftguides.com/abilities/Poppy/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Heroic Charge",
+              "image": "https://www.wildriftguides.com/abilities/Poppy/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Steadfast Presence",
+              "image": "https://www.wildriftguides.com/abilities/Poppy/W.png"
+            }
           ]
         }
       ]
@@ -17410,6 +19314,23 @@
               "condition": "when the draft favors repeated picks and disengages",
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Bone Skewer",
+              "image": "https://www.wildriftguides.com/abilities/Pyke/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Phantom Undertow",
+              "image": "https://www.wildriftguides.com/abilities/Pyke/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Ghostwater Dive",
+              "image": "https://www.wildriftguides.com/abilities/Pyke/W.png"
             }
           ]
         }
@@ -17562,6 +19483,23 @@
               "replaces": "Transcendence",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/transcendence.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Grand Entrance",
+              "image": "https://www.wildriftguides.com/abilities/Rakan/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Battle Dance",
+              "image": "https://www.wildriftguides.com/abilities/Rakan/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Gleaming Quill",
+              "image": "https://www.wildriftguides.com/abilities/Rakan/Q.png"
+            }
           ]
         }
       ]
@@ -17693,6 +19631,23 @@
               "replaces": "Celerity",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/celerity.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Powerball",
+              "image": "https://www.wildriftguides.com/abilities/Rammus/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Frenzying Taunt",
+              "image": "https://www.wildriftguides.com/abilities/Rammus/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Defensive Ball Curl",
+              "image": "https://www.wildriftguides.com/abilities/Rammus/W.png"
+            }
           ]
         }
       ]
@@ -17807,6 +19762,23 @@
               "condition": "Against fragile carries",
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Queen's Wrath / Prey Seeker",
+              "image": "https://www.wildriftguides.com/abilities/reksai/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Furious Bite / Tunnel",
+              "image": "https://www.wildriftguides.com/abilities/reksai/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Burrow / Unburrow",
+              "image": "https://www.wildriftguides.com/abilities/reksai/W.png"
             }
           ]
         }
@@ -17958,6 +19930,23 @@
               "condition": "against teams that survive the opening engage and keep fighting nearby",
               "replaces": "Hexflash",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/hextech_flashtraption.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Ferromancy: Crashdown",
+              "image": "https://www.wildriftguides.com/abilities/Rell/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Full Tilt",
+              "image": "https://www.wildriftguides.com/abilities/Rell/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Shattering Strike",
+              "image": "https://www.wildriftguides.com/abilities/Rell/Q.png"
             }
           ]
         }
@@ -18159,6 +20148,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Cull The Meek",
+              "image": "https://www.wildriftguides.com/abilities/Renekton/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Ruthless Predator",
+              "image": "https://www.wildriftguides.com/abilities/Renekton/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Slice And Dice",
+              "image": "https://www.wildriftguides.com/abilities/Renekton/E.png"
+            }
           ]
         }
       ]
@@ -18312,6 +20318,23 @@
               "condition": "Primary tree (3/3) · when repeated immobilization and slows are the main threats preventing Rengar from reaching or leaving his target",
               "replaces": "Legend: Haste",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_haste.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Savagery",
+              "image": "https://www.wildriftguides.com/abilities/Rengar/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Battle Roar",
+              "image": "https://www.wildriftguides.com/abilities/Rengar/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Bola Strike",
+              "image": "https://www.wildriftguides.com/abilities/Rengar/E.png"
             }
           ]
         }
@@ -18496,6 +20519,23 @@
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Broken Wings",
+              "image": "https://www.wildriftguides.com/abilities/Riven/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Valor",
+              "image": "https://www.wildriftguides.com/abilities/Riven/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Ki Burst",
+              "image": "https://www.wildriftguides.com/abilities/Riven/W.png"
+            }
           ]
         }
       ],
@@ -18639,6 +20679,23 @@
               "condition": "against durable teams that require several ability rotations",
               "replaces": "Legend: Alacrity",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_alacrity.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Broken Wings",
+              "image": "https://www.wildriftguides.com/abilities/Riven/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Valor",
+              "image": "https://www.wildriftguides.com/abilities/Riven/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Ki Burst",
+              "image": "https://www.wildriftguides.com/abilities/Riven/W.png"
             }
           ]
         }
@@ -18839,6 +20896,23 @@
               "replaces": "Grasp of the Undying",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/grasp_of_the_undying.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Flamespitter",
+              "image": "https://www.wildriftguides.com/abilities/Rumble/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Electro Harpoon",
+              "image": "https://www.wildriftguides.com/abilities/Rumble/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Scrap Shield",
+              "image": "https://www.wildriftguides.com/abilities/Rumble/W.png"
+            }
           ]
         }
       ]
@@ -18998,6 +21072,23 @@
               "replaces": "Battle Zeal",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/battle_zeal.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Overload",
+              "image": "https://www.wildriftguides.com/abilities/Ryze/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Spell Flux",
+              "image": "https://www.wildriftguides.com/abilities/Ryze/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Rune Prison",
+              "image": "https://www.wildriftguides.com/abilities/Ryze/W.png"
+            }
           ]
         }
       ]
@@ -19128,6 +21219,23 @@
               "condition": "when the lane punishes her forward style harder than she can trade back",
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Flair",
+              "image": "https://www.wildriftguides.com/abilities/Samira/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Wild Rush",
+              "image": "https://www.wildriftguides.com/abilities/Samira/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Blade Whirl",
+              "image": "https://www.wildriftguides.com/abilities/Samira/W.png"
             }
           ]
         }
@@ -19267,6 +21375,23 @@
               "condition": "for a utility-focused setup against sustained poke and repeated dives",
               "replaces": "Brutal",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/brutal.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Piercing Darkness",
+              "image": "https://www.wildriftguides.com/abilities/Senna/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Last Embrace",
+              "image": "https://www.wildriftguides.com/abilities/Senna/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Curse Of The Black Mist",
+              "image": "https://www.wildriftguides.com/abilities/Senna/E.png"
             }
           ]
         }
@@ -19413,6 +21538,23 @@
               "condition": "if enemy lockdown could keep Seraphine from casting her counter-engage charm",
               "replaces": "Legend: Haste",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_haste.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Surround Sound",
+              "image": "https://www.wildriftguides.com/abilities/Seraphine/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "High Note",
+              "image": "https://www.wildriftguides.com/abilities/Seraphine/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Beat Drop",
+              "image": "https://www.wildriftguides.com/abilities/Seraphine/E.png"
             }
           ]
         }
@@ -19645,6 +21787,23 @@
               "replaces": "Legend: Alacrity",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_alacrity.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Knuckle Down",
+              "image": "https://www.wildriftguides.com/abilities/Sett/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Haymaker",
+              "image": "https://www.wildriftguides.com/abilities/Sett/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Facebreaker",
+              "image": "https://www.wildriftguides.com/abilities/Sett/E.png"
+            }
           ]
         }
       ]
@@ -19788,6 +21947,23 @@
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Twilight Assault",
+              "image": "https://www.wildriftguides.com/abilities/Shen/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Shadow Dash",
+              "image": "https://www.wildriftguides.com/abilities/Shen/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Spirit's Refuge",
+              "image": "https://www.wildriftguides.com/abilities/Shen/W.png"
+            }
           ]
         }
       ],
@@ -19924,6 +22100,23 @@
               "condition": "when the draft needs repeated taunts and attack-blocking zones more than Shen's extra attack speed",
               "replaces": "Legend: Alacrity",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_alacrity.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Twilight Assault",
+              "image": "https://www.wildriftguides.com/abilities/Shen/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Shadow Dash",
+              "image": "https://www.wildriftguides.com/abilities/Shen/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Spirit's Refuge",
+              "image": "https://www.wildriftguides.com/abilities/Shen/W.png"
             }
           ]
         }
@@ -20117,6 +22310,23 @@
               "replaces": "Legend: Alacrity",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_alacrity.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Flame Breath",
+              "image": "https://www.wildriftguides.com/abilities/Shyvana/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Burnout",
+              "image": "https://www.wildriftguides.com/abilities/Shyvana/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Twin Bite",
+              "image": "https://www.wildriftguides.com/abilities/Shyvana/Q.png"
+            }
           ]
         }
       ]
@@ -20308,6 +22518,23 @@
               "replaces": "Battle Zeal",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/battle_zeal.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Poison Trail",
+              "image": "https://www.wildriftguides.com/abilities/Singed/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Fling",
+              "image": "https://www.wildriftguides.com/abilities/Singed/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Mega Adhesive",
+              "image": "https://www.wildriftguides.com/abilities/Singed/W.png"
+            }
           ]
         }
       ]
@@ -20429,6 +22656,23 @@
               "condition": "when crowd control is a bigger threat than long-term health",
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Decimating Smash",
+              "image": "https://www.wildriftguides.com/abilities/Sion/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Soul Furnace",
+              "image": "https://www.wildriftguides.com/abilities/Sion/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Roar Of The Slayer",
+              "image": "https://www.wildriftguides.com/abilities/Sion/E.png"
             }
           ]
         }
@@ -20601,6 +22845,23 @@
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Boomerang Blade",
+              "image": "https://www.wildriftguides.com/abilities/Sivir/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Ricochet",
+              "image": "https://www.wildriftguides.com/abilities/Sivir/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Spell Shield",
+              "image": "https://www.wildriftguides.com/abilities/Sivir/E.png"
+            }
           ]
         }
       ]
@@ -20723,6 +22984,23 @@
               "condition": "Against teams with few disables, stack health from jungle camps to give Skarner more time to drag enemies back to his team",
               "replaces": "Perseverance",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/perseverance.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Shattered Earth",
+              "image": "https://www.wildriftguides.com/abilities/skarner/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Seismic Bastion",
+              "image": "https://www.wildriftguides.com/abilities/skarner/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Ixtal's Impact",
+              "image": "https://www.wildriftguides.com/abilities/skarner/E.png"
             }
           ]
         }
@@ -20867,6 +23145,23 @@
               "condition": "against an all-in duo that can deny Smolder the time he needs to stack safely",
               "replaces": "Transcendence",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/transcendence.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Super Scorcher Breath",
+              "image": "https://www.wildriftguides.com/abilities/smolder/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Achooo!",
+              "image": "https://www.wildriftguides.com/abilities/smolder/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Flap, Flap, Flap",
+              "image": "https://www.wildriftguides.com/abilities/smolder/E.png"
             }
           ]
         }
@@ -21039,6 +23334,23 @@
               "replaces": "Transcendence",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/transcendence.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Hymn of Valor",
+              "image": "https://www.wildriftguides.com/abilities/Sona/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Aria of Perseverance",
+              "image": "https://www.wildriftguides.com/abilities/Sona/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Song of Celerity",
+              "image": "https://www.wildriftguides.com/abilities/Sona/E.png"
+            }
           ]
         }
       ]
@@ -21177,6 +23489,23 @@
               "condition": "when both teams have champions likely to create fights across the map",
               "replaces": "Transcendence",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/transcendence.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Astral Infusion",
+              "image": "https://www.wildriftguides.com/abilities/Soraka/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Starcall",
+              "image": "https://www.wildriftguides.com/abilities/Soraka/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Equinox",
+              "image": "https://www.wildriftguides.com/abilities/Soraka/E.png"
             }
           ]
         }
@@ -21384,6 +23713,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Death's Hand",
+              "image": "https://www.wildriftguides.com/abilities/Swain/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Vision of Empire",
+              "image": "https://www.wildriftguides.com/abilities/Swain/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Nevermove",
+              "image": "https://www.wildriftguides.com/abilities/Swain/E.png"
+            }
           ]
         }
       ],
@@ -21557,6 +23903,23 @@
               "condition": "against repeated disables that can prevent Swain from following enemies during his ultimate",
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Death's Hand",
+              "image": "https://www.wildriftguides.com/abilities/Swain/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Nevermove",
+              "image": "https://www.wildriftguides.com/abilities/Swain/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Vision of Empire",
+              "image": "https://www.wildriftguides.com/abilities/Swain/W.png"
             }
           ]
         }
@@ -21737,6 +24100,23 @@
               "replaces": "Second Wind",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/second_wind.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Kingslayer",
+              "image": "https://www.wildriftguides.com/abilities/sylas/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Abscond",
+              "image": "https://www.wildriftguides.com/abilities/sylas/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Chain Lash",
+              "image": "https://www.wildriftguides.com/abilities/sylas/Q.png"
+            }
           ]
         }
       ],
@@ -21886,6 +24266,23 @@
               "condition": "into a laner who deals most of their damage in one committed combo",
               "replaces": "Second Wind",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/second_wind.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Kingslayer",
+              "image": "https://www.wildriftguides.com/abilities/sylas/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Abscond",
+              "image": "https://www.wildriftguides.com/abilities/sylas/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Chain Lash",
+              "image": "https://www.wildriftguides.com/abilities/sylas/Q.png"
             }
           ]
         }
@@ -22054,6 +24451,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Dark Sphere",
+              "image": "https://www.wildriftguides.com/abilities/Syndra/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Force Of Will",
+              "image": "https://www.wildriftguides.com/abilities/Syndra/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Scatter The Weak",
+              "image": "https://www.wildriftguides.com/abilities/Syndra/E.png"
+            }
           ]
         }
       ]
@@ -22182,6 +24596,23 @@
               "name": "Transcendence",
               "image": "https://www.wildriftguides.com/assets/Runes/transcendence.png",
               "group": "Secondary"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Threaded Volley",
+              "image": "https://www.wildriftguides.com/abilities/taliyah/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Unraveled Earth",
+              "image": "https://www.wildriftguides.com/abilities/taliyah/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Seismic Shove",
+              "image": "https://www.wildriftguides.com/abilities/taliyah/W.png"
             }
           ]
         }
@@ -22328,6 +24759,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Threaded Volley",
+              "image": "https://www.wildriftguides.com/abilities/taliyah/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Unraveled Earth",
+              "image": "https://www.wildriftguides.com/abilities/taliyah/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Seismic Shove",
+              "image": "https://www.wildriftguides.com/abilities/taliyah/W.png"
+            }
           ]
         }
       ]
@@ -22425,6 +24873,23 @@
               "name": "Transcendence",
               "image": "https://www.wildriftguides.com/assets/Runes/transcendence.png",
               "group": "Secondary"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Noxian Diplomacy",
+              "image": "https://www.wildriftguides.com/abilities/Talon/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Rake",
+              "image": "https://www.wildriftguides.com/abilities/Talon/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Assassin's Path",
+              "image": "https://www.wildriftguides.com/abilities/Talon/E.png"
             }
           ]
         }
@@ -22605,6 +25070,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Blinding Dart",
+              "image": "https://www.wildriftguides.com/abilities/Teemo/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Guerilla Warfare",
+              "image": "https://www.wildriftguides.com/abilities/Teemo/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Move Quick",
+              "image": "https://www.wildriftguides.com/abilities/Teemo/W.png"
+            }
           ]
         }
       ],
@@ -22770,6 +25252,23 @@
               "replaces": "Legend: Haste",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_haste.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Blinding Dart",
+              "image": "https://www.wildriftguides.com/abilities/Teemo/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Guerilla Warfare",
+              "image": "https://www.wildriftguides.com/abilities/Teemo/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Move Quick",
+              "image": "https://www.wildriftguides.com/abilities/Teemo/W.png"
+            }
           ]
         }
       ]
@@ -22912,6 +25411,23 @@
               "name": "Transcendence",
               "image": "https://www.wildriftguides.com/assets/Runes/transcendence.png",
               "group": "Secondary"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Flay",
+              "image": "https://www.wildriftguides.com/abilities/Thresh/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Death Sentence",
+              "image": "https://www.wildriftguides.com/abilities/Thresh/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Dark Passage",
+              "image": "https://www.wildriftguides.com/abilities/Thresh/W.png"
             }
           ]
         }
@@ -23078,6 +25594,23 @@
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Explosive Charge",
+              "image": "https://www.wildriftguides.com/abilities/Tristana/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Rapid Fire",
+              "image": "https://www.wildriftguides.com/abilities/Tristana/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Rocket Jump",
+              "image": "https://www.wildriftguides.com/abilities/Tristana/W.png"
+            }
           ]
         }
       ]
@@ -23209,6 +25742,23 @@
               "replaces": "Nimbus Cloak",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/nimbus_cloak.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Spinning Slash",
+              "image": "https://www.wildriftguides.com/abilities/Tryndamere/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Bloodlust",
+              "image": "https://www.wildriftguides.com/abilities/Tryndamere/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Mocking Shout",
+              "image": "https://www.wildriftguides.com/abilities/Tryndamere/W.png"
+            }
           ]
         }
       ],
@@ -23337,6 +25887,23 @@
               "condition": "Against elusive carries, open ganks with a spin through the target so Tryndamere can trigger extra damage on contact",
               "replaces": "Nimbus Cloak",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/nimbus_cloak.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Spinning Slash",
+              "image": "https://www.wildriftguides.com/abilities/Tryndamere/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Bloodlust",
+              "image": "https://www.wildriftguides.com/abilities/Tryndamere/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Mocking Shout",
+              "image": "https://www.wildriftguides.com/abilities/Tryndamere/W.png"
             }
           ]
         }
@@ -23527,6 +26094,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Wild Cards",
+              "image": "https://www.wildriftguides.com/abilities/TwistedFate/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Pick a Card",
+              "image": "https://www.wildriftguides.com/abilities/TwistedFate/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Stacked Deck",
+              "image": "https://www.wildriftguides.com/abilities/TwistedFate/E.png"
+            }
           ]
         }
       ]
@@ -23675,6 +26259,23 @@
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Contaminate",
+              "image": "https://www.wildriftguides.com/abilities/Twitch/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Ambush",
+              "image": "https://www.wildriftguides.com/abilities/Twitch/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Venom Cask",
+              "image": "https://www.wildriftguides.com/abilities/Twitch/W.png"
+            }
           ]
         }
       ],
@@ -23811,6 +26412,23 @@
               "condition": "when Twitch must open into healthy frontline targets",
               "replaces": "Coup de Grace",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/coup_de_grace.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Contaminate",
+              "image": "https://www.wildriftguides.com/abilities/Twitch/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Ambush",
+              "image": "https://www.wildriftguides.com/abilities/Twitch/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Venom Cask",
+              "image": "https://www.wildriftguides.com/abilities/Twitch/W.png"
             }
           ]
         }
@@ -23987,6 +26605,23 @@
               "replaces": "Second Wind",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/second_wind.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Purge",
+              "image": "https://www.wildriftguides.com/abilities/Urgot/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Disdain",
+              "image": "https://www.wildriftguides.com/abilities/Urgot/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Corrosive Charge",
+              "image": "https://www.wildriftguides.com/abilities/Urgot/Q.png"
+            }
           ]
         }
       ]
@@ -24114,6 +26749,23 @@
               "condition": "against squishy teams",
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Blighted Quiver",
+              "image": "https://www.wildriftguides.com/abilities/Varus/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Piercing Arrow",
+              "image": "https://www.wildriftguides.com/abilities/Varus/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Hail of Arrows",
+              "image": "https://www.wildriftguides.com/abilities/Varus/E.png"
             }
           ]
         }
@@ -24278,6 +26930,23 @@
               "condition": "when surviving the duel matters more than winning it faster",
               "replaces": "Legend: Alacrity",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_alacrity.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Silver Bolts",
+              "image": "https://www.wildriftguides.com/abilities/Vayne/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Tumble",
+              "image": "https://www.wildriftguides.com/abilities/Vayne/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Condemn",
+              "image": "https://www.wildriftguides.com/abilities/Vayne/E.png"
             }
           ]
         }
@@ -24444,6 +27113,23 @@
               "replaces": "Legend: Alacrity",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_alacrity.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Silver Bolts",
+              "image": "https://www.wildriftguides.com/abilities/Vayne/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Tumble",
+              "image": "https://www.wildriftguides.com/abilities/Vayne/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Condemn",
+              "image": "https://www.wildriftguides.com/abilities/Vayne/E.png"
+            }
           ]
         }
       ]
@@ -24596,6 +27282,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Baleful Strike",
+              "image": "https://www.wildriftguides.com/abilities/Veigar/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Dark Matter",
+              "image": "https://www.wildriftguides.com/abilities/Veigar/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Event Horizon",
+              "image": "https://www.wildriftguides.com/abilities/Veigar/E.png"
+            }
           ]
         }
       ],
@@ -24730,6 +27433,23 @@
               "condition": "in safer lanes against teams that require repeated control",
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Baleful Strike",
+              "image": "https://www.wildriftguides.com/abilities/Veigar/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Dark Matter",
+              "image": "https://www.wildriftguides.com/abilities/Veigar/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Event Horizon",
+              "image": "https://www.wildriftguides.com/abilities/Veigar/E.png"
             }
           ]
         }
@@ -24881,6 +27601,23 @@
               "condition": "in a pure poke war",
               "replaces": "Transcendence",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/transcendence.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Plasma Fission",
+              "image": "https://www.wildriftguides.com/abilities/vel-koz/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Void Rift",
+              "image": "https://www.wildriftguides.com/abilities/vel-koz/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Tectonic Disruption",
+              "image": "https://www.wildriftguides.com/abilities/vel-koz/E.png"
             }
           ]
         }
@@ -25039,6 +27776,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Plasma Fission",
+              "image": "https://www.wildriftguides.com/abilities/vel-koz/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Void Rift",
+              "image": "https://www.wildriftguides.com/abilities/vel-koz/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Tectonic Disruption",
+              "image": "https://www.wildriftguides.com/abilities/vel-koz/E.png"
+            }
           ]
         }
       ]
@@ -25168,6 +27922,23 @@
               "condition": "in safer lanes against teams that survive the first burst",
               "replaces": "Coup de Grace",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/coup_de_grace.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Mistral Bolt",
+              "image": "https://www.wildriftguides.com/abilities/Vex/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Personal Space",
+              "image": "https://www.wildriftguides.com/abilities/Vex/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Looming Darkness",
+              "image": "https://www.wildriftguides.com/abilities/Vex/E.png"
             }
           ]
         }
@@ -25377,6 +28148,23 @@
               "replaces": "Legend: Alacrity",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_alacrity.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Vault Breaker",
+              "image": "https://www.wildriftguides.com/abilities/Vi/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Relentless Force",
+              "image": "https://www.wildriftguides.com/abilities/Vi/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Blast Shield",
+              "image": "https://www.wildriftguides.com/abilities/Vi/W.png"
+            }
           ]
         }
       ]
@@ -25531,6 +28319,23 @@
               "condition": "against squishy teams",
               "replaces": "Legend: Alacrity",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_alacrity.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Blade Of The Ruined King",
+              "image": "https://www.wildriftguides.com/abilities/Viego/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Harrowed Path",
+              "image": "https://www.wildriftguides.com/abilities/Viego/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Spectral Maw",
+              "image": "https://www.wildriftguides.com/abilities/Viego/W.png"
             }
           ]
         }
@@ -25688,6 +28493,23 @@
               "replaces": "Legend: Haste",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_haste.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Hextech Ray",
+              "image": "https://www.wildriftguides.com/abilities/Viktor/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Siphon Power",
+              "image": "https://www.wildriftguides.com/abilities/Viktor/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Gravity Field",
+              "image": "https://www.wildriftguides.com/abilities/Viktor/W.png"
+            }
           ]
         }
       ]
@@ -25817,6 +28639,23 @@
               "condition": "against an all-in laner who can kill Vladimir before he reaches his scaling",
               "replaces": "Transcendence",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/transcendence.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Transfusion",
+              "image": "https://www.wildriftguides.com/abilities/Vladimir/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Tides Of Blood",
+              "image": "https://www.wildriftguides.com/abilities/Vladimir/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Sanguine Pool",
+              "image": "https://www.wildriftguides.com/abilities/Vladimir/W.png"
             }
           ]
         }
@@ -26017,6 +28856,23 @@
               "replaces": "Last Stand",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/last_stand.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Frenzied Maul",
+              "image": "https://www.wildriftguides.com/abilities/Volibear/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Thundering Smash",
+              "image": "https://www.wildriftguides.com/abilities/Volibear/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Sky Splitter",
+              "image": "https://www.wildriftguides.com/abilities/Volibear/E.png"
+            }
           ]
         }
       ],
@@ -26191,6 +29047,23 @@
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Frenzied Maul",
+              "image": "https://www.wildriftguides.com/abilities/Volibear/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Thundering Smash",
+              "image": "https://www.wildriftguides.com/abilities/Volibear/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Sky Splitter",
+              "image": "https://www.wildriftguides.com/abilities/Volibear/E.png"
+            }
           ]
         }
       ]
@@ -26353,6 +29226,23 @@
               "condition": "Against a fragile backline",
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Jaws Of The Beast",
+              "image": "https://www.wildriftguides.com/abilities/Warwick/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Primal Howl",
+              "image": "https://www.wildriftguides.com/abilities/Warwick/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Bloodhunt",
+              "image": "https://www.wildriftguides.com/abilities/Warwick/W.png"
             }
           ]
         }
@@ -26530,6 +29420,23 @@
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Golden Staff",
+              "image": "https://www.wildriftguides.com/abilities/Wukong/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Nimbus Strike",
+              "image": "https://www.wildriftguides.com/abilities/Wukong/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Warrior Trickster",
+              "image": "https://www.wildriftguides.com/abilities/Wukong/W.png"
+            }
           ]
         }
       ],
@@ -26689,6 +29596,23 @@
               "condition": "Primary tree (3/3) · when your team composition needs Wukong to be the frontline rather than another damage threat",
               "replaces": "Legend: Haste",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_haste.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Golden Staff",
+              "image": "https://www.wildriftguides.com/abilities/Wukong/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Nimbus Strike",
+              "image": "https://www.wildriftguides.com/abilities/Wukong/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Warrior Trickster",
+              "image": "https://www.wildriftguides.com/abilities/Wukong/W.png"
             }
           ]
         }
@@ -26854,6 +29778,23 @@
               "condition": "against squishy teams",
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 3,
+              "name": "Bladecaller",
+              "image": "https://www.wildriftguides.com/abilities/Xayah/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Deadly Plumage",
+              "image": "https://www.wildriftguides.com/abilities/Xayah/W.png"
+            },
+            {
+              "slot": 1,
+              "name": "Double Daggers",
+              "image": "https://www.wildriftguides.com/abilities/Xayah/Q.png"
             }
           ]
         }
@@ -27065,6 +30006,23 @@
               "replaces": "Legend: Bloodline",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_bloodline.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 2,
+              "name": "Wind Becomes Lightning",
+              "image": "https://www.wildriftguides.com/abilities/XinZhao/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Audacious Charge",
+              "image": "https://www.wildriftguides.com/abilities/XinZhao/E.png"
+            },
+            {
+              "slot": 1,
+              "name": "Three Talon Strike",
+              "image": "https://www.wildriftguides.com/abilities/XinZhao/Q.png"
+            }
           ]
         }
       ]
@@ -27217,6 +30175,23 @@
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Steel Tempest",
+              "image": "https://www.wildriftguides.com/abilities/Yasuo/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Sweeping Blade",
+              "image": "https://www.wildriftguides.com/abilities/Yasuo/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Wind Wall",
+              "image": "https://www.wildriftguides.com/abilities/Yasuo/W.png"
+            }
           ]
         }
       ],
@@ -27362,6 +30337,23 @@
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Steel Tempest",
+              "image": "https://www.wildriftguides.com/abilities/Yasuo/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Sweeping Blade",
+              "image": "https://www.wildriftguides.com/abilities/Yasuo/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Wind Wall",
+              "image": "https://www.wildriftguides.com/abilities/Yasuo/W.png"
+            }
           ]
         }
       ]
@@ -27503,6 +30495,23 @@
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Mortal Steel",
+              "image": "https://www.wildriftguides.com/abilities/Yone/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Soul Unbound",
+              "image": "https://www.wildriftguides.com/abilities/Yone/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Spirit Cleave",
+              "image": "https://www.wildriftguides.com/abilities/Yone/W.png"
+            }
           ]
         }
       ],
@@ -27640,6 +30649,23 @@
               "replaces": "Absolute Focus",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/absolute_focus.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Mortal Steel",
+              "image": "https://www.wildriftguides.com/abilities/Yone/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Soul Unbound",
+              "image": "https://www.wildriftguides.com/abilities/Yone/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Spirit Cleave",
+              "image": "https://www.wildriftguides.com/abilities/Yone/W.png"
+            }
           ]
         }
       ],
@@ -27773,6 +30799,23 @@
               "condition": "when crowd control is a bigger threat than long-term health",
               "replaces": "Overgrowth",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/overgrowth.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Mortal Steel",
+              "image": "https://www.wildriftguides.com/abilities/Yone/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Soul Unbound",
+              "image": "https://www.wildriftguides.com/abilities/Yone/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Spirit Cleave",
+              "image": "https://www.wildriftguides.com/abilities/Yone/W.png"
             }
           ]
         }
@@ -27931,6 +30974,23 @@
               "replaces": "Bone Plating",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/bone_plating.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Cultivation Of Spirit",
+              "image": "https://www.wildriftguides.com/abilities/Yunara/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Arc Of Judgment",
+              "image": "https://www.wildriftguides.com/abilities/Yunara/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Kanmei's Steps",
+              "image": "https://www.wildriftguides.com/abilities/Yunara/E.png"
+            }
           ]
         }
       ]
@@ -28029,6 +31089,23 @@
               "condition": "for extended fights where her host can survive the initial burst",
               "replaces": "Revitalize",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/revitalize.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Prowling Projectile",
+              "image": "https://www.wildriftguides.com/abilities/Yuumi/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Zoomies",
+              "image": "https://www.wildriftguides.com/abilities/Yuumi/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "You And Me!",
+              "image": "https://www.wildriftguides.com/abilities/Yuumi/W.png"
             }
           ]
         }
@@ -28144,6 +31221,23 @@
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Razor Shuriken",
+              "image": "https://www.wildriftguides.com/abilities/Zed/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Shadow Slash",
+              "image": "https://www.wildriftguides.com/abilities/Zed/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Living Shadow",
+              "image": "https://www.wildriftguides.com/abilities/Zed/W.png"
+            }
           ]
         }
       ],
@@ -28256,6 +31350,23 @@
               "condition": "Against teams with several fragile carries",
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Razor Shuriken",
+              "image": "https://www.wildriftguides.com/abilities/Zed/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Shadow Slash",
+              "image": "https://www.wildriftguides.com/abilities/Zed/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Living Shadow",
+              "image": "https://www.wildriftguides.com/abilities/Zed/W.png"
             }
           ]
         }
@@ -28441,6 +31552,23 @@
               "replaces": "Axiom Arcanist",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/axiom_arcanist.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Burst Fire",
+              "image": "https://www.wildriftguides.com/abilities/Zeri/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Spark Surge",
+              "image": "https://www.wildriftguides.com/abilities/Zeri/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Ultrashock Laser",
+              "image": "https://www.wildriftguides.com/abilities/Zeri/W.png"
+            }
           ]
         }
       ]
@@ -28571,6 +31699,23 @@
               "replaces": "Legend: Haste",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_haste.png"
             }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Bouncing Bomb",
+              "image": "https://www.wildriftguides.com/abilities/Ziggs/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Hexplosive Minefield",
+              "image": "https://www.wildriftguides.com/abilities/Ziggs/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Satchel Charge",
+              "image": "https://www.wildriftguides.com/abilities/Ziggs/W.png"
+            }
           ]
         }
       ]
@@ -28676,6 +31821,23 @@
               "condition": "against stuns that could stop Zilean from casting his revive in time",
               "replaces": "Legend: Haste",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/legend_haste.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Time Bomb",
+              "image": "https://www.wildriftguides.com/abilities/Zilean/Q.png"
+            },
+            {
+              "slot": 2,
+              "name": "Twisted Timeflow",
+              "image": "https://www.wildriftguides.com/abilities/Zilean/W.png"
+            },
+            {
+              "slot": 3,
+              "name": "Temporal Mirage",
+              "image": "https://www.wildriftguides.com/abilities/Zilean/E.png"
             }
           ]
         }
@@ -28822,6 +31984,23 @@
               "condition": "in safer lanes against teams you can repeatedly threaten from fog",
               "replaces": "Sudden Impact",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/sudden_impact.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Paddle Star!",
+              "image": "https://www.wildriftguides.com/abilities/Zoe/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Sleepy Trouble Bubble",
+              "image": "https://www.wildriftguides.com/abilities/Zoe/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Spell Thief",
+              "image": "https://www.wildriftguides.com/abilities/Zoe/W.png"
             }
           ]
         }
@@ -28973,6 +32152,23 @@
               "condition": "against teams that must repeatedly approach through narrow terrain",
               "replaces": "Cut Down",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/cut_down.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Deadly Spines",
+              "image": "https://www.wildriftguides.com/abilities/Zyra/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Grasping Roots",
+              "image": "https://www.wildriftguides.com/abilities/Zyra/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Rampant Growth",
+              "image": "https://www.wildriftguides.com/abilities/Zyra/W.png"
             }
           ]
         }
@@ -29130,6 +32326,23 @@
               "condition": "when the enemy duo stacks health",
               "replaces": "Transcendence",
               "replacesImage": "https://www.wildriftguides.com/assets/Runes/transcendence.png"
+            }
+          ],
+          "skillOrder": [
+            {
+              "slot": 1,
+              "name": "Deadly Spines",
+              "image": "https://www.wildriftguides.com/abilities/Zyra/Q.png"
+            },
+            {
+              "slot": 3,
+              "name": "Grasping Roots",
+              "image": "https://www.wildriftguides.com/abilities/Zyra/E.png"
+            },
+            {
+              "slot": 2,
+              "name": "Rampant Growth",
+              "image": "https://www.wildriftguides.com/abilities/Zyra/W.png"
             }
           ]
         }

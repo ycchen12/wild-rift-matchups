@@ -4,10 +4,39 @@ import unittest
 
 from lxml import html
 
-from verify_rendered import verify_home, verify_option, verify_source_tiers
+from verify_rendered import verify_home, verify_option, verify_profile, verify_source_tiers
 
 
 class RenderedTests(unittest.TestCase):
+    def test_skill_order_matches_priorities_icons_slots_and_tooltips(self):
+        record = dict(sourceUrl='/guide', items=[], spells=[], runes=[], skillOrder=[
+            dict(slot=1, name='Sweep', image='sweep.png'),
+            dict(slot=3, name='Dash', image='dash.png'),
+            dict(slot=2, name='Shield', image='shield.png'),
+        ])
+        markup = '''<div class="build-profile">
+            <div class="build-category skill-order"><h4>Skill Order</h4>
+              <ol aria-label="技能點滿優先順序">
+                <li title="Sweep"><img class="build-icon" alt="Sweep" src="sweep.png"><span class="skill-slot">1</span></li>
+                <li title="Dash"><img class="build-icon" alt="Dash" src="dash.png"><span class="skill-slot">3</span></li>
+                <li title="Shield"><img class="build-icon" alt="Shield" src="shield.png"><span class="skill-slot">2</span></li>
+              </ol></div>
+            <div class="build-category"><h4>Item Build</h4><a href="/guide"></a></div>
+            <div class="build-category"><h4>Spells &amp; Runes</h4></div></div>'''
+        verify_profile('Example', record, html.fromstring(markup))
+        for before, after in [
+            ('>3</span>', '>2</span>'), ('dash.png', 'sweep.png'),
+            ('alt="Dash"', 'alt="Shield"'), ('title="Dash"', 'title="Sweep"'),
+            ('</ol>', '</ol><ol></ol>'), ('<h4>Skill Order</h4>', ''),
+        ]:
+            with self.subTest(before=before), self.assertRaises(ValueError):
+                verify_profile('Example', record, html.fromstring(markup.replace(before, after)))
+        profile = html.fromstring(markup)
+        order = profile.find('.//ol')
+        order.append(order[0])
+        with self.assertRaisesRegex(ValueError, 'Skill Order #1 slot'):
+            verify_profile('Example', record, profile)
+
     def test_source_tiers_match_each_guide_and_role_once(self):
         page = html.fromstring('''<main><div class="detail-sources">
             <span class="detail-source" data-tier-source="fire">

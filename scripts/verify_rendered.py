@@ -103,10 +103,30 @@ def verify_option(label, entry, option):
           [i.get('title', fallback) for i in images])
 
 
+def verify_skill_order(label, skills, profile):
+    check(f'{label} skill slots', [1, 2, 3], sorted(skill['slot'] for skill in skills))
+    sections = profile.find_class('skill-order')
+    check(f'{label} Skill Order count', 1, len(sections))
+    section = sections[0]
+    check(f'{label} skill heading', 'Skill Order', section.findtext('h4'))
+    check(f'{label} skill list', ['技能點滿優先順序'], [ol.get('aria-label') for ol in section.findall('ol')])
+    if section.xpath('self::*[@hidden] | .//*[@hidden]'):
+        raise ValueError(f'{label}: hidden skill order')
+    entries = section.xpath('ol/li')
+    check(f'{label} skill count', len(skills), len(entries))
+    for priority, (skill, entry) in enumerate(zip(skills, entries), 1):
+        key = f'{label} Skill Order #{priority}'
+        check(f'{key} slot', [str(skill['slot'])], [e.text_content() for e in entry.find_class('skill-slot')])
+        check(f'{key} icon', [(skill['name'], skill['image'])],
+              [(img.get('alt'), img.get('src')) for img in entry.xpath('.//img')])
+        check(f'{key} tooltip', skill['name'], entry.get('title'))
+
+
 def verify_profile(label, record, profile):
     check(f'{label} form', record.get('title'), profile.findtext('p'))
     check(f'{label} guide', [record['sourceUrl']], profile.xpath('.//a/@href'))
-    check(f'{label} sections', ['Item Build', 'Spells & Runes'], profile.xpath('.//h4/text()'))
+    check(f'{label} sections', ['Skill Order', 'Item Build', 'Spells & Runes'], profile.xpath('.//h4/text()'))
+    verify_skill_order(label, record['skillOrder'], profile)
     expected = defaultdict(list)
     for category, default in [('items', 'Items'), ('spells', 'Summoner Spells'), ('runes', 'Runes')]:
         heading = 'Item Build' if category == 'items' else 'Spells & Runes'
