@@ -239,7 +239,7 @@ def draft_page(champions, tiers):
     <noscript>請開啟 JavaScript 以使用模擬選角。</noscript>
     <div class="draft-board">
       <section class="lineup allies" aria-label="我方隊友">
-        <h2>我方 <span id="allies-count"></span></h2>
+        <h2>我方 <span id="allies-count"></span><span class="lineup-total" hidden>合計 <strong id="allies-total"></strong></span></h2>
         <div class="lineup-slots" id="allies">
           <label class="self-slot">
             <span id="my-role-icon" aria-hidden="true">
@@ -255,7 +255,7 @@ def draft_page(champions, tiers):
         </div>
       </section>
       <section class="lineup enemies" aria-label="敵方英雄">
-        <h2>敵方 <span id="enemies-count"></span></h2>
+        <h2>敵方 <span id="enemies-count"></span><span class="lineup-total" hidden>合計 <strong id="enemies-total"></strong></span></h2>
         <div class="lineup-slots" id="enemies"></div>
       </section>
     </div>
