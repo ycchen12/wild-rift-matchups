@@ -259,7 +259,7 @@ def draft_page(champions, tiers):
     <section class="suggestions" aria-labelledby="result-title">
       <div class="result-heading">
         <h2 id="result-title">推薦英雄</h2>
-        <button type="button" id="explain" aria-expanded="false" aria-controls="score-rules">推薦怎麼算？</button>
+        <button type="button" id="explain" aria-expanded="false" aria-controls="score-rules">計分說明</button>
       </div>
       <div id="score-rules" hidden>
         <p>每位能搭配的隊友、能克制的對手各加 1 分，被一位對手克制扣 1 分。兩站都推薦也只算一次。雙向克制或沒有紀錄都不計分。分數用來比較陣容搭配，不代表勝率。</p>

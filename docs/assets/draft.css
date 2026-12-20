@@ -55,13 +55,14 @@
   overflow: hidden;
 }
 
-@media (min-height: 380px) {
+@media (min-height: 360px) {
   .draft-board { position: sticky; top: 0.75rem; }
 }
 
 .lineup {
   box-sizing: content-box;
-  width: clamp(3rem, min(11.5vw, 11svh), 5.5rem);
+  /* Share narrow screens evenly with the recommendations, allowing for gutters. */
+  width: clamp(3rem, min(25vw - 1.375rem, 11svh), 5.5rem);
   padding: 0.85rem clamp(0.4rem, 1.25vw, 1rem);
   background: linear-gradient(color-mix(in srgb, var(--side) 8%, transparent), transparent);
 }
@@ -204,9 +205,10 @@
 #draft-status { margin-top: 0.12rem; text-wrap: pretty; }
 
 #draft-results {
+  --card-min: clamp(9.75rem, 25%, 11.75rem);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
-  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr));
+  gap: 0.75rem;
   margin-top: 1rem;
   align-items: start;
 }
@@ -221,21 +223,29 @@
 }
 
 .suggestion-link {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.9rem;
+  gap: 0.35rem 0.5rem;
+  padding: 0.65rem;
   text-decoration: none;
 }
 
 .suggestion-link:hover { background: var(--surface-deep); }
 .suggestion-link:focus-visible { outline-offset: -3px; }
-.suggestion-link img { width: 4.15rem; height: 4.15rem; border-radius: 0.5rem; }
-.suggestion-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.suggestion-info h3 { font-size: 1.08rem; }
-.en-name, .form-name { display: block; font-size: 0.8rem; color: var(--muted); }
+.suggestion-link img { width: 2.75rem; height: 2.75rem; border-radius: 0.4rem; }
+.suggestion-info { overflow-wrap: anywhere; text-wrap: balance; }
+.suggestion-info h3 { font-size: 1rem; }
+.en-name, .form-name { display: block; font-size: 0.78rem; color: var(--muted); }
 .form-name { font-weight: 700; color: var(--brass); }
-.draft-tiers { display: flex; flex-wrap: wrap; gap: 0.3rem 0.7rem; font-size: 0.76rem; color: var(--muted); margin-top: 0.3rem; }
+.draft-tiers {
+  grid-column: 1 / 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
 .draft-tiers span { white-space: nowrap; }
 .draft-tiers strong {
   padding: 0.05rem 0.32rem;
@@ -245,27 +255,26 @@
   color: var(--tier, var(--muted));
 }
 
-.open-hero { font-size: 1.55rem; color: var(--muted); }
-.points { font: 700 1.45rem "Source Sans 3", sans-serif; color: var(--muted); }
+.open-hero { justify-self: end; font-size: 1.25rem; line-height: 1; color: var(--muted); }
+.points { font: 700 1.28rem "Source Sans 3", sans-serif; color: var(--muted); }
 .points[data-sign="1"] { color: var(--synergies); }
 .points[data-sign="-1"] { color: var(--countered-by); }
 .reasons {
   border-top: 1px solid var(--line);
-  padding: 0.5rem 0.9rem;
+  padding: 0.45rem 0.65rem;
   list-style: none;
   display: grid;
-  gap: 0.45rem;
+  gap: 0.3rem;
 }
 
-.reasons li { display: flex; gap: 0.5rem; align-items: center; font-size: 0.85rem; }
-.reasons img { width: 1.65rem; height: 1.65rem; border-radius: 50%; }
+.reasons li { display: flex; gap: 0.4rem; align-items: center; font-size: 0.82rem; }
+.reasons img { width: 1.4rem; height: 1.4rem; border-radius: 50%; }
+.reasons .target { text-wrap: balance; }
 .relation { color: var(--muted); font-weight: 700; white-space: nowrap; }
 .synergies .relation { color: var(--synergies); }
 .counters .relation { color: var(--counters); }
 .counteredBy .relation { color: var(--countered-by); }
 .conflicts .relation { color: var(--brass); }
-.conflicts { flex-wrap: wrap; }
-.sources { font-size: 0.75rem; color: var(--muted); margin-inline-start: auto; }
 #show-more { display: flex; margin: 1rem auto 0; }
 
 body:has(#picker[open]) { overflow: hidden; }
@@ -330,32 +339,19 @@ body:has(#picker[open]) { overflow: hidden; }
   font-size: 0.73rem;
 }
 
-@container (max-width: 20rem) {
-  .suggestion-link { padding: 0.75rem; gap: 0.5rem; }
-  .suggestion-link img { width: 3.4rem; height: 3.4rem; }
-  .draft-tiers { column-gap: 0.5rem; }
-  .reasons { padding-inline: 0.75rem; }
+@container (max-width: 12rem) {
+  .suggestion-link { gap: 0.3rem 0.4rem; padding: 0.5rem; }
+  .suggestion-link img { width: 2.35rem; height: 2.35rem; }
+  .suggestion-info h3 { font-size: 0.92rem; }
+  .draft-tiers { column-gap: 0.45rem; }
+  .points { font-size: 1.16rem; }
+  .reasons { padding: 0.4rem 0.5rem; }
+  .reasons li { gap: 0.3rem; font-size: 0.8rem; }
 }
 
-/* In narrow cards the tiers get a row of their own below the portrait. */
-@container (max-width: 16.5rem) {
-  .suggestion-link {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 0.1rem 0.4rem;
-    padding: 0.6rem;
-  }
-  .suggestion-info { display: contents; }
-  .suggestion-link img { width: 2.5rem; height: 2.5rem; grid-row: 1 / 3; }
-  .suggestion-info h3 { font-size: 0.92rem; }
-  .suggestion-info h3, .en-name { grid-column: 2; overflow-wrap: anywhere; }
-  .form-name { grid-column: 1 / -1; }
-  .draft-tiers { grid-column: 1 / 3; }
-  .points { grid-column: 3; grid-row: 1 / 3; font-size: 1.16rem; }
-  .open-hero { justify-self: end; font-size: 1.2rem; line-height: 1; }
-  .reasons { padding: 0.5rem 0.6rem; }
-  .reasons li { flex-wrap: wrap; gap: 0.15rem 0.3rem; font-size: 0.8rem; }
-  .reasons img { width: 1.35rem; height: 1.35rem; }
+@container (max-width: 10.5rem) {
+  .draft-tiers { grid-column: 1 / -1; }
+  .open-hero { display: none; }
 }
 
 @media (max-height: 700px) {
@@ -366,9 +362,16 @@ body:has(#picker[open]) { overflow: hidden; }
 @media (max-width: 730px), (max-height: 600px) {
   .lineup { padding-block: 0.65rem; }
   .lineup h2 { margin-bottom: 0.75rem; font-size: 0.93rem; }
-  .picked-name { padding-inline: 0; font-size: 0.68rem; }
+  .picked-name { padding-inline: 0; font-size: clamp(0.7rem, 3vw, 0.78rem); }
   .self-slot { gap: 0.15rem; }
-  #my-role-label { font-size: 0.65rem; }
+  #my-role-label { font-size: clamp(0.65rem, 19cqi, 0.8rem); }
+}
+
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 600px) {
+  .lineup { width: clamp(4.25rem, 17svh, 5rem); padding-block: 0.5rem; }
+  .self-slot, .pick { aspect-ratio: 1.35; }
+  .pick img { object-position: center 35%; }
+  #my-role-icon { width: 30%; }
 }
 
 @media (max-width: 730px) {
