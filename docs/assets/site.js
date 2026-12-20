@@ -1,5 +1,3 @@
-const normalize = (value) => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-
 function setupRoleFilters(scope, roleAttribute, render, syncParams = () => {}) {
   const options = [...scope.querySelectorAll(`[${roleAttribute}]`)].map((button) => ({
     button,
@@ -51,7 +49,7 @@ function setupRoleFilters(scope, roleAttribute, render, syncParams = () => {}) {
   return { refresh, updateLocation };
 }
 
-function setupTierList(root) {
+export function setupTierList(root, championSearch) {
   const tools = root.querySelector('[data-catalog-tools]');
   const search = root.querySelector('[data-champion-search]');
   const rows = [...root.querySelectorAll('.tier-row')].map((row) => ({
@@ -59,7 +57,7 @@ function setupTierList(root) {
     cards: [...row.querySelectorAll('.tier-card')].map((card) => ({
       element: card,
       role: card.dataset.role,
-      terms: normalize(card.dataset.search),
+      slug: card.dataset.slug,
     })),
   }));
   const status = root.querySelector('[data-count]');
@@ -67,12 +65,12 @@ function setupTierList(root) {
   search.value = new URLSearchParams(location.search).get('q') ?? '';
 
   function update(matchesRole) {
-    const query = normalize(search.value);
+    const { matches } = championSearch(search.value);
     let visible = 0;
     for (const { element, cards } of rows) {
       let rowCount = 0;
       for (const card of cards) {
-        const match = matchesRole(card.role) && card.terms.includes(query);
+        const match = matchesRole(card.role) && matches(card.slug);
         card.element.hidden = !match;
         rowCount += Number(match);
       }
@@ -115,9 +113,6 @@ function setupChampion(root) {
   });
   navigation.hidden = false;
 }
-
-const tierList = document.querySelector('[data-tier-page]');
-if (tierList) setupTierList(tierList);
 
 const champion = document.querySelector('[data-champion-page]');
 if (champion) setupChampion(champion);

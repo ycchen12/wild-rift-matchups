@@ -4,10 +4,22 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 
 **[英雄列表](https://ycchen12.github.io/wild-rift-matchups/)** · **[模擬選角](https://ycchen12.github.io/wild-rift-matchups/draft/index.html)**
 
+## 英雄暱稱搜尋
+
+首頁和模擬選角都能用**中英文名稱、常見暱稱或縮寫**搜尋。中文可以混用繁簡體，英文不分大小寫。搜尋會保留所有包含關鍵字的英雄，也能搭配分路篩選。
+
+| 試著輸入 | 找到的英雄 |
+| --- | --- |
+| [小法師](https://ycchen12.github.io/wild-rift-matchups/?q=小法師)、小法师、小法 | 維迦 Veigar |
+| 女槍、女枪、MF | 好運姐 Miss Fortune |
+| 皇子、J4 | 嘉文四世 Jarvan IV |
+| [老鼠](https://ycchen12.github.io/wild-rift-matchups/?q=老鼠) | 圖奇 Twitch、凱能 Kennen |
+| 電老鼠、电老鼠 | 凱能 Kennen |
+
 ## 模擬選角
 
 1. 在「這場你走哪一路？」直接點選分路，就能看到推薦英雄。電腦版的分路按鈕在隊伍右側，窄螢幕上會移到隊伍上方。從首頁點選分路或開啟已帶分路的分享網址，會直接顯示推薦。之後可在我方最下方的「我的位置」換路。
-2. 按「＋」開啟選角視窗。若尚未選路，先選分路就能接著在原本那一格選角。用中英文名稱搜尋或依分路篩選，可連選多位英雄，在同一視窗切換「我方」與「敵方」，最多加入 4 位隊友和 5 位對手，英雄不能重複。再點一次已選英雄即可移除。按「完成」套用兩隊陣容，按「取消」保留原陣容。
+2. 按「＋」開啟選角視窗。若尚未選路，先選分路就能接著在原本那一格選角。用名稱或暱稱搜尋，搭配分路篩選，可連選多位英雄，在同一視窗切換「我方」與「敵方」，最多加入 4 位隊友和 5 位對手，英雄不能重複。再點一次已選英雄即可移除。按「完成」套用兩隊陣容，按「取消」保留原陣容。
 3. 點選陣容中的頭像可換人，第一位新英雄會替換該位置，接著選的英雄會填入空格。按「×」可直接移除英雄。換路會保留陣容並重新計算推薦，按「重設」可清空選擇。複製目前網址可以分享陣容。
 4. 兩隊中間會列出每位已選英雄的搭配、克制、被克制及雙向判定。從大頭像往中間看，小頭像就是對應的英雄。游標移到小頭像上可看名稱和分數。點大頭像左上角的分數可看個人明細，按「雙方對戰」可比較兩隊完整計分。[試試雙方對戰範例](https://ycchen12.github.io/wild-rift-matchups/draft/index.html?role=duo&allies=camille,ashe,leona&enemies=chogath,samira,lux,alistar,caitlyn)，雷歐娜搭配卡蜜兒得 1 分，被亞歷斯塔克制扣 1 分，合計 0 分。
 5. 推薦清單在隊伍右側，窄螢幕上移到隊伍下方。清單會列出該分路所有正分英雄，按「查看全部」可另外查看零分及負分英雄。尚未選人或沒有正分英雄時，會直接列出所有可選英雄。點選推薦卡片上的英雄名稱可查看該位置的完整攻略。[試試輔助範例](https://ycchen12.github.io/wild-rift-matchups/draft/index.html?role=support&allies=jinx&enemies=leona)，看看哪些輔助能搭配吉茵珂絲並克制雷歐娜。
@@ -20,7 +32,7 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 
 ## 怎麼用
 
-1. 在首頁用中文或英文搜尋英雄，也可以依上路、打野、中路、雙人路或輔助篩選。首頁採用 Wild Rift Fire 的分級，同一位英雄可能在不同位置有不同評級。
+1. 在首頁用中英文名稱或暱稱搜尋英雄，也可以依上路、打野、中路、雙人路或輔助篩選。首頁採用 Wild Rift Fire 的分級，同一位英雄可能在不同位置有不同評級。
 2. 點英雄卡進入詳細頁，英雄頁會先顯示卡片標示的位置。英雄名稱下方的 **Fire** 和 **Guides** 攻略連結旁會顯示該位置的評級。若其中一站沒有為該位置評級，該站會顯示「未評級」。首頁和有多個位置的英雄頁預設為單選，勾選「多選」可同時篩選幾個位置。點 **All** 顯示所有位置。比較多個位置時，評級旁的圖示會標示對應分路。
 3. 先看對戰和隊友，再往下比較 **Fire 推薦**與 **Guides 推薦**。每區的 **Skill Order** 由左至右列出三個基本技能的點滿優先順序。例如 `1 > 3 > 2` 表示優先點滿一技，再點滿三技，最後點滿二技。圖示角落的數字代表技能編號，滑鼠移到圖示上可查看名稱。
 4. 技能順序下方列出 **Item Build**（出裝）和 **Spells & Runes**（召喚師技能與符文），附上原攻略連結。 [看加里歐輔助頁範例](https://ycchen12.github.io/wild-rift-matchups/champions/galio/index.html?role=support)
@@ -50,6 +62,7 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 - **Wild Rift Guides 對戰。** 收錄 188 份 7.3h 的英雄位置攻略（含雷珂煞打野與慨影雙形態）。原站的 `Good Matchups`、`英雄名 Counters` 和 `Synergies` 分別對應本網站的 `Counters`、`Countered By` 和 `Synergizes With`。對手或隊友的位置圖示依 Wild Rift Fire 資料顯示。 [對戰快照](data/guides-matchups.json) · [位置攻略清單](https://www.wildriftguides.com/sitemap.xml)
 - **出裝、技能與符文。** [Fire 配置快照](data/fire-builds.json)與 [Guides 配置快照](data/guides-builds.json)各涵蓋 144 位英雄，以原站收錄的位置為準。保留各組內的推薦順序、分類、圖示和攻略網址。Guides 採用 Expert Build。情境裝備和符文以「原圖示 → 替換圖示」顯示，滑鼠移至圖示可查看名稱。只有一個圖示的 Build early 代表建議提早購買。 [Fire 原攻略範例](https://www.wildriftfire.com/guide/galio) · [Guides 原攻略範例](https://www.wildriftguides.com/champion/galio/support)
 - **中文名與圖片。** 中文英雄名與英雄橫幅採用 Riot《激鬥峽谷》官網資料，方形頭像使用 Wild Rift Fire 攻略引用的圖。 [台灣英雄名單](https://wildrift.leagueoflegends.com/zh-tw/champions/) · [頭像來源](data/avatar-sources.json) · [橫幅來源](data/banner-sources.json)
+- **英雄別名。** [搜尋詞表](data/champion-aliases.json) 收錄玩家常用暱稱、英文縮寫及[簡中版《英雄聯盟手遊》](https://lolm.qq.com/v2/champions.html)的譯名與稱號。新增暱稱時，請依英雄 ID 加入詞表。若用到新的繁簡字對，也要補進[搜尋程式](docs/assets/champion-search.mjs)的字表。這些別名只用於搜尋。
 
 ## 本機重建與預覽
 
@@ -82,6 +95,7 @@ CI 不會改寫快照。若資料有變動，請檢查原攻略和版本、更�
 
 ### 驗證範圍
 
+- 搜尋會測試全英雄名稱與別名、暱稱部分比對、簡繁混輸、英文縮寫及標點。
 - 模擬選角會核對英雄名單、分路、形態、評級和對戰來源，並測試選角排除、衝突處理、推薦排序與雙方對戰計分。
 - 比對兩站的公開攻略清單、英雄位置、慨影形態、版本和攻略連結。Fire 尚標為 TBD 且沒有對戰區塊的預告頁會列在報告供參考。
 - 比對兩站分級表與各自的評級快照，另核對 Guides 每份攻略上的評級。逐頁檢查首頁的 Fire 排名，以及英雄頁各位置的 Fire 和 Guides 評級與「未評級」標示。
@@ -91,12 +105,12 @@ CI 不會改寫快照。若資料有變動，請檢查原攻略和版本、更�
 
 ### 在本機執行
 
-建議在虛擬環境中執行。推薦排序測試另使用 Node.js 20 以上版本。只有最後一行會讀取即時攻略。
+建議在虛擬環境中執行。搜尋與推薦排序測試另使用 Node.js 20 以上版本。只有最後一行會讀取即時攻略。
 
 ```sh
 python3 -m pip install -r scripts/requirements-ci.txt
 python3 -m unittest discover -s scripts
-node --test scripts/test_draft.mjs
+node --test scripts/test_*.mjs
 python3 build.py
 python3 scripts/verify_site.py
 python3 scripts/verify_rendered.py

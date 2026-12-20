@@ -8,8 +8,7 @@
   <title>Champion Tier List · Rift Matchups</title>
   <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
   <script src="assets/theme.js?v=cd4bdaa42958"></script>
-  <link rel="stylesheet" href="assets/site.css?v=377fdbd756c0">
-  <script src="assets/site.js?v=41ddeb4686b7" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=b44a985d9a1d">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -76,15 +75,19 @@
           <button class="role-filter" type="button" lang="en" data-filter="all" aria-pressed="true">All</button><button class="role-filter" type="button" data-filter="baron" aria-pressed="false" aria-label="上路" title="上路"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="" width="24" height="24"></span></button><button class="role-filter" type="button" data-filter="jungle" aria-pressed="false" aria-label="打野" title="打野"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="" width="24" height="24"></span></button><button class="role-filter" type="button" data-filter="mid" aria-pressed="false" aria-label="中路" title="中路"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="" width="24" height="24"></span></button><button class="role-filter" type="button" data-filter="duo" aria-pressed="false" aria-label="雙人路" title="雙人路"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="" width="24" height="24"></span></button><button class="role-filter" type="button" data-filter="support" aria-pressed="false" aria-label="輔助" title="輔助"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="" width="24" height="24"></span></button>
           <label class="role-multi"><input type="checkbox" autocomplete="off" data-role-multi>多選</label>
         </div>
-        <label class="search-field">
-          <span class="search-icon" aria-hidden="true"></span>
-          <input type="search" placeholder="搜尋英雄" aria-label="搜尋英雄" data-champion-search>
-        </label>
+        <div class="champion-search">
+          <label class="search-field">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input type="search" data-champion-search aria-label="搜尋英雄" aria-describedby="search-hint"
+                   placeholder="搜尋中英文名稱或暱稱">
+          </label>
+          <p id="search-hint">繁簡通用 · <span>小法師 → Veigar</span> · <span>MF → 好運姐</span></p>
+        </div>
+        <p class="listing-info" aria-live="polite" data-count></p>
       </div>
-      <p class="listing-info" aria-live="polite" data-count></p>
       <div class="tier-board"><section class="tier-row" data-tier="s-plus" aria-labelledby="tier-s-plus">
       <h2 class="tier-label" id="tier-s-plus"><span class="tier-label-name">S+</span></h2>
-      <ul class="tier-cards"><li class="tier-card" data-role="baron" data-search="Mordekaiser 魔鬥凱薩">
+      <ul class="tier-cards"><li class="tier-card" data-role="baron" data-slug="mordekaiser">
       <a class="champion-card" href="champions/mordekaiser/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/mordekaiser.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Mordekaiser</span>
@@ -92,7 +95,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Ambessa 安比薩">
+<li class="tier-card" data-role="baron" data-slug="ambessa">
       <a class="champion-card" href="champions/ambessa/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/ambessa.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Ambessa</span>
@@ -100,7 +103,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Ezreal 伊澤瑞爾">
+<li class="tier-card" data-role="duo" data-slug="ezreal">
       <a class="champion-card" href="champions/ezreal/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/ezreal.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Ezreal</span>
@@ -108,7 +111,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Smolder 史矛德">
+<li class="tier-card" data-role="duo" data-slug="smolder">
       <a class="champion-card" href="champions/smolder/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/smolder.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Smolder</span>
@@ -116,7 +119,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Nidalee 奈德麗">
+<li class="tier-card" data-role="jungle" data-slug="nidalee">
       <a class="champion-card" href="champions/nidalee/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/nidalee.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Nidalee</span>
@@ -124,7 +127,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Lee Sin 李星">
+<li class="tier-card" data-role="jungle" data-slug="lee-sin">
       <a class="champion-card" href="champions/lee-sin/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/lee-sin.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Lee Sin</span>
@@ -132,7 +135,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Shyvana 希瓦娜">
+<li class="tier-card" data-role="jungle" data-slug="shyvana">
       <a class="champion-card" href="champions/shyvana/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/shyvana.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Shyvana</span>
@@ -140,7 +143,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Orianna 奧莉安娜">
+<li class="tier-card" data-role="mid" data-slug="orianna">
       <a class="champion-card" href="champions/orianna/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/orianna.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Orianna</span>
@@ -148,7 +151,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Hwei 赫威">
+<li class="tier-card" data-role="mid" data-slug="hwei">
       <a class="champion-card" href="champions/hwei/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/hwei.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Hwei</span>
@@ -159,7 +162,7 @@
     </section>
 <section class="tier-row" data-tier="s" aria-labelledby="tier-s">
       <h2 class="tier-label" id="tier-s"><span class="tier-label-name">S</span></h2>
-      <ul class="tier-cards"><li class="tier-card" data-role="jungle" data-search="Sylas 賽勒斯">
+      <ul class="tier-cards"><li class="tier-card" data-role="jungle" data-slug="sylas">
       <a class="champion-card" href="champions/sylas/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/sylas.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Sylas</span>
@@ -167,7 +170,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Gwen 關">
+<li class="tier-card" data-role="jungle" data-slug="gwen">
       <a class="champion-card" href="champions/gwen/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/gwen.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Gwen</span>
@@ -175,7 +178,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Rammus 拉姆斯">
+<li class="tier-card" data-role="jungle" data-slug="rammus">
       <a class="champion-card" href="champions/rammus/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/rammus.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Rammus</span>
@@ -183,7 +186,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Nocturne 夜曲">
+<li class="tier-card" data-role="jungle" data-slug="nocturne">
       <a class="champion-card" href="champions/nocturne/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/nocturne.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Nocturne</span>
@@ -191,7 +194,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Skarner 史加納">
+<li class="tier-card" data-role="jungle" data-slug="skarner">
       <a class="champion-card" href="champions/skarner/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/skarner.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Skarner</span>
@@ -199,7 +202,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Cho&#x27;Gath 科加斯">
+<li class="tier-card" data-role="jungle" data-slug="chogath">
       <a class="champion-card" href="champions/chogath/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/chogath.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Cho&#x27;Gath</span>
@@ -207,7 +210,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Ambessa 安比薩">
+<li class="tier-card" data-role="jungle" data-slug="ambessa">
       <a class="champion-card" href="champions/ambessa/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/ambessa.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Ambessa</span>
@@ -215,7 +218,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Zed 劫">
+<li class="tier-card" data-role="jungle" data-slug="zed">
       <a class="champion-card" href="champions/zed/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/zed.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Zed</span>
@@ -223,7 +226,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Lillia 莉莉亞">
+<li class="tier-card" data-role="jungle" data-slug="lillia">
       <a class="champion-card" href="champions/lillia/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/lillia.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Lillia</span>
@@ -231,7 +234,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Hecarim 赫克林">
+<li class="tier-card" data-role="jungle" data-slug="hecarim">
       <a class="champion-card" href="champions/hecarim/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/hecarim.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Hecarim</span>
@@ -239,7 +242,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Jarvan IV 嘉文四世">
+<li class="tier-card" data-role="jungle" data-slug="jarvan-iv">
       <a class="champion-card" href="champions/jarvan-iv/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/jarvan-iv.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Jarvan IV</span>
@@ -247,7 +250,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Syndra 星朵拉">
+<li class="tier-card" data-role="mid" data-slug="syndra">
       <a class="champion-card" href="champions/syndra/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/syndra.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Syndra</span>
@@ -255,7 +258,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Akali 阿卡莉">
+<li class="tier-card" data-role="mid" data-slug="akali">
       <a class="champion-card" href="champions/akali/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/akali.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Akali</span>
@@ -263,7 +266,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Aurora 歐羅拉">
+<li class="tier-card" data-role="mid" data-slug="aurora">
       <a class="champion-card" href="champions/aurora/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/aurora.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Aurora</span>
@@ -271,7 +274,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Viktor 維克特">
+<li class="tier-card" data-role="mid" data-slug="viktor">
       <a class="champion-card" href="champions/viktor/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/viktor.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Viktor</span>
@@ -279,7 +282,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Lissandra 麗珊卓">
+<li class="tier-card" data-role="mid" data-slug="lissandra">
       <a class="champion-card" href="champions/lissandra/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/lissandra.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Lissandra</span>
@@ -287,7 +290,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Ahri 阿璃">
+<li class="tier-card" data-role="mid" data-slug="ahri">
       <a class="champion-card" href="champions/ahri/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/ahri.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Ahri</span>
@@ -295,7 +298,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Annie 安妮">
+<li class="tier-card" data-role="mid" data-slug="annie">
       <a class="champion-card" href="champions/annie/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/annie.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Annie</span>
@@ -303,7 +306,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Galio 加里歐">
+<li class="tier-card" data-role="mid" data-slug="galio">
       <a class="champion-card" href="champions/galio/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/galio.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Galio</span>
@@ -311,7 +314,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Taliyah 塔莉雅">
+<li class="tier-card" data-role="mid" data-slug="taliyah">
       <a class="champion-card" href="champions/taliyah/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/taliyah.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Taliyah</span>
@@ -319,7 +322,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Aatrox 厄薩斯">
+<li class="tier-card" data-role="baron" data-slug="aatrox">
       <a class="champion-card" href="champions/aatrox/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/aatrox.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Aatrox</span>
@@ -327,7 +330,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Garen 蓋倫">
+<li class="tier-card" data-role="baron" data-slug="garen">
       <a class="champion-card" href="champions/garen/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/garen.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Garen</span>
@@ -335,7 +338,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Shen 慎">
+<li class="tier-card" data-role="baron" data-slug="shen">
       <a class="champion-card" href="champions/shen/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/shen.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Shen</span>
@@ -343,7 +346,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Malphite 墨菲特">
+<li class="tier-card" data-role="baron" data-slug="malphite">
       <a class="champion-card" href="champions/malphite/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/malphite.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Malphite</span>
@@ -351,7 +354,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="K&#x27;Sante 卡桑帝">
+<li class="tier-card" data-role="baron" data-slug="ksante">
       <a class="champion-card" href="champions/ksante/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/ksante.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">K&#x27;Sante</span>
@@ -359,7 +362,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Gwen 關">
+<li class="tier-card" data-role="baron" data-slug="gwen">
       <a class="champion-card" href="champions/gwen/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/gwen.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Gwen</span>
@@ -367,7 +370,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Jax 賈克斯">
+<li class="tier-card" data-role="baron" data-slug="jax">
       <a class="champion-card" href="champions/jax/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/jax.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Jax</span>
@@ -375,7 +378,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Amumu 阿姆姆">
+<li class="tier-card" data-role="jungle" data-slug="amumu">
       <a class="champion-card" href="champions/amumu/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/amumu.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Amumu</span>
@@ -383,7 +386,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Kassadin 卡薩丁">
+<li class="tier-card" data-role="mid" data-slug="kassadin">
       <a class="champion-card" href="champions/kassadin/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/kassadin.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Kassadin</span>
@@ -391,7 +394,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Corki 庫奇">
+<li class="tier-card" data-role="duo" data-slug="corki">
       <a class="champion-card" href="champions/corki/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/corki.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Corki</span>
@@ -399,7 +402,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Sivir 希維爾">
+<li class="tier-card" data-role="duo" data-slug="sivir">
       <a class="champion-card" href="champions/sivir/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/sivir.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Sivir</span>
@@ -407,7 +410,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Zeri 婕莉">
+<li class="tier-card" data-role="duo" data-slug="zeri">
       <a class="champion-card" href="champions/zeri/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/zeri.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Zeri</span>
@@ -415,7 +418,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Kai&#x27;Sa 凱莎">
+<li class="tier-card" data-role="duo" data-slug="kaisa">
       <a class="champion-card" href="champions/kaisa/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/kaisa.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Kai&#x27;Sa</span>
@@ -423,7 +426,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Xayah 剎雅">
+<li class="tier-card" data-role="duo" data-slug="xayah">
       <a class="champion-card" href="champions/xayah/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/xayah.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Xayah</span>
@@ -431,7 +434,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Kog&#x27;Maw 寇格魔">
+<li class="tier-card" data-role="duo" data-slug="kogmaw">
       <a class="champion-card" href="champions/kogmaw/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/kogmaw.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Kog&#x27;Maw</span>
@@ -439,7 +442,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Lulu 露璐">
+<li class="tier-card" data-role="support" data-slug="lulu">
       <a class="champion-card" href="champions/lulu/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/lulu.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Lulu</span>
@@ -447,7 +450,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Senna 姍娜">
+<li class="tier-card" data-role="support" data-slug="senna">
       <a class="champion-card" href="champions/senna/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/senna.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Senna</span>
@@ -455,7 +458,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Galio 加里歐">
+<li class="tier-card" data-role="support" data-slug="galio">
       <a class="champion-card" href="champions/galio/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/galio.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Galio</span>
@@ -463,7 +466,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Leona 雷歐娜">
+<li class="tier-card" data-role="support" data-slug="leona">
       <a class="champion-card" href="champions/leona/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/leona.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Leona</span>
@@ -471,7 +474,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Rakan 銳空">
+<li class="tier-card" data-role="support" data-slug="rakan">
       <a class="champion-card" href="champions/rakan/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/rakan.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Rakan</span>
@@ -479,7 +482,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Rell 銳兒">
+<li class="tier-card" data-role="support" data-slug="rell">
       <a class="champion-card" href="champions/rell/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/rell.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Rell</span>
@@ -487,7 +490,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Ornn 鄂爾">
+<li class="tier-card" data-role="support" data-slug="ornn">
       <a class="champion-card" href="champions/ornn/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/ornn.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Ornn</span>
@@ -495,7 +498,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Soraka 索拉卡">
+<li class="tier-card" data-role="support" data-slug="soraka">
       <a class="champion-card" href="champions/soraka/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/soraka.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Soraka</span>
@@ -503,7 +506,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Sona 索娜">
+<li class="tier-card" data-role="support" data-slug="sona">
       <a class="champion-card" href="champions/sona/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/sona.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Sona</span>
@@ -511,7 +514,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Braum 布郎姆">
+<li class="tier-card" data-role="support" data-slug="braum">
       <a class="champion-card" href="champions/braum/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/braum.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Braum</span>
@@ -519,7 +522,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Nami 娜米">
+<li class="tier-card" data-role="support" data-slug="nami">
       <a class="champion-card" href="champions/nami/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/nami.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Nami</span>
@@ -527,7 +530,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Thresh 瑟雷西">
+<li class="tier-card" data-role="support" data-slug="thresh">
       <a class="champion-card" href="champions/thresh/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/thresh.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Thresh</span>
@@ -535,7 +538,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Poppy 波比">
+<li class="tier-card" data-role="baron" data-slug="poppy">
       <a class="champion-card" href="champions/poppy/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/poppy.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Poppy</span>
@@ -543,7 +546,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Nunu &amp; Willump 努努和威朗普">
+<li class="tier-card" data-role="jungle" data-slug="nunu-amp-willump">
       <a class="champion-card" href="champions/nunu-amp-willump/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/nunu-amp-willump.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Nunu &amp; Willump</span>
@@ -551,7 +554,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Zilean 極靈">
+<li class="tier-card" data-role="support" data-slug="zilean">
       <a class="champion-card" href="champions/zilean/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/zilean.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Zilean</span>
@@ -559,7 +562,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Ekko 艾克">
+<li class="tier-card" data-role="jungle" data-slug="ekko">
       <a class="champion-card" href="champions/ekko/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/ekko.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Ekko</span>
@@ -567,7 +570,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Ornn 鄂爾">
+<li class="tier-card" data-role="baron" data-slug="ornn">
       <a class="champion-card" href="champions/ornn/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/ornn.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Ornn</span>
@@ -575,7 +578,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Rek&#x27;Sai 雷珂煞">
+<li class="tier-card" data-role="jungle" data-slug="reksai">
       <a class="champion-card" href="champions/reksai/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/reksai.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Rek&#x27;Sai</span>
@@ -586,7 +589,7 @@
     </section>
 <section class="tier-row" data-tier="a" aria-labelledby="tier-a">
       <h2 class="tier-label" id="tier-a"><span class="tier-label-name">A</span></h2>
-      <ul class="tier-cards"><li class="tier-card" data-role="mid" data-search="Fizz 飛斯">
+      <ul class="tier-cards"><li class="tier-card" data-role="mid" data-slug="fizz">
       <a class="champion-card" href="champions/fizz/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/fizz.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Fizz</span>
@@ -594,7 +597,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Vladimir 弗拉迪米爾">
+<li class="tier-card" data-role="mid" data-slug="vladimir">
       <a class="champion-card" href="champions/vladimir/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/vladimir.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Vladimir</span>
@@ -602,7 +605,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Aurelion Sol 翱銳龍獸">
+<li class="tier-card" data-role="mid" data-slug="aurelion-sol">
       <a class="champion-card" href="champions/aurelion-sol/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/aurelion-sol.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Aurelion Sol</span>
@@ -610,7 +613,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Swain 斯溫">
+<li class="tier-card" data-role="mid" data-slug="swain">
       <a class="champion-card" href="champions/swain/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/swain.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Swain</span>
@@ -618,7 +621,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Vel&#x27;Koz 威寇茲">
+<li class="tier-card" data-role="mid" data-slug="velkoz">
       <a class="champion-card" href="champions/velkoz/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/velkoz.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Vel&#x27;Koz</span>
@@ -626,7 +629,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Veigar 維迦">
+<li class="tier-card" data-role="mid" data-slug="veigar">
       <a class="champion-card" href="champions/veigar/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/veigar.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Veigar</span>
@@ -634,7 +637,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Ryze 雷茲">
+<li class="tier-card" data-role="mid" data-slug="ryze">
       <a class="champion-card" href="champions/ryze/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/ryze.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Ryze</span>
@@ -642,7 +645,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Vex 薇可絲">
+<li class="tier-card" data-role="mid" data-slug="vex">
       <a class="champion-card" href="champions/vex/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/vex.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Vex</span>
@@ -650,7 +653,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Kennen 凱能">
+<li class="tier-card" data-role="mid" data-slug="kennen">
       <a class="champion-card" href="champions/kennen/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/kennen.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Kennen</span>
@@ -658,7 +661,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Ekko 艾克">
+<li class="tier-card" data-role="mid" data-slug="ekko">
       <a class="champion-card" href="champions/ekko/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/ekko.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Ekko</span>
@@ -666,7 +669,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Heimerdinger 漢默丁格">
+<li class="tier-card" data-role="mid" data-slug="heimerdinger">
       <a class="champion-card" href="champions/heimerdinger/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/heimerdinger.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Heimerdinger</span>
@@ -674,7 +677,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Jayce 杰西">
+<li class="tier-card" data-role="mid" data-slug="jayce">
       <a class="champion-card" href="champions/jayce/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/jayce.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Jayce</span>
@@ -682,7 +685,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Twisted Fate 逆命">
+<li class="tier-card" data-role="mid" data-slug="twisted-fate">
       <a class="champion-card" href="champions/twisted-fate/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/twisted-fate.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Twisted Fate</span>
@@ -690,7 +693,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Yone 犽凝">
+<li class="tier-card" data-role="mid" data-slug="yone">
       <a class="champion-card" href="champions/yone/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/yone.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Yone</span>
@@ -698,7 +701,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Zoe 柔依">
+<li class="tier-card" data-role="mid" data-slug="zoe">
       <a class="champion-card" href="champions/zoe/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/zoe.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Zoe</span>
@@ -706,7 +709,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Morgana 魔甘娜">
+<li class="tier-card" data-role="mid" data-slug="morgana">
       <a class="champion-card" href="champions/morgana/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/morgana.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Morgana</span>
@@ -714,7 +717,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Brand 布蘭德">
+<li class="tier-card" data-role="mid" data-slug="brand">
       <a class="champion-card" href="champions/brand/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/brand.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Brand</span>
@@ -722,7 +725,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Akali 阿卡莉">
+<li class="tier-card" data-role="baron" data-slug="akali">
       <a class="champion-card" href="champions/akali/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/akali.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Akali</span>
@@ -730,7 +733,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Rumble 藍寶">
+<li class="tier-card" data-role="baron" data-slug="rumble">
       <a class="champion-card" href="champions/rumble/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/rumble.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Rumble</span>
@@ -738,7 +741,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Riven 雷玟">
+<li class="tier-card" data-role="baron" data-slug="riven">
       <a class="champion-card" href="champions/riven/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/riven.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Riven</span>
@@ -746,7 +749,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Cho&#x27;Gath 科加斯">
+<li class="tier-card" data-role="baron" data-slug="chogath">
       <a class="champion-card" href="champions/chogath/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/chogath.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Cho&#x27;Gath</span>
@@ -754,7 +757,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Renekton 雷尼克頓">
+<li class="tier-card" data-role="baron" data-slug="renekton">
       <a class="champion-card" href="champions/renekton/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/renekton.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Renekton</span>
@@ -762,7 +765,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Jayce 杰西">
+<li class="tier-card" data-role="baron" data-slug="jayce">
       <a class="champion-card" href="champions/jayce/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/jayce.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Jayce</span>
@@ -770,7 +773,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Wukong 悟空">
+<li class="tier-card" data-role="baron" data-slug="wukong">
       <a class="champion-card" href="champions/wukong/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/wukong.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Wukong</span>
@@ -778,7 +781,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Yone 犽凝">
+<li class="tier-card" data-role="baron" data-slug="yone">
       <a class="champion-card" href="champions/yone/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/yone.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Yone</span>
@@ -786,7 +789,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Camille 卡蜜兒">
+<li class="tier-card" data-role="baron" data-slug="camille">
       <a class="champion-card" href="champions/camille/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/camille.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Camille</span>
@@ -794,7 +797,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Gnar 吶兒">
+<li class="tier-card" data-role="baron" data-slug="gnar">
       <a class="champion-card" href="champions/gnar/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/gnar.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Gnar</span>
@@ -802,7 +805,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Volibear 弗力貝爾">
+<li class="tier-card" data-role="baron" data-slug="volibear">
       <a class="champion-card" href="champions/volibear/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/volibear.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Volibear</span>
@@ -810,7 +813,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Darius 達瑞斯">
+<li class="tier-card" data-role="baron" data-slug="darius">
       <a class="champion-card" href="champions/darius/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/darius.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Darius</span>
@@ -818,7 +821,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Janna 珍娜">
+<li class="tier-card" data-role="support" data-slug="janna">
       <a class="champion-card" href="champions/janna/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/janna.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Janna</span>
@@ -826,7 +829,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Morgana 魔甘娜">
+<li class="tier-card" data-role="support" data-slug="morgana">
       <a class="champion-card" href="champions/morgana/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/morgana.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Morgana</span>
@@ -834,7 +837,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Pyke 派克">
+<li class="tier-card" data-role="support" data-slug="pyke">
       <a class="champion-card" href="champions/pyke/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/pyke.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Pyke</span>
@@ -842,7 +845,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Bard 巴德">
+<li class="tier-card" data-role="support" data-slug="bard">
       <a class="champion-card" href="champions/bard/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/bard.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Bard</span>
@@ -850,7 +853,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Milio 米里歐">
+<li class="tier-card" data-role="support" data-slug="milio">
       <a class="champion-card" href="champions/milio/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/milio.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Milio</span>
@@ -858,7 +861,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Nautilus 納帝魯斯">
+<li class="tier-card" data-role="support" data-slug="nautilus">
       <a class="champion-card" href="champions/nautilus/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/nautilus.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Nautilus</span>
@@ -866,7 +869,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Seraphine 瑟菈紛">
+<li class="tier-card" data-role="support" data-slug="seraphine">
       <a class="champion-card" href="champions/seraphine/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/seraphine.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Seraphine</span>
@@ -874,7 +877,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Teemo 提摩">
+<li class="tier-card" data-role="mid" data-slug="teemo">
       <a class="champion-card" href="champions/teemo/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/teemo.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Teemo</span>
@@ -882,7 +885,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Teemo 提摩">
+<li class="tier-card" data-role="baron" data-slug="teemo">
       <a class="champion-card" href="champions/teemo/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/teemo.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Teemo</span>
@@ -890,7 +893,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Dr. Mundo 蒙多醫生">
+<li class="tier-card" data-role="jungle" data-slug="dr-mundo">
       <a class="champion-card" href="champions/dr-mundo/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/dr-mundo.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Dr. Mundo</span>
@@ -898,7 +901,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Darius 達瑞斯">
+<li class="tier-card" data-role="jungle" data-slug="darius">
       <a class="champion-card" href="champions/darius/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/darius.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Darius</span>
@@ -906,7 +909,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Camille 卡蜜兒">
+<li class="tier-card" data-role="jungle" data-slug="camille">
       <a class="champion-card" href="champions/camille/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/camille.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Camille</span>
@@ -914,7 +917,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Fiddlesticks 費德提克">
+<li class="tier-card" data-role="jungle" data-slug="fiddlesticks">
       <a class="champion-card" href="champions/fiddlesticks/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/fiddlesticks.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Fiddlesticks</span>
@@ -922,7 +925,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Nilah 淣菈">
+<li class="tier-card" data-role="jungle" data-slug="nilah">
       <a class="champion-card" href="champions/nilah/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/nilah.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Nilah</span>
@@ -930,7 +933,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Pantheon 潘森">
+<li class="tier-card" data-role="jungle" data-slug="pantheon">
       <a class="champion-card" href="champions/pantheon/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/pantheon.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Pantheon</span>
@@ -938,7 +941,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Warwick 沃維克">
+<li class="tier-card" data-role="jungle" data-slug="warwick">
       <a class="champion-card" href="champions/warwick/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/warwick.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Warwick</span>
@@ -946,7 +949,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Diana 黛安娜">
+<li class="tier-card" data-role="jungle" data-slug="diana">
       <a class="champion-card" href="champions/diana/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/diana.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Diana</span>
@@ -954,7 +957,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Vi 菲艾">
+<li class="tier-card" data-role="jungle" data-slug="vi">
       <a class="champion-card" href="champions/vi/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/vi.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Vi</span>
@@ -962,7 +965,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Olaf 歐拉夫">
+<li class="tier-card" data-role="jungle" data-slug="olaf">
       <a class="champion-card" href="champions/olaf/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/olaf.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Olaf</span>
@@ -970,7 +973,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Xin Zhao 趙信">
+<li class="tier-card" data-role="jungle" data-slug="xin-zhao">
       <a class="champion-card" href="champions/xin-zhao/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/xin-zhao.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Xin Zhao</span>
@@ -978,7 +981,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Rengar 雷葛爾">
+<li class="tier-card" data-role="jungle" data-slug="rengar">
       <a class="champion-card" href="champions/rengar/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/rengar.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Rengar</span>
@@ -986,7 +989,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Kha&#x27;Zix 卡力斯">
+<li class="tier-card" data-role="jungle" data-slug="khazix">
       <a class="champion-card" href="champions/khazix/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/khazix.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Kha&#x27;Zix</span>
@@ -994,7 +997,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Wukong 悟空">
+<li class="tier-card" data-role="jungle" data-slug="wukong">
       <a class="champion-card" href="champions/wukong/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/wukong.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Wukong</span>
@@ -1002,7 +1005,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Talon 塔隆">
+<li class="tier-card" data-role="jungle" data-slug="talon">
       <a class="champion-card" href="champions/talon/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/talon.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Talon</span>
@@ -1010,7 +1013,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Zyra 枷蘿">
+<li class="tier-card" data-role="mid" data-slug="zyra">
       <a class="champion-card" href="champions/zyra/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/zyra.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Zyra</span>
@@ -1018,7 +1021,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Zed 劫">
+<li class="tier-card" data-role="mid" data-slug="zed">
       <a class="champion-card" href="champions/zed/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/zed.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Zed</span>
@@ -1026,7 +1029,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Norra 諾拉">
+<li class="tier-card" data-role="mid" data-slug="norra">
       <a class="champion-card" href="champions/norra/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/norra.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Norra</span>
@@ -1034,7 +1037,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Sett 賽特">
+<li class="tier-card" data-role="baron" data-slug="sett">
       <a class="champion-card" href="champions/sett/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/sett.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Sett</span>
@@ -1042,7 +1045,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Olaf 歐拉夫">
+<li class="tier-card" data-role="baron" data-slug="olaf">
       <a class="champion-card" href="champions/olaf/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/olaf.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Olaf</span>
@@ -1050,7 +1053,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Karma 卡瑪">
+<li class="tier-card" data-role="support" data-slug="karma">
       <a class="champion-card" href="champions/karma/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/karma.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Karma</span>
@@ -1058,7 +1061,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Vayne 汎">
+<li class="tier-card" data-role="baron" data-slug="vayne">
       <a class="champion-card" href="champions/vayne/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/vayne.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Vayne</span>
@@ -1066,7 +1069,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Kindred 鏡爪">
+<li class="tier-card" data-role="jungle" data-slug="kindred">
       <a class="champion-card" href="champions/kindred/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/kindred.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Kindred</span>
@@ -1074,7 +1077,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Riven 雷玟">
+<li class="tier-card" data-role="jungle" data-slug="riven">
       <a class="champion-card" href="champions/riven/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/riven.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Riven</span>
@@ -1082,7 +1085,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Miss Fortune 好運姐">
+<li class="tier-card" data-role="duo" data-slug="miss-fortune">
       <a class="champion-card" href="champions/miss-fortune/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/miss-fortune.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Miss Fortune</span>
@@ -1090,7 +1093,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Ashe 艾希">
+<li class="tier-card" data-role="duo" data-slug="ashe">
       <a class="champion-card" href="champions/ashe/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/ashe.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Ashe</span>
@@ -1098,7 +1101,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Twitch 圖奇">
+<li class="tier-card" data-role="duo" data-slug="twitch">
       <a class="champion-card" href="champions/twitch/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/twitch.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Twitch</span>
@@ -1106,7 +1109,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Samira 煞蜜拉">
+<li class="tier-card" data-role="duo" data-slug="samira">
       <a class="champion-card" href="champions/samira/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/samira.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Samira</span>
@@ -1114,7 +1117,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Varus 法洛士">
+<li class="tier-card" data-role="duo" data-slug="varus">
       <a class="champion-card" href="champions/varus/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/varus.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Varus</span>
@@ -1122,7 +1125,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Senna 姍娜">
+<li class="tier-card" data-role="duo" data-slug="senna">
       <a class="champion-card" href="champions/senna/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/senna.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Senna</span>
@@ -1130,7 +1133,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Yunara 尤娜拉">
+<li class="tier-card" data-role="duo" data-slug="yunara">
       <a class="champion-card" href="champions/yunara/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/yunara.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Yunara</span>
@@ -1138,7 +1141,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Vayne 汎">
+<li class="tier-card" data-role="duo" data-slug="vayne">
       <a class="champion-card" href="champions/vayne/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/vayne.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Vayne</span>
@@ -1146,7 +1149,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Jinx 吉茵珂絲">
+<li class="tier-card" data-role="duo" data-slug="jinx">
       <a class="champion-card" href="champions/jinx/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/jinx.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Jinx</span>
@@ -1154,7 +1157,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Blitzcrank 布里茨">
+<li class="tier-card" data-role="support" data-slug="blitzcrank">
       <a class="champion-card" href="champions/blitzcrank/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/blitzcrank.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Blitzcrank</span>
@@ -1162,7 +1165,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Fiora 菲歐拉">
+<li class="tier-card" data-role="baron" data-slug="fiora">
       <a class="champion-card" href="champions/fiora/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/fiora.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Fiora</span>
@@ -1170,7 +1173,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Kennen 凱能">
+<li class="tier-card" data-role="baron" data-slug="kennen">
       <a class="champion-card" href="champions/kennen/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/kennen.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Kennen</span>
@@ -1178,7 +1181,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Evelynn 伊芙琳">
+<li class="tier-card" data-role="jungle" data-slug="evelynn">
       <a class="champion-card" href="champions/evelynn/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/evelynn.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Evelynn</span>
@@ -1186,7 +1189,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Kayn 慨影">
+<li class="tier-card" data-role="jungle" data-slug="kayn">
       <a class="champion-card" href="champions/kayn/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/kayn.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Kayn</span>
@@ -1194,7 +1197,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Maokai 茂凱">
+<li class="tier-card" data-role="support" data-slug="maokai">
       <a class="champion-card" href="champions/maokai/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/maokai.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Maokai</span>
@@ -1202,7 +1205,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Tristana 崔絲塔娜">
+<li class="tier-card" data-role="duo" data-slug="tristana">
       <a class="champion-card" href="champions/tristana/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/tristana.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Tristana</span>
@@ -1210,7 +1213,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Jhin 燼">
+<li class="tier-card" data-role="duo" data-slug="jhin">
       <a class="champion-card" href="champions/jhin/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/jhin.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Jhin</span>
@@ -1218,7 +1221,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Sylas 賽勒斯">
+<li class="tier-card" data-role="mid" data-slug="sylas">
       <a class="champion-card" href="champions/sylas/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/sylas.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Sylas</span>
@@ -1229,7 +1232,7 @@
     </section>
 <section class="tier-row" data-tier="b" aria-labelledby="tier-b">
       <h2 class="tier-label" id="tier-b"><span class="tier-label-name">B</span></h2>
-      <ul class="tier-cards"><li class="tier-card" data-role="mid" data-search="Yasuo 犽宿">
+      <ul class="tier-cards"><li class="tier-card" data-role="mid" data-slug="yasuo">
       <a class="champion-card" href="champions/yasuo/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/yasuo.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Yasuo</span>
@@ -1237,7 +1240,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Diana 黛安娜">
+<li class="tier-card" data-role="mid" data-slug="diana">
       <a class="champion-card" href="champions/diana/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/diana.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Diana</span>
@@ -1245,7 +1248,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Katarina 卡特蓮娜">
+<li class="tier-card" data-role="mid" data-slug="katarina">
       <a class="champion-card" href="champions/katarina/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/katarina.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Katarina</span>
@@ -1253,7 +1256,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Ziggs 希格斯">
+<li class="tier-card" data-role="mid" data-slug="ziggs">
       <a class="champion-card" href="champions/ziggs/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/ziggs.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Ziggs</span>
@@ -1261,7 +1264,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Akshan 埃可尚">
+<li class="tier-card" data-role="mid" data-slug="akshan">
       <a class="champion-card" href="champions/akshan/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/akshan.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Akshan</span>
@@ -1269,7 +1272,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Yuumi 悠咪">
+<li class="tier-card" data-role="support" data-slug="yuumi">
       <a class="champion-card" href="champions/yuumi/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/yuumi.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Yuumi</span>
@@ -1277,7 +1280,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Lux 拉克絲">
+<li class="tier-card" data-role="support" data-slug="lux">
       <a class="champion-card" href="champions/lux/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/lux.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Lux</span>
@@ -1285,7 +1288,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Zyra 枷蘿">
+<li class="tier-card" data-role="support" data-slug="zyra">
       <a class="champion-card" href="champions/zyra/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/zyra.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Zyra</span>
@@ -1293,7 +1296,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Alistar 亞歷斯塔">
+<li class="tier-card" data-role="support" data-slug="alistar">
       <a class="champion-card" href="champions/alistar/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/alistar.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Alistar</span>
@@ -1301,7 +1304,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Brand 布蘭德">
+<li class="tier-card" data-role="support" data-slug="brand">
       <a class="champion-card" href="champions/brand/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/brand.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Brand</span>
@@ -1309,7 +1312,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Lux 拉克絲">
+<li class="tier-card" data-role="mid" data-slug="lux">
       <a class="champion-card" href="champions/lux/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/lux.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Lux</span>
@@ -1317,7 +1320,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Volibear 弗力貝爾">
+<li class="tier-card" data-role="jungle" data-slug="volibear">
       <a class="champion-card" href="champions/volibear/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/volibear.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Volibear</span>
@@ -1325,7 +1328,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Tryndamere 泰達米爾">
+<li class="tier-card" data-role="jungle" data-slug="tryndamere">
       <a class="champion-card" href="champions/tryndamere/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/tryndamere.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Tryndamere</span>
@@ -1333,7 +1336,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Aatrox 厄薩斯">
+<li class="tier-card" data-role="jungle" data-slug="aatrox">
       <a class="champion-card" href="champions/aatrox/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/aatrox.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Aatrox</span>
@@ -1341,7 +1344,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Yone 犽凝">
+<li class="tier-card" data-role="jungle" data-slug="yone">
       <a class="champion-card" href="champions/yone/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/yone.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Yone</span>
@@ -1349,7 +1352,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Fizz 飛斯">
+<li class="tier-card" data-role="jungle" data-slug="fizz">
       <a class="champion-card" href="champions/fizz/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/fizz.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Fizz</span>
@@ -1357,7 +1360,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Viego 維爾戈">
+<li class="tier-card" data-role="jungle" data-slug="viego">
       <a class="champion-card" href="champions/viego/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/viego.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Viego</span>
@@ -1365,7 +1368,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Gragas 古拉格斯">
+<li class="tier-card" data-role="jungle" data-slug="gragas">
       <a class="champion-card" href="champions/gragas/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/gragas.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Gragas</span>
@@ -1373,7 +1376,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="support" data-search="Vel&#x27;Koz 威寇茲">
+<li class="tier-card" data-role="support" data-slug="velkoz">
       <a class="champion-card" href="champions/velkoz/index.html?role=support">
         <span class="card-image"><img class="" src="assets/avatars/velkoz.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Vel&#x27;Koz</span>
@@ -1381,7 +1384,7 @@
         <span class="card-role"><span class="role-symbol" title="輔助"><img class="role-icon" src="assets/roles/support.png" alt="輔助" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Caitlyn 凱特琳">
+<li class="tier-card" data-role="duo" data-slug="caitlyn">
       <a class="champion-card" href="champions/caitlyn/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/caitlyn.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Caitlyn</span>
@@ -1389,7 +1392,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Kalista 克黎思妲">
+<li class="tier-card" data-role="duo" data-slug="kalista">
       <a class="champion-card" href="champions/kalista/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/kalista.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Kalista</span>
@@ -1397,7 +1400,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Draven 達瑞文">
+<li class="tier-card" data-role="duo" data-slug="draven">
       <a class="champion-card" href="champions/draven/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/draven.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Draven</span>
@@ -1405,7 +1408,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="duo" data-search="Lucian 路西恩">
+<li class="tier-card" data-role="duo" data-slug="lucian">
       <a class="champion-card" href="champions/lucian/index.html?role=duo">
         <span class="card-image"><img class="" src="assets/avatars/lucian.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Lucian</span>
@@ -1413,7 +1416,7 @@
         <span class="card-role"><span class="role-symbol" title="雙人路"><img class="role-icon" src="assets/roles/duo.png" alt="雙人路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Jax 賈克斯">
+<li class="tier-card" data-role="jungle" data-slug="jax">
       <a class="champion-card" href="champions/jax/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/jax.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Jax</span>
@@ -1421,7 +1424,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Mel 梅爾">
+<li class="tier-card" data-role="mid" data-slug="mel">
       <a class="champion-card" href="champions/mel/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/mel.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Mel</span>
@@ -1429,7 +1432,7 @@
         <span class="card-role"><span class="role-symbol" title="中路"><img class="role-icon" src="assets/roles/mid.png" alt="中路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Irelia 伊瑞莉雅">
+<li class="tier-card" data-role="baron" data-slug="irelia">
       <a class="champion-card" href="champions/irelia/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/irelia.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Irelia</span>
@@ -1437,7 +1440,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Dr. Mundo 蒙多醫生">
+<li class="tier-card" data-role="baron" data-slug="dr-mundo">
       <a class="champion-card" href="champions/dr-mundo/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/dr-mundo.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Dr. Mundo</span>
@@ -1445,7 +1448,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Sion 賽恩">
+<li class="tier-card" data-role="baron" data-slug="sion">
       <a class="champion-card" href="champions/sion/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/sion.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Sion</span>
@@ -1453,7 +1456,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Singed 辛吉德">
+<li class="tier-card" data-role="baron" data-slug="singed">
       <a class="champion-card" href="champions/singed/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/singed.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Singed</span>
@@ -1461,7 +1464,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Nasus 納瑟斯">
+<li class="tier-card" data-role="baron" data-slug="nasus">
       <a class="champion-card" href="champions/nasus/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/nasus.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Nasus</span>
@@ -1469,7 +1472,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Kayle 凱爾">
+<li class="tier-card" data-role="baron" data-slug="kayle">
       <a class="champion-card" href="champions/kayle/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/kayle.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Kayle</span>
@@ -1477,7 +1480,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Urgot 烏爾加特">
+<li class="tier-card" data-role="baron" data-slug="urgot">
       <a class="champion-card" href="champions/urgot/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/urgot.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Urgot</span>
@@ -1488,7 +1491,7 @@
     </section>
 <section class="tier-row" data-tier="c" aria-labelledby="tier-c">
       <h2 class="tier-label" id="tier-c"><span class="tier-label-name">C</span></h2>
-      <ul class="tier-cards"><li class="tier-card" data-role="jungle" data-search="Master Yi 易大師">
+      <ul class="tier-cards"><li class="tier-card" data-role="jungle" data-slug="master-yi">
       <a class="champion-card" href="champions/master-yi/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/master-yi.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Master Yi</span>
@@ -1496,7 +1499,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="jungle" data-search="Graves 葛雷夫">
+<li class="tier-card" data-role="jungle" data-slug="graves">
       <a class="champion-card" href="champions/graves/index.html?role=jungle">
         <span class="card-image"><img class="" src="assets/avatars/graves.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Graves</span>
@@ -1504,7 +1507,7 @@
         <span class="card-role"><span class="role-symbol" title="打野"><img class="role-icon" src="assets/roles/jungle.png" alt="打野" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Tryndamere 泰達米爾">
+<li class="tier-card" data-role="baron" data-slug="tryndamere">
       <a class="champion-card" href="champions/tryndamere/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/tryndamere.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Tryndamere</span>
@@ -1512,7 +1515,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="baron" data-search="Yasuo 犽宿">
+<li class="tier-card" data-role="baron" data-slug="yasuo">
       <a class="champion-card" href="champions/yasuo/index.html?role=baron">
         <span class="card-image"><img class="" src="assets/avatars/yasuo.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Yasuo</span>
@@ -1520,7 +1523,7 @@
         <span class="card-role"><span class="role-symbol" title="上路"><img class="role-icon" src="assets/roles/baron.png" alt="上路" width="24" height="24"></span></span>
       </a>
     </li>
-<li class="tier-card" data-role="mid" data-search="Kayle 凱爾">
+<li class="tier-card" data-role="mid" data-slug="kayle">
       <a class="champion-card" href="champions/kayle/index.html?role=mid">
         <span class="card-image"><img class="" src="assets/avatars/kayle.webp" alt="" width="144" height="144" decoding="async" loading="lazy"></span>
         <span class="card-name">Kayle</span>
@@ -1531,6 +1534,12 @@
     </section></div>
       <p class="empty-state" data-empty hidden>找不到符合條件的英雄。</p>
     </div>
+    <script type="module">
+      import { setupTierList } from './assets/site.js?v=0d98b4da4638';
+      import { createChampionSearch } from './assets/champion-search.mjs?v=84eb77749b2a';
+      const championSearch = createChampionSearch({"aatrox":["Aatrox","厄薩斯","劍魔","暗裔劍魔","暗裔劍士","亚托克斯"],"ahri":["Ahri","阿璃","狐狸","九尾狐","九尾","阿狸","九尾妖狐","狐女"],"akali":["Akali","阿卡莉","阿卡","阿卡利","阿卡丽","离群之刺"],"akshan":["Akshan","埃可尚","阿克尚","影哨"],"alistar":["Alistar","亞歷斯塔","牛頭","牛頭人","老牛","牛牛","牛","牛頭酋長","Cow","Minotaur","阿利斯塔"],"ambessa":["Ambessa","安比薩","狼母","安蓓萨","铁血狼母"],"amumu":["Amumu","阿姆姆","木木","木乃伊","Sad Mummy","阿木木","殇之木乃伊"],"annie":["Annie","安妮","火女","火蘿莉","黑暗之女"],"ashe":["Ashe","艾希","寒冰","冰弓","冰箭","寒冰射手"],"aurelion-sol":["Aurelion Sol","翱銳龍獸","龍王","龍獸","索爾","星龍","ASol","Space Dragon","奥瑞利安·索尔","铸星龙王","星鑄龍王"],"aurora":["Aurora","歐羅拉","兔子","阿萝拉","双界灵兔"],"bard":["Bard","巴德","星界游神"],"blitzcrank":["Blitzcrank","布里茨","機器","機器人","機械人","BC","蒸汽机器人"],"brand":["Brand","布蘭德","火人","火男","复仇焰魂"],"braum":["Braum","布郎姆","盾男","盾叔","布朗姆","布隆","弗雷尔卓德之心","盾牌男"],"caitlyn":["Caitlyn","凱特琳","女警","皮城女警","凱特","凱特林"],"camille":["Camille","卡蜜兒","青鋼影","腿姐","卡蜜爾","剪刀腳"],"chogath":["Cho'Gath","科加斯","大蟲","大蟲子","科加","虚空恐惧"],"corki":["Corki","庫奇","飛機","英勇投弹手"],"darius":["Darius","達瑞斯","諾手","諾克","諾克薩斯","諾克薩斯之手","斷頭台","德莱厄斯"],"diana":["Diana","黛安娜","皎月","月女","皎月女神"],"dr-mundo":["Dr. Mundo","蒙多醫生","蒙多","Doctor Mundo","祖安狂人"],"draven":["Draven","達瑞文","斧頭哥","德萊文","德雷文","荣耀行刑官"],"ekko":["Ekko","艾克","時間刺客"],"evelynn":["Evelynn","伊芙琳","寡婦","寡婦製造者","痛苦之拥"],"ezreal":["Ezreal","伊澤瑞爾","小黃毛","黃毛","伊澤","探险家"],"fiddlesticks":["Fiddlesticks","費德提克","稻草人","稻草","末日使者","Scarecrow","远古恐惧"],"fiora":["Fiora","菲歐拉","劍姬","劍女","菲奥娜","无双剑姬"],"fizz":["Fizz","飛斯","小魚","小魚人","魚人","菲兹","潮汐海灵"],"galio":["Galio","加里歐","石像鬼","加里奥","正义巨像"],"garen":["Garen","蓋倫","德瑪","德瑪西亞","草叢倫","德瑪西亞之力"],"gnar":["Gnar","吶兒","Mega Gnar","Mini Gnar","纳尔","迷失之牙"],"gragas":["Gragas","古拉格斯","酒桶","古拉加斯","酒鬼"],"graves":["Graves","葛雷夫","男槍","法外狂徒","格雷福斯","枪火狂徒"],"gwen":["Gwen","關","剪刀妹","剪刀女","剪刀","格温","灵罗娃娃"],"hecarim":["Hecarim","赫克林","人馬","赫卡里姆","战争之影"],"heimerdinger":["Heimerdinger","漢默丁格","大頭","Donger","黑默丁格","大发明家","The Donger"],"hwei":["Hwei","赫威","畫家","彗","异画师"],"irelia":["Irelia","伊瑞莉雅","刀妹","刀鋒意志","艾瑞莉亞","艾瑞莉娅","刀锋舞者"],"janna":["Janna","珍娜","風女","風暴女神","迦娜","风暴之怒"],"jarvan-iv":["Jarvan IV","嘉文四世","皇子","嘉文","嘉四","嘉文4世","嘉文4","J4","Jarvan 4","JIV","德玛西亚皇子","嘉文四","嘉4"],"jax":["Jax","賈克斯","武器","武器大師"],"jayce":["Jayce","杰西","杰斯","未来守护者"],"jhin":["Jhin","燼","戲命師","燼哥","四哥"],"jinx":["Jinx","吉茵珂絲","吉茵","金克斯","暴走蘿莉","金克丝"],"ksante":["K'Sante","卡桑帝","奎桑蒂","奎桑提","纳祖芒荣耀"],"kaisa":["Kai'Sa","凱莎","卡莎","虚空之女"],"kalista":["Kalista","克黎思妲","滑板鞋","滑板","卡莉斯塔","卡莉丝塔","复仇之矛"],"karma":["Karma","卡瑪","扇子媽","扇子","卡尔玛","天启者"],"kassadin":["Kassadin","卡薩丁","卡薩","虚空行者"],"katarina":["Katarina","卡特蓮娜","卡特","卡特琳娜","卡塔","不祥之刃"],"kayle":["Kayle","凱爾","天使","正义天使"],"kayn":["Kayn","慨影","紅凱","藍凱","紅慨","藍慨","紅凱隱","藍凱隱","勒哈斯特","闇影刺客","紅凱恩","藍凱恩","Rhaast","Red Kayn","Blue Kayn","Shadow Assassin","凯隐","影流之镰","凱恩","拉亞斯特"],"kennen":["Kennen","凱能","電耗子","電老鼠","凯南","狂暴之心","皮卡丘"],"khazix":["Kha'Zix","卡力斯","螳螂","卡茲克","K6","Kha6","虚空掠夺者"],"kindred":["Kindred","鏡爪","羊靈","千玨","千珏","永猎双子"],"kogmaw":["Kog'Maw","寇格魔","大嘴","克格莫","深渊巨口"],"lee-sin":["Lee Sin","李星","盲僧","瞎子","盲仔","李青","瞎眼和尚","瞎僧","和尚","Blind Monk","LS","盲眼武僧","盲眼僧侶"],"leona":["Leona","雷歐娜","日女","曙光","太陽女神","蕾歐娜","曙光女神","太陽女"],"lillia":["Lillia","莉莉亞","小鹿","鹿女","Bambi","莉莉娅","含羞蓓蕾"],"lissandra":["Lissandra","麗珊卓","冰女","冰巫","丽桑卓","冰霜女巫"],"lucian":["Lucian","路西恩","雙槍","路西安","盧西安","聖槍","卢锡安","圣枪游侠"],"lulu":["Lulu","露璐","露露","璐璐","仙灵女巫"],"lux":["Lux","拉克絲","光女","光輝","拉克斯","光法","光輝女郎","光之少女"],"malphite":["Malphite","墨菲特","石頭","石頭人","石頭仔","石頭怪","熔岩巨兽","石人","The Rock"],"maokai":["Maokai","茂凱","大樹","樹人","樹精","樹","扭曲树精"],"master-yi":["Master Yi","易大師","劍聖","易仔","易大","易","無極劍聖"],"mel":["Mel","梅爾","流光镜影"],"milio":["Milio","米里歐","火娃","米利欧","明烛"],"miss-fortune":["Miss Fortune","好運姐","賞金","女槍","厄運小姐","好運","賞金獵人","MF"],"mordekaiser":["Mordekaiser","魔鬥凱薩","鐵男","魔鬥","金屬大師","莫德凯撒","铁铠冥魂"],"morgana":["Morgana","魔甘娜","魔甘","墮天使","莫甘娜","堕落天使","魔甘納"],"nami":["Nami","娜米","魚女","人魚","娜美","唤潮鲛姬"],"nasus":["Nasus","納瑟斯","狗頭","狗頭人","Doge","Susan","D Cane","内瑟斯","沙漠死神","狗頭哥"],"nautilus":["Nautilus","納帝魯斯","泰坦","深海泰坦","诺提勒斯"],"nidalee":["Nidalee","奈德麗","豹女","狂野女猎手"],"nilah":["Nilah","淣菈","尼菈","不羁之悦"],"nocturne":["Nocturne","夜曲","夢魘","魔腾","永恒梦魇"],"norra":["Norra","諾拉","奇妙远旅","諾菈"],"nunu-amp-willump":["Nunu & Willump","努努和威朗普","努努","雪人","雪人騎士","Nunu and Willump","雪原双子","雪怪"],"olaf":["Olaf","歐拉夫","狂戰","狂戰士","奥拉夫"],"orianna":["Orianna","奧莉安娜","發條","發條魔靈"],"ornn":["Ornn","鄂爾","羊男","羊爸","奥恩","山隐之焰"],"pantheon":["Pantheon","潘森","斯巴達","Mantheon","不屈之枪","潘神"],"poppy":["Poppy","波比","圣锤之毅","鐵鎚妹"],"pyke":["Pyke","派克","水鬼","血港鬼影"],"rakan":["Rakan","銳空","洛","幻翎"],"rammus":["Rammus","拉姆斯","龍龜","烏龜","刺蝟","拉莫斯","披甲龙龟"],"reksai":["Rek'Sai","雷珂煞","挖掘機","地底女王","雷克賽","挖土機","雷克塞","虚空遁地兽"],"rell":["Rell","銳兒","芮尔","镕铁少女"],"renekton":["Renekton","雷尼克頓","鱷魚","鱷魚哥","Croc","Gator","雷克顿","荒漠屠夫"],"rengar":["Rengar","雷葛爾","獅子","獅子狗","Rengo","Knife Cat","雷恩加尔","傲之追猎者","跳跳虎"],"riven":["Riven","雷玟","銳雯","瑞文","瑞雯","放逐之刃"],"rumble":["Rumble","藍寶","兰博","机械公敌","藍博"],"ryze":["Ryze","雷茲","光頭","流浪法師","流浪","瑞兹","符文法师"],"samira":["Samira","煞蜜拉","莎米拉","莎弥拉","沙漠玫瑰"],"senna":["Senna","姍娜","珊娜","赛娜","涤魂圣枪"],"seraphine":["Seraphine","瑟菈紛","歌姬","粉毛","瑟拉芬","瑟拉芬妮","萨勒芬妮","星籁歌姬"],"sett":["Sett","賽特","腕豪","瑟提","The Boss"],"shen":["Shen","慎","腰子","暮光之眼","慎爺"],"shyvana":["Shyvana","希瓦娜","龍女","龙血武姬"],"singed":["Singed","辛吉德","煉金","毒男","炼金术士"],"sion":["Sion","賽恩","老司機","亡灵战神"],"sivir":["Sivir","希維爾","輪子媽","輪子姐","战争女神"],"skarner":["Skarner","史加納","蠍子","斯卡纳","上古领主"],"smolder":["Smolder","史矛德","小龍","小火龍","幼龍","斯莫德","炽炎雏龙"],"sona":["Sona","索娜","琴女","娑娜","琴瑟仙女","琴媽"],"soraka":["Soraka","索拉卡","奶媽","星媽","索媽","众星之子"],"swain":["Swain","斯溫","烏鴉","策士統領","斯维因","诺克萨斯统领"],"sylas":["Sylas","賽勒斯","偷男","塞拉斯","解脱者"],"syndra":["Syndra","星朵拉","球女","辛德拉","暗黑元首"],"taliyah":["Taliyah","塔莉雅","岩雀","塔莉垭"],"talon":["Talon","塔隆","男刀","刀男","男刀鋒","刀鋒之影","泰隆"],"teemo":["Teemo","提摩","蘑菇頭","提摩君","蘑菇","提莫","TM","Teeto","迅捷斥候","提百萬","提莫隊長"],"thresh":["Thresh","瑟雷西","錘石","鎖鏈典獄長","典獄長","魂锁典狱长","燈籠"],"tristana":["Tristana","崔絲塔娜","小炮","砲娘","小砲娘","麦林炮手"],"tryndamere":["Tryndamere","泰達米爾","蠻王","蠻子","蠻三刀","蠻","蛮族之王"],"twisted-fate":["Twisted Fate","逆命","卡牌","卡牌大師","TF","Card Master","崔斯特"],"twitch":["Twitch","圖奇","老鼠","Rat","瘟疫之源"],"urgot":["Urgot","烏爾加特","螃蟹","厄加特","无畏战车"],"varus":["Varus","法洛士","韦鲁斯","惩戒之箭","法洛斯"],"vayne":["Vayne","汎","薇恩","VN","暗夜猎手"],"veigar":["Veigar","維迦","小法師","小法","邪惡小法師","維嘉","Tiny Master of Evil"],"velkoz":["Vel'Koz","威寇茲","大眼","大眼怪","大眼睛","章魚","维克兹","虚空之眼"],"vex":["Vex","薇可絲","熬夜波比","薇古丝","愁云使者"],"vi":["Vi","菲艾","拳女","拳姐","蔚","皮城执法官"],"viego":["Viego","維爾戈","破敗王","破敗之王","佛爺","佛爺戈","Ruined King","佛耶戈"],"viktor":["Viktor","維克特","三隻手","機械先驅","维克托","奥术先驱","維克多"],"vladimir":["Vladimir","弗拉迪米爾","吸血鬼","血鬼","弗拉基米尔","猩红收割者","血法","血法師"],"volibear":["Volibear","弗力貝爾","狗熊","雷熊","白熊","熊","沃利贝尔","不灭狂雷"],"warwick":["Warwick","沃維克","狼人","狼","WW","沃里克","祖安怒兽","狼狗"],"wukong":["Wukong","悟空","猴子","大聖","猴","猴王","孫悟空","Monkey","Monkey King","齐天大圣"],"xayah":["Xayah","剎雅","霞","逆羽"],"xin-zhao":["Xin Zhao","趙信","信爺","趙子龍","XZ","德邦总管"],"yasuo":["Yasuo","犽宿","牙膏","快樂風男","風男","牙宿","亞索","壓縮","疾风剑豪","犽膏","快樂男"],"yone":["Yone","犽凝","永恩","牙凝","封魔剑魂"],"yunara":["Yunara","尤娜拉","芸阿娜","不破之誓"],"yuumi":["Yuumi","悠咪","貓咪","貓貓","貓","悠米","Yumi","Cat","魔法猫咪"],"zed":["Zed","劫","影忍","火影","影流之主"],"zeri":["Zeri","婕莉","泽丽","祖安花火"],"ziggs":["Ziggs","希格斯","炸彈人","炸彈","炸彈仔","吉格斯","爆破鬼才","炸彈客"],"zilean":["Zilean","極靈","時光","時光老頭","老頭","時鐘","時光老人","基兰","时光守护者","時光老翁"],"zoe":["Zoe","柔依","佐伊","暮光星灵"],"zyra":["Zyra","枷蘿","花女","植物","婕拉","荆棘之兴"]});
+      setupTierList(document.querySelector('[data-tier-page]'), championSearch);
+    </script>
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">

@@ -15,7 +15,8 @@ OUTPUT = ROOT / 'docs'
 GAME_TITLE = 'League of Legends: Wild Rift'
 ASSET_VERSIONS = {
     name: sha256((OUTPUT / 'assets' / name).read_bytes()).hexdigest()[:12]
-    for name in ('site.css', 'site.js', 'theme.js', 'draft.css', 'draft.mjs', 'draft-ranking.mjs')
+    for name in ('site.css', 'site.js', 'theme.js', 'draft.css', 'draft.mjs', 'draft-ranking.mjs',
+                 'champion-search.mjs')
 }
 ROLES = {'baron': '上路', 'jungle': '打野', 'mid': '中路', 'duo': '雙人路', 'support': '輔助'}
 DRAFT_ART = {'baron': 'darius', 'jungle': 'lee-sin', 'mid': 'ahri', 'duo': 'jinx', 'support': 'thresh'}
@@ -73,13 +74,35 @@ def role_filter_controls(prefix, roles, class_name, filter_attribute):
           <label class="role-multi"><input type="checkbox" autocomplete="off" data-role-multi>多選</label>'''
 
 
+def champion_search(*, picker=False):
+    attributes = 'id="picker-search" autocomplete="off" autofocus' if picker else 'data-champion-search'
+    return f'''<div class="champion-search">
+          <label class="search-field">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input type="search" {attributes} aria-label="搜尋英雄" aria-describedby="search-hint"
+                   placeholder="搜尋中英文名稱或暱稱">
+          </label>
+          <p id="search-hint">繁簡通用 · <span>小法師 → Veigar</span> · <span>MF → 好運姐</span></p>
+        </div>'''
+
+
+def search_script(champions, prefix):
+    aliases = load('champion-aliases')
+    if aliases.keys() != champions.keys():
+        raise ValueError(f'Check champion search aliases: {aliases.keys() ^ champions.keys()}')
+    terms = {slug: [hero['name'], hero['zh'], *aliases[slug]] for slug, hero in champions.items()}
+    payload = json.dumps(terms, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    return f'''import {{ createChampionSearch }} from '{prefix}assets/champion-search.mjs?v={ASSET_VERSIONS["champion-search.mjs"]}';
+      const championSearch = createChampionSearch({payload});'''
+
+
 def shell(title, description, prefix, content, *, current=False, draft=False):
     page = ' aria-current="page"' if current else ''
     if draft:
         extra = f'\n  <link rel="stylesheet" href="{prefix}assets/draft.css?v={ASSET_VERSIONS["draft.css"]}">'
         nav = '<a class="page-switch" href="../index.html">英雄列表</a>'
     else:
-        extra = ''
+        extra = '' if current else f'\n  <script type="module" src="{prefix}assets/site.js?v={ASSET_VERSIONS["site.js"]}"></script>'
         nav = f'''<a class="page-switch draft-link" href="{prefix}draft/index.html">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M16 16 3 3l1 5 10 10M13 20l7-7m-4 3 5 5M14.5 9.5 21 3l-1 5-3 3M10 18l1-1M4 13l7 7m-3-4-5 5"/>
@@ -95,7 +118,6 @@ def shell(title, description, prefix, content, *, current=False, draft=False):
   <link rel="icon" href="{prefix}assets/favicon.png" type="image/png" sizes="64x64">
   <script src="{prefix}assets/theme.js?v={ASSET_VERSIONS['theme.js']}"></script>
   <link rel="stylesheet" href="{prefix}assets/site.css?v={ASSET_VERSIONS['site.css']}">{extra}
-  <script src="{prefix}assets/site.js?v={ASSET_VERSIONS['site.js']}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -135,7 +157,7 @@ def champion_href(slug, prefix, role=None):
 def tier_card(champion, role):
     slug = champion['slug']
     name, zh = escape(champion['name']), escape(champion['zh'])
-    return f'''<li class="tier-card" data-role="{role}" data-search="{name} {zh}">
+    return f'''<li class="tier-card" data-role="{role}" data-slug="{slug}">
       <a class="champion-card" href="{champion_href(slug, '', role)}">
         <span class="card-image">{avatar('', slug)}</span>
         <span class="card-name">{name}</span>
@@ -206,15 +228,17 @@ def tier_page(champions, rank_data, patches):
         <div class="role-filters" role="group" aria-label="位置篩選">
           {filters}
         </div>
-        <label class="search-field">
-          <span class="search-icon" aria-hidden="true"></span>
-          <input type="search" placeholder="搜尋英雄" aria-label="搜尋英雄" data-champion-search>
-        </label>
+        {champion_search()}
+        <p class="listing-info" aria-live="polite" data-count></p>
       </div>
-      <p class="listing-info" aria-live="polite" data-count></p>
       <div class="tier-board">{rows}</div>
       <p class="empty-state" data-empty hidden>找不到符合條件的英雄。</p>
     </div>
+    <script type="module">
+      import {{ setupTierList }} from './assets/site.js?v={ASSET_VERSIONS['site.js']}';
+      {search_script(champions, './')}
+      setupTierList(document.querySelector('[data-tier-page]'), championSearch);
+    </script>
   </main>'''
     return shell('Champion Tier List', '英雄分級、剋制對手與隊友搭配。', '', content, current=True)
 
@@ -328,9 +352,7 @@ def draft_page(champions, tiers):
         <span id="picker-status" role="status"></span>
       </div>
       <div class="picker-tools">
-        <label class="search-field"><span class="search-icon" aria-hidden="true"></span>
-          <input id="picker-search" type="search" aria-label="搜尋英雄" placeholder="搜尋中文或英文名稱" autocomplete="off" autofocus>
-        </label>
+        {champion_search(picker=True)}
         <div class="picker-filters" role="group" aria-label="依位置篩選">
           <button type="button" class="role-filter" data-picker-role="all" aria-pressed="true">All</button>{filters}
         </div>
@@ -342,7 +364,8 @@ def draft_page(champions, tiers):
     <script type="module">
       import {{ rankDraft, scoreLineups }} from '../assets/draft-ranking.mjs?v={ASSET_VERSIONS['draft-ranking.mjs']}';
       import {{ setupDraft }} from '../assets/draft.mjs?v={ASSET_VERSIONS['draft.mjs']}';
-      setupDraft(rankDraft, scoreLineups);
+      {search_script(champions, '../')}
+      setupDraft(rankDraft, scoreLineups, championSearch);
     </script>
   </main>'''
     return shell('模擬選角', '選擇位置、隊友及對手，依搭配與剋制關係推薦英雄。', '../', content, draft=True)
