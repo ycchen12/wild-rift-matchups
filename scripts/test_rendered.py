@@ -4,10 +4,29 @@ import unittest
 
 from lxml import html
 
-from verify_rendered import verify_home, verify_option
+from verify_rendered import verify_home, verify_option, verify_position_tiers
 
 
 class RenderedTests(unittest.TestCase):
+    def test_position_tiers_require_each_source_for_the_correct_role(self):
+        page = html.fromstring('''<main>
+            <section data-position="baron"><h2><span class="position-tiers">
+              <span data-tier-source="fire" data-tier="s-plus">Fire <strong>S+</strong></span>
+              <span data-tier-source="guides" data-tier="a">Guides <strong>A</strong></span>
+            </span></h2></section>
+            <section data-position="jungle"><h2><span class="position-tiers">
+              <span data-tier-source="fire" data-tier="s">Fire <strong>S</strong></span>
+              <span data-tier-source="guides" data-tier="unrated">Guides <strong>未評級</strong></span>
+            </span></h2></section>
+            <section data-position="unknown"><h2>未標位置</h2></section></main>''')
+        fire, guides = {'baron': 'S+', 'jungle': 'S'}, {'baron': 'A'}
+        verify_position_tiers(page, 'ambessa', fire, guides)
+        with self.assertRaisesRegex(ValueError, 'ambessa/baron tiers'):
+            verify_position_tiers(page, 'ambessa', {'baron': 'S', 'jungle': 'S+'}, guides)
+        page.xpath('.//*[@data-tier-source="guides"]')[-1].drop_tree()
+        with self.assertRaisesRegex(ValueError, 'ambessa/jungle tiers'):
+            verify_position_tiers(page, 'ambessa', fire, guides)
+
     def test_early_item_has_a_visible_condition_and_one_icon(self):
         entry = dict(group='Situational Items', name='Executioner', image='early.png',
                      condition='Healing', buildEarly=True)
@@ -50,7 +69,8 @@ class RenderedTests(unittest.TestCase):
 
     def test_same_link_in_wrong_tier_or_wrong_patch(self):
         tiers = dict(entries=[dict(id='ambessa', role='Baron', tier='S+')], unrated=[])
-        versions = [('Fire', '評級', '7.3h'), ('Fire', '對戰', '7.3h'), ('Guides', '對戰', '7.3g')]
+        versions = [('Fire', '評級', '7.3h'), ('Fire', '對戰', '7.3h'),
+                    ('Guides', '評級', '7.3g'), ('Guides', '對戰', '7.3g')]
         page = html.fromstring('''<main>
             <section class="tier-row"><h2><span>S+</span></h2>
               <li class="tier-card" data-role="baron">
@@ -58,7 +78,7 @@ class RenderedTests(unittest.TestCase):
             </section>
             <dl class="catalog-versions">
               <div><dt>Fire</dt><dd><span>評級、對戰 <strong>7.3h</strong></span></dd></div>
-              <div><dt>Guides</dt><dd><span>對戰 <strong>7.3g</strong></span></dd></div>
+              <div><dt>Guides</dt><dd><span>評級、對戰 <strong>7.3g</strong></span></dd></div>
             </dl></main>''')
         verify_home(page, tiers, versions)
         page.find('.//h2/span').text = 'S'

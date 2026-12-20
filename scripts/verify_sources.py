@@ -25,6 +25,7 @@ GUIDES = guides_source.HOST
 FIRE_MAP = FIRE + '/sitemap-champions.xml'
 GUIDES_MAP = GUIDES + '/sitemap.xml'
 TIERS = FIRE + '/tier-list'
+GUIDES_TIERS = GUIDES + '/tier-list'
 FIRE_PAGE = re.compile(re.escape(FIRE) + r'/guide/[a-z0-9-]+')
 GUIDES_PAGE = re.compile(re.escape(GUIDES) + r'/champion/[a-z0-9-]+/[a-z-]+')
 STYLESHEET = re.compile(re.escape(FIRE) + r'/css/merged\.header\.[a-z0-9]+\.css')
@@ -40,7 +41,7 @@ class NoRedirect(HTTPRedirectHandler):
 def fetch(url):
     # Only public guide documents and their known dependencies. A redirected
     # or removed guide needs review rather than silently verifying another URL.
-    if url not in (FIRE_MAP, GUIDES_MAP, TIERS) and not any(
+    if url not in (FIRE_MAP, GUIDES_MAP, TIERS, GUIDES_TIERS) and not any(
             pattern.fullmatch(url) for pattern in (FIRE_PAGE, GUIDES_PAGE, STYLESHEET, SCRIPT)):
         raise ValueError(f'Unexpected source URL: {url}')
     opener = build_opener(NoRedirect)
@@ -227,12 +228,23 @@ def audit_guides(report):
     urls = {g['sourceUrl'] for g in matchups['guides']}
     if not all(GUIDES_PAGE.fullmatch(url) for url in urls):
         raise ValueError('Invalid Guides URL in snapshot')
-    index = fetch_pages([GUIDES_MAP], report)
+    tiers = read_snapshot('guides-tiers')
+    report.check('Guides/tier-list/URL', tiers['source'], GUIDES_TIERS)
+    index = fetch_pages([GUIDES_MAP, GUIDES_TIERS], report)
+    if GUIDES_TIERS in index:
+        try:
+            patch, live = guides_source.tier_list(index[GUIDES_TIERS])
+            report.check('Guides/tier-list/patch', tiers['patch'], patch)
+            for slug in sorted(tiers['champions'].keys() | live.keys()):
+                report.check(f'Guides/tier-list/{slug}', tiers['champions'].get(slug), live.get(slug))
+        except (ValueError, AttributeError) as error:
+            report.error(GUIDES_TIERS, error)
     if GUIDES_MAP in index:
         listed = sitemap(index[GUIDES_MAP], GUIDES_PAGE)
         report.check('Guides/sitemap', sorted(urls), sorted(listed))
     pages = fetch_pages(urls, report)
-    guides_source.verify(pages, matchups, builds, report.check, report.error, fetch=fetch)
+    guides_source.verify(pages, matchups, builds, tiers['champions'],
+                         report.check, report.error, fetch=fetch)
     report.notes.append(f'Guides 已下載 {len(pages)} / {len(urls)} 份攻略')
 
 

@@ -4,10 +4,23 @@ import unittest
 
 from lxml import html
 
-from guides_source import HOST, build_options, kayn_forms, page_matchups
+from guides_source import HOST, build_options, kayn_forms, page_matchups, tier_list
 
 
 class GuideSourceTests(unittest.TestCase):
+    def test_tiers_use_table_links_and_match_the_lane(self):
+        entry = '<li><a href="/champion/kai-sa/dragon">Kai’Sa</a></li>'
+        page = f'''<main><div>Updated for Patch <!-- -->7.3h</div>
+            <section id="dragon-tier-list">
+              <div><div><h3>S+<span> tier</span></h3></div><ul>{entry}</ul></div>
+              <p><a href="/champion/other/mid">Other</a></p>
+            </section></main>'''
+        self.assertEqual(tier_list(page), ('7.3h', {'kaisa': {'duo': 'S+'}}))
+        with self.assertRaisesRegex(ValueError, 'Misplaced or duplicate'):
+            tier_list(page.replace('dragon-tier-list', 'mid-tier-list'))
+        with self.assertRaisesRegex(ValueError, 'Misplaced or duplicate'):
+            tier_list(page.replace(entry, entry + entry))
+
     def test_detailed_matchups_use_the_linked_lane(self):
         root = html.fromstring('''<main>
             <section id="quick-matchups"><a href="/champion/wrong/baron"></a></section>

@@ -311,7 +311,20 @@ def build_source_panel(source, recommendations):
       </section>'''
 
 
-def champion_page(champion, champions):
+def position_tiers(role, ratings):
+    if role not in ROLES:
+        return ''
+    badges = []
+    for source, name in MATCHUP_SOURCES.items():
+        tier = ratings.get(source, '未評級')
+        badges.append(
+            f'<span class="position-tier" data-tier-source="{source}" data-tier="{TIER_CLASSES[tier]}" '
+            f'title="{name} · {ROLES[role]}評級">{source.title()} <strong>{tier}</strong></span>'
+        )
+    return f'<span class="position-tiers">{"".join(badges)}</span>'
+
+
+def champion_page(champion, champions, tiers):
     prefix = '../../'
     name, zh = escape(champion['name']), escape(champion['zh'])
     positions = champion['positions']
@@ -349,7 +362,9 @@ def champion_page(champion, champions):
                                for source in BUILD_SOURCES)
             position_parts.append(f'<div class="build-compare">{panels}</div>')
         position_content = '\n      '.join(position_parts)
-        heading = role_symbol(prefix, position['role'], position['label'])
+        role = position['role']
+        heading = role_symbol(prefix, role, position['label'])
+        heading += position_tiers(role, tiers.get((champion['slug'], role), {}))
         rows.append(f'''<section class="matchup-position" data-position="{position['role'] or 'unknown'}">
       <h2 class="position-heading">{heading}</h2>
       {position_content}
@@ -584,17 +599,25 @@ def reverse_counters(champions):
 def main():
     data, ranks = load('matchups'), load('tiers')
     guides = load('guides-matchups')
+    guide_ranks = load('guides-tiers')
     image_sources = {'avatars': load('avatar-sources'), 'banners': load('banner-sources')}
     champions = {entry['slug']: entry for entry in data['champions']}
     if len(champions) != len(data['champions']):
         raise ValueError('Duplicate hero slug')
     check_data(champions, ranks, image_sources, data['patch'])
+    # Both Kayn forms share the tier assigned to the jungle role.
+    tiers = defaultdict(dict)
+    for rank in ranks['entries']:
+        tiers[rank['id'], rank['role'].lower()]['fire'] = rank['tier']
+    for slug, roles in guide_ranks['champions'].items():
+        for role, tier in roles.items():
+            tiers[slug, role]['guides'] = tier
     merge_guides(champions, guides['guides'])
     build_patches = {source: merge_builds(champions, source, load(f'{source}-builds'))
                      for source in BUILD_SOURCES}
     patches = {
         'Fire': {'評級': ranks['patch'], '對戰': data['patch'], '出裝': build_patches['fire']},
-        'Guides': {'對戰': guides.get('patch'), '出裝': build_patches['guides']},
+        'Guides': {'評級': guide_ranks['patch'], '對戰': guides.get('patch'), '出裝': build_patches['guides']},
     }
     reverse_counters(champions)
     (OUTPUT / '.nojekyll').touch()
@@ -602,7 +625,7 @@ def main():
     for slug, record in champions.items():
         directory = OUTPUT / 'champions' / slug
         directory.mkdir(parents=True, exist_ok=True)
-        (directory / 'index.html').write_text(champion_page(record, champions), encoding='utf-8')
+        (directory / 'index.html').write_text(champion_page(record, champions, tiers), encoding='utf-8')
     print(f'Built one tier list and {len(champions)} champion pages in docs/')
 
 

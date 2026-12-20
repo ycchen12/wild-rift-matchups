@@ -1,0 +1,482 @@
+{
+  "source": "https://www.wildriftguides.com/tier-list",
+  "patch": "7.3h",
+  "champions": {
+    "aatrox": {
+      "baron": "S",
+      "jungle": "A"
+    },
+    "ahri": {
+      "mid": "S"
+    },
+    "akali": {
+      "mid": "S"
+    },
+    "akshan": {
+      "mid": "A"
+    },
+    "alistar": {
+      "support": "A"
+    },
+    "ambessa": {
+      "baron": "S",
+      "jungle": "S"
+    },
+    "amumu": {
+      "jungle": "S"
+    },
+    "annie": {
+      "mid": "S+"
+    },
+    "ashe": {
+      "duo": "S"
+    },
+    "aurelion-sol": {
+      "mid": "S"
+    },
+    "aurora": {
+      "mid": "S"
+    },
+    "bard": {
+      "support": "S"
+    },
+    "blitzcrank": {
+      "support": "A"
+    },
+    "brand": {
+      "mid": "A",
+      "support": "S"
+    },
+    "braum": {
+      "support": "S+"
+    },
+    "caitlyn": {
+      "duo": "A"
+    },
+    "camille": {
+      "baron": "S",
+      "jungle": "S"
+    },
+    "chogath": {
+      "baron": "A",
+      "jungle": "S"
+    },
+    "corki": {
+      "duo": "S"
+    },
+    "darius": {
+      "baron": "A",
+      "jungle": "S"
+    },
+    "diana": {
+      "jungle": "A",
+      "mid": "B"
+    },
+    "dr-mundo": {
+      "baron": "B",
+      "jungle": "A"
+    },
+    "draven": {
+      "duo": "A"
+    },
+    "ekko": {
+      "jungle": "S",
+      "mid": "S"
+    },
+    "evelynn": {
+      "jungle": "A"
+    },
+    "ezreal": {
+      "duo": "S"
+    },
+    "fiddlesticks": {
+      "jungle": "S"
+    },
+    "fiora": {
+      "baron": "S"
+    },
+    "fizz": {
+      "jungle": "A",
+      "mid": "A"
+    },
+    "galio": {
+      "mid": "S",
+      "support": "S"
+    },
+    "garen": {
+      "baron": "S"
+    },
+    "gnar": {
+      "baron": "S"
+    },
+    "gragas": {
+      "baron": "S",
+      "jungle": "A",
+      "support": "S"
+    },
+    "graves": {
+      "jungle": "A"
+    },
+    "gwen": {
+      "baron": "S",
+      "jungle": "S"
+    },
+    "hecarim": {
+      "jungle": "S"
+    },
+    "heimerdinger": {
+      "mid": "A"
+    },
+    "hwei": {
+      "mid": "S"
+    },
+    "irelia": {
+      "baron": "A",
+      "mid": "A"
+    },
+    "janna": {
+      "support": "A"
+    },
+    "jarvan-iv": {
+      "jungle": "S"
+    },
+    "jax": {
+      "baron": "S",
+      "jungle": "B"
+    },
+    "jayce": {
+      "baron": "A",
+      "mid": "A"
+    },
+    "jhin": {
+      "duo": "A"
+    },
+    "jinx": {
+      "duo": "A"
+    },
+    "kaisa": {
+      "duo": "S"
+    },
+    "kalista": {
+      "duo": "A"
+    },
+    "karma": {
+      "support": "S"
+    },
+    "kassadin": {
+      "mid": "S+"
+    },
+    "katarina": {
+      "mid": "A"
+    },
+    "kayle": {
+      "baron": "C",
+      "mid": "B"
+    },
+    "kayn": {
+      "jungle": "A"
+    },
+    "kennen": {
+      "baron": "B",
+      "mid": "A"
+    },
+    "khazix": {
+      "jungle": "A"
+    },
+    "kindred": {
+      "jungle": "S"
+    },
+    "kogmaw": {
+      "duo": "S"
+    },
+    "ksante": {
+      "baron": "S"
+    },
+    "lee-sin": {
+      "jungle": "S+"
+    },
+    "leona": {
+      "support": "S"
+    },
+    "lillia": {
+      "jungle": "A"
+    },
+    "lissandra": {
+      "mid": "S"
+    },
+    "lucian": {
+      "duo": "A"
+    },
+    "lulu": {
+      "support": "S+"
+    },
+    "lux": {
+      "mid": "A",
+      "support": "B"
+    },
+    "malphite": {
+      "baron": "S"
+    },
+    "maokai": {
+      "jungle": "A",
+      "support": "A"
+    },
+    "master-yi": {
+      "jungle": "B"
+    },
+    "mel": {
+      "mid": "B"
+    },
+    "milio": {
+      "support": "A"
+    },
+    "miss-fortune": {
+      "duo": "B"
+    },
+    "mordekaiser": {
+      "baron": "S"
+    },
+    "morgana": {
+      "jungle": "A",
+      "mid": "A",
+      "support": "A"
+    },
+    "nami": {
+      "support": "S"
+    },
+    "nasus": {
+      "baron": "B",
+      "mid": "B"
+    },
+    "nautilus": {
+      "baron": "A",
+      "support": "S"
+    },
+    "nidalee": {
+      "jungle": "S+"
+    },
+    "nilah": {
+      "jungle": "B"
+    },
+    "nocturne": {
+      "jungle": "S"
+    },
+    "norra": {
+      "mid": "A"
+    },
+    "nunu-amp-willump": {
+      "jungle": "S+"
+    },
+    "olaf": {
+      "jungle": "S"
+    },
+    "orianna": {
+      "mid": "S"
+    },
+    "ornn": {
+      "baron": "S",
+      "support": "S"
+    },
+    "pantheon": {
+      "jungle": "A"
+    },
+    "poppy": {
+      "baron": "S"
+    },
+    "pyke": {
+      "support": "S"
+    },
+    "rakan": {
+      "support": "S"
+    },
+    "rammus": {
+      "jungle": "S"
+    },
+    "reksai": {
+      "jungle": "S+"
+    },
+    "rell": {
+      "support": "S"
+    },
+    "renekton": {
+      "baron": "A"
+    },
+    "rengar": {
+      "jungle": "S"
+    },
+    "riven": {
+      "baron": "A",
+      "jungle": "S"
+    },
+    "rumble": {
+      "baron": "A"
+    },
+    "ryze": {
+      "mid": "A"
+    },
+    "samira": {
+      "duo": "S"
+    },
+    "senna": {
+      "support": "S"
+    },
+    "seraphine": {
+      "support": "A"
+    },
+    "sett": {
+      "baron": "A"
+    },
+    "shen": {
+      "baron": "S",
+      "jungle": "A"
+    },
+    "shyvana": {
+      "jungle": "S"
+    },
+    "singed": {
+      "baron": "B"
+    },
+    "sion": {
+      "baron": "A"
+    },
+    "sivir": {
+      "duo": "A"
+    },
+    "skarner": {
+      "jungle": "S+"
+    },
+    "smolder": {
+      "duo": "S"
+    },
+    "sona": {
+      "support": "S+"
+    },
+    "soraka": {
+      "support": "S"
+    },
+    "swain": {
+      "mid": "A",
+      "support": "B"
+    },
+    "sylas": {
+      "jungle": "A",
+      "mid": "S"
+    },
+    "syndra": {
+      "mid": "S"
+    },
+    "taliyah": {
+      "jungle": "A",
+      "mid": "S"
+    },
+    "talon": {
+      "jungle": "S"
+    },
+    "teemo": {
+      "baron": "A",
+      "mid": "A"
+    },
+    "thresh": {
+      "support": "S"
+    },
+    "tristana": {
+      "duo": "S"
+    },
+    "tryndamere": {
+      "baron": "B",
+      "jungle": "B"
+    },
+    "twisted-fate": {
+      "mid": "S"
+    },
+    "twitch": {
+      "jungle": "C",
+      "duo": "A"
+    },
+    "urgot": {
+      "baron": "A"
+    },
+    "varus": {
+      "duo": "A"
+    },
+    "vayne": {
+      "baron": "A",
+      "duo": "A"
+    },
+    "veigar": {
+      "mid": "B",
+      "support": "B"
+    },
+    "velkoz": {
+      "mid": "A",
+      "support": "B"
+    },
+    "vex": {
+      "mid": "A"
+    },
+    "vi": {
+      "jungle": "A"
+    },
+    "viego": {
+      "jungle": "A"
+    },
+    "viktor": {
+      "mid": "S"
+    },
+    "vladimir": {
+      "mid": "A"
+    },
+    "volibear": {
+      "baron": "A",
+      "jungle": "A"
+    },
+    "warwick": {
+      "jungle": "A"
+    },
+    "wukong": {
+      "baron": "S",
+      "jungle": "A"
+    },
+    "xayah": {
+      "duo": "S"
+    },
+    "xin-zhao": {
+      "jungle": "S"
+    },
+    "yasuo": {
+      "baron": "B",
+      "mid": "A"
+    },
+    "yone": {
+      "baron": "S",
+      "jungle": "B",
+      "mid": "S"
+    },
+    "yunara": {
+      "duo": "S"
+    },
+    "yuumi": {
+      "support": "A"
+    },
+    "zed": {
+      "jungle": "S",
+      "mid": "A"
+    },
+    "zeri": {
+      "duo": "A"
+    },
+    "ziggs": {
+      "mid": "B"
+    },
+    "zilean": {
+      "support": "S"
+    },
+    "zoe": {
+      "mid": "S"
+    },
+    "zyra": {
+      "mid": "A",
+      "support": "A"
+    }
+  }
+}
