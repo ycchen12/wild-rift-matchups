@@ -484,27 +484,27 @@ ol {
   background: var(--surface-deep);
 }
 
-.tier-row[data-tier="s-plus"] {
+[data-tier="s-plus"] {
   --tier: var(--tier-s-plus);
   --tier-tint: var(--tier-s-plus-surface);
 }
 
-.tier-row[data-tier="s"] {
+[data-tier="s"] {
   --tier: var(--tier-s);
   --tier-tint: var(--tier-s-surface);
 }
 
-.tier-row[data-tier="a"] {
+[data-tier="a"] {
   --tier: var(--tier-a);
   --tier-tint: var(--tier-a-surface);
 }
 
-.tier-row[data-tier="b"] {
+[data-tier="b"] {
   --tier: var(--tier-b);
   --tier-tint: var(--tier-b-surface);
 }
 
-.tier-row[data-tier="c"] {
+[data-tier="c"] {
   --tier: var(--tier-c);
   --tier-tint: var(--tier-c-surface);
 }
@@ -804,6 +804,10 @@ img.card-image {
 }
 
 .position-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.8rem;
   margin-bottom: 0.85rem;
   color: var(--text);
   font-size: clamp(1.08rem, 2.5vw, 1.35rem);
@@ -814,6 +818,39 @@ img.card-image {
 .position-heading .role-icon {
   width: 1.5rem;
   height: 1.5rem;
+}
+
+.position-tiers,
+.position-tier {
+  display: inline-flex;
+  align-items: center;
+}
+
+.position-tiers {
+  gap: 0.9rem;
+}
+
+.position-tier {
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.position-tier strong {
+  min-width: 2rem;
+  padding: 0.18rem 0.42rem;
+  border-radius: 0.35rem;
+  background: var(--tier-tint, var(--surface-raised));
+  color: var(--tier, var(--muted));
+  font-size: 1rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.position-tier[data-tier="unrated"] strong {
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .matchup-panels {

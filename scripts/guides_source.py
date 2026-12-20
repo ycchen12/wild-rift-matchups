@@ -23,6 +23,29 @@ def position(link):
     return SLUGS.get(slug, slug), 'duo' if role == 'dragon' else role
 
 
+def tier_list(page):
+    """Read the five role tables, excluding links in the surrounding articles."""
+    root = html.fromstring(page)
+    badge, = root.xpath('//div[starts-with(text(), "Updated for Patch ")]')
+    patch = badge.text_content().removeprefix('Updated for Patch ').strip()
+    champions = defaultdict(dict)
+    for section in root.xpath('//section[@id]'):
+        lane = section.get('id').removesuffix('-tier-list')
+        if lane == section.get('id'):
+            continue
+        for row in section.xpath('.//div[./div/h3 and ./ul]'):
+            heading, = row.xpath('./div/h3')
+            tier = heading.text_content().removesuffix(' tier').strip()
+            for href in row.xpath('./ul/li/a/@href'):
+                slug, role = position(href)
+                if href.split('/')[-1] != lane or role in champions[slug]:
+                    raise ValueError(f'Misplaced or duplicate Guides tier: {href}')
+                champions[slug][role] = tier
+    if not champions or not patch:
+        raise ValueError('Missing Guides tier list or patch')
+    return patch, dict(champions)
+
+
 def page_matchups(root):
     result = {}
     for key, section in PANELS.items():
@@ -175,7 +198,7 @@ def build_options(root, form):
     return options
 
 
-def verify(pages, matchups, builds, check, on_error, fetch):
+def verify(pages, matchups, builds, tiers, check, on_error, fetch):
     """Report each discrepancy independently, including missing and duplicate forms."""
     guides = defaultdict(list)
     profiles = defaultdict(list)
@@ -200,6 +223,9 @@ def verify(pages, matchups, builds, check, on_error, fetch):
             patch = badge.text_content().split()[-1]
             check(label + '/matchup patch', matchups['patch'], patch)
             check(label + '/build patch', builds['patch'], patch)
+            tier_link, = root.xpath('//a[starts-with(@href, "/tier-list#")]')
+            check(label + '/tier', tiers.get(slug, {}).get(role),
+                  tier_link.text_content().strip().removesuffix(' Tier'))
             panels = page_matchups(root)
             if slug == 'kayn':
                 forms = kayn_forms(root, fetch)

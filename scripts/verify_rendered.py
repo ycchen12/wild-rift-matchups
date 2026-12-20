@@ -38,6 +38,24 @@ def verify_home(page, tiers, versions):
     require_same('Patch labels', Counter(versions), actual)
 
 
+def verify_position_tiers(page, slug, fire, guides):
+    classes = {'S+': 's-plus', 'S': 's', 'A': 'a', 'B': 'b', 'C': 'c', '未評級': 'unrated'}
+    missing = set(fire) | set(guides)
+    for position in page.xpath('//section[@data-position]'):
+        role = position.get('data-position')
+        missing.discard(role)
+        expected = []
+        if role != 'unknown':
+            for source, rankings in [('fire', fire), ('guides', guides)]:
+                rank = rankings.get(role, '未評級')
+                expected.append((source, classes[rank], source.title(), rank))
+        badges = position.xpath('./h2//*[@data-tier-source]')
+        actual = [(b.get('data-tier-source'), b.get('data-tier'), (b.text or '').strip(),
+                   b.findtext('strong')) for b in badges]
+        check(f'{slug}/{role} tiers', expected, actual)
+    check(f'{slug} missing tier roles', set(), missing)
+
+
 def verify_option(label, entry, option):
     name, condition = entry['name'], entry.get('condition')
     if 'replacesImage' in entry:
@@ -125,9 +143,14 @@ def verify_champion(page, slug, builds):
 
 def verify(output):
     tiers = read_snapshot('tiers')
+    guides = read_snapshot('guides-tiers')
+    fire = defaultdict(dict)
+    for entry in tiers['entries'] + tiers['unrated']:
+        fire[entry['id']][entry['role'].lower()] = entry.get('tier', '未評級')
     matchups = read_snapshot('matchups')
     builds = {source: read_snapshot(f'{source}-builds') for source in ('fire', 'guides')}
     versions = [('Fire', '評級', tiers['patch']), ('Fire', '對戰', matchups['patch']),
+                ('Guides', '評級', guides['patch']),
                 ('Guides', '對戰', read_snapshot('guides-matchups')['patch'])]
     for source, snapshot in builds.items():
         patches = {record.get('patch', snapshot['patch']) or '版本未標'
@@ -140,8 +163,10 @@ def verify(output):
     for champion in matchups['champions']:
         slug = champion['slug']
         path = output / 'champions' / slug / 'index.html'
-        profiles += verify_champion(html.fromstring(path.read_text(encoding='utf-8')), slug, builds)
-    print(f'Verified tier rows, patch labels and {profiles} rendered builds.')
+        page = html.fromstring(path.read_text(encoding='utf-8'))
+        verify_position_tiers(page, slug, fire[slug], guides['champions'].get(slug, {}))
+        profiles += verify_champion(page, slug, builds)
+    print(f'Verified tier rows, position tiers, patch labels and {profiles} rendered builds.')
 
 
 if __name__ == '__main__':

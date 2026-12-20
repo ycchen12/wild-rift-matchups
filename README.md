@@ -7,7 +7,7 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 ## 怎麼用
 
 1. 在首頁用中文或英文搜尋英雄，也可以依上路、打野、中路、雙人路或輔助篩選。首頁採用 Wild Rift Fire 的分級，同一位英雄可能在不同位置有不同評級。
-2. 點英雄卡進入詳細頁，英雄頁會先顯示卡片標示的位置。首頁和有多個位置的英雄頁預設為單選，勾選「多選」可同時篩選幾個位置。點 **All** 顯示所有位置。
+2. 點英雄卡進入詳細頁，英雄頁會先顯示卡片標示的位置。每個位置的圖示旁會並列 **Fire** 和 **Guides** 的評級。若其中一站沒有為該位置評級，該站會顯示「未評級」。首頁和有多個位置的英雄頁預設為單選，勾選「多選」可同時篩選幾個位置。點 **All** 顯示所有位置。
 3. 先看對戰和隊友，再往下比較 **Fire 推薦**與 **Guides 推薦**。兩區各自列出 **Item Build**（出裝）和 **Spells & Runes**（召喚師技能與符文），附上原攻略連結。 [看加里歐輔助頁範例](https://ycchen12.github.io/wild-rift-matchups/champions/galio/index.html?role=support)
 
 ## 對戰區塊怎麼看
@@ -24,13 +24,14 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 
 ## 資料來源
 
-本網站收錄 **144 位英雄**。首頁評級與 Wild Rift Fire 對戰、配置採用 **7.3h**。Wild Rift Guides 的英雄對戰與配置於 2026-12-20 同步至 **7.3h**。 [Riot 7.3h 版本公告](https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/)
+本網站收錄 **144 位英雄**。Wild Rift Fire 的評級、對戰與配置採用 **7.3h**。Wild Rift Guides 的評級、對戰與配置於 2026-12-20 同步至 **7.3h**。 [Riot 7.3h 版本公告](https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/)
 
 首頁集中標示評級、對戰和出裝的資料版本，並分別列出 Fire 和 Guides。兩站版本不同時仍會顯示雙方的紀錄。
 
-慨影在首頁以打野列出，英雄頁分開顯示兩種形態。
+慨影在首頁以打野列出，英雄頁分開顯示兩種形態，兩者共用打野評級。
 
-- **Wild Rift Fire 對戰。** 從其他英雄的「被誰剋制」名單反查本頁英雄能剋制誰。推薦隊友合併原攻略與其他英雄的反向推薦，依英雄與位置去除重複。評級和位置圖示也來自該站。 [Wild Rift Fire 分級表](https://www.wildriftfire.com/tier-list)
+- **分路評級。** 分別取自 [Wild Rift Fire 分級表](https://www.wildriftfire.com/tier-list) 和 [Wild Rift Guides 分級表](https://www.wildriftguides.com/tier-list)。[Fire 評級快照](data/tiers.json) · [Guides 評級快照](data/guides-tiers.json)
+- **Wild Rift Fire 對戰。** 從其他英雄的「被誰剋制」名單反查本頁英雄能剋制誰。推薦隊友合併原攻略與其他英雄的反向推薦，依英雄與位置去除重複。位置圖示也來自該站。
 - **Wild Rift Guides 對戰。** 收錄 188 份 7.3h 的英雄位置攻略（含雷珂煞打野與慨影雙形態）。原站的 `Good Matchups`、`英雄名 Counters` 和 `Synergies` 分別對應本網站的 `Counters`、`Countered By` 和 `Synergizes With`。對手或隊友的位置圖示依 Wild Rift Fire 資料顯示。 [對戰快照](data/guides-matchups.json) · [位置攻略清單](https://www.wildriftguides.com/sitemap.xml)
 - **出裝、技能與符文。** [Fire 配置快照](data/fire-builds.json)與 [Guides 配置快照](data/guides-builds.json)各涵蓋 144 位英雄，以原站收錄的位置為準。保留各組內的推薦順序、分類、圖示和攻略網址。Guides 採用 Expert Build。情境裝備和符文以「原圖示 → 替換圖示」顯示，滑鼠移至圖示可查看名稱。只有一個圖示的 Build early 代表建議提早購買。 [Fire 原攻略範例](https://www.wildriftfire.com/guide/galio) · [Guides 原攻略範例](https://www.wildriftguides.com/champion/galio/support)
 - **中文名與圖片。** 中文英雄名與英雄橫幅採用 Riot《激鬥峽谷》官網資料，方形頭像使用 Wild Rift Fire 攻略引用的圖。 [台灣英雄名單](https://wildrift.leagueoflegends.com/zh-tw/champions/) · [頭像來源](data/avatar-sources.json) · [橫幅來源](data/banner-sources.json)
@@ -66,7 +67,8 @@ CI 不會改寫快照。若資料有變動，請檢查原攻略和版本、更�
 
 ### 驗證範圍
 
-- 比對兩站的公開攻略清單、英雄位置、慨影形態、版本和攻略連結。Fire 尚標為 TBD 且沒有對戰區塊的預告頁會列在報告供參考。評級依 Fire，慨影兩種形態評級相同時，首頁合併為一張卡片。
+- 比對兩站的公開攻略清單、英雄位置、慨影形態、版本和攻略連結。Fire 尚標為 TBD 且沒有對戰區塊的預告頁會列在報告供參考。
+- 比對兩站分級表與各自的評級快照，另核對 Guides 每份攻略上的評級。逐頁檢查首頁的 Fire 排名，以及英雄頁各位置的 Fire 和 Guides 評級與「未評級」標示。
 - 依各站定義核對剋制、被剋制、推薦隊友，再核對網站的反向紀錄、來源與判定標註。兩站各自比對，允許兩站意見不同。
 - 比對網站收錄的裝備、召喚師技能、符文的順序、分類、名稱和圖示網址。兩站都核對情境裝備與符文的替換對象和條件。Fire 另核對附魔隱藏規則。Guides 依 Expert Build 核對配置，並區分提早購買與替換。圖片檔內容及 Riot 的中文譯名不在原站比對範圍。
 
