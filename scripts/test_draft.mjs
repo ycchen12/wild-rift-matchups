@@ -1,0 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { rankDraft } from '../docs/assets/draft-ranking.mjs';
+
+const fire = ['fire'];
+const guides = ['guides'];
+const both = ['fire', 'guides'];
+
+function profile(slug, options = {}) {
+  return { slug, role: 'mid', form: '', tiers: {}, synergies: {}, counters: {}, counteredBy: {}, ...options };
+}
+
+function draft(...profiles) {
+  const champions = Object.fromEntries(profiles.map(({ slug }) => [slug, { name: slug }]));
+  return { champions, profiles };
+}
+
+test('excludes picked champions and counts each matching champion once', () => {
+  const data = draft(profile('ally'), profile('enemy'), profile('candidate', {
+    synergies: { ally: both, enemy: guides },
+    counters: { ally: fire, enemy: ['fire', 'fire'], absent: guides },
+    counteredBy: { threat: both, absent: fire },
+  }));
+  const results = rankDraft(data, 'mid', ['ally', 'ally'], ['enemy', 'enemy', 'threat']);
+  assert.deepEqual(results, [{
+    slug: 'candidate', role: 'mid', form: '', tiers: {}, score: 1,
+    synergies: { ally: both }, counters: { enemy: fire }, counteredBy: { threat: both }, conflicts: {},
+  }]);
+});
+
+test('same-source and cross-source conflicts are neutral and leave the data intact', () => {
+  const data = draft(profile('a', {
+    counters: { x: fire, y: both }, counteredBy: { x: guides, y: fire, z: fire },
+  }));
+  const [row] = rankDraft(data, 'mid', [], ['x', 'y', 'z']);
+  assert.equal(row.score, -1);
+  assert.deepEqual(row.counters, {});
+  assert.deepEqual(row.counteredBy, { z: fire });
+  assert.deepEqual(row.conflicts, {
+    x: { counters: fire, counteredBy: guides }, y: { counters: both, counteredBy: fire },
+  });
+  assert.deepEqual(data.profiles[0].counters, { x: fire, y: both });
+});
+
+test('empty draft ranks by mean available tier, then English name, with unrated last', () => {
+  const data = draft(profile('unrated'), profile('lowest', { tiers: { guides: 'C' } }),
+    profile('a', { tiers: { fire: 'S+', guides: 'A' } }), profile('b', { tiers: { guides: 'S' } }),
+    profile('best', { tiers: { fire: 'S+' } }));
+  data.champions.a.name = 'Zed';
+  data.champions.b.name = 'Ahri';
+  const rows = rankDraft(data, 'mid', [], []);
+  assert.deepEqual(rows.map((row) => row.slug), ['best', 'b', 'a', 'lowest', 'unrated']);
+  assert.ok(rows.every((row) => row.score === 0));
+});
+
+test('score outranks favorable count, then agreement on favorable relations, then tier', () => {
+  const data = draft(
+    profile('tier', { counters: { x: fire }, tiers: { fire: 'S+' } }),
+    profile('agreement', { synergies: { ally: both } }),
+    profile('more', { counters: { x: fire, y: guides }, counteredBy: { z: both } }),
+    profile('highest', { counters: { x: fire, y: fire } }),
+  );
+  const rows = rankDraft(data, 'mid', ['ally'], ['x', 'y', 'z']);
+  assert.deepEqual(rows.map((row) => row.slug), ['highest', 'more', 'agreement', 'tier']);
+});
+
+test('uses only the requested role and the best individual form, never a merged profile', () => {
+  const data = draft(
+    profile('kayn', { role: 'jungle', form: 'rhaast', counters: { x: fire } }),
+    profile('kayn', { role: 'jungle', form: 'shadow-assassin', counters: { y: both } }),
+    profile('zed', { role: 'jungle', counteredBy: { x: fire } }),
+    profile('zed', { counters: { x: fire, y: guides } }),
+  );
+  const rows = rankDraft(data, 'jungle', [], ['x', 'y']);
+  assert.deepEqual(rows.map(({ slug, form, score }) => [slug, form, score]),
+    [['kayn', 'shadow-assassin', 1], ['zed', '', -1]]);
+  assert.equal(rankDraft(data, 'jungle', [], ['x'])[0].form, 'rhaast');
+  assert.deepEqual(rankDraft(data, 'jungle', ['kayn'], ['zed']), []);
+});

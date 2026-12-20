@@ -7,13 +7,15 @@ import json
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 
+from draft_data import draft_data
+
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / 'docs'
 GAME_TITLE = 'League of Legends: Wild Rift'
 ASSET_VERSIONS = {
     name: sha256((OUTPUT / 'assets' / name).read_bytes()).hexdigest()[:12]
-    for name in ('site.css', 'site.js', 'theme.js')
+    for name in ('site.css', 'site.js', 'theme.js', 'draft.css', 'draft.mjs', 'draft-ranking.mjs')
 }
 ROLES = {'baron': '上路', 'jungle': '打野', 'mid': '中路', 'duo': '雙人路', 'support': '輔助'}
 KINDS = {
@@ -70,8 +72,17 @@ def role_filter_controls(prefix, roles, class_name, filter_attribute):
           <label class="role-multi"><input type="checkbox" autocomplete="off" data-role-multi>多選</label>'''
 
 
-def shell(title, description, prefix, content, *, current=False):
+def shell(title, description, prefix, content, *, current=False, draft=False):
     page = ' aria-current="page"' if current else ''
+    if draft:
+        extra = f'\n  <link rel="stylesheet" href="{prefix}assets/draft.css?v={ASSET_VERSIONS["draft.css"]}">'
+        nav = '<a class="page-switch" href="../index.html">英雄列表</a>'
+    else:
+        extra = ''
+        nav = f'''<a class="page-switch" href="{prefix}draft/index.html">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 16 3 3l1 5 10 10M13 20l7-7m-4 3 5 5M14.5 9.5 21 3l-1 5-3 3M10 18l1-1M4 13l7 7m-3-4-5 5"/>
+        </svg>模擬選角</a>'''
     return f'''<!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -82,7 +93,7 @@ def shell(title, description, prefix, content, *, current=False):
   <title>{escape(title)} · Rift Matchups</title>
   <link rel="icon" href="{prefix}assets/favicon.png" type="image/png" sizes="64x64">
   <script src="{prefix}assets/theme.js?v={ASSET_VERSIONS['theme.js']}"></script>
-  <link rel="stylesheet" href="{prefix}assets/site.css?v={ASSET_VERSIONS['site.css']}">
+  <link rel="stylesheet" href="{prefix}assets/site.css?v={ASSET_VERSIONS['site.css']}">{extra}
   <script src="{prefix}assets/site.js?v={ASSET_VERSIONS['site.js']}" defer></script>
 </head>
 <body>
@@ -90,6 +101,7 @@ def shell(title, description, prefix, content, *, current=False):
   <header class="site-header">
     <div class="shell header-inner">
       <a class="wordmark" href="{prefix}index.html"{page}><span class="wordmark-mark" aria-hidden="true">◈</span> Rift Matchups</a>
+      {nav}
       <button class="theme-toggle" type="button" aria-label="夜間模式" aria-pressed="false" hidden>
         <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24">
           <path d="M20.6 15.1A9 9 0 0 1 8.9 3.4a9 9 0 1 0 11.7 11.7Z"/>
@@ -181,6 +193,77 @@ def tier_page(champions, rank_data, patches):
     </div>
   </main>'''
     return shell('Champion Tier List', '英雄分級、剋制對手與隊友搭配。', '', content, current=True)
+
+
+def draft_page(champions, tiers):
+    art = {'baron': 'darius', 'jungle': 'lee-sin', 'mid': 'ahri', 'duo': 'jinx', 'support': 'thresh'}
+    roles = ''.join(f'''<button type="button" class="draft-role" data-role="{role}" aria-pressed="false">
+          <img class="role-art" src="../assets/banners/{slug}.webp" alt="">
+          {role_symbol('../', role, decorative=True)}<span>{ROLES[role]}</span>
+        </button>''' for role, slug in art.items())
+    filters = ''.join(role_button('../', role, 'role-filter', 'data-picker-role') for role in ROLES)
+    payload = json.dumps(draft_data(champions, tiers), ensure_ascii=False, separators=(',', ':'))
+    payload = payload.replace('<', r'\u003c')
+    content = f'''<main id="main" class="shell draft-page">
+    <div class="draft-intro">
+      <div>
+        <h1>模擬選角</h1>
+        <p id="draft-hint">先選擇你的位置，再加入雙方已選的英雄。</p>
+      </div>
+      <button id="reset-draft" type="button" disabled>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.4 7"/></svg>重設
+      </button>
+    </div>
+    <noscript>請開啟 JavaScript 以使用模擬選角。</noscript>
+    <div class="draft-roles" role="group" aria-label="選擇你的位置">{roles}</div>
+    <div class="draft-board">
+      <section class="lineup allies" aria-label="我方隊友">
+        <h2>我方隊友 <span id="allies-count"></span></h2>
+        <div class="lineup-slots" id="allies"></div>
+      </section>
+      <span class="versus" aria-hidden="true">VS</span>
+      <section class="lineup enemies" aria-label="敵方英雄">
+        <h2>敵方英雄 <span id="enemies-count"></span></h2>
+        <div class="lineup-slots" id="enemies"></div>
+      </section>
+    </div>
+    <section class="suggestions" aria-labelledby="result-title">
+      <div class="result-heading">
+        <h2 id="result-title">推薦英雄</h2>
+        <button type="button" id="explain" aria-expanded="false" aria-controls="score-rules">推薦怎麼算？</button>
+      </div>
+      <div id="score-rules" hidden>
+        <p>每位能搭配的隊友、能克制的對手各加 1 分，被一位對手克制扣 1 分。兩站都推薦也只算一次。雙向克制或沒有紀錄都不計分。分數用來比較陣容搭配，不代表勝率。</p>
+        <p>只篩選你的分路，其他英雄不限定分路。慨影兩種形態分開計算，顯示排序較前的形態。同分時依序比較有利關係數、兩站都支持的有利關係數、可用評級的平均排名，最後按英文名排序。</p>
+      </div>
+      <p id="draft-status" role="status"></p>
+      <div id="draft-results"></div>
+      <button type="button" id="show-more" aria-controls="draft-results" hidden></button>
+    </section>
+    <dialog id="picker" aria-labelledby="picker-title">
+      <div class="picker-heading">
+        <h2 id="picker-title">選擇英雄</h2>
+        <button id="close-picker" type="button" aria-label="關閉">×</button>
+      </div>
+      <div class="picker-tools">
+        <label class="search-field"><span class="search-icon" aria-hidden="true"></span>
+          <input id="picker-search" type="search" aria-label="搜尋英雄" placeholder="搜尋中文或英文名稱" autocomplete="off" autofocus>
+        </label>
+        <div class="picker-filters" role="group" aria-label="依位置篩選">
+          <button type="button" class="role-filter" data-picker-role="all" aria-pressed="true">All</button>{filters}
+        </div>
+      </div>
+      <div id="picker-grid"></div>
+      <p id="picker-empty" role="status" hidden>找不到符合的英雄，請更換名稱或分路。</p>
+    </dialog>
+    <script id="draft-data" type="application/json">{payload}</script>
+    <script type="module">
+      import {{ rankDraft }} from '../assets/draft-ranking.mjs?v={ASSET_VERSIONS['draft-ranking.mjs']}';
+      import {{ setupDraft }} from '../assets/draft.mjs?v={ASSET_VERSIONS['draft.mjs']}';
+      setupDraft(rankDraft);
+    </script>
+  </main>'''
+    return shell('模擬選角', '選擇位置、隊友及對手，依搭配與剋制關係推薦英雄。', '../', content, draft=True)
 
 
 def matchup_card(entry, champions, prefix):
@@ -648,11 +731,13 @@ def main():
     reverse_counters(champions)
     (OUTPUT / '.nojekyll').touch()
     (OUTPUT / 'index.html').write_text(tier_page(champions, ranks, patches), encoding='utf-8')
+    (OUTPUT / 'draft').mkdir(exist_ok=True)
+    (OUTPUT / 'draft' / 'index.html').write_text(draft_page(champions, tiers), encoding='utf-8')
     for slug, record in champions.items():
         directory = OUTPUT / 'champions' / slug
         directory.mkdir(parents=True, exist_ok=True)
         (directory / 'index.html').write_text(champion_page(record, champions, tiers), encoding='utf-8')
-    print(f'Built one tier list and {len(champions)} champion pages in docs/')
+    print(f'Built the tier list, draft and {len(champions)} champion pages in docs/')
 
 
 if __name__ == '__main__':

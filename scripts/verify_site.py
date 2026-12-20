@@ -237,10 +237,90 @@ def require_same(label, expected, actual):
                          f'{len(unexpected)} unexpected ({sample(unexpected)})')
 
 
+class DraftPage(HTMLParser):
+    """Read only the embedded draft JSON, independently of the champion markup."""
+
+    def __init__(self, path):
+        super().__init__()
+        self.reading = False
+        self.parts = None
+        self.feed(path.read_text(encoding='utf-8'))
+        self.close()
+        if self.reading or not self.parts:
+            raise ValueError('Missing or invalid draft-data')
+        self.payload = json.loads(''.join(self.parts))
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if attrs.get('id') == 'draft-data':
+            if tag != 'script' or attrs.get('type') != 'application/json' or self.parts is not None:
+                raise ValueError('Invalid or duplicate draft-data')
+            self.reading = True
+            self.parts = []
+
+    def handle_data(self, text):
+        if self.reading:
+            self.parts.append(text)
+
+    def handle_endtag(self, tag):
+        if tag == 'script':
+            self.reading = False
+
+
+def verify_draft(data, champions, tier_data, matchups):
+    positions = set()
+    for source in SOURCE_NAMES:
+        for slug, roles in read_snapshot(f'{source}-builds')['champions'].items():
+            for role, records in roles.items():
+                for record in records:
+                    positions.add(Position(slug, role, FORMS.get(record.get('form'), '')))
+    roster = data['champions']
+    require_same('Draft champions', {c['slug'] for c in champions}, set(roster))
+    for champion in champions:
+        slug = champion['slug']
+        if any(roster[slug][key] != champion[key] for key in ('name', 'zh')):
+            raise ValueError(f'Incorrect draft name for {slug}')
+        roles = {p.role for p in positions if p.champion == slug}
+        require_same(f'Draft roles for {slug}', Counter(roles), Counter(roster[slug]['roles']))
+
+    tiers = defaultdict(dict)
+    for entry in tier_data['entries']:
+        tiers[entry['id'], entry['role'].lower()]['fire'] = entry['tier']
+    for slug, roles in read_snapshot('guides-tiers')['champions'].items():
+        for role, tier in roles.items():
+            tiers[slug, role]['guides'] = tier
+
+    # Matchup records retain opponent lanes. Draft picks count each opponent
+    # once per source and also accept incoming synergy recommendations.
+    claims = defaultdict(set)
+    for matchup, sources in matchups.items():
+        for source in sources:
+            claims[matchup.position].add((matchup.panel, matchup.opponent.champion, source))
+            if matchup.panel == 'synergies':
+                claims[matchup.opponent].add(('synergies', matchup.position.champion, source))
+    for profile in data['profiles']:
+        position = Position(profile['slug'], profile['role'], profile['form'])
+        if position not in positions:
+            raise ValueError(f'Unexpected or duplicate draft profile: {position}')
+        positions.remove(position)
+        if profile['tiers'] != tiers[position.champion, position.role]:
+            raise ValueError(f'Incorrect draft tiers: {position}')
+        shared = Position(position.champion, position.role)
+        expected = claims[position] | claims[shared]
+        actual = Counter()
+        for panel in PANELS:
+            for target, sources in profile[panel].items():
+                if not sources:
+                    raise ValueError(f'Unsourced draft claim: {position}/{panel}/{target}')
+                actual.update((panel, target, source) for source in sources)
+        require_same(f'Draft claims for {position}', Counter(expected), actual)
+    require_same('Missing draft profiles', positions, set())
+
+
 def verify(output):
     champions = read_snapshot('matchups')['champions']
-    expected_pages = {Path('index.html')}
-    expected_pages.update(Path('champions') / champion['slug'] / 'index.html' for champion in champions)
+    champion_pages = {Path('champions') / champion['slug'] / 'index.html' for champion in champions}
+    expected_pages = champion_pages | {Path('index.html'), Path('draft/index.html')}
     require_same('Generated HTML paths', expected_pages,
                  {path.relative_to(output) for path in output.rglob('*.html') if path.is_file()})
 
@@ -250,10 +330,12 @@ def verify(output):
     require_same('Tier list links', expected_tier_links, SitePage(output / 'index.html').tier_links)
 
     expected = expected_matchups(champions, read_snapshot('guides-matchups')['guides'])
+    draft = DraftPage(output / 'draft/index.html').payload
+    verify_draft(draft, champions, tier_data, expected)
     notes = expected_notes(expected)
     actual = {}
     annotated = 0
-    for champion_path in sorted(expected_pages - {Path('index.html')}):
+    for champion_path in sorted(champion_pages):
         for card in SitePage(output / champion_path, champion_path.parent.name).cards:
             matchup = card.matchup()
             if matchup in actual:
@@ -266,7 +348,8 @@ def verify(output):
                  {(matchup, source) for matchup, sources in expected.items() for source in sources},
                  {(matchup, source) for matchup, sources in actual.items() for source in sources})
 
-    print(f'Verified {len(expected_pages)} pages, {len(actual)} matchup placements, '
+    print(f'Verified {len(expected_pages)} pages, {len(draft["profiles"])} draft profiles, '
+          f'{len(actual)} matchup placements, '
           f'and {annotated} annotations.')
 
 
@@ -277,7 +360,7 @@ def main():
     args = parser.parse_args()
     try:
         verify(args.output)
-    except (KeyError, OSError, ValueError) as error:
+    except (AttributeError, KeyError, OSError, TypeError, ValueError) as error:
         print(f'Site verification failed: {error}', file=sys.stderr)
         return 1
     return 0
