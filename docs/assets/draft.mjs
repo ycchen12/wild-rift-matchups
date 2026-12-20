@@ -190,6 +190,11 @@ export function setupDraft(rankDraft, scoreLineups) {
   const roles = new Map([...roleSelect.options].map((option) => [option.value, option.label]));
   const roleIcon = byId('my-role-icon');
   const rolePlaceholder = roleIcon.firstElementChild;
+  const startRoles = byId('start-roles');
+  const rolePrompt = byId('role-prompt');
+  const suggestions = document.querySelector('.suggestions');
+  const hint = byId('draft-hint');
+  const initialHint = hint.textContent;
   const state = readDraft(champions, roles);
   const matchups = byId('team-matchups');
   const matchupButton = byId('open-matchups');
@@ -284,6 +289,11 @@ export function setupDraft(rankDraft, scoreLineups) {
 
   function openPicker(side, index) {
     originSlot = { side, index };
+    if (!state.role) {
+      byId('role-prompt-hint').textContent = '選好後，接著選擇第 ' + (index + 1) + ' 位' + sideNames[side] + '。';
+      rolePrompt.showModal();
+      return;
+    }
     editor = createDraftEditor(state, side, index);
     selectSide(side);
     picker.showModal();
@@ -304,13 +314,14 @@ export function setupDraft(rankDraft, scoreLineups) {
     filterRole = b.dataset.pickerRole;
     filterChoices();
   });
+  byId('close-role-prompt').addEventListener('click', () => rolePrompt.close());
   byId('close-picker').addEventListener('click', () => picker.close());
   byId('apply-picker').addEventListener('click', () => {
     Object.assign(state, editor.teams);
     picker.close();
     refresh(originSlot.side, originSlot.index);
   });
-  for (const dialog of [picker, matchups]) dialog.addEventListener('click', (event) => {
+  for (const dialog of [rolePrompt, picker, matchups]) dialog.addEventListener('click', (event) => {
     if (event.target !== dialog) return;
     const box = dialog.getBoundingClientRect();
     if (event.clientX < box.left || event.clientX > box.right ||
@@ -351,7 +362,7 @@ export function setupDraft(rankDraft, scoreLineups) {
       const hero = champions[slug];
       const action = hero ? '更換' + sideNames[side] + ' ' + hero.zh : '加入' + sideNames[side] + ' ' + (index + 1);
       const pick = button('pick', action);
-      pick.disabled = !state.role;
+      pick.setAttribute('aria-haspopup', 'dialog');
       pick.dataset.slot = index;
       pick.addEventListener('click', () => openPicker(side, index));
       const portrait = node('div', 'pick-portrait', pick);
@@ -384,11 +395,9 @@ export function setupDraft(rankDraft, scoreLineups) {
     const title = byId('result-title');
     results.replaceChildren();
     more.hidden = true;
-    if (!state.role) {
-      title.textContent = '推薦英雄';
-      status.textContent = '加入英雄後，就能看到誰能搭配隊友、克制對手。';
-      return;
-    }
+    startRoles.hidden = !!state.role;
+    suggestions.hidden = !state.role;
+    if (!state.role) return;
     const allies = state.allies.filter(Boolean);
     const enemies = state.enemies.filter(Boolean);
     const active = allies.length + enemies.length > 0;
@@ -416,9 +425,7 @@ export function setupDraft(rankDraft, scoreLineups) {
     roleIcon.replaceChildren(state.role ? picture('roles', state.role) : rolePlaceholder);
     byId('my-role-label').textContent = roles.get(state.role);
     byId('reset-draft').disabled = !state.role;
-    byId('draft-hint').textContent = state.role
-      ? '點位置換路，點 ＋ 連選英雄，點分數看對戰。'
-      : '先點左下方「我的位置」選路。';
+    hint.textContent = state.role ? '點位置換路，點 ＋ 連選英雄，點分數看對戰。' : initialHint;
     const report = scoreLineups(data, state.allies, state.enemies);
     matchupButton.disabled = !report.allies.heroes.length && !report.enemies.heroes.length;
     drawLineup('allies', report.allies);
@@ -436,12 +443,26 @@ export function setupDraft(rankDraft, scoreLineups) {
     state.role = roleSelect.value;
     refresh();
   });
+  for (const choice of document.querySelectorAll('[data-start-role]')) {
+    choice.addEventListener('click', () => {
+      state.role = choice.dataset.startRole;
+      if (rolePrompt.open) {
+        // Only resume a slot when choosing inside its prompt, never after dismissal.
+        rolePrompt.close();
+        const { side, index } = originSlot;
+        refresh(side, index);
+        openPicker(side, index);
+      } else {
+        refresh('allies', 0);
+      }
+    });
+  }
   byId('reset-draft').addEventListener('click', () => {
     state.role = '';
     state.allies.fill('');
     state.enemies.fill('');
     refresh();
-    roleSelect.focus();
+    startRoles.querySelector('button').focus();
   });
   more.addEventListener('click', () => {
     expanded = !expanded;

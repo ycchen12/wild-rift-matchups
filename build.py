@@ -220,6 +220,10 @@ def tier_page(champions, rank_data, patches):
 
 def draft_page(champions, tiers):
     roles = ''.join(f'<option value="{role}">{name}</option>' for role, name in ROLES.items())
+    role_choices = ''.join(
+        f'<button type="button" data-start-role="{role}">{role_symbol("../", role, decorative=True)}{name}</button>'
+        for role, name in ROLES.items()
+    )
     filters = ''.join(role_button('../', role, 'role-filter', 'data-picker-role') for role in ROLES)
     payload = json.dumps(draft_data(champions, tiers), ensure_ascii=False, separators=(',', ':'))
     payload = payload.replace('<', r'\u003c')
@@ -227,7 +231,7 @@ def draft_page(champions, tiers):
     <div class="draft-intro">
       <div>
         <h1>模擬選角</h1>
-        <p id="draft-hint">先點左下方「我的位置」選路。</p>
+        <p id="draft-hint">先選自己的分路，再加入隊友和對手。</p>
       </div>
       <button id="open-matchups" type="button" aria-haspopup="dialog" aria-controls="team-matchups" disabled>
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg>雙方對戰
@@ -237,6 +241,12 @@ def draft_page(champions, tiers):
       </button>
     </div>
     <noscript>請開啟 JavaScript 以使用模擬選角。</noscript>
+    <section id="start-roles" aria-labelledby="start-roles-title" hidden>
+      <p class="role-step">第一步</p>
+      <h2 id="start-roles-title">這場你走哪一路？</h2>
+      <p class="role-guide">選好位置就能看推薦，之後可在「我的位置」換路。</p>
+      <div class="role-choices">{role_choices}</div>
+    </section>
     <div class="draft-board">
       <section class="lineup allies" aria-label="我方隊友">
         <h2>我方 <span id="allies-count"></span><span class="lineup-total" hidden>合計 <strong id="allies-total"></strong></span></h2>
@@ -259,7 +269,7 @@ def draft_page(champions, tiers):
         <div class="lineup-slots" id="enemies"></div>
       </section>
     </div>
-    <section class="suggestions" aria-labelledby="result-title">
+    <section class="suggestions" aria-labelledby="result-title" hidden>
       <div class="result-heading">
         <h2 id="result-title">推薦英雄</h2>
         <button type="button" id="explain" aria-expanded="false" aria-controls="score-rules">計分說明</button>
@@ -272,6 +282,14 @@ def draft_page(champions, tiers):
       <div id="draft-results"></div>
       <button type="button" id="show-more" aria-controls="draft-results" hidden></button>
     </section>
+    <dialog id="role-prompt" aria-labelledby="role-prompt-title" aria-describedby="role-prompt-hint">
+      <div class="role-prompt-heading">
+        <h2 id="role-prompt-title">先選擇你的分路</h2>
+        <button type="button" id="close-role-prompt">取消</button>
+      </div>
+      <p class="role-guide" id="role-prompt-hint"></p>
+      <div class="role-choices">{role_choices}</div>
+    </dialog>
     <dialog id="team-matchups" aria-labelledby="matchups-title">
       <div class="matchup-heading">
         <h2 id="matchups-title">雙方對戰</h2>

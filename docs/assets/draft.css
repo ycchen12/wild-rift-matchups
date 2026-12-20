@@ -14,7 +14,7 @@
 .draft-page h1 { font-size: clamp(1.7rem, 4vw, 2.35rem); }
 .draft-page h2 { font-size: 1.25rem; }
 
-.draft-intro, .result-heading, .picker-heading, .picker-tools, .matchup-heading {
+.draft-intro, .result-heading, .picker-heading, .picker-tools, .matchup-heading, .role-prompt-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -28,7 +28,7 @@
 }
 
 .draft-intro > div { margin-right: auto; }
-#reset-draft, #open-matchups, #close-matchups, #show-more, #close-picker, #apply-picker, #explain {
+#reset-draft, #open-matchups, #close-matchups, #show-more, #close-picker, #close-role-prompt, #apply-picker, #explain {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -45,7 +45,63 @@
 }
 
 .draft-intro button:disabled { opacity: 0.56; cursor: default; }
-:is(#reset-draft, #close-matchups, #show-more, #close-picker):enabled:hover { background: var(--surface-raised); }
+:is(#reset-draft, #close-matchups, #show-more, #close-picker, #close-role-prompt):enabled:hover { background: var(--surface-raised); }
+
+#start-roles, #role-prompt {
+  container-type: inline-size;
+  padding: clamp(1rem, 2.4vw, 2rem);
+}
+
+#start-roles {
+  grid-area: 2 / 2;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  box-shadow: 0 5px 22px #24325906;
+}
+
+#role-prompt { width: 39rem; }
+#start-roles h2 { font-size: clamp(1.25rem, 2.15vw, 1.7rem); }
+.role-step {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--purple);
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+.role-step::before { content: ""; width: 1.35rem; height: 3px; background: currentColor; }
+.role-guide { margin: 0.55rem 0 1.35rem; font-size: 0.95rem; color: var(--muted); text-wrap: pretty; }
+.role-choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.625rem; }
+.role-choices button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 1.2rem 0;
+  color: var(--purple);
+  font-weight: 700;
+  background: color-mix(in srgb, var(--purple) 4%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--purple) 15%, var(--line));
+  border-radius: 0.6rem;
+}
+.role-choices .role-icon { width: 2.25rem; height: 2.25rem; }
+.role-choices button:is(:hover, :focus-visible) { background: var(--selected-surface); border-color: currentColor; }
+
+@container (max-width: 26.25rem) {
+  .role-step { margin-bottom: 0.55rem; font-size: 0.8rem; }
+  .role-guide { margin: 0.4rem 0 0.95rem; font-size: 0.875rem; }
+  .role-choices { gap: 0.35rem; }
+  .role-choices button { padding-block: 0.75rem; gap: 0.4rem; font-size: 0.82rem; }
+  .role-choices .role-icon { width: 1.625rem; height: 1.625rem; }
+}
+
+@media (max-width: 680px) {
+  #start-roles { grid-area: auto / 1 / auto / -1; }
+  #start-roles:not([hidden]) + .draft-board { grid-column: 1 / -1; }
+}
 
 .draft-board {
   container-type: inline-size;
@@ -145,8 +201,8 @@
 }
 
 .add-pick { font-size: 1.75rem; font-weight: 350; line-height: 1; }
-.pick:disabled { cursor: default; opacity: 0.52; }
-.pick:enabled:hover {
+#start-roles:not([hidden]) + .draft-board .pick:not(:hover, :focus-visible) { opacity: 0.6; }
+.pick:hover {
   background: color-mix(in srgb, var(--side) 15%, var(--surface));
   border-color: var(--side);
 }
@@ -597,6 +653,11 @@ button.picker-thumb::after {
 }
 
 @media (max-height: 460px) {
+  #start-roles { padding-block: 0.75rem; }
+  #start-roles .role-step, #start-roles .role-guide { display: none; }
+  #start-roles h2 { margin-bottom: 0.6rem; font-size: 1.25rem; }
+  #start-roles .role-choices button { padding-block: 0.55rem; gap: 0.35rem; }
+  #start-roles .role-icon { width: 1.625rem; height: 1.625rem; }
   .picker-heading { padding-top: 0.35rem; }
   .picker-sides button { padding-inline: 0.55rem; }
   .picker-roster { padding-block: 0.5rem; }

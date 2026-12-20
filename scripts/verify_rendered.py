@@ -67,6 +67,19 @@ def verify_draft_role(page):
     require_same('Draft role options', expected, actual)
 
 
+def verify_start_roles(page):
+    expected = Counter((role, name, (f'../assets/roles/{role}.png',)) for role, name in DRAFT_ROLES.items())
+    for tag, key in [('section', 'start-roles'), ('dialog', 'role-prompt')]:
+        groups = page.xpath('//*[@id=$key]', key=key)
+        check(f'Draft #{key}', [tag], [g.tag for g in groups])
+        actual = Counter()
+        for button in groups[0].xpath('.//*[@data-start-role]'):
+            check(f'#{key} button', ('button', 'button'), (button.tag, button.get('type')))
+            icons = tuple(img.get('src') for img in button.iter('img'))
+            actual[button.get('data-start-role'), button.text_content().strip(), icons] += 1
+        require_same(f'Draft #{key} roles', expected, actual)
+
+
 def verify_source_tiers(page, slug, fire, guides, links):
     classes = {'S+': 's-plus', 'S': 's', 'A': 'a', 'B': 'b', 'C': 'c', '未評級': 'unrated'}
     # Fire shares one guide across roles. Guides may have no link for a role.
@@ -228,7 +241,9 @@ def verify(output):
     home = html.fromstring((output / 'index.html').read_text(encoding='utf-8'))
     verify_home(home, tiers, versions)
     verify_draft_links(home)
-    verify_draft_role(html.fromstring((output / 'draft/index.html').read_text(encoding='utf-8')))
+    draft = html.fromstring((output / 'draft/index.html').read_text(encoding='utf-8'))
+    verify_draft_role(draft)
+    verify_start_roles(draft)
     profiles = 0
     for champion in matchups['champions']:
         slug = champion['slug']
