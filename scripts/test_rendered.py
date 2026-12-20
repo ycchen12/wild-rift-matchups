@@ -4,10 +4,22 @@ import unittest
 
 from lxml import html
 
-from verify_rendered import verify_home, verify_option, verify_profile, verify_source_tiers
+from verify_rendered import verify_draft_links, verify_home, verify_option, verify_profile, verify_source_tiers
 
 
 class RenderedTests(unittest.TestCase):
+    def test_draft_links_require_each_lane_and_its_destination_once(self):
+        roles = [('baron', '上路'), ('jungle', '打野'), ('mid', '中路'), ('duo', '雙人路'), ('support', '輔助')]
+        links = ['<a href="draft/index.html">模擬選角</a>']
+        links += [f'<a data-draft-role="{role}" href="draft/index.html?role={role}"><span>{label}</span></a>'
+                  for role, label in roles]
+        markup = '<nav class="draft-feature">' + ''.join(links) + '</nav>'
+        verify_draft_links(html.fromstring(markup))
+        for before, after in [('上路', '中路'), ('?role=mid', '?role=duo'), (links[0], ''),
+                              (links[1], ''), (links[2], links[2] * 2)]:
+            with self.subTest(before=before), self.assertRaises(ValueError):
+                verify_draft_links(html.fromstring(markup.replace(before, after)))
+
     def test_skill_order_matches_priorities_icons_slots_and_tooltips(self):
         record = dict(sourceUrl='/guide', items=[], spells=[], runes=[], skillOrder=[
             dict(slot=1, name='Sweep', image='sweep.png'),
