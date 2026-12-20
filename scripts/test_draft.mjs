@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createDraftEditor, recommendedCount } from '../docs/assets/draft.mjs';
-import { rankDraft } from '../docs/assets/draft-ranking.mjs';
+import { rankDraft, scoreLineups } from '../docs/assets/draft-ranking.mjs';
 
 const fire = ['fire'];
 const guides = ['guides'];
@@ -120,4 +120,43 @@ test('uses only the requested role and the best individual form, never a merged 
     [['kayn', 'shadow-assassin', 1], ['zed', '', -1]]);
   assert.equal(rankDraft(data, 'jungle', [], ['x'])[0].form, 'rhaast');
   assert.deepEqual(rankDraft(data, 'jungle', ['kayn'], ['zed']), []);
+});
+
+test('lineups count one mirrored matchup across roles, forms, sources and inverse evidence', () => {
+  const direct = profile('a', { counters: { b: both } });
+  const inverse = profile('b', { counteredBy: { a: guides } });
+  const forms = ['red', 'blue'].map((form) => profile('a', { form, role: 'jungle', counters: { b: fire } }));
+  for (const data of [draft(direct, profile('b')), draft(profile('a'), inverse), draft(direct, inverse, ...forms)]) {
+    const { allies, enemies } = scoreLineups(data, ['a'], ['b']);
+    assert.deepEqual(allies, { score: 1, heroes: [
+      { slug: 'a', score: 1, reasons: [{ kind: 'counters', target: 'b', points: 1 }] },
+    ] });
+    assert.deepEqual(enemies, { score: -1, heroes: [
+      { slug: 'b', score: -1, reasons: [{ kind: 'counteredBy', target: 'a', points: -1 }] },
+    ] });
+  }
+});
+
+test('one-sided synergy rewards both teammates, skips self, opponents and empty slots', () => {
+  const data = draft(profile('a', { synergies: { a: fire, b: both, x: guides }, counters: { b: fire } }),
+    profile('b'), profile('x'), profile('neutral'));
+  const { allies, enemies } = scoreLineups(data, ['', 'b', 'neutral', 'a'], ['x', '']);
+  assert.deepEqual(allies, { score: 2, heroes: [
+    { slug: 'b', score: 1, reasons: [{ kind: 'synergies', target: 'a', points: 1 }] },
+    { slug: 'neutral', score: 0, reasons: [] },
+    { slug: 'a', score: 1, reasons: [{ kind: 'synergies', target: 'b', points: 1 }] },
+  ] });
+  assert.deepEqual(enemies, { score: 0, heroes: [{ slug: 'x', score: 0, reasons: [] }] });
+  assert.deepEqual(scoreLineups(data, [], ['', '']).enemies, { score: 0, heroes: [] });
+});
+
+test('opposite verdicts across roles give both champions one neutral conflict', () => {
+  const data = draft(profile('a', { counters: { b: fire } }),
+    profile('a', { role: 'baron', counteredBy: { b: guides } }), profile('b'));
+  const { allies, enemies } = scoreLineups(data, ['b'], ['a']);
+  for (const [team, target] of [[allies, 'a'], [enemies, 'b']]) {
+    assert.equal(team.score, 0);
+    assert.equal(team.heroes[0].score, 0);
+    assert.deepEqual(team.heroes[0].reasons, [{ kind: 'conflicts', target, points: 0 }]);
+  }
 });

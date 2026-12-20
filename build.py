@@ -229,6 +229,9 @@ def draft_page(champions, tiers):
         <h1>模擬選角</h1>
         <p id="draft-hint">先點左下方「我的位置」選路。</p>
       </div>
+      <button id="open-matchups" type="button" aria-haspopup="dialog" aria-controls="team-matchups" disabled>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg>雙方對戰
+      </button>
       <button id="reset-draft" type="button" disabled>
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.4 7"/></svg>重設
       </button>
@@ -269,6 +272,28 @@ def draft_page(champions, tiers):
       <div id="draft-results"></div>
       <button type="button" id="show-more" aria-controls="draft-results" hidden></button>
     </section>
+    <dialog id="team-matchups" aria-labelledby="matchups-title">
+      <div class="matchup-heading">
+        <h2 id="matchups-title">雙方對戰</h2>
+        <button id="close-matchups" type="button" autofocus>關閉</button>
+      </div>
+      <div class="matchup-scroll">
+        <div class="matchup-teams">
+          <section id="matchup-allies" aria-label="我方對戰計分">
+            <h3>我方合計 <span class="team-total"></span></h3>
+            <div class="team-cards"></div>
+          </section>
+          <section id="matchup-enemies" aria-label="敵方對戰計分">
+            <h3>敵方合計 <span class="team-total"></span></h3>
+            <div class="team-cards"></div>
+          </section>
+        </div>
+        <div class="matchup-notes">
+          <p>各隊加總已選英雄的分數。隊友搭配兩人各 +1，克制對手 +1，被克制 −1。</p>
+          <p>已選英雄不限定分路或形態，同一對象只計一次。雙向判定或無紀錄計 0 分。分數不代表勝率。</p>
+        </div>
+      </div>
+    </dialog>
     <dialog id="picker" aria-labelledby="picker-title">
       <div class="picker-heading">
         <h2 id="picker-title">選擇英雄</h2>
@@ -296,9 +321,9 @@ def draft_page(champions, tiers):
     </dialog>
     <script id="draft-data" type="application/json">{payload}</script>
     <script type="module">
-      import {{ rankDraft }} from '../assets/draft-ranking.mjs?v={ASSET_VERSIONS['draft-ranking.mjs']}';
+      import {{ rankDraft, scoreLineups }} from '../assets/draft-ranking.mjs?v={ASSET_VERSIONS['draft-ranking.mjs']}';
       import {{ setupDraft }} from '../assets/draft.mjs?v={ASSET_VERSIONS['draft.mjs']}';
-      setupDraft(rankDraft);
+      setupDraft(rankDraft, scoreLineups);
     </script>
   </main>'''
     return shell('模擬選角', '選擇位置、隊友及對手，依搭配與剋制關係推薦英雄。', '../', content, draft=True)

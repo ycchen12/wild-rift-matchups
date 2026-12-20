@@ -34,6 +34,40 @@ function evaluate(profile, allies, enemies) {
   };
 }
 
+// Only the player's role is known. For picked champions each relationship
+// counts once, even when it appears under several roles, forms or sources.
+export function scoreLineups(data, allies, enemies) {
+  const blue = [...new Set(allies.filter(Boolean))];
+  const red = [...new Set(enemies.filter(Boolean))];
+  const profiles = new Map([...blue, ...red].map((slug) => [slug, []]));
+  for (const profile of data.profiles) profiles.get(profile.slug)?.push(profile);
+
+  const has = (slug, kind, target) => profiles.get(slug).some((p) => p[kind][target]?.length);
+  const counters = (a, b) => has(a, 'counters', b) || has(b, 'counteredBy', a);
+
+  function scoreTeam(team, opponents) {
+    const heroes = team.map((slug) => {
+      const reasons = [];
+      for (const target of team) {
+        if (target !== slug && (has(slug, 'synergies', target) || has(target, 'synergies', slug))) {
+          reasons.push({ kind: 'synergies', target, points: 1 });
+        }
+      }
+      for (const target of opponents) {
+        const wins = counters(slug, target);
+        const loses = counters(target, slug);
+        if (wins && loses) reasons.push({ kind: 'conflicts', target, points: 0 });
+        else if (wins) reasons.push({ kind: 'counters', target, points: 1 });
+        else if (loses) reasons.push({ kind: 'counteredBy', target, points: -1 });
+      }
+      return { slug, reasons, score: reasons.reduce((sum, r) => sum + r.points, 0) };
+    });
+    return { heroes, score: heroes.reduce((sum, hero) => sum + hero.score, 0) };
+  }
+
+  return { allies: scoreTeam(blue, red), enemies: scoreTeam(red, blue) };
+}
+
 export function rankDraft(data, role, allies, enemies) {
   const team = new Set(allies);
   const opponents = new Set(enemies);

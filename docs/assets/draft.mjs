@@ -89,6 +89,40 @@ export function recommendedCount(ranked) {
   return ranked.filter((result) => result.score > 0).length || ranked.length;
 }
 
+function signed(score) {
+  return (score > 0 ? '+' : '') + score;
+}
+
+function scoreText(score) {
+  const points = node('span', 'points', signed(score));
+  points.dataset.sign = Math.sign(score);
+  return points;
+}
+
+function reasonRow(champions, kind, target, points) {
+  const hero = champions[target];
+  const row = node('li', kind, node('span', 'relation', relationLabels[kind]),
+    picture('avatars', target), node('span', 'target', hero.zh));
+  row.title = hero.name;
+  if (points !== undefined) row.append(scoreText(points));
+  return row;
+}
+
+function matchupCard({ slug, score, reasons }, champions) {
+  const name = node('h4', '', picture('avatars', slug), node('span', '', champions[slug].zh), scoreText(score));
+  const card = node('article', 'matchup-hero', name);
+  card.dataset.slug = slug;
+  card.dataset.score = score;
+  if (reasons.length) {
+    const list = node('ul', 'reasons');
+    for (const { kind, target, points } of reasons) list.append(reasonRow(champions, kind, target, points));
+    card.append(list);
+  } else {
+    card.append(node('p', 'no-matchups', '尚無相關紀錄'));
+  }
+  return card;
+}
+
 function recommendation(result, champions, showScore) {
   const { slug, form, tiers, role, score } = result;
   const hero = champions[slug];
@@ -107,28 +141,23 @@ function recommendation(result, champions, showScore) {
   }
   link.append(info);
   if (showScore) {
-    const points = node('span', 'points', (score > 0 ? '+' : '') + score);
-    points.dataset.sign = Math.sign(score);
+    const points = scoreText(score);
     points.title = '陣容適配分數';
     link.append(points);
   }
   link.append(rank, node('span', 'open-hero', '›'));
   const card = node('article', 'suggestion', link);
   const reasons = node('ul', 'reasons');
-  for (const [kind, label] of Object.entries(relationLabels)) {
+  for (const kind of Object.keys(relationLabels)) {
     for (const target of Object.keys(result[kind])) {
-      const opponent = champions[target];
-      const row = node('li', kind, node('span', 'relation', label),
-        picture('avatars', target), node('span', 'target', opponent.zh));
-      row.title = opponent.name;
-      reasons.append(row);
+      reasons.append(reasonRow(champions, kind, target));
     }
   }
   if (reasons.childElementCount) card.append(reasons);
   return card;
 }
 
-export function setupDraft(rankDraft) {
+export function setupDraft(rankDraft, scoreLineups) {
   const data = JSON.parse(byId('draft-data').textContent);
   const { champions } = data;
   const roleSelect = byId('my-role');
@@ -136,6 +165,8 @@ export function setupDraft(rankDraft) {
   const roleIcon = byId('my-role-icon');
   const rolePlaceholder = roleIcon.firstElementChild;
   const state = readDraft(champions, roles);
+  const matchups = byId('team-matchups');
+  const matchupButton = byId('open-matchups');
   const picker = byId('picker');
   const grid = byId('picker-grid');
   const search = byId('picker-search');
@@ -253,14 +284,34 @@ export function setupDraft(rankDraft) {
     picker.close();
     refresh(originSlot.side, originSlot.index);
   });
-  picker.addEventListener('click', (event) => {
-    if (event.target !== picker) return;
-    const box = picker.getBoundingClientRect();
+  for (const dialog of [picker, matchups]) dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
     if (event.clientX < box.left || event.clientX > box.right ||
-        event.clientY < box.top || event.clientY > box.bottom) picker.close();
+        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
   });
 
-  function drawLineup(side) {
+  function openMatchups(slug) {
+    matchups.querySelector('.is-highlighted')?.classList.remove('is-highlighted');
+    matchups.showModal();
+    matchups.querySelector('.matchup-scroll').scrollTop = 0;
+    if (slug) {
+      const card = matchups.querySelector('[data-slug="' + slug + '"]');
+      card.classList.add('is-highlighted');
+      card.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  matchupButton.addEventListener('click', () => openMatchups());
+  byId('close-matchups').addEventListener('click', () => matchups.close());
+
+  function drawLineup(side, report) {
+    const group = byId('matchup-' + side);
+    group.querySelector('.team-total').textContent = signed(report.score);
+    const cards = group.querySelector('.team-cards');
+    cards.replaceChildren(...report.heroes.map((hero) => matchupCard(hero, champions)));
+    if (!report.heroes.length) cards.append(node('p', 'no-matchups', '尚未選擇英雄'));
+
     const slots = byId(side);
     // Insert allies above the role selector without moving it or losing focus.
     const self = slots.querySelector('.self-slot');
@@ -277,12 +328,17 @@ export function setupDraft(rankDraft) {
       const slot = node('div', 'slot', pick);
       if (hero) {
         pick.append(picture('avatars', slug), node('span', 'picked-name', hero.zh));
+        const { score } = report.heroes.find((row) => row.slug === slug);
+        const badge = button('pick-score', hero.zh + ' ' + signed(score) + ' 分，查看對戰明細', signed(score));
+        badge.dataset.sign = Math.sign(score);
+        badge.setAttribute('aria-haspopup', 'dialog');
+        badge.addEventListener('click', () => openMatchups(slug));
         const remove = button('remove-pick', '移除' + hero.zh, '×');
         remove.addEventListener('click', () => {
           team[index] = '';
           refresh(side, index);
         });
-        slot.append(remove);
+        slot.append(badge, remove);
       } else {
         pick.append(node('span', 'add-pick', '+'));
       }
@@ -329,10 +385,12 @@ export function setupDraft(rankDraft) {
     byId('my-role-label').textContent = roles.get(state.role);
     byId('reset-draft').disabled = !state.role;
     byId('draft-hint').textContent = state.role
-      ? '點位置換路，點 ＋ 可連選多位英雄。'
+      ? '點位置換路，點 ＋ 連選英雄，點分數看對戰。'
       : '先點左下方「我的位置」選路。';
-    drawLineup('allies');
-    drawLineup('enemies');
+    const report = scoreLineups(data, state.allies, state.enemies);
+    matchupButton.disabled = !report.allies.heroes.length && !report.enemies.heroes.length;
+    drawLineup('allies', report.allies);
+    drawLineup('enemies', report.enemies);
     if (side) byId(side).querySelector('[data-slot="' + index + '"]').focus({ preventScroll: true });
     drawResults();
     // The sticky teams can be edited while the top picks are offscreen.
