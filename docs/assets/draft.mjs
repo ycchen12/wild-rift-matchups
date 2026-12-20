@@ -183,7 +183,8 @@ export function setupDraft(rankDraft) {
 
   function drawLineup(side) {
     const slots = byId(side);
-    // Keep the position selector mounted so keyboard focus survives role changes.
+    // Insert allies above the role selector without moving it or losing focus.
+    const self = slots.querySelector('.self-slot');
     slots.querySelectorAll('.slot').forEach((slot) => slot.remove());
     const team = state[side];
     byId(side + '-count').textContent = team.filter(Boolean).length + ' / ' + team.length;
@@ -206,7 +207,7 @@ export function setupDraft(rankDraft) {
       } else {
         pick.append(node('span', 'add-pick', '+'));
       }
-      slots.append(slot);
+      slots.insertBefore(slot, self);
     });
   }
 
@@ -230,7 +231,7 @@ export function setupDraft(rankDraft) {
     title.textContent = roles.get(state.role) + (positive ? '推薦' : '英雄');
     if (!active) status.textContent = '目前依評級排序。加入隊友或對手後，會改依陣容推薦。';
     else if (!positive) status.textContent = '目前沒有正分英雄，以下列出可選英雄供參考。';
-    else status.textContent = '有 ' + positive + ' 位英雄符合目前陣容' +
+    else status.textContent = '共 ' + positive + ' 位符合陣容' +
       (!expanded && positive > count ? '，顯示前 ' + count + ' 位。' : '。');
 
     const shown = expanded ? ranked : ranked.slice(0, count);
@@ -251,11 +252,13 @@ export function setupDraft(rankDraft) {
     byId('reset-draft').disabled = !state.role;
     byId('draft-hint').textContent = state.role
       ? '點位置換路，點 ＋ 加入英雄。'
-      : '先點「我的位置」選路，再加入英雄。';
+      : '先點左下方「我的位置」選路。';
     drawLineup('allies');
     drawLineup('enemies');
     if (side) byId(side).querySelector('[data-slot="' + index + '"]').focus({ preventScroll: true });
     drawResults();
+    // The sticky teams can be edited while the top picks are offscreen.
+    if (state.role) byId('result-title').scrollIntoView({ block: 'nearest' });
     saveDraft(state);
   }
 
