@@ -30,6 +30,7 @@ BUILD_SOURCES = {
     'fire': ('Fire 推薦', 'www.wildriftfire.com'),
     'guides': ('Guides 推薦', 'www.wildriftguides.com'),
 }
+SITUATIONAL_CLASSES = {'Situational Items': 'build-item-swaps', 'Situational Runes': 'build-rune-swaps'}
 KAYN_FORMS = {'shadow-assassin': 'Shadow Assassin', 'rhaast': 'Rhaast'}
 TIER_CLASSES = {'S+': 's-plus', 'S': 's', 'A': 'a', 'B': 'b', 'C': 'c', '未評級': 'unrated'}
 
@@ -236,7 +237,10 @@ def build_option(entry):
     name = entry['name']
     replaces = entry.get('replaces')
     condition = entry.get('condition')
-    if condition and replaces and entry.get('group') in ('Situational Items', 'Situational Runes'):
+    if entry.get('group') in SITUATIONAL_CLASSES:
+        # Guides may recommend buying an item early without replacing anything.
+        if entry.get('buildEarly'):
+            condition += ' · Build early'
         icons = '<span aria-hidden="true">→</span>'.join(
             f'<img class="build-icon" src="{escape(image)}" alt="{escape(label)}" title="{escape(label)}" '
             'width="40" height="40" '
@@ -265,11 +269,13 @@ def build_groups(entries, default_label, *, first_row=(), first_row_class='build
     groups = defaultdict(list)
     for entry in entries:
         groups[entry.get('group') or default_label].append(build_option(entry))
-    sections = {
-        label: f'<div class="build-group" lang="en"><h5>{escape(label)}</h5>'
-        f'<ul class="build-options">{"".join(options)}</ul></div>'
-        for label, options in groups.items()
-    }
+    sections = {}
+    for label, options in groups.items():
+        layout = f' {SITUATIONAL_CLASSES[label]}' if label in SITUATIONAL_CLASSES else ''
+        sections[label] = (
+            f'<div class="build-group" lang="en"><h5>{escape(label)}</h5>'
+            f'<ul class="build-options{layout}">{"".join(options)}</ul></div>'
+        )
     row = ''.join(sections.pop(label, '') for label in first_row)
     if row:
         return '\n'.join([f'<div class="{first_row_class}">{row}</div>', *sections.values()])
@@ -458,7 +464,17 @@ def merge_builds(champions, source, snapshot):
                         or (form and ((slug, role) != ('kayn', 'jungle') or form not in KAYN_FORMS))):
                     raise ValueError(f'Invalid {source} build for {slug}/{role}')
                 for category in ('items', 'spells', 'runes'):
+                    recommended = {(item['name'], item.get('image')) for item in record[category]
+                                   if item.get('group') not in SITUATIONAL_CLASSES}
                     for entry in record[category]:
+                        if entry.get('group') in SITUATIONAL_CLASSES:
+                            old = entry.get('replaces'), entry.get('replacesImage')
+                            if entry.get('buildEarly'):
+                                valid = source == 'guides' and category == 'items' and not any(old)
+                            else:
+                                valid = all(old) and (source != 'guides' or old in recommended)
+                            if not valid or not entry.get('condition') or not entry.get('image'):
+                                raise ValueError(f'Incomplete {source} swap for {slug}/{role}: {entry}')
                         images = (urlsplit(entry[key]) for key in ('image', 'replacesImage') if entry.get(key))
                         if not entry['name'] or any(url.scheme != 'https' or not url.hostname for url in images):
                             raise ValueError(f'Invalid {source} {category} for {slug}/{role}')
