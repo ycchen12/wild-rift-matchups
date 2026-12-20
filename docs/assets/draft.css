@@ -526,8 +526,7 @@ button.picker-thumb::after {
   width: 1.1rem;
 }
 #picker-status { color: var(--side); font-weight: 650; font-size: 0.85rem; }
-.picker-tools { align-items: flex-start; padding: 0 var(--picker-pad) 0.6rem; border-bottom: 1px solid var(--line); }
-.picker-tools .champion-search { flex: 0 1 22rem; min-width: 0; }
+.picker-tools { padding: 0 var(--picker-pad) 0.8rem; border-bottom: 1px solid var(--line); }
 .picker-filters { display: flex; gap: 0.35rem; }
 .picker-filters button { padding: 0.4rem; }
 #picker-grid {
@@ -643,7 +642,7 @@ button.picker-thumb::after {
 
 @media (max-width: 610px) and (min-height: 380px), (max-width: 459px) {
   .picker-tools { flex-direction: column; align-items: stretch; gap: 0.5rem; padding-bottom: 0.55rem; }
-  .picker-tools .champion-search { flex: auto; }
+  .picker-tools .search-field { flex: auto; }
   .picker-filters { display: grid; grid-template-columns: repeat(6, 1fr); }
   .picker-filters button { min-width: 0; }
 }

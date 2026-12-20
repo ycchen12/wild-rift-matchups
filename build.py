@@ -76,14 +76,10 @@ def role_filter_controls(prefix, roles, class_name, filter_attribute):
 
 def champion_search(*, picker=False):
     attributes = 'id="picker-search" autocomplete="off" autofocus' if picker else 'data-champion-search'
-    return f'''<div class="champion-search">
-          <label class="search-field">
-            <span class="search-icon" aria-hidden="true"></span>
-            <input type="search" {attributes} aria-label="搜尋英雄" aria-describedby="search-hint"
-                   placeholder="搜尋中英文名稱或暱稱">
-          </label>
-          <p id="search-hint">繁簡通用 · <span>小法師 → Veigar</span> · <span>MF → 好運姐</span></p>
-        </div>'''
+    return f'''<label class="search-field">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input type="search" {attributes} aria-label="搜尋英雄" placeholder="搜尋中英文名稱或暱稱">
+        </label>'''
 
 
 def search_script(champions, prefix):
@@ -229,8 +225,8 @@ def tier_page(champions, rank_data, patches):
           {filters}
         </div>
         {champion_search()}
-        <p class="listing-info" aria-live="polite" data-count></p>
       </div>
+      <p class="listing-info" aria-live="polite" data-count></p>
       <div class="tier-board">{rows}</div>
       <p class="empty-state" data-empty hidden>找不到符合條件的英雄。</p>
     </div>
