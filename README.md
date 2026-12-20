@@ -2,7 +2,17 @@
 
 Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽谷》）的非官方繁體中文查詢網站。選角時，可以依位置找英雄，看看他擅長對付誰、容易被誰剋制，以及適合和哪些隊友搭配。選好英雄後，也能在同一頁比較 Wild Rift Fire 和 Wild Rift Guides 的技能加點、出裝、召喚師技能與符文推薦。
 
-**[開啟 Rift Matchups 網站](https://ycchen12.github.io/wild-rift-matchups/)**
+**[英雄列表](https://ycchen12.github.io/wild-rift-matchups/)** · **[模擬選角](https://ycchen12.github.io/wild-rift-matchups/draft/index.html)**
+
+## 模擬選角
+
+1. 先選自己的位置，再按「＋」加入已選的英雄。你可以輸入中英文名稱，或用位置圖示篩選英雄。兩隊合計最多選 4 位隊友和 5 位對手，英雄不能重複。
+2. 點選頭像可換人，按「×」移除。切換自己的位置會保留陣容，按「重設」則清空選擇。複製目前網址可以分享陣容。
+3. 下方只列出你的位置可用、雙方尚未選走的英雄。點選推薦卡片上的英雄名稱可查看該位置的完整攻略。[試試輔助範例](https://ycchen12.github.io/wild-rift-matchups/draft/index.html?role=support&allies=jinx&enemies=leona)，看看哪些輔助能搭配吉茵珂絲並克制雷歐娜。
+
+推薦採用 Fire 和 Guides 的對戰資料。每位可搭配的隊友和可克制的對手各加 1 分，每位會克制你的對手扣 1 分。同一英雄只計一次，雙向判定或缺乏資料都不計分。其他已選英雄只看英雄名稱，不限定分路。隊友的搭配紀錄會雙向查找。慨影兩種形態各自計分，僅顯示排序較前的形態。
+
+同分時依序比較有利關係數、兩站共同支持的有利關係數、可用評級的平均排名，最後依英文名排序。尚未選人時先列出該分路評級較高的英雄。分數只用來比較搭配，不代表勝率。
 
 ## 怎麼用
 
@@ -68,6 +78,7 @@ CI 不會改寫快照。若資料有變動，請檢查原攻略和版本、更�
 
 ### 驗證範圍
 
+- 模擬選角會核對英雄名單、分路、形態、評級和對戰來源，並測試選角排除、衝突處理與推薦排序。
 - 比對兩站的公開攻略清單、英雄位置、慨影形態、版本和攻略連結。Fire 尚標為 TBD 且沒有對戰區塊的預告頁會列在報告供參考。
 - 比對兩站分級表與各自的評級快照，另核對 Guides 每份攻略上的評級。逐頁檢查首頁的 Fire 排名，以及英雄頁各位置的 Fire 和 Guides 評級與「未評級」標示。
 - 依各站定義核對剋制、被剋制、推薦隊友，再核對網站的反向紀錄、來源與判定標註。兩站各自比對，允許兩站意見不同。
@@ -76,11 +87,12 @@ CI 不會改寫快照。若資料有變動，請檢查原攻略和版本、更�
 
 ### 在本機執行
 
-建議在虛擬環境中執行。只有最後一行會讀取即時攻略。
+建議在虛擬環境中執行。推薦排序測試另使用 Node.js 20 以上版本。只有最後一行會讀取即時攻略。
 
 ```sh
 python3 -m pip install -r scripts/requirements-ci.txt
 python3 -m unittest discover -s scripts
+node --test scripts/test_draft.mjs
 python3 build.py
 python3 scripts/verify_site.py
 python3 scripts/verify_rendered.py
