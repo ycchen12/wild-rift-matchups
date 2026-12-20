@@ -272,7 +272,16 @@ def draft_page(champions, tiers):
     <dialog id="picker" aria-labelledby="picker-title">
       <div class="picker-heading">
         <h2 id="picker-title">選擇英雄</h2>
-        <button id="close-picker" type="button" aria-label="關閉">×</button>
+        <div class="picker-sides" role="group" aria-label="選擇隊伍">
+          <button type="button" data-picker-side="allies">我方 <span></span></button>
+          <button type="button" data-picker-side="enemies">敵方 <span></span></button>
+        </div>
+        <button id="close-picker" type="button">取消</button>
+        <button id="apply-picker" type="button">完成</button>
+      </div>
+      <div class="picker-roster">
+        <div id="picker-lineup"></div>
+        <span id="picker-status" role="status"></span>
       </div>
       <div class="picker-tools">
         <label class="search-field"><span class="search-icon" aria-hidden="true"></span>
@@ -282,8 +291,8 @@ def draft_page(champions, tiers):
           <button type="button" class="role-filter" data-picker-role="all" aria-pressed="true">All</button>{filters}
         </div>
       </div>
-      <div id="picker-grid"></div>
       <p id="picker-empty" role="status" hidden>找不到符合的英雄，請更換名稱或分路。</p>
+      <div id="picker-grid"></div>
     </dialog>
     <script id="draft-data" type="application/json">{payload}</script>
     <script type="module">

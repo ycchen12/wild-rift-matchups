@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createDraftEditor, recommendedCount } from '../docs/assets/draft.mjs';
 import { rankDraft } from '../docs/assets/draft-ranking.mjs';
 
 const fire = ['fire'];
@@ -14,6 +15,49 @@ function draft(...profiles) {
   const champions = Object.fromEntries(profiles.map(({ slug }) => [slug, { name: slug }]));
   return { champions, profiles };
 }
+
+test('editing replaces the clicked slot, skips occupied slots and wraps without committing', () => {
+  const state = { role: 'mid', allies: ['', 'a', 'b', ''], enemies: ['x', '', '', '', ''] };
+  const { teams, next, toggle } = createDraftEditor(state, 'allies', 1);
+  assert.deepEqual(next, { allies: 1, enemies: 1 });
+  toggle('allies', 'c');
+  assert.deepEqual(teams.allies, ['', 'c', 'b', '']);
+  assert.equal(next.allies, 3);
+  toggle('allies', 'd');
+  assert.equal(next.allies, 0);
+  toggle('enemies', 'a');
+  assert.deepEqual(teams.enemies, ['x', 'a', '', '', '']);
+  assert.deepEqual(state, { role: 'mid', allies: ['', 'a', 'b', ''], enemies: ['x', '', '', '', ''] });
+});
+
+test('full teams reject new picks but allow removal and moving a champion across teams', () => {
+  const state = { role: 'mid', allies: ['a', 'b', 'c', 'd'], enemies: ['x', 'y', 'z', 'w', ''] };
+  const { teams, next, canPick, toggle } = createDraftEditor(state, 'enemies', 4);
+  assert.equal(next.allies, -1);
+  assert.equal(canPick('enemies', 'b'), false);
+  toggle('enemies', 'b');
+  assert.equal(teams.enemies[4], '');
+  assert.equal(canPick('allies', 'e'), false);
+  toggle('allies', 'e');
+  assert.deepEqual(teams.allies, ['a', 'b', 'c', 'd']);
+  assert.equal(canPick('allies', 'b'), true);
+  toggle('allies', 'b');
+  assert.equal(next.allies, 1);
+  assert.equal(canPick('enemies', 'b'), true);
+  toggle('enemies', 'b');
+  assert.equal(next.enemies, -1);
+  toggle('enemies', 'y');
+  toggle('allies', 'y');
+  assert.deepEqual(teams, { allies: ['a', 'y', 'c', 'd'], enemies: ['x', '', 'z', 'w', 'b'] });
+});
+
+test('recommendations include every positive score or the entire list when none are positive', () => {
+  const count = (...scores) => recommendedCount(scores.map((score) => ({ score })));
+  assert.equal(count(4, 3, 2, 2, 1, 1, 1, 1, 0, -1), 8);
+  assert.equal(count(0, 0, -1), 3);
+  assert.equal(count(-1, -2), 2);
+  assert.equal(count(), 0);
+});
 
 test('excludes picked champions and counts each matching champion once', () => {
   const data = draft(profile('ally'), profile('enemy'), profile('candidate', {
