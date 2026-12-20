@@ -219,10 +219,7 @@ def tier_page(champions, rank_data, patches):
 
 
 def draft_page(champions, tiers):
-    roles = ''.join(f'''<button type="button" class="draft-role" data-role="{role}" aria-pressed="false">
-          <img class="role-art" src="../assets/banners/{slug}.webp" alt="">
-          {role_symbol('../', role, decorative=True)}<span>{ROLES[role]}</span>
-        </button>''' for role, slug in DRAFT_ART.items())
+    roles = ''.join(f'<option value="{role}">{name}</option>' for role, name in ROLES.items())
     filters = ''.join(role_button('../', role, 'role-filter', 'data-picker-role') for role in ROLES)
     payload = json.dumps(draft_data(champions, tiers), ensure_ascii=False, separators=(',', ':'))
     payload = payload.replace('<', r'\u003c')
@@ -230,18 +227,29 @@ def draft_page(champions, tiers):
     <div class="draft-intro">
       <div>
         <h1>模擬選角</h1>
-        <p id="draft-hint">先選擇你的位置，再加入雙方已選的英雄。</p>
+        <p id="draft-hint">先點「我的位置」選路，再加入英雄。</p>
       </div>
       <button id="reset-draft" type="button" disabled>
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.4 7"/></svg>重設
       </button>
     </div>
     <noscript>請開啟 JavaScript 以使用模擬選角。</noscript>
-    <div class="draft-roles" role="group" aria-label="選擇你的位置">{roles}</div>
     <div class="draft-board">
       <section class="lineup allies" aria-label="我方隊友">
         <h2>我方隊友 <span id="allies-count"></span></h2>
-        <div class="lineup-slots" id="allies"></div>
+        <div class="lineup-slots" id="allies">
+          <label class="self-slot">
+            <span id="my-role-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+              </svg>
+            </span>
+            <span id="my-role-label" aria-hidden="true">我的位置</span>
+            <select id="my-role" aria-label="我的位置" autocomplete="off">
+              <option value="" disabled selected>我的位置</option>{roles}
+            </select>
+          </label>
+        </div>
       </section>
       <span class="versus" aria-hidden="true">VS</span>
       <section class="lineup enemies" aria-label="敵方英雄">

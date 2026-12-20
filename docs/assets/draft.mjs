@@ -102,8 +102,10 @@ function recommendation(result, champions, showScore) {
 export function setupDraft(rankDraft) {
   const data = JSON.parse(byId('draft-data').textContent);
   const { champions } = data;
-  const roleButtons = [...document.querySelectorAll('.draft-role')];
-  const roles = new Map(roleButtons.map((b) => [b.dataset.role, b.textContent.trim()]));
+  const roleSelect = byId('my-role');
+  const roles = new Map([...roleSelect.options].map((option) => [option.value, option.label]));
+  const roleIcon = byId('my-role-icon');
+  const rolePlaceholder = roleIcon.firstElementChild;
   const state = readDraft(champions, roles);
   const picker = byId('picker');
   const grid = byId('picker-grid');
@@ -181,13 +183,8 @@ export function setupDraft(rankDraft) {
 
   function drawLineup(side) {
     const slots = byId(side);
-    slots.replaceChildren();
-    if (side === 'allies') {
-      const self = node('div', 'self-slot');
-      if (state.role) self.append(picture('roles', state.role));
-      self.append(node('span', '', state.role ? '我 · ' + roles.get(state.role) : '我的位置'));
-      slots.append(self);
-    }
+    // Keep the position selector mounted so keyboard focus survives role changes.
+    slots.querySelectorAll('.slot').forEach((slot) => slot.remove());
     const team = state[side];
     byId(side + '-count').textContent = team.filter(Boolean).length + ' / ' + team.length;
     team.forEach((slug, index) => {
@@ -248,11 +245,13 @@ export function setupDraft(rankDraft) {
 
   function refresh(side, index) {
     expanded = false;
-    for (const b of roleButtons) b.setAttribute('aria-pressed', String(state.role === b.dataset.role));
+    roleSelect.value = state.role;
+    roleIcon.replaceChildren(state.role ? picture('roles', state.role) : rolePlaceholder);
+    byId('my-role-label').textContent = roles.get(state.role);
     byId('reset-draft').disabled = !state.role;
     byId('draft-hint').textContent = state.role
-      ? '點選 ＋ 加入英雄，點選頭像可更換。'
-      : '先選擇你的位置，再加入雙方已選的英雄。';
+      ? '點位置換路，點 ＋ 加入英雄。'
+      : '先點「我的位置」選路，再加入英雄。';
     drawLineup('allies');
     drawLineup('enemies');
     if (side) byId(side).querySelector('[data-slot="' + index + '"]').focus({ preventScroll: true });
@@ -260,8 +259,8 @@ export function setupDraft(rankDraft) {
     saveDraft(state);
   }
 
-  for (const b of roleButtons) b.addEventListener('click', () => {
-    state.role = b.dataset.role;
+  roleSelect.addEventListener('change', () => {
+    state.role = roleSelect.value;
     refresh();
   });
   byId('reset-draft').addEventListener('click', () => {
@@ -269,7 +268,7 @@ export function setupDraft(rankDraft) {
     state.allies.fill('');
     state.enemies.fill('');
     refresh();
-    roleButtons[0].focus();
+    roleSelect.focus();
   });
   more.addEventListener('click', () => {
     expanded = !expanded;

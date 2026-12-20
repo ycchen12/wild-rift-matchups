@@ -40,69 +40,10 @@
 #reset-draft:disabled { opacity: 0.56; cursor: default; }
 :is(#reset-draft, #show-more, #close-picker):enabled:hover { background: var(--surface-raised); }
 
-.draft-roles, .lineup-slots {
+.lineup-slots {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(0.35rem, 1vw, 0.8rem);
-}
-
-.draft-roles { margin-top: 1.25rem; }
-.draft-role {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.5rem;
-  min-height: clamp(5.4rem, 9vw, 6.5rem);
-  padding: 0.7rem clamp(0.6rem, 1.25vw, 1rem);
-  overflow: hidden;
-  border: 0;
-  border-radius: 0.65rem;
-  background: #11192a;
-  color: #fff;
-  font-weight: 780;
-  font-size: 1.05rem;
-  text-shadow: 0 1px 4px #080e20;
-}
-
-.role-art, .draft-role::before {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.role-art {
-  z-index: -2;
-  object-fit: cover;
-  object-position: 55% 36%;
-  transition: transform 180ms;
-}
-
-.draft-role::before {
-  content: "";
-  z-index: -1;
-  background: linear-gradient(95deg, #080e23eb, #0c142cb3 32%, #11182b10 85%);
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px #ffffff24;
-}
-
-.draft-role .role-icon { width: 1.65rem; height: 1.65rem; filter: none; }
-.draft-role:hover .role-art { transform: scale(1.06); }
-.draft-role[aria-pressed="true"]::before { box-shadow: inset 0 0 0 3px var(--gold); }
-.draft-role[aria-pressed="true"] { color: #ffe3a7; }
-.draft-role[aria-pressed="true"]::after {
-  content: "✓";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 1.65rem;
-  padding-bottom: 0.1rem;
-  background: var(--gold);
-  color: #151c30;
-  border-bottom-left-radius: 0.6rem;
-  font-size: 0.95rem;
 }
 
 .draft-board {
@@ -174,6 +115,8 @@
 }
 
 .self-slot {
+  position: relative;
+  container-type: inline-size;
   flex-direction: column;
   font-weight: 700;
   font-size: clamp(0.7rem, 1.15vw, 0.85rem);
@@ -183,7 +126,44 @@
   background: color-mix(in srgb, var(--gold) 16%, var(--surface));
 }
 
-.self-slot img { width: 34%; filter: var(--role-icon-filter); }
+#my-role-icon { width: 34%; }
+#my-role-icon svg { display: block; }
+#my-role-icon img { filter: var(--role-icon-filter); }
+@container (min-width: 3.75rem) {
+  .self-slot:has(img) #my-role-label::before { content: "我 · "; }
+}
+
+.self-slot::after {
+  content: "";
+  position: absolute;
+  top: 9%;
+  right: 10%;
+  width: 0.48rem;
+  height: 0.48rem;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* The native menu covers the entire card, including the icon. */
+#my-role {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.self-slot:is(:hover, :focus-within) {
+  background: color-mix(in srgb, var(--gold) 30%, var(--surface));
+  border-color: var(--position-selected-border);
+}
+
+.self-slot:focus-within { outline: 2px solid var(--brass); outline-offset: 2px; }
+
 .pick:has(img) {
   position: relative;
   overflow: hidden;
@@ -361,8 +341,6 @@ body:has(#picker[open]) { overflow: hidden; }
 }
 
 @media (max-width: 880px) {
-  .draft-role { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 0.2rem; }
-  .draft-role::before { background: linear-gradient(40deg, #080e23ee, #121a3044 80%); }
   .lineup-slots { gap: 0.55rem; }
 }
 
@@ -382,10 +360,6 @@ body:has(#picker[open]) { overflow: hidden; }
 
 @media (max-width: 670px) {
   #draft-results { grid-template-columns: minmax(0, 1fr); }
-  .draft-role { align-items: center; padding: 0.55rem 0; font-size: 0.85rem; }
-  .draft-role::before { background: linear-gradient(0deg, #080e23f5, #11182b20); }
-  .draft-role .role-icon { width: 1.3rem; height: 1.3rem; }
-  .draft-role[aria-pressed="true"]::after { width: 1.25rem; font-size: 0.8rem; }
   .picker-heading, .picker-tools { padding-inline: 0.85rem; }
   #picker-grid { grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr)); padding: 0.55rem; gap: 0.25rem; }
   .choice { font-size: 0.76rem; }
@@ -398,7 +372,7 @@ body:has(#picker[open]) { overflow: hidden; }
   .self-slot, .pick { aspect-ratio: 0.92; }
   .picked-name { padding-inline: 0; font-size: 0.65rem; }
   .self-slot { gap: 0.15rem; }
-  .self-slot span { font-size: 0.65rem; }
+  #my-role-label { font-size: 0.65rem; }
   .suggestion-link { padding: 0.75rem; gap: 0.5rem; }
   .draft-tiers { gap: 0.5rem; }
 }
