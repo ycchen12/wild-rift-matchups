@@ -28,7 +28,7 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 
 首頁集中標示評級、對戰和出裝的資料版本，並分別列出 Fire 和 Guides。兩站版本不同時仍會顯示雙方的紀錄。
 
-賽勒斯和雷珂煞的打野位置已有攻略，首頁依 Fire 分級表標為未評級。慨影在首頁以打野列出，英雄頁分開顯示兩種形態。
+慨影在首頁以打野列出，英雄頁分開顯示兩種形態。
 
 - **Wild Rift Fire 對戰。** 從其他英雄的「被誰剋制」名單反查本頁英雄能剋制誰。推薦隊友合併原攻略與其他英雄的反向推薦，依英雄與位置去除重複。評級和位置圖示也來自該站。 [Wild Rift Fire 分級表](https://www.wildriftfire.com/tier-list)
 - **Wild Rift Guides 對戰。** 收錄 188 份 7.3h 的英雄位置攻略（含雷珂煞打野與慨影雙形態）。原站的 `Good Matchups`、`英雄名 Counters` 和 `Synergies` 分別對應本網站的 `Counters`、`Countered By` 和 `Synergizes With`。對手或隊友的位置圖示依 Wild Rift Fire 資料顯示。 [對戰快照](data/guides-matchups.json) · [位置攻略清單](https://www.wildriftguides.com/sitemap.xml)
