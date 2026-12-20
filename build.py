@@ -227,7 +227,7 @@ def draft_page(champions, tiers):
     <div class="draft-intro">
       <div>
         <h1>模擬選角</h1>
-        <p id="draft-hint">先點「我的位置」選路，再加入英雄。</p>
+        <p id="draft-hint">先點左下方「我的位置」選路。</p>
       </div>
       <button id="reset-draft" type="button" disabled>
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.4 7"/></svg>重設
@@ -236,7 +236,7 @@ def draft_page(champions, tiers):
     <noscript>請開啟 JavaScript 以使用模擬選角。</noscript>
     <div class="draft-board">
       <section class="lineup allies" aria-label="我方隊友">
-        <h2>我方隊友 <span id="allies-count"></span></h2>
+        <h2>我方 <span id="allies-count"></span></h2>
         <div class="lineup-slots" id="allies">
           <label class="self-slot">
             <span id="my-role-icon" aria-hidden="true">
@@ -251,9 +251,8 @@ def draft_page(champions, tiers):
           </label>
         </div>
       </section>
-      <span class="versus" aria-hidden="true">VS</span>
       <section class="lineup enemies" aria-label="敵方英雄">
-        <h2>敵方英雄 <span id="enemies-count"></span></h2>
+        <h2>敵方 <span id="enemies-count"></span></h2>
         <div class="lineup-slots" id="enemies"></div>
       </section>
     </div>
