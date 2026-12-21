@@ -235,7 +235,6 @@ ol {
 
 .language-picker {
   position: relative;
-  width: auto;
   margin-right: -0.85rem;
 }
 
@@ -244,21 +243,15 @@ ol {
   outline-offset: 3px;
 }
 
-.language-picker svg {
-  position: absolute;
-  left: 0.65rem;
-  pointer-events: none;
-}
-
+/* Keep the native menu and keyboard controls over the entire icon. */
 #language-select {
-  min-height: 2.625rem;
-  padding: 0 0.35rem 0 2.25rem;
-  color: inherit;
-  background: transparent;
-  font-size: 0.9rem;
-  font-weight: 650;
-  border: 0;
-  outline: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font-size: 1rem;
+  opacity: 0;
   cursor: pointer;
 }
 
@@ -1673,9 +1666,7 @@ img.card-image {
 
 @media (max-width: 620px) {
   .header-inner { column-gap: 0.5rem; }
-  .language-picker { width: 2.75rem; margin-right: 0; }
-  .language-picker svg { left: auto; }
-  #language-select { position: absolute; inset: 0; width: 100%; padding: 0; font-size: 1rem; opacity: 0; }
+  .language-picker { margin-right: 0; }
   .page-switch { padding-inline: 0.5rem; }
 }
 

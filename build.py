@@ -155,8 +155,9 @@ def shell(titles, descriptions, prefix, content, *, current=False, draft=False):
       <a class="wordmark" href="{prefix}index.html"{page}><span class="wordmark-mark" aria-hidden="true">◈</span> Rift Matchups</a>
       {nav}
       <label class="language-picker" title="語言" {i18n('语言', 'Language', 'title')} hidden>
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-          <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 2v3M2 5h12m-2.5 0C10.6 10 7.4 13.8 2.5 16M5 8c1.3 2.9 3.5 5 6.2 6.5"/>
+          <path d="M12 21 17 9l5 12m-8.3-4h6.6"/>
         </svg>
         <select id="language-select" aria-label="語言" {i18n('语言', 'Language', 'aria-label')} autocomplete="off">
           <option lang="zh-Hant" value="zh-Hant" selected>正體中文</option>
