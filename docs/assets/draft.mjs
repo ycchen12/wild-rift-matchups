@@ -173,12 +173,14 @@ function recommendation(result, champions, showScore) {
   if (name !== hero.name) info.append(node('span', 'en-name', hero.name));
   if (form) info.append(node('span', 'form-name', form));
   const rank = node('div', 'draft-tiers');
-  for (const source of ['fire', 'guides']) {
-    const tier = tiers[source];
+  for (const source of ['Fire', 'Guides']) {
+    const tier = tiers[source.toLowerCase()];
     const badge = node('strong', '', tier || '—');
     badge.dataset.tier = tier ? tier.toLowerCase().replace('+', '-plus') : 'unrated';
-    if (!tier) badge.title = t('未評級', '未评级', 'Unrated');
-    rank.append(node('span', '', source === 'fire' ? 'Fire ' : 'Guides ', badge));
+    badge.title = source + ' · ' + (tier || t('未評級', '未评级', 'Unrated'));
+    badge.setAttribute('role', 'img');
+    badge.setAttribute('aria-label', badge.title);
+    rank.append(badge);
   }
   link.append(info);
   if (showScore) {
