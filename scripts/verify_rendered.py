@@ -1,4 +1,4 @@
-"""Verify rendered languages, build cards, tier rows and patch labels against local snapshots."""
+"""Verify rendered languages, build cards, tier rows and rating sources."""
 
 import argparse
 import re
@@ -68,7 +68,15 @@ def verify_names(container, kind, names):
           (primary.getnext() is secondary, secondary.text, secondary.get('lang')))
 
 
-def verify_home(page, tiers, versions):
+def verify_home(page, tiers):
+    intro, = page.find_class('catalog-intro')
+    check('Tier list introduction', ['h1', 'p'], [child.tag for child in intro])
+    description = intro.find('p')
+    for label in (description.text, description.get('data-hans-text'), description.get('data-en-text')):
+        for source in ('Wild Rift Fire', 'Wild Rift Guides'):
+            if source not in (label or ''):
+                raise ValueError(f'Missing tier source {source} in {label!r}')
+
     expected = defaultdict(list)
     for entry in tiers['entries'] + tiers['unrated']:
         expected[entry.get('tier', '未評級')].append((entry['id'], entry['role'].lower()))
@@ -81,14 +89,6 @@ def verify_home(page, tiers, versions):
             cards.append((link.champion, link.role))
         check(f'Tier {label}', expected.pop(label, None), cards)
     check('Missing tier rows', [], list(expected))
-
-    # A single badge can cover multiple sections when they share a patch.
-    actual = Counter()
-    for row in page.xpath('//dl[@class="catalog-versions"]/div'):
-        for badge in row.xpath('dd/span'):
-            for section in badge.text.strip().split('、'):
-                actual[row.findtext('dt'), section, badge.findtext('strong')] += 1
-    require_same('Patch labels', Counter(versions), actual)
 
 
 def verify_draft_links(page):
@@ -280,20 +280,12 @@ def verify(output):
         fire[entry['id']][entry['role'].lower()] = entry.get('tier', '未評級')
     matchups = read_snapshot('matchups')
     builds = {source: read_snapshot(f'{source}-builds') for source in ('fire', 'guides')}
-    versions = [('Fire', '評級', tiers['patch']), ('Fire', '對戰', matchups['patch']),
-                ('Guides', '評級', guides['patch']),
-                ('Guides', '對戰', read_snapshot('guides-matchups')['patch'])]
-    for source, snapshot in builds.items():
-        patches = {record.get('patch', snapshot['patch']) or '版本未標'
-                   for roles in snapshot['champions'].values()
-                   for records in roles.values() for record in records}
-        versions.append((source.title(), '出裝', '、'.join(sorted(patches))))
 
     simplified = read_snapshot('champion-names-zh-Hans')
     names = {c['slug']: (c['zh'], simplified[c['slug']], c['name']) for c in matchups['champions']}
     home = html.fromstring((output / 'index.html').read_text(encoding='utf-8'))
     verify_languages(home, 'home')
-    verify_home(home, tiers, versions)
+    verify_home(home, tiers)
     for card in home.find_class('champion-card'):
         verify_names(card, 'card', names[read_champion_link(card.get('href'), '').champion])
     verify_draft_links(home)
@@ -311,7 +303,7 @@ def verify(output):
         for card in page.find_class('matchup-card'):
             verify_names(card, 'match', names[read_champion_link(card.get('href'), '../../').champion])
         profiles += verify_champion(page, slug, builds, fire[slug], guides['champions'].get(slug, {}))
-    print(f'Verified three languages, tier rows, source tiers, patch labels and {profiles} rendered builds.')
+    print(f'Verified three languages, tier list introduction, tier rows, source tiers and {profiles} rendered builds.')
 
 
 if __name__ == '__main__':

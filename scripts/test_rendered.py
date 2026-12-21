@@ -164,24 +164,26 @@ class RenderedTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'icons'):
             verify_option('Fire', entry, option)
 
-    def test_same_link_in_wrong_tier_or_wrong_patch(self):
+    def test_home_tier_and_rating_sources_in_one_paragraph(self):
         tiers = dict(entries=[dict(id='ambessa', role='Baron', tier='S+')], unrated=[])
-        versions = [('Fire', '評級', '7.3h'), ('Fire', '對戰', '7.3h'),
-                    ('Guides', '評級', '7.3g'), ('Guides', '對戰', '7.3g')]
         page = html.fromstring('''<main>
+            <div class="catalog-intro">
+              <h1>英雄分級表</h1>
+              <p data-hans-text="Wild Rift Fire 和 Wild Rift Guides"
+                 data-en-text="Wild Rift Fire and Wild Rift Guides">Wild Rift Fire 與 Wild Rift Guides</p>
+            </div>
             <section class="tier-row"><h2><span>S+</span></h2>
               <li class="tier-card" data-role="baron">
                 <a href="champions/ambessa/index.html?role=baron">Ambessa</a></li>
-            </section>
-            <dl class="catalog-versions">
-              <div><dt>Fire</dt><dd><span>評級、對戰 <strong>7.3h</strong></span></dd></div>
-              <div><dt>Guides</dt><dd><span>評級、對戰 <strong>7.3g</strong></span></dd></div>
-            </dl></main>''')
-        verify_home(page, tiers, versions)
+            </section></main>''')
+        verify_home(page, tiers)
         page.find('.//h2/span').text = 'S'
         with self.assertRaisesRegex(ValueError, 'Tier'):
-            verify_home(page, tiers, versions)
+            verify_home(page, tiers)
         page.find('.//h2/span').text = 'S+'
-        page.xpath('.//strong')[-1].text = '7.3h'
-        with self.assertRaisesRegex(ValueError, 'Patch'):
-            verify_home(page, tiers, versions)
+        page.find('.//p').set('data-en-text', 'Wild Rift Fire')
+        with self.assertRaisesRegex(ValueError, 'Wild Rift Guides'):
+            verify_home(page, tiers)
+        page.find('.//div').append(html.fromstring('<dl class="catalog-versions"></dl>'))
+        with self.assertRaisesRegex(ValueError, 'Tier list introduction'):
+            verify_home(page, tiers)
