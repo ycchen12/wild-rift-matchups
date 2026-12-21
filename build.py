@@ -194,14 +194,19 @@ def champion_href(slug, prefix, role=None):
     return f'{path}?{urlencode({"role": role})}' if role else path
 
 
+def champion_names(champion, primary, secondary):
+    name = champion['name']
+    translations = i18n(champion['zhHans'], name)
+    return (f'<span class="{primary}" {translations}>{escape(champion["zh"])}</span> '
+            f'<span class="{secondary}" lang="en">{escape(name)}</span>')
+
+
 def tier_card(champion, role):
     slug = champion['slug']
-    name, zh = escape(champion['name']), escape(champion['zh'])
     return f'''<li class="tier-card" data-role="{role}" data-slug="{slug}">
       <a class="champion-card" href="{champion_href(slug, '', role)}">
         <span class="card-image">{avatar('', slug)}</span>
-        <span class="card-name">{name}</span>
-        <span class="card-zh" {i18n(champion['zhHans'], '')}>{zh}</span>
+        {champion_names(champion, 'card-name', 'card-en')}
         <span class="card-role">{role_symbol('', role)}</span>
       </a>
     </li>'''
@@ -465,7 +470,9 @@ def matchup_card(entry, champions, prefix):
       {avatar(prefix, champion['slug'], classes='match-avatar', size=64)}
       <span class="match-copy">
         <span class="match-heading">
-          <span class="match-names" title="{name} {zh}" {i18n(champion['name'] + ' ' + champion['zhHans'], champion['name'], 'title')}><span class="match-name">{name}</span> <span class="match-zh" {i18n(champion['zhHans'], '')}>{zh}</span></span>{position}
+          <span class="match-names" title="{zh} {name}" {i18n(champion['zhHans'] + ' ' + champion['name'], champion['name'], 'title')}>
+            {champion_names(champion, 'match-name', 'match-en')}
+          </span>{position}
         </span>
         <span class="match-sources">{''.join(badges)}</span>
       </span>
@@ -616,7 +623,6 @@ def rated_source(prefix, source, url, ratings, guide_role=None):
 def champion_page(champion, champions, tiers):
     prefix = '../../'
     slug = champion['slug']
-    name, zh = escape(champion['name']), escape(champion['zh'])
     positions = champion['positions']
     options = dict.fromkeys(position['role'] or 'unknown' for position in positions)
     ratings = {role: tiers.get((slug, role), {}) for role in options if role in ROLES}
@@ -660,7 +666,7 @@ def champion_page(champion, champions, tiers):
       <div class="detail-profile">
         {portrait}
         <div class="detail-intro">
-          <h1 class="detail-title"><span class="detail-name" lang="en">{name}</span> <span class="detail-subtitle" {i18n(champion['zhHans'], '')}>{zh}</span></h1>
+          <h1 class="detail-title">{champion_names(champion, 'detail-name', 'detail-subtitle')}</h1>
           <div class="detail-sources" role="group" aria-label="原攻略與評級" {i18n('原攻略与评级', 'Guides and tiers', 'aria-label')}>
             {sources_html}
           </div>
@@ -670,7 +676,7 @@ def champion_page(champion, champions, tiers):
 {position_nav}
     {''.join(rows)}
   </main>'''
-    return shell((f'{champion["name"]} {champion["zh"]}', f'{champion["name"]} {champion["zhHans"]}', champion['name']),
+    return shell((f'{champion["zh"]} {champion["name"]}', f'{champion["zhHans"]} {champion["name"]}', champion['name']),
                  ('對戰、推薦隊友、裝備、召喚師技能與符文。', '对战、推荐队友、装备、召唤师技能与符文。',
                   'Matchups, synergies, items, summoner spells and runes.'), prefix, content)
 
