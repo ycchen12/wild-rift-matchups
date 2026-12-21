@@ -1,8 +1,12 @@
 # Rift Matchups
 
-Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽谷》）的非官方繁體中文查詢網站。選角時，可以依位置找英雄，看看他擅長對付誰、容易被誰剋制，以及適合和哪些隊友搭配。選好英雄後，也能在同一頁比較 Wild Rift Fire 和 Wild Rift Guides 的技能加點、出裝、召喚師技能與符文推薦。
+Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽谷》）的非官方查詢網站。選角時，可以依位置找英雄，看看他擅長對付誰、容易被誰剋制，以及適合和哪些隊友搭配。選好英雄後，也能在同一頁比較 Wild Rift Fire 和 Wild Rift Guides 的技能加點、出裝、召喚師技能與符文推薦。
 
 **[英雄列表](https://ycchen12.github.io/wild-rift-matchups/)** · **[模擬選角](https://ycchen12.github.io/wild-rift-matchups/draft/index.html)**
+
+## 切換語言
+
+每頁右上角的日夜模式按鈕旁都能切換**正體中文（預設）、简体中文、English**。手機上點地球圖示開啟選單。瀏覽器會記住語言，切換時會保留搜尋、分路篩選和已選陣容。攻略裡的裝備、技能、符文名稱和情境說明沿用 Fire 與 Guides 的英文原文。
 
 ## 英雄暱稱搜尋
 
@@ -33,9 +37,9 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 ## 怎麼用
 
 1. 在首頁用中英文名稱或暱稱搜尋英雄，也可以依上路、打野、中路、雙人路或輔助篩選。首頁採用 Wild Rift Fire 的分級，同一位英雄可能在不同位置有不同評級。
-2. 點英雄卡進入詳細頁，英雄頁會先顯示卡片標示的位置。英雄名稱下方的 **Fire** 和 **Guides** 攻略連結旁會顯示該位置的評級。若其中一站沒有為該位置評級，該站會顯示「未評級」。首頁和有多個位置的英雄頁預設為單選，勾選「多選」可同時篩選幾個位置。點 **All** 顯示所有位置。比較多個位置時，評級旁的圖示會標示對應分路。
-3. 先看對戰和隊友，再往下比較 **Fire 推薦**與 **Guides 推薦**。每區的 **Skill Order** 由左至右列出三個基本技能的點滿優先順序。例如 `1 > 3 > 2` 表示優先點滿一技，再點滿三技，最後點滿二技。圖示角落的數字代表技能編號，滑鼠移到圖示上可查看名稱。
-4. 技能順序下方列出 **Item Build**（出裝）和 **Spells & Runes**（召喚師技能與符文），附上原攻略連結。 [看加里歐輔助頁範例](https://ycchen12.github.io/wild-rift-matchups/champions/galio/index.html?role=support)
+2. 點英雄卡進入詳細頁，英雄頁會先顯示卡片標示的位置。英雄名稱下方的 **Fire** 和 **Guides** 攻略連結旁會顯示該位置的評級。若其中一站沒有為該位置評級，該站會顯示「未評級」。首頁和有多個位置的英雄頁預設為單選，勾選「多選」可同時篩選幾個位置。點「全部」顯示所有位置。比較多個位置時，評級旁的圖示會標示對應分路。
+3. 先看對戰和隊友，再往下比較 **Fire 推薦**與 **Guides 推薦**。每區的 **技能加點順序**（Skill Order） 由左至右列出三個基本技能的點滿優先順序。例如 `1 > 3 > 2` 表示優先點滿一技，再點滿三技，最後點滿二技。圖示角落的數字代表技能編號，滑鼠移到圖示上可查看名稱。
+4. 技能順序下方列出 **出裝**（Item Build）和 **召喚師技能與符文**（Spells & Runes），附上原攻略連結。 [看加里歐輔助頁範例](https://ycchen12.github.io/wild-rift-matchups/champions/galio/index.html?role=support)
 
 ## 對戰區塊怎麼看
 
@@ -61,7 +65,7 @@ Rift Matchups 是 **League of Legends: Wild Rift**（《英雄聯盟：激鬥峽
 - **Wild Rift Fire 對戰。** 從其他英雄的「被誰剋制」名單反查本頁英雄能剋制誰。推薦隊友合併原攻略與其他英雄的反向推薦，依英雄與位置去除重複。位置圖示也來自該站。
 - **Wild Rift Guides 對戰。** 收錄 188 份 7.3h 的英雄位置攻略（含雷珂煞打野與慨影雙形態）。原站的 `Good Matchups`、`英雄名 Counters` 和 `Synergies` 分別對應本網站的 `Counters`、`Countered By` 和 `Synergizes With`。對手或隊友的位置圖示依 Wild Rift Fire 資料顯示。 [對戰快照](data/guides-matchups.json) · [位置攻略清單](https://www.wildriftguides.com/sitemap.xml)
 - **出裝、技能與符文。** [Fire 配置快照](data/fire-builds.json)與 [Guides 配置快照](data/guides-builds.json)各涵蓋 144 位英雄，以原站收錄的位置為準。保留各組內的推薦順序、分類、圖示和攻略網址。Guides 採用 Expert Build。情境裝備和符文以「原圖示 → 替換圖示」顯示，滑鼠移至圖示可查看名稱。只有一個圖示的 Build early 代表建議提早購買。 [Fire 原攻略範例](https://www.wildriftfire.com/guide/galio) · [Guides 原攻略範例](https://www.wildriftguides.com/champion/galio/support)
-- **中文名與圖片。** 中文英雄名與英雄橫幅採用 Riot《激鬥峽谷》官網資料，方形頭像使用 Wild Rift Fire 攻略引用的圖。 [台灣英雄名單](https://wildrift.leagueoflegends.com/zh-tw/champions/) · [頭像來源](data/avatar-sources.json) · [橫幅來源](data/banner-sources.json)
+- **中文名與圖片。** 正體中文英雄名與英雄橫幅採用 Riot《激鬥峽谷》官網資料，[簡體中文英雄名](data/champion-names-zh-Hans.json)採用[《英雄聯盟手遊》官網](https://lolm.qq.com/v2/champions.html)的譯名，方形頭像使用 Wild Rift Fire 攻略引用的圖。 [台灣英雄名單](https://wildrift.leagueoflegends.com/zh-tw/champions/) · [頭像來源](data/avatar-sources.json) · [橫幅來源](data/banner-sources.json)
 - **英雄別名。** [搜尋詞表](data/champion-aliases.json) 收錄玩家常用暱稱、英文縮寫及[簡中版《英雄聯盟手遊》](https://lolm.qq.com/v2/champions.html)的譯名與稱號。新增暱稱時，請依英雄 ID 加入詞表。若用到新的繁簡字對，也要補進[搜尋程式](docs/assets/champion-search.mjs)的字表。這些別名只用於搜尋。
 
 ## 本機重建與預覽

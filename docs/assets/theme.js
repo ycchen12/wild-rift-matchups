@@ -22,9 +22,14 @@
     function updateButton() {
       const dark = root.dataset.theme === 'dark';
       button.setAttribute('aria-pressed', String(dark));
-      button.title = dark ? '切換為日間模式' : '切換為夜間模式';
+      const { t } = window.riftI18n;
+      button.setAttribute('aria-label', t('夜間模式', '夜间模式', 'Dark mode'));
+      button.title = dark
+        ? t('切換為日間模式', '切换为日间模式', 'Switch to light mode')
+        : t('切換為夜間模式', '切换为夜间模式', 'Switch to dark mode');
     }
 
+    document.addEventListener('rift-languagechange', updateButton);
     button.addEventListener('click', () => {
       const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
       applyTheme(theme);
