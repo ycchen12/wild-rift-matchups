@@ -241,6 +241,8 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
     picker.dataset.side = activeSide;
     for (const tab of sides) {
       const side = tab.dataset.pickerSide;
+      // Without an autofocus target, showModal() picks the first (ally) button.
+      tab.autofocus = !search.autofocus && side === activeSide;
       tab.setAttribute('aria-pressed', String(side === activeSide));
       tab.querySelector('span').textContent = teams[side].filter(Boolean).length + ' / ' + teams[side].length;
     }
@@ -299,7 +301,11 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
     grid.scrollTop = 0;
   }
 
-  for (const tab of sides) tab.addEventListener('click', () => selectSide(tab.dataset.pickerSide));
+  for (const tab of sides) tab.addEventListener('click', () => {
+    selectSide(tab.dataset.pickerSide);
+    // Safari doesn't always transfer focus when a button is tapped.
+    tab.focus({ preventScroll: true });
+  });
   search.addEventListener('input', filterChoices);
   search.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' || event.isComposing || !championSearch(search.value).query) return;
@@ -315,10 +321,10 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
   });
   byId('close-role-prompt').addEventListener('click', () => rolePrompt.close());
   byId('close-picker').addEventListener('click', () => picker.close());
-  byId('apply-picker').addEventListener('click', () => {
+  byId('apply-picker').addEventListener('click', (event) => {
     Object.assign(state, editor.teams);
     picker.close();
-    refresh(originSlot.side, originSlot.index);
+    refresh(originSlot, event);
   });
   for (const dialog of [rolePrompt, picker, matchups]) dialog.addEventListener('click', (event) => {
     if (event.target !== dialog) return;
@@ -363,7 +369,11 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
       const pick = button('pick', action);
       pick.setAttribute('aria-haspopup', 'dialog');
       pick.dataset.slot = index;
-      pick.addEventListener('click', () => openPicker(side, index));
+      pick.addEventListener('click', () => {
+        // The dialog returns focus to this slot on cancel or Escape.
+        pick.focus({ preventScroll: true });
+        openPicker(side, index);
+      });
       const portrait = node('div', 'pick-portrait', pick);
       const slot = node('div', 'slot', portrait);
       if (hero) {
@@ -375,9 +385,9 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
         badge.setAttribute('aria-haspopup', 'dialog');
         badge.addEventListener('click', () => openMatchups(slug));
         const remove = button('remove-pick', '移除' + hero.zh, '×');
-        remove.addEventListener('click', () => {
+        remove.addEventListener('click', (event) => {
           team[index] = '';
-          refresh(side, index);
+          refresh({ side, index }, event);
         });
         portrait.append(badge, remove);
         slot.append(inlineMatchups(entry, champions));
@@ -418,7 +428,7 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
     more.setAttribute('aria-expanded', String(expanded));
   }
 
-  function refresh(side, index) {
+  function refresh(focusSlot, click) {
     expanded = false;
     roleSelect.value = state.role;
     roleIcon.replaceChildren(state.role ? picture('roles', state.role) : rolePlaceholder);
@@ -429,7 +439,11 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
     matchupButton.disabled = !report.allies.heroes.length && !report.enemies.heroes.length;
     drawLineup('allies', report.allies);
     drawLineup('enemies', report.enemies);
-    if (side) byId(side).querySelector('[data-slot="' + index + '"]').focus({ preventScroll: true });
+    // Keep keyboard and assistive focus after a redraw, without forcing a slot on tap.
+    if (focusSlot && (!click || click.detail === 0)) {
+      const { side, index } = focusSlot;
+      byId(side).querySelector('[data-slot="' + index + '"]').focus({ preventScroll: true });
+    }
     drawResults();
     // Return to the top suggestions after editing a sticky team, without
     // scrolling past the teams when suggestions sit below them on phones.
@@ -443,16 +457,16 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
     refresh();
   });
   for (const choice of document.querySelectorAll('[data-start-role]')) {
-    choice.addEventListener('click', () => {
+    choice.addEventListener('click', (event) => {
       state.role = choice.dataset.startRole;
       if (rolePrompt.open) {
         // Only resume a slot when choosing inside its prompt, never after dismissal.
         rolePrompt.close();
         const { side, index } = originSlot;
-        refresh(side, index);
+        refresh(originSlot);
         openPicker(side, index);
       } else {
-        refresh('allies', 0);
+        refresh({ side: 'allies', index: 0 }, event);
       }
     });
   }
