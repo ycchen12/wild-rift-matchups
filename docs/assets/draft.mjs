@@ -221,7 +221,7 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
   search.autofocus = matchMedia('(pointer: fine)').matches;
   const filters = [...document.querySelectorAll('[data-picker-role]')];
   const sides = [...document.querySelectorAll('[data-picker-side]')];
-  const lineup = byId('picker-lineup');
+  const roster = picker.querySelector('.picker-roster');
   const more = byId('show-more');
   let editor;
   let activeSide;
@@ -260,40 +260,65 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
     grid.scrollTop = 0;
   }
 
-  function drawPicker() {
-    const { teams, next } = editor;
-    const team = teams[activeSide];
-    const slot = next[activeSide];
-    picker.dataset.side = activeSide;
-    for (const tab of sides) {
-      const side = tab.dataset.pickerSide;
-      // Without an autofocus target, showModal() picks the first (ally) button.
-      tab.autofocus = !search.autofocus && side === activeSide;
-      tab.setAttribute('aria-pressed', String(side === activeSide));
-      tab.querySelector('span').textContent = teams[side].filter(Boolean).length + ' / ' + teams[side].length;
+  function pickerLineup(tab) {
+    const side = tab.dataset.pickerSide;
+    const active = side === activeSide;
+    const team = editor.teams[side];
+    const slot = editor.next[side];
+    const count = team.filter(Boolean).length;
+    tab.autofocus = !search.autofocus && active;
+    tab.setAttribute('aria-pressed', String(active));
+    tab.querySelector('span').textContent = count + ' / ' + team.length;
+
+    // The other team's entire row switches sides. Only the active row can remove picks.
+    const slots = node('span', 'picker-slots');
+    const status = node('span', 'picker-status');
+    const lineup = node(active ? 'div' : 'button', 'picker-lineup', slots, status);
+    lineup.id = tab.getAttribute('aria-controls');
+    if (active) {
+      lineup.setAttribute('role', 'group');
+      lineup.setAttribute('aria-labelledby', tab.id);
+      status.setAttribute('role', 'status');
+    } else {
+      lineup.type = 'button';
+      lineup.setAttribute('aria-labelledby', tab.id + ' ' + lineup.id);
+      lineup.addEventListener('click', () => tab.click());
     }
-    lineup.replaceChildren();
     team.forEach((slug, index) => {
-      const thumb = slug
-        ? button('picker-thumb', removeLabel(champions[slug]), picture('avatars', slug))
-        : node('span', 'picker-thumb', '+');
-      if (slug) thumb.addEventListener('click', () => togglePick(slug));
-      else thumb.setAttribute('aria-hidden', 'true');
-      if (index === slot) thumb.classList.add('next-pick');
-      lineup.append(thumb);
+      let thumb;
+      if (!slug) {
+        thumb = node('span', 'picker-thumb', '+');
+        thumb.setAttribute('aria-hidden', 'true');
+      } else if (active) {
+        thumb = button('picker-thumb', removeLabel(champions[slug]), picture('avatars', slug));
+        thumb.addEventListener('click', () => togglePick(slug));
+      } else {
+        const image = picture('avatars', slug);
+        image.alt = heroName(champions[slug]);
+        thumb = node('span', 'picker-thumb', image);
+        thumb.title = image.alt;
+      }
+      if (active && index === slot) thumb.classList.add('next-pick');
+      slots.append(thumb);
     });
-    const status = byId('picker-status');
-    if (slot === -1) status.textContent = t('已選滿', '已选满', 'Team full');
-    else if (team[slot]) status.textContent = t('更換', '更换', 'Replace ') + heroName(champions[team[slot]]);
+    if (active && team[slot]) status.textContent = t('更換', '更换', 'Replace ') + heroName(champions[team[slot]]);
+    else if (count === team.length) status.textContent = t('已選滿', '已选满', 'Team full');
     else {
-      const count = team.filter((slug) => !slug).length;
-      status.textContent = t(`可再選 ${count} 位`, `可再选 ${count} 位`, `${count} left`);
+      const left = team.length - count;
+      status.textContent = t(`可再選 ${left} 位`, `可再选 ${left} 位`, `${left} left`);
     }
+    return lineup;
+  }
+
+  function drawPicker() {
+    const { teams } = editor;
+    picker.dataset.side = activeSide;
+    roster.replaceChildren(...sides.map(pickerLineup));
     for (const { choice, slug } of choices) {
       const picked = teams.allies.includes(slug) ? t('我方已選', '我方已选', 'Ally pick')
         : teams.enemies.includes(slug) ? t('敵方已選', '敌方已选', 'Enemy pick') : '';
       choice.disabled = !editor.canPick(activeSide, slug);
-      choice.setAttribute('aria-pressed', String(team.includes(slug)));
+      choice.setAttribute('aria-pressed', String(teams[activeSide].includes(slug)));
       if (picked) choice.dataset.picked = picked;
       else delete choice.dataset.picked;
     }
