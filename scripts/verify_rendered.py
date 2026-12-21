@@ -12,7 +12,6 @@ from verify_site import (FORMS, ROOT, displayed_form, read_champion_link,
 
 DRAFT_ROLES = {'baron': '上路', 'jungle': '打野', 'mid': '中路', 'duo': '雙人路', 'support': '輔助'}
 LANGUAGES = [('zh-Hant', '正體中文', True), ('zh-Hans', '简体中文', False), ('en', 'English', False)]
-SECONDARY_LABELS = {'card-zh', 'detail-subtitle', 'match-zh', 'panel-kicker'}
 HAN = re.compile(r'[\u3400-\u9fff]')
 
 
@@ -54,9 +53,19 @@ def verify_languages(page, label):
                 check(f'{where} translatable text node count', 1, len(texts))
             if not original or not (hans or '').strip() or en is None or HAN.search(en):
                 raise ValueError(f'{where}: missing or invalid translation for {original!r}')
-            # English already appears beside these secondary labels.
-            if not en.strip() and (key != 'text' or SECONDARY_LABELS.isdisjoint(el.classes)):
+            # The panel heading already includes the English category name.
+            if not en.strip() and (key != 'text' or 'panel-kicker' not in el.classes):
                 raise ValueError(f'{where}: empty English translation for {original!r}')
+
+
+def verify_names(container, kind, names):
+    zh, simplified, english = names
+    primary, = container.find_class(kind + '-name')
+    secondary, = container.find_class('detail-subtitle' if kind == 'detail' else kind + '-en')
+    check(f'{english} {kind} primary name', (zh, simplified, english),
+          (primary.text, primary.get('data-hans-text'), primary.get('data-en-text')))
+    check(f'{english} {kind} secondary name', (True, english, 'en'),
+          (primary.getnext() is secondary, secondary.text, secondary.get('lang')))
 
 
 def verify_home(page, tiers, versions):
@@ -280,23 +289,27 @@ def verify(output):
                    for records in roles.values() for record in records}
         versions.append((source.title(), '出裝', '、'.join(sorted(patches))))
 
+    simplified = read_snapshot('champion-names-zh-Hans')
+    names = {c['slug']: (c['zh'], simplified[c['slug']], c['name']) for c in matchups['champions']}
     home = html.fromstring((output / 'index.html').read_text(encoding='utf-8'))
     verify_languages(home, 'home')
     verify_home(home, tiers, versions)
+    for card in home.find_class('champion-card'):
+        verify_names(card, 'card', names[read_champion_link(card.get('href'), '').champion])
     verify_draft_links(home)
     draft = html.fromstring((output / 'draft/index.html').read_text(encoding='utf-8'))
     verify_languages(draft, 'draft')
     verify_draft_role(draft)
     verify_start_roles(draft)
     profiles = 0
-    simplified = read_snapshot('champion-names-zh-Hans')
     for champion in matchups['champions']:
         slug = champion['slug']
         path = output / 'champions' / slug / 'index.html'
         page = html.fromstring(path.read_text(encoding='utf-8'))
         verify_languages(page, slug)
-        check(f'{slug} Simplified Chinese name', [simplified[slug]],
-              [e.get('data-hans-text') for e in page.find_class('detail-subtitle')])
+        verify_names(page, 'detail', names[slug])
+        for card in page.find_class('matchup-card'):
+            verify_names(card, 'match', names[read_champion_link(card.get('href'), '../../').champion])
         profiles += verify_champion(page, slug, builds, fire[slug], guides['champions'].get(slug, {}))
     print(f'Verified three languages, tier rows, source tiers, patch labels and {profiles} rendered builds.')
 
