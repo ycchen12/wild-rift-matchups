@@ -398,8 +398,8 @@ def draft_page(champions, tiers):
       <div class="picker-heading">
         <h2 id="picker-title" {i18n('选择英雄', 'Pick champions')}>選擇英雄</h2>
         <div class="picker-sides" role="group" aria-label="選擇隊伍" {i18n('选择队伍', 'Choose a team', 'aria-label')}>
-          <button type="button" data-picker-side="allies" {i18n('我方', 'Allies')}>我方 <span></span></button>
-          <button type="button" data-picker-side="enemies" {i18n('敌方', 'Enemies')}>敵方 <span></span></button>
+          <button type="button" id="picker-tab-allies" data-picker-side="allies" aria-controls="picker-allies" {i18n('我方', 'Allies')}>我方 <span></span></button>
+          <button type="button" id="picker-tab-enemies" data-picker-side="enemies" aria-controls="picker-enemies" {i18n('敌方', 'Enemies')}>敵方 <span></span></button>
         </div>
         <button id="close-picker" type="button" aria-label="取消" title="取消"
                 {i18n('取消', 'Cancel', 'aria-label')} {i18n('取消', 'Cancel', 'title')}>
@@ -407,10 +407,7 @@ def draft_page(champions, tiers):
             <path d="M4 4L20 20M20 4L4 20"/>
           </svg>
         </button>
-      </div>
-      <div class="picker-roster">
-        <div id="picker-lineup"></div>
-        <span id="picker-status" role="status"></span>
+        <div class="picker-roster"></div>
       </div>
       <div class="picker-tools">
         {champion_search(picker=True)}
