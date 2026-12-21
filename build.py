@@ -401,8 +401,12 @@ def draft_page(champions, tiers):
           <button type="button" data-picker-side="allies" {i18n('我方', 'Allies')}>我方 <span></span></button>
           <button type="button" data-picker-side="enemies" {i18n('敌方', 'Enemies')}>敵方 <span></span></button>
         </div>
-        <button id="close-picker" type="button" {i18n('取消', 'Cancel')}>取消</button>
-        <button id="apply-picker" type="button" {i18n('完成', 'Done')}>完成</button>
+        <button id="close-picker" type="button" aria-label="取消" title="取消"
+                {i18n('取消', 'Cancel', 'aria-label')} {i18n('取消', 'Cancel', 'title')}>
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 4L20 20M20 4L4 20"/>
+          </svg>
+        </button>
       </div>
       <div class="picker-roster">
         <div id="picker-lineup"></div>
@@ -414,8 +418,12 @@ def draft_page(champions, tiers):
           <button type="button" class="role-filter" data-picker-role="all" aria-pressed="true" {i18n('全部', 'All')}>全部</button>{filters}
         </div>
       </div>
-      <p id="picker-empty" role="status" hidden {i18n('找不到符合的英雄，请更换名称或分路。', 'No matches. Try another name or role.')}>找不到符合的英雄，請更換名稱或分路。</p>
-      <div id="picker-grid"></div>
+      <div id="picker-grid">
+        <p id="picker-empty" role="status" hidden {i18n('找不到符合的英雄，请更换名称或分路。', 'No matches. Try another name or role.')}>找不到符合的英雄，請更換名稱或分路。</p>
+      </div>
+      <div class="picker-actions">
+        <button id="apply-picker" type="button" {i18n('完成', 'Done')}>完成</button>
+      </div>
     </dialog>
     <script id="draft-data" type="application/json">{payload}</script>
     <script type="module">

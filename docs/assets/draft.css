@@ -474,20 +474,46 @@ body:has(.draft-page dialog[open]) { overflow: hidden; }
 #picker {
   --picker-pad: clamp(0.75rem, 2.4vw, 1.2rem);
   width: min(52rem, 96vw);
-  height: min(46rem, 94dvh);
+  height: min(51rem, 94dvh);
 }
 #picker-search { font-size: 1rem; }
-.picker-heading { padding: 0.85rem var(--picker-pad) 0; gap: 0.5rem; }
-.picker-heading h2 { margin-right: auto; }
-#close-picker { background: transparent; border-color: transparent; }
+.picker-heading {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  padding: 0.85rem var(--picker-pad) 0;
+  gap: 0.5rem;
+}
+#close-picker {
+  justify-self: end;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+.picker-actions {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem var(--picker-pad);
+  border-top: 1px solid var(--line);
+}
 #apply-picker, #open-matchups {
   background: var(--purple);
   border-color: var(--purple);
   color: var(--surface);
   min-width: 4.75rem;
 }
+#apply-picker {
+  width: min(100%, 22rem);
+  min-height: 3.375rem;
+  font-size: 1.125rem;
+  font-weight: 750;
+  border-radius: 0.65rem;
+}
 :is(#apply-picker, #open-matchups):enabled:hover { filter: brightness(1.1); }
-.picker-sides { display: flex; gap: 0.5rem; margin-right: auto; }
+.picker-sides { display: flex; gap: 0.5rem; }
 .picker-sides button {
   flex: 1;
   padding: 0.55rem 0.9rem;
@@ -546,7 +572,7 @@ button.picker-thumb::after {
 #picker-grid {
   display: grid;
   flex: 1;
-  min-height: 5rem;
+  min-height: 0;
   grid-template-columns: repeat(auto-fill, minmax(5.35rem, 1fr));
   padding: 0.9rem;
   gap: 0.5rem;
@@ -555,7 +581,7 @@ button.picker-thumb::after {
   overscroll-behavior: contain;
 }
 
-#picker-empty { padding: 1rem; text-align: center; }
+#picker-empty { grid-column: 1 / -1; text-align: center; }
 .choice {
   position: relative;
   display: flex;
@@ -659,14 +685,14 @@ button.picker-thumb::after {
   .choice { font-size: 0.76rem; }
 }
 
-@media (max-width: 610px) and (min-height: 380px), (max-width: 459px) {
+@media (max-width: 610px) and (min-height: 461px), (max-width: 459px) {
   .picker-tools { flex-direction: column; align-items: stretch; gap: 0.5rem; padding-bottom: 0.55rem; }
   .picker-tools .search-field { flex: auto; }
   .picker-filters { display: grid; grid-template-columns: repeat(6, 1fr); }
   .picker-filters button { min-width: 0; }
 }
 
-@media (max-width: 610px) and (max-height: 379px) and (min-width: 460px) {
+@media (max-width: 610px) and (max-height: 460px) and (min-width: 460px) {
   .picker-tools .search-icon { display: none; }
   .picker-tools .search-field { padding-inline: 0.4rem; }
   .picker-tools input::placeholder { font-size: 0.875rem; }
@@ -674,9 +700,9 @@ button.picker-thumb::after {
   .picker-filters button { min-width: 2.2rem; }
 }
 
-@media (max-width: 530px) and (min-height: 380px), (max-width: 459px) {
-  .picker-heading { flex-wrap: wrap; padding-top: 0.55rem; }
-  .picker-sides { order: 1; flex: 0 0 100%; }
+@media (max-width: 530px) and (min-height: 461px), (max-width: 459px) {
+  .picker-heading { grid-template-columns: 1fr auto; padding-top: 0.55rem; }
+  .picker-sides { grid-area: 2 / 1 / 3 / -1; }
   .picker-roster { padding-block: 0.65rem; }
   #picker-lineup { gap: 0.46rem; }
   #picker-status { font-size: 0.78rem; }
@@ -685,7 +711,7 @@ button.picker-thumb::after {
 @media (max-width: 640px) {
   .picker-heading:lang(en) { gap: 0.3rem; }
   .picker-heading:lang(en) h2 { font-size: 1rem; }
-  #picker:lang(en) .picker-heading button { padding-inline: 0.35rem; min-width: min-content; font-size: 0.85rem; }
+  #picker:lang(en) .picker-sides button { padding-inline: 0.35rem; min-width: min-content; font-size: 0.85rem; }
 }
 
 @media (max-height: 460px) {
@@ -700,7 +726,17 @@ button.picker-thumb::after {
   .picker-thumb { width: 2.15rem; }
   .picker-tools { padding-bottom: 0.4rem; }
   #picker-grid { padding-block: 0.4rem; }
+  .picker-actions { padding-block: 0.4rem; }
+  #apply-picker { min-height: 2.75rem; font-size: 1rem; }
   .choice img { width: 3.15rem; }
+}
+
+/* Leave room for the hero grid when the on-screen keyboard reduces the viewport. */
+@media (max-width: 459px) and (max-height: 460px) {
+  #picker-title { display: none; }
+  .picker-sides { grid-area: auto; }
+  .picker-tools { gap: 0.25rem; }
+  #picker { height: 100dvh; max-height: 100dvh; }
 }
 
 @media (max-width: 520px) {
