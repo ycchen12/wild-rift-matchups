@@ -1,6 +1,20 @@
 const byId = (id) => document.getElementById(id);
-const sideNames = { allies: '我方隊友', enemies: '敵方英雄' };
-const relationLabels = { synergies: '搭配', counters: '克制', counteredBy: '被克制', conflicts: '雙向判定' };
+const t = (...labels) => window.riftI18n.t(...labels);
+const heroName = hero => window.riftI18n.name(hero);
+const sideNames = {
+  allies: ['我方隊友', '我方队友', 'ally'],
+  enemies: ['敵方英雄', '敌方英雄', 'enemy'],
+};
+const relationLabels = {
+  synergies: ['搭配', '搭配', 'Pairs with'],
+  counters: ['克制', '克制', 'Counters'],
+  counteredBy: ['被克制', '被克制', 'Weak vs'],
+  conflicts: ['雙向判定', '双向判定', 'Mixed'],
+};
+
+function removeLabel(hero) {
+  return t('移除', '移除', 'Remove ') + heroName(hero);
+}
 
 function node(tag, className, ...children) {
   const element = document.createElement(tag);
@@ -100,8 +114,8 @@ function scoreText(score) {
 
 function reasonRow(champions, kind, target, points) {
   const hero = champions[target];
-  const row = node('li', kind, node('span', 'relation', relationLabels[kind]),
-    picture('avatars', target), node('span', 'target', hero.zh));
+  const row = node('li', kind, node('span', 'relation', t(...relationLabels[kind])),
+    picture('avatars', target), node('span', 'target', heroName(hero)));
   row.title = hero.name;
   if (points !== undefined) row.append(scoreText(points));
   return row;
@@ -109,32 +123,33 @@ function reasonRow(champions, kind, target, points) {
 
 function inlineMatchups({ slug, reasons }, champions) {
   const panel = node('div', 'inline-matchups');
-  const name = champions[slug].zh;
+  const name = heroName(champions[slug]);
   panel.setAttribute('role', 'group');
-  panel.setAttribute('aria-label', name + '的對戰關係');
-  if (!reasons.length) panel.append(node('span', 'no-record', '無紀錄'));
-  for (const [kind, label] of Object.entries(relationLabels)) {
+  panel.setAttribute('aria-label', name + t('的對戰關係', '的对战关系', ' matchups'));
+  if (!reasons.length) panel.append(node('span', 'no-record', t('無紀錄', '无记录', 'No data')));
+  for (const [kind, labels] of Object.entries(relationLabels)) {
     const matches = reasons.filter((reason) => reason.kind === kind);
     if (!matches.length) continue;
+    const label = t(...labels);
     const targets = node('ul', '');
     targets.style.setProperty('--target-count', matches.length);
     for (const { target, points } of matches) {
       const icon = picture('avatars', target);
-      icon.alt = champions[target].zh;
+      icon.alt = heroName(champions[target]);
       const item = node('li', '', icon);
       item.dataset.kind = kind;
       item.dataset.target = target;
-      item.title = name + ' ' + label + ' ' + icon.alt + '（' + signed(points) + '）';
+      item.title = [name, label, icon.alt].join(' ') + t('（', '（', ' (') + signed(points) + t('）', '）', ')');
       targets.append(item);
     }
-    const relation = node('span', 'relation', kind === 'conflicts' ? '雙向' : label);
+    const relation = node('span', 'relation', kind === 'conflicts' ? t('雙向', '双向', 'Mixed') : label);
     panel.append(node('div', kind, relation, targets));
   }
   return panel;
 }
 
 function matchupCard({ slug, score, reasons }, champions) {
-  const name = node('h4', '', picture('avatars', slug), node('span', '', champions[slug].zh), scoreText(score));
+  const name = node('h4', '', picture('avatars', slug), node('span', '', heroName(champions[slug])), scoreText(score));
   const card = node('article', 'matchup-hero', name);
   card.dataset.slug = slug;
   card.dataset.score = score;
@@ -143,7 +158,7 @@ function matchupCard({ slug, score, reasons }, champions) {
     for (const { kind, target, points } of reasons) list.append(reasonRow(champions, kind, target, points));
     card.append(list);
   } else {
-    card.append(node('p', 'no-matchups', '尚無相關紀錄'));
+    card.append(node('p', 'no-matchups', t('尚無相關紀錄', '暂无相关记录', 'No matchup data')));
   }
   return card;
 }
@@ -153,21 +168,22 @@ function recommendation(result, champions, showScore) {
   const hero = champions[slug];
   const link = node('a', 'suggestion-link', picture('avatars', slug));
   link.href = '../champions/' + slug + '/index.html?role=' + role;
-  const name = node('h3', '', hero.zh);
-  const info = node('div', 'suggestion-info', name, node('span', 'en-name', hero.name));
+  const name = heroName(hero);
+  const info = node('div', 'suggestion-info', node('h3', '', name));
+  if (name !== hero.name) info.append(node('span', 'en-name', hero.name));
   if (form) info.append(node('span', 'form-name', form));
   const rank = node('div', 'draft-tiers');
   for (const source of ['fire', 'guides']) {
     const tier = tiers[source];
     const badge = node('strong', '', tier || '—');
     badge.dataset.tier = tier ? tier.toLowerCase().replace('+', '-plus') : 'unrated';
-    if (!tier) badge.title = '未評級';
+    if (!tier) badge.title = t('未評級', '未评级', 'Unrated');
     rank.append(node('span', '', source === 'fire' ? 'Fire ' : 'Guides ', badge));
   }
   link.append(info);
   if (showScore) {
     const points = scoreText(score);
-    points.title = '陣容適配分數';
+    points.title = t('陣容適配分數', '阵容适配分数', 'Team fit score');
     link.append(points);
   }
   link.append(rank, node('span', 'open-hero', '›'));
@@ -186,14 +202,13 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
   const data = JSON.parse(byId('draft-data').textContent);
   const { champions } = data;
   const roleSelect = byId('my-role');
-  const roles = new Map([...roleSelect.options].map((option) => [option.value, option.label]));
+  const roles = new Map([...roleSelect.options].map((option) => [option.value, option]));
   const roleIcon = byId('my-role-icon');
   const rolePlaceholder = roleIcon.firstElementChild;
   const startRoles = byId('start-roles');
   const rolePrompt = byId('role-prompt');
   const suggestions = document.querySelector('.suggestions');
   const hint = byId('draft-hint');
-  const initialHint = hint.textContent;
   const state = readDraft(champions, roles);
   const matchups = byId('team-matchups');
   const matchupButton = byId('open-matchups');
@@ -214,15 +229,24 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
 
   const choices = Object.entries(champions).sort(([, a], [, b]) => a.name.localeCompare(b.name, 'en'))
     .map(([slug, hero]) => {
-      const name = hero.zh + ' ' + hero.name;
       const icon = picture('avatars', slug);
       icon.loading = 'lazy';
-      const choice = button('choice', name, icon, node('span', '', hero.zh));
+      const choice = button('choice', hero.name, icon, node('span', ''));
       choice.dataset.slug = slug;
       choice.addEventListener('click', () => togglePick(slug));
       grid.append(choice);
       return { choice, slug, hero };
     });
+
+  function labelChoices() {
+    for (const { choice, hero } of choices) {
+      const name = heroName(hero);
+      choice.lastElementChild.textContent = name;
+      choice.title = name === hero.name ? name : name + ' ' + hero.name;
+      choice.setAttribute('aria-label', choice.title);
+    }
+  }
+  labelChoices();
 
   function filterChoices() {
     const { matches } = championSearch(search.value);
@@ -249,7 +273,7 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
     lineup.replaceChildren();
     team.forEach((slug, index) => {
       const thumb = slug
-        ? button('picker-thumb', '移除' + champions[slug].zh, picture('avatars', slug))
+        ? button('picker-thumb', removeLabel(champions[slug]), picture('avatars', slug))
         : node('span', 'picker-thumb', '+');
       if (slug) thumb.addEventListener('click', () => togglePick(slug));
       else thumb.setAttribute('aria-hidden', 'true');
@@ -257,11 +281,15 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
       lineup.append(thumb);
     });
     const status = byId('picker-status');
-    if (slot === -1) status.textContent = '已選滿';
-    else if (team[slot]) status.textContent = '更換' + champions[team[slot]].zh;
-    else status.textContent = '可再選 ' + team.filter((slug) => !slug).length + ' 位';
+    if (slot === -1) status.textContent = t('已選滿', '已选满', 'Team full');
+    else if (team[slot]) status.textContent = t('更換', '更换', 'Replace ') + heroName(champions[team[slot]]);
+    else {
+      const count = team.filter((slug) => !slug).length;
+      status.textContent = t(`可再選 ${count} 位`, `可再选 ${count} 位`, `${count} left`);
+    }
     for (const { choice, slug } of choices) {
-      const picked = teams.allies.includes(slug) ? '我方' : teams.enemies.includes(slug) ? '敵方' : '';
+      const picked = teams.allies.includes(slug) ? t('我方已選', '我方已选', 'Ally pick')
+        : teams.enemies.includes(slug) ? t('敵方已選', '敌方已选', 'Enemy pick') : '';
       choice.disabled = !editor.canPick(activeSide, slug);
       choice.setAttribute('aria-pressed', String(team.includes(slug)));
       if (picked) choice.dataset.picked = picked;
@@ -288,10 +316,20 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
     filterChoices();
   }
 
+  function updateRolePrompt() {
+    const { side, index } = originSlot;
+    const sideName = t(...sideNames[side]);
+    const number = index + 1;
+    byId('role-prompt-hint').textContent = t(
+      `選好後，接著選擇第 ${number} 位${sideName}。`,
+      `选好后，接着选择第 ${number} 位${sideName}。`,
+      `Next, pick a champion for ${sideName} slot ${number}.`);
+  }
+
   function openPicker(side, index) {
     originSlot = { side, index };
     if (!state.role) {
-      byId('role-prompt-hint').textContent = '選好後，接著選擇第 ' + (index + 1) + ' 位' + sideNames[side] + '。';
+      updateRolePrompt();
       rolePrompt.showModal();
       return;
     }
@@ -355,7 +393,8 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
     group.querySelector('.team-total').textContent = total.textContent;
     const cards = group.querySelector('.team-cards');
     cards.replaceChildren(...report.heroes.map((hero) => matchupCard(hero, champions)));
-    if (!report.heroes.length) cards.append(node('p', 'no-matchups', '尚未選擇英雄'));
+    if (!report.heroes.length) cards.append(node('p', 'no-matchups',
+      t('尚未選擇英雄', '尚未选择英雄', 'No champions picked')));
 
     const slots = byId(side);
     // Insert allies above the role selector without moving it or losing focus.
@@ -363,9 +402,11 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
     slots.querySelectorAll('.slot').forEach((slot) => slot.remove());
     const team = state[side];
     byId(side + '-count').textContent = team.filter(Boolean).length + ' / ' + team.length;
+    const sideName = t(...sideNames[side]);
     team.forEach((slug, index) => {
-      const hero = champions[slug];
-      const action = hero ? '更換' + sideNames[side] + ' ' + hero.zh : '加入' + sideNames[side] + ' ' + (index + 1);
+      const name = slug && heroName(champions[slug]);
+      const action = slug ? t('更換', '更换', 'Replace ') + sideName + ' ' + name
+        : t('加入', '加入', 'Add ') + sideName + ' ' + (index + 1);
       const pick = button('pick', action);
       pick.setAttribute('aria-haspopup', 'dialog');
       pick.dataset.slot = index;
@@ -376,15 +417,16 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
       });
       const portrait = node('div', 'pick-portrait', pick);
       const slot = node('div', 'slot', portrait);
-      if (hero) {
-        pick.append(picture('avatars', slug), node('span', 'picked-name', hero.zh));
+      if (slug) {
+        pick.append(picture('avatars', slug), node('span', 'picked-name', name));
         const entry = report.heroes.find((row) => row.slug === slug);
         const { score } = entry;
-        const badge = button('pick-score', hero.zh + ' ' + signed(score) + ' 分，查看對戰明細', signed(score));
+        const badge = button('pick-score', name + ' ' + signed(score) +
+          t(' 分，查看對戰明細', ' 分，查看对战明细', ', view matchup details'), signed(score));
         badge.dataset.sign = Math.sign(score);
         badge.setAttribute('aria-haspopup', 'dialog');
         badge.addEventListener('click', () => openMatchups(slug));
-        const remove = button('remove-pick', '移除' + hero.zh, '×');
+        const remove = button('remove-pick', removeLabel(champions[slug]), '×');
         remove.addEventListener('click', (event) => {
           team[index] = '';
           refresh({ side, index }, event);
@@ -406,45 +448,71 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
     more.hidden = true;
     startRoles.hidden = !!state.role;
     suggestions.hidden = !state.role;
-    if (!state.role) return;
+    if (!state.role) {
+      title.textContent = t('推薦英雄', '推荐英雄', 'Recommended champions');
+      status.textContent = '';
+      more.textContent = '';
+      return;
+    }
     const allies = state.allies.filter(Boolean);
     const enemies = state.enemies.filter(Boolean);
     const active = allies.length + enemies.length > 0;
     const ranked = rankDraft(data, state.role, allies, enemies);
     const count = recommendedCount(ranked);
     const hasRecommendations = ranked[0]?.score > 0;
-    title.textContent = roles.get(state.role) + (hasRecommendations ? '推薦' : '英雄');
-    if (!active) status.textContent = '目前依評級排序。加入隊友或對手後，會改依陣容推薦。';
-    else if (!hasRecommendations) status.textContent = '目前沒有正分英雄，以下列出可選英雄供參考。';
-    else status.textContent = '共 ' + count + ' 位符合陣容。';
+    title.textContent = roles.get(state.role).label +
+      (hasRecommendations ? t('推薦', '推荐', ' picks') : t('英雄', '英雄', ' champions'));
+    if (!active) status.textContent = t('目前依評級排序。加入隊友或對手後，會改依陣容推薦。',
+      '目前按评级排序。加入队友或对手后，会改按阵容推荐。', 'Sorted by tier. Add allies or enemies to rank picks by team fit.');
+    else if (!hasRecommendations) status.textContent = t('目前沒有正分英雄，以下列出可選英雄供參考。',
+      '目前没有正分英雄，以下列出可选英雄供参考。', 'No positive scores yet. Showing all available champions.');
+    else status.textContent = t(`共 ${count} 位符合陣容。`, `共 ${count} 位符合阵容。`,
+      count === 1 ? '1 champion fits this draft.' : `${count} champions fit this draft.`);
 
     const shown = expanded ? ranked : ranked.slice(0, count);
     for (const [i, result] of shown.entries()) {
-      if (i === count) results.append(node('h3', 'other-choices', '其他可選英雄'));
+      if (i === count) results.append(node('h3', 'other-choices', t('其他可選英雄', '其他可选英雄', 'Other champions')));
       results.append(recommendation(result, champions, active));
     }
     more.hidden = count >= ranked.length;
-    more.textContent = expanded ? '收合列表' : '查看全部 ' + ranked.length + ' 位可選英雄';
+    more.textContent = expanded ? t('收合列表', '收起列表', 'Show fewer')
+      : t(`查看全部 ${ranked.length} 位可選英雄`, `查看全部 ${ranked.length} 位可选英雄`, `Show all ${ranked.length} champions`);
     more.setAttribute('aria-expanded', String(expanded));
   }
 
-  function refresh(focusSlot, click) {
-    expanded = false;
+  function drawDraft() {
     roleSelect.value = state.role;
     roleIcon.replaceChildren(state.role ? picture('roles', state.role) : rolePlaceholder);
-    byId('my-role-label').textContent = roles.get(state.role);
+    byId('my-role-label').textContent = roles.get(state.role).label;
     byId('reset-draft').disabled = !state.role;
-    hint.textContent = state.role ? '點位置換路，點 ＋ 連選英雄，點分數看對戰。' : initialHint;
+    hint.textContent = state.role
+      ? t('點位置換路，點 ＋ 連選英雄，點分數看對戰。', '点位置换路，点 ＋ 连选英雄，点分数看对战。',
+        'Tap your role to change it, + to pick champions, or a score to see matchups.')
+      : t('先選自己的分路，再加入隊友和對手。', '先选自己的分路，再加入队友和对手。',
+        'Choose your role first, then add allies and enemies.');
     const report = scoreLineups(data, state.allies, state.enemies);
     matchupButton.disabled = !report.allies.heroes.length && !report.enemies.heroes.length;
     drawLineup('allies', report.allies);
     drawLineup('enemies', report.enemies);
+    drawResults();
+  }
+
+  // Relabel in place without resetting the draft, search, filters or expanded list.
+  document.addEventListener('rift-languagechange', () => {
+    labelChoices();
+    if (picker.open) drawPicker();
+    if (rolePrompt.open) updateRolePrompt();
+    drawDraft();
+  });
+
+  function refresh(focusSlot, click) {
+    expanded = false;
+    drawDraft();
     // Keep keyboard and assistive focus after a redraw, without forcing a slot on tap.
     if (focusSlot && (!click || click.detail === 0)) {
       const { side, index } = focusSlot;
       byId(side).querySelector('[data-slot="' + index + '"]').focus({ preventScroll: true });
     }
-    drawResults();
     // Return to the top suggestions after editing a sticky team, without
     // scrolling past the teams when suggestions sit below them on phones.
     const title = byId('result-title');

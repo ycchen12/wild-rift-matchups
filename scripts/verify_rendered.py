@@ -1,6 +1,7 @@
-"""Verify the shipped build cards, tier rows and patch labels against local snapshots."""
+"""Verify rendered languages, build cards, tier rows and patch labels against local snapshots."""
 
 import argparse
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -10,11 +11,52 @@ from verify_site import (FORMS, ROOT, displayed_form, read_champion_link,
                          read_snapshot, require_same)
 
 DRAFT_ROLES = {'baron': '上路', 'jungle': '打野', 'mid': '中路', 'duo': '雙人路', 'support': '輔助'}
+LANGUAGES = [('zh-Hant', '正體中文', True), ('zh-Hans', '简体中文', False), ('en', 'English', False)]
+SECONDARY_LABELS = {'card-zh', 'detail-subtitle', 'match-zh', 'panel-kicker'}
+HAN = re.compile(r'[\u3400-\u9fff]')
 
 
 def check(label, expected, actual):
     if expected != actual:
         raise ValueError(f'{label}: expected {expected!r}, found {actual!r}')
+
+
+def verify_languages(page, label):
+    check(f'{label} default language', 'zh-Hant', page.get('lang'))
+    selectors = page.xpath('//*[@id="language-select"]')
+    check(f'{label} language selector', ['select'], [el.tag for el in selectors])
+    picker = selectors[0]
+    check(f'{label} language options', LANGUAGES,
+          [(o.get('value'), o.text_content().strip(), 'selected' in o.attrib) for o in picker.iter('option')])
+    check(f'{label} language selector before theme button in header', [picker.getparent().getnext()],
+          page.find('.//header').find_class('theme-toggle'))
+    check(f'{label} language script', 1, len(page.xpath('//script[contains(@src,"assets/language.js")]')))
+
+    # language.js updates a single direct text node, retaining icons and nested controls.
+    for el in page.iter():
+        if el.tag in ('script', 'style', 'noscript'):
+            continue
+        texts = [s.strip() for s in [el.text, *(child.tail for child in el)] if s and s.strip()]
+        for key in ('text', 'title', 'aria-label', 'placeholder', 'alt', 'content'):
+            hans, en = el.get('data-hans-' + key), el.get('data-en-' + key)
+            original = ' '.join(texts) if key == 'text' else el.get(key)
+            if hans is None and en is None:
+                if not HAN.search(original or ''):
+                    continue
+                # Language choices stay in their own scripts. JS updates the dynamic labels.
+                if key == 'text' and (el.getparent() is picker or
+                                      el.get('id') in ('draft-hint', 'my-role-label', 'result-title')):
+                    continue
+                if key == 'aria-label' and 'theme-toggle' in el.classes:
+                    continue
+            where = f'{label} line {el.sourceline} {key}'
+            if key == 'text':
+                check(f'{where} translatable text node count', 1, len(texts))
+            if not original or not (hans or '').strip() or en is None or HAN.search(en):
+                raise ValueError(f'{where}: missing or invalid translation for {original!r}')
+            # English already appears beside these secondary labels.
+            if not en.strip() and (key != 'text' or SECONDARY_LABELS.isdisjoint(el.classes)):
+                raise ValueError(f'{where}: empty English translation for {original!r}')
 
 
 def verify_home(page, tiers, versions):
@@ -239,18 +281,24 @@ def verify(output):
         versions.append((source.title(), '出裝', '、'.join(sorted(patches))))
 
     home = html.fromstring((output / 'index.html').read_text(encoding='utf-8'))
+    verify_languages(home, 'home')
     verify_home(home, tiers, versions)
     verify_draft_links(home)
     draft = html.fromstring((output / 'draft/index.html').read_text(encoding='utf-8'))
+    verify_languages(draft, 'draft')
     verify_draft_role(draft)
     verify_start_roles(draft)
     profiles = 0
+    simplified = read_snapshot('champion-names-zh-Hans')
     for champion in matchups['champions']:
         slug = champion['slug']
         path = output / 'champions' / slug / 'index.html'
         page = html.fromstring(path.read_text(encoding='utf-8'))
+        verify_languages(page, slug)
+        check(f'{slug} Simplified Chinese name', [simplified[slug]],
+              [e.get('data-hans-text') for e in page.find_class('detail-subtitle')])
         profiles += verify_champion(page, slug, builds, fire[slug], guides['champions'].get(slug, {}))
-    print(f'Verified tier rows, source tiers, patch labels and {profiles} rendered builds.')
+    print(f'Verified three languages, tier rows, source tiers, patch labels and {profiles} rendered builds.')
 
 
 if __name__ == '__main__':

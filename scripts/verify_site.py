@@ -275,11 +275,14 @@ def verify_draft(data, champions, tier_data, matchups):
                 for record in records:
                     positions.add(Position(slug, role, FORMS.get(record.get('form'), '')))
     roster = data['champions']
+    simplified = read_snapshot('champion-names-zh-Hans')
     require_same('Draft champions', {c['slug'] for c in champions}, set(roster))
     for champion in champions:
         slug = champion['slug']
         if any(roster[slug][key] != champion[key] for key in ('name', 'zh')):
             raise ValueError(f'Incorrect draft name for {slug}')
+        if roster[slug].get('zhHans') != simplified[slug]:
+            raise ValueError(f'Incorrect Simplified Chinese draft name for {slug}')
         roles = {p.role for p in positions if p.champion == slug}
         require_same(f'Draft roles for {slug}', Counter(roles), Counter(roster[slug]['roles']))
 

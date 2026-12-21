@@ -6,13 +6,15 @@ import { createChampionSearch } from '../docs/assets/champion-search.mjs';
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const { champions } = read('../data/matchups.json');
 const aliases = read('../data/champion-aliases.json');
+const simplified = read('../data/champion-names-zh-Hans.json');
 const roster = Object.fromEntries(champions.map(({ slug, name, zh }) =>
-  [slug, [name, zh, ...aliases[slug]]]));
+  [slug, [name, zh, simplified[slug], ...aliases[slug]]]));
 const search = createChampionSearch(roster);
 const results = input => Object.keys(roster).filter(search(input).matches).sort();
 
 test('every champion is searchable by name, slug and each listed alias', () => {
   assert.deepEqual(Object.keys(aliases).sort(), Object.keys(roster).sort());
+  assert.deepEqual(Object.keys(simplified).sort(), Object.keys(roster).sort());
   for (const [slug, terms] of Object.entries(roster)) {
     assert.ok(Array.isArray(aliases[slug]) && aliases[slug].length, slug);
     for (const term of [slug, ...terms]) {

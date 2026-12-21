@@ -77,7 +77,8 @@ export function setupTierList(root, championSearch) {
       element.hidden = rowCount === 0;
       visible += rowCount;
     }
-    status.textContent = `${visible} 筆英雄位置紀錄`;
+    status.textContent = window.riftI18n.t(`${visible} 筆英雄位置紀錄`, `${visible} 条英雄分路记录`,
+      `${visible} ${visible === 1 ? 'result' : 'results'}`);
     empty.hidden = visible !== 0;
   }
 
@@ -88,6 +89,7 @@ export function setupTierList(root, championSearch) {
   }
 
   const { refresh, updateLocation } = setupRoleFilters(tools, 'data-filter', update, syncSearch);
+  document.addEventListener('rift-languagechange', refresh);
   search.addEventListener('input', refresh);
   search.addEventListener('change', updateLocation);
   tools.hidden = false;

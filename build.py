@@ -16,14 +16,29 @@ GAME_TITLE = 'League of Legends: Wild Rift'
 ASSET_VERSIONS = {
     name: sha256((OUTPUT / 'assets' / name).read_bytes()).hexdigest()[:12]
     for name in ('site.css', 'site.js', 'theme.js', 'draft.css', 'draft.mjs', 'draft-ranking.mjs',
-                 'champion-search.mjs')
+                 'champion-search.mjs', 'language.js')
 }
 ROLES = {'baron': '上路', 'jungle': '打野', 'mid': '中路', 'duo': '雙人路', 'support': '輔助'}
+ROLE_NAMES = {
+    'baron': ('上路', 'Baron'), 'jungle': ('打野', 'Jungle'), 'mid': ('中路', 'Mid'),
+    'duo': ('双人路', 'Dragon'), 'support': ('辅助', 'Support'), 'unknown': ('未标分路', 'Unspecified'),
+}
+ROLE_SUFFIXES = {
+    '（Fire 僅反查）': ('（Fire 仅反查）', ' (Fire reverse lookup only)'),
+    '（僅反查）': ('（仅反查）', ' (reverse lookup only)'),
+    '（形態未標）': ('（形态未标）', ' (form unspecified)'),
+}
 DRAFT_ART = {'baron': 'darius', 'jungle': 'lee-sin', 'mid': 'ahri', 'duo': 'jinx', 'support': 'thresh'}
 KINDS = {
-    'counters': ('Counters', '克制誰'),
-    'counteredBy': ('Countered By', '被誰克制'),
-    'synergies': ('Synergizes With', '推薦隊友'),
+    'counters': ('Counters', '克制誰', '克制谁'),
+    'counteredBy': ('Countered By', '被誰克制', '被谁克制'),
+    'synergies': ('Synergizes With', '推薦隊友', '推荐队友'),
+}
+NOTE_LABELS = {
+    'Fire 判定互相剋制': ('Fire 判定互相克制', 'Fire lists both as counters'),
+    'Fire 與 Guides 判定相反': ('Fire 与 Guides 判定相反', 'Fire and Guides disagree'),
+    '形態不同': ('形态不同', 'Different forms'),
+    '位置不同': ('分路不同', 'Different roles'),
 }
 COUNTER_INVERSES = {'counters': 'counteredBy', 'counteredBy': 'counters'}
 MATCHUP_SOURCES = {
@@ -43,6 +58,15 @@ def load(name):
     return json.loads((ROOT / 'data' / f'{name}.json').read_text(encoding='utf-8'))
 
 
+def i18n(hans, en, attr='text'):
+    """Mark a text node or attribute, leaving the original HTML as the default."""
+    return f'data-hans-{attr}="{escape(hans)}" data-en-{attr}="{escape(en)}"'
+
+
+def translated(text, hans, en):
+    return f'<span {i18n(hans, en)}>{escape(text)}</span>'
+
+
 def avatar(prefix, slug, *, classes='', size=144, lazy=True):
     loading = ' loading="lazy"' if lazy else ''
     return (f'<img class="{classes}" src="{prefix}assets/avatars/{slug}.webp" '
@@ -52,33 +76,39 @@ def avatar(prefix, slug, *, classes='', size=144, lazy=True):
 def role_symbol(prefix, role, label='', *, decorative=False):
     name = ROLES.get(role)
     if not name:
-        return escape(label)
+        return translated(label, *ROLE_NAMES['unknown']) if label else ''
+    cn, en = ROLE_NAMES[role]
     suffix = label.removeprefix(name) if label else ''
-    extra = f'<span class="role-label">{escape(suffix)}</span>' if suffix else ''
+    cn_suffix, en_suffix = ROLE_SUFFIXES.get(suffix, (suffix, suffix.replace('（', ' (').replace('）', ')').replace('／', ' / ')))
+    extra = f'<span class="role-label" {i18n(cn_suffix, en_suffix)}>{escape(suffix)}</span>' if suffix else ''
     alt = '' if decorative else name
-    return (f'<span class="role-symbol" title="{escape(label or name)}">'
-            f'<img class="role-icon" src="{prefix}assets/roles/{role}.png" alt="{alt}" '
+    alt_attr = '' if decorative else i18n(cn, en, 'alt')
+    return (f'<span class="role-symbol" title="{escape(label or name)}" {i18n(cn + cn_suffix, en + en_suffix, "title")}>'
+            f'<img class="role-icon" src="{prefix}assets/roles/{role}.png" alt="{alt}" {alt_attr} '
             f'width="24" height="24">{extra}</span>')
 
 
 def role_button(prefix, role, class_name, filter_attribute):
     name = ROLES.get(role, '未標位置')
+    cn, en = ROLE_NAMES[role]
     return (f'<button class="{class_name}" type="button" {filter_attribute}="{role}" '
+            f'{i18n(cn, en, "aria-label")} {i18n(cn, en, "title")} '
             f'aria-pressed="false" aria-label="{name}" title="{name}">'
             f'{role_symbol(prefix, role, name, decorative=True)}</button>')
 
 
 def role_filter_controls(prefix, roles, class_name, filter_attribute):
     buttons = ''.join(role_button(prefix, role, class_name, filter_attribute) for role in roles)
-    return f'''<button class="{class_name}" type="button" lang="en" {filter_attribute}="all" aria-pressed="true">All</button>{buttons}
-          <label class="role-multi"><input type="checkbox" autocomplete="off" data-role-multi>多選</label>'''
+    return f'''<button class="{class_name}" type="button" {filter_attribute}="all" aria-pressed="true" {i18n('全部', 'All')}>全部</button>{buttons}
+          <label class="role-multi" {i18n('多选', 'Multi')}><input type="checkbox" autocomplete="off" data-role-multi>多選</label>'''
 
 
 def champion_search(*, picker=False):
     attributes = 'id="picker-search" autocomplete="off" autofocus' if picker else 'data-champion-search'
     return f'''<label class="search-field">
           <span class="search-icon" aria-hidden="true"></span>
-          <input type="search" {attributes} aria-label="搜尋英雄" placeholder="搜尋中英文名稱或暱稱">
+          <input type="search" {attributes} aria-label="搜尋英雄" placeholder="搜尋中英文名稱或暱稱"
+                 {i18n('搜索英雄', 'Search champions', 'aria-label')} {i18n('搜索中英文名称或昵称', 'Name or nickname', 'placeholder')}>
         </label>'''
 
 
@@ -86,20 +116,22 @@ def search_script(champions, prefix):
     aliases = load('champion-aliases')
     if aliases.keys() != champions.keys():
         raise ValueError(f'Check champion search aliases: {aliases.keys() ^ champions.keys()}')
-    terms = {slug: [hero['name'], hero['zh'], *aliases[slug]] for slug, hero in champions.items()}
+    terms = {slug: [hero['name'], hero['zh'], hero['zhHans'], *aliases[slug]] for slug, hero in champions.items()}
     payload = json.dumps(terms, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     return f'''import {{ createChampionSearch }} from '{prefix}assets/champion-search.mjs?v={ASSET_VERSIONS["champion-search.mjs"]}';
       const championSearch = createChampionSearch({payload});'''
 
 
-def shell(title, description, prefix, content, *, current=False, draft=False):
+def shell(titles, descriptions, prefix, content, *, current=False, draft=False):
+    title, cn_title, en_title = (f'{name} · Rift Matchups' for name in titles)
+    description, cn_desc, en_desc = (f'{GAME_TITLE} · {text}' for text in descriptions)
     page = ' aria-current="page"' if current else ''
     if draft:
         extra = f'\n  <link rel="stylesheet" href="{prefix}assets/draft.css?v={ASSET_VERSIONS["draft.css"]}">'
-        nav = '<a class="page-switch" href="../index.html">英雄列表</a>'
+        nav = f'<a class="page-switch" href="../index.html" {i18n("英雄列表", "Champions")}>英雄列表</a>'
     else:
         extra = '' if current else f'\n  <script type="module" src="{prefix}assets/site.js?v={ASSET_VERSIONS["site.js"]}"></script>'
-        nav = f'''<a class="page-switch draft-link" href="{prefix}draft/index.html">
+        nav = f'''<a class="page-switch draft-link" href="{prefix}draft/index.html" {i18n('模拟选角', 'Draft')}>
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M16 16 3 3l1 5 10 10M13 20l7-7m-4 3 5 5M14.5 9.5 21 3l-1 5-3 3M10 18l1-1M4 13l7 7m-3-4-5 5"/>
         </svg>模擬選角</a>'''
@@ -108,19 +140,30 @@ def shell(title, description, prefix, content, *, current=False, draft=False):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{escape(GAME_TITLE)} · {escape(description)}">
+  <meta name="description" content="{escape(description)}" {i18n(cn_desc, en_desc, 'content')}>
   <meta name="theme-color" content="#ffffff">
-  <title>{escape(title)} · Rift Matchups</title>
+  <title {i18n(cn_title, en_title)}>{escape(title)}</title>
   <link rel="icon" href="{prefix}assets/favicon.png" type="image/png" sizes="64x64">
   <script src="{prefix}assets/theme.js?v={ASSET_VERSIONS['theme.js']}"></script>
+  <script src="{prefix}assets/language.js?v={ASSET_VERSIONS['language.js']}" defer></script>
   <link rel="stylesheet" href="{prefix}assets/site.css?v={ASSET_VERSIONS['site.css']}">{extra}
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到主要內容</a>
+  <a class="skip-link" href="#main" {i18n('跳到主要内容', 'Skip to content')}>跳到主要內容</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="wordmark" href="{prefix}index.html"{page}><span class="wordmark-mark" aria-hidden="true">◈</span> Rift Matchups</a>
       {nav}
+      <label class="language-picker" title="語言" {i18n('语言', 'Language', 'title')} hidden>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>
+        </svg>
+        <select id="language-select" aria-label="語言" {i18n('语言', 'Language', 'aria-label')} autocomplete="off">
+          <option lang="zh-Hant" value="zh-Hant" selected>正體中文</option>
+          <option lang="zh-Hans" value="zh-Hans">简体中文</option>
+          <option lang="en" value="en">English</option>
+        </select>
+      </label>
       <button class="theme-toggle" type="button" aria-label="夜間模式" aria-pressed="false" hidden>
         <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24">
           <path d="M20.6 15.1A9 9 0 0 1 8.9 3.4a9 9 0 1 0 11.7 11.7Z"/>
@@ -135,8 +178,8 @@ def shell(title, description, prefix, content, *, current=False, draft=False):
   {content}
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p>分路評級、對戰、技能加點、出裝與符文參考 <a href="https://www.wildriftfire.com/tier-list">Wild Rift Fire</a> 和 <a href="https://www.wildriftguides.com/">Wild Rift Guides</a>。首頁依 Fire 評級排序。模擬選角分數由本站依隊友搭配與克制關係計算，不代表勝率。</p>
-      <p>英雄頭像與分路圖示取自 Fire 攻略，英雄中文名與橫幅取自<a href="https://wildrift.leagueoflegends.com/zh-tw/champions/">《激鬥峽谷》官網</a>。 <a href="https://github.com/ycchen12/wild-rift-matchups">GitHub 原始碼</a></p>
+      <p>{translated('分路評級、對戰、技能加點、出裝與符文參考', '分路评级、对战、技能加点、出装与符文参考', 'Tiers, matchups, skill orders, builds and runes come from')} <a href="https://www.wildriftfire.com/tier-list">Wild Rift Fire</a> {translated('和', '和', 'and')} <a href="https://www.wildriftguides.com/">Wild Rift Guides</a>{translated('。首頁依 Fire 評級排序。模擬選角分數由本站依隊友搭配與克制關係計算，不代表勝率。', '。首页按 Fire 评级排序。模拟选角分数由本站根据队友搭配与克制关系计算，不代表胜率。', '. The homepage uses Fire tiers. Draft scores reflect synergies and counters. They do not predict win rates.')}</p>
+      <p>{translated('英雄頭像與分路圖示取自 Fire 攻略，英雄中文名與橫幅取自', '英雄头像与分路图标取自 Fire 攻略，英雄横幅取自', 'Portraits and role icons come from Fire guides. Banners come from the ')}<a href="https://wildrift.leagueoflegends.com/zh-tw/champions/" {i18n('《英雄联盟手游》官网', 'official Wild Rift site')}>《激鬥峽谷》官網</a>{translated('。', '。', '.')} <a href="https://github.com/ycchen12/wild-rift-matchups" {i18n('GitHub 源码', 'Source on GitHub')}>GitHub 原始碼</a></p>
       <p lang="en">Rift Matchups is an unofficial {escape(GAME_TITLE)} fan site created under Riot Games’ <a href="https://www.riotgames.com/en/legal">Legal Jibber Jabber</a> policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
     </div>
   </footer>
@@ -157,7 +200,7 @@ def tier_card(champion, role):
       <a class="champion-card" href="{champion_href(slug, '', role)}">
         <span class="card-image">{avatar('', slug)}</span>
         <span class="card-name">{name}</span>
-        <span class="card-zh">{zh}</span>
+        <span class="card-zh" {i18n(champion['zhHans'], '')}>{zh}</span>
         <span class="card-role">{role_symbol('', role)}</span>
       </a>
     </li>'''
@@ -165,39 +208,46 @@ def tier_card(champion, role):
 
 def tier_row(label, rankings, champions):
     tier_id = TIER_CLASSES[label]
+    translations = i18n('未评级', 'Unrated') if tier_id == 'unrated' else ''
     cards = '\n'.join(tier_card(champions[rank['id']], rank['role'].lower()) for rank in rankings)
     return f'''<section class="tier-row" data-tier="{tier_id}" aria-labelledby="tier-{tier_id}">
-      <h2 class="tier-label" id="tier-{tier_id}"><span class="tier-label-name">{label}</span></h2>
+      <h2 class="tier-label" id="tier-{tier_id}"><span class="tier-label-name" {translations}>{label}</span></h2>
       <ul class="tier-cards">{cards}</ul>
     </section>'''
 
 
 def catalog_versions(patches):
     rows = []
+    sections_cn = {'評級': '评级', '對戰': '对战', '出裝': '出装'}
+    sections_en = {'評級': 'Tiers', '對戰': 'Matchups', '出裝': 'Builds'}
     for source, sections in patches.items():
         by_patch = defaultdict(list)
         for section, patch in sections.items():
             by_patch[patch or '版本未標'].append(section)
-        groups = ' '.join(f'<span>{"、".join(labels)} <strong>{escape(patch)}</strong></span>'
-                          for patch, labels in by_patch.items())
+        parts = []
+        for patch, labels in by_patch.items():
+            names = i18n('、'.join(map(sections_cn.get, labels)), ', '.join(map(sections_en.get, labels)))
+            missing = i18n('版本未标', 'Unknown patch') if patch == '版本未標' else ''
+            parts.append(f'<span {names}>{"、".join(labels)} <strong {missing}>{escape(patch)}</strong></span>')
+        groups = ' '.join(parts)
         rows.append(f'<div><dt>{source}</dt><dd>{groups}</dd></div>')
-    return f'<dl class="catalog-versions" aria-label="資料版本">{"".join(rows)}</dl>'
+    return f'<dl class="catalog-versions" aria-label="資料版本" {i18n("数据版本", "Patch versions", "aria-label")}>{"".join(rows)}</dl>'
 
 
 def draft_feature():
     roles = ''.join(f'''<a class="draft-start" data-draft-role="{role}" href="draft/index.html?role={role}"
-         aria-label="模擬選角，選擇{ROLES[role]}">
+         aria-label="模擬選角，選擇{ROLES[role]}" {i18n('模拟选角，选择' + ROLE_NAMES[role][0], 'Draft as ' + ROLE_NAMES[role][1], 'aria-label')}>
         <img class="draft-art" src="assets/banners/{slug}.webp" alt="">
-        <span>{role_symbol('', role, decorative=True)}{ROLES[role]}</span>
+        <span {i18n(*ROLE_NAMES[role])}>{role_symbol('', role, decorative=True)}{ROLES[role]}</span>
       </a>''' for role, slug in DRAFT_ART.items())
-    return f'''<nav class="draft-feature" aria-label="模擬選角">
+    return f'''<nav class="draft-feature" aria-label="模擬選角" {i18n('模拟选角', 'Draft', 'aria-label')}>
       <a class="draft-intro-link" href="draft/index.html">
-        <strong>模擬選角
+        <strong {i18n('模拟选角', 'Draft')}>模擬選角
           <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 12h16m-7-7 7 7-7 7"/>
           </svg>
         </strong>
-        <span>選擇分路，依雙方陣容推薦英雄</span>
+        <span {i18n('选择分路，根据双方阵容推荐英雄', 'Pick a role to get team-based recommendations')}>選擇分路，依雙方陣容推薦英雄</span>
       </a>
       {roles}
     </nav>'''
@@ -214,21 +264,21 @@ def tier_page(champions, rank_data, patches):
     <div class="shell">{draft_feature()}</div>
     <div class="shell catalog-intro">
       <div>
-        <h1 class="catalog-title">Champion Tier List</h1>
-        <p class="catalog-description">依分路查看 {len(champions)} 位英雄的評級與剋制搭配。</p>
+        <h1 class="catalog-title" {i18n('英雄评级榜', 'Champion Tier List')}>英雄分級表</h1>
+        <p class="catalog-description" {i18n(f'按分路查看 {len(champions)} 位英雄的评级、克制与搭配。', f'Explore tiers, counters and synergies for {len(champions)} champions by role.')}>依分路查看 {len(champions)} 位英雄的評級與剋制搭配。</p>
       </div>
       {catalog_versions(patches)}
     </div>
     <div class="shell catalog">
       <div class="catalog-tools" hidden data-catalog-tools>
-        <div class="role-filters" role="group" aria-label="位置篩選">
+        <div class="role-filters" role="group" aria-label="位置篩選" {i18n('分路筛选', 'Filter by role', 'aria-label')}>
           {filters}
         </div>
         {champion_search()}
       </div>
       <p class="listing-info" aria-live="polite" data-count></p>
       <div class="tier-board">{rows}</div>
-      <p class="empty-state" data-empty hidden>找不到符合條件的英雄。</p>
+      <p class="empty-state" data-empty hidden {i18n('找不到符合条件的英雄。', 'No champions match these filters.')}>找不到符合條件的英雄。</p>
     </div>
     <script type="module">
       import {{ setupTierList }} from './assets/site.js?v={ASSET_VERSIONS['site.js']}';
@@ -236,41 +286,46 @@ def tier_page(champions, rank_data, patches):
       setupTierList(document.querySelector('[data-tier-page]'), championSearch);
     </script>
   </main>'''
-    return shell('Champion Tier List', '英雄分級、剋制對手與隊友搭配。', '', content, current=True)
+    return shell(('英雄分級表', '英雄评级榜', 'Champion Tier List'),
+                 ('英雄分級、剋制對手與隊友搭配。', '英雄评级、克制对手与队友搭配。', 'Champion tiers, counters and synergies.'),
+                 '', content, current=True)
 
 
 def draft_page(champions, tiers):
-    roles = ''.join(f'<option value="{role}">{name}</option>' for role, name in ROLES.items())
+    roles = ''.join(f'<option value="{role}" {i18n(*ROLE_NAMES[role])}>{name}</option>' for role, name in ROLES.items())
     role_choices = ''.join(
-        f'<button type="button" data-start-role="{role}">{role_symbol("../", role, decorative=True)}{name}</button>'
+        f'<button type="button" data-start-role="{role}" {i18n(*ROLE_NAMES[role])}>{role_symbol("../", role, decorative=True)}{name}</button>'
         for role, name in ROLES.items()
     )
     filters = ''.join(role_button('../', role, 'role-filter', 'data-picker-role') for role in ROLES)
-    payload = json.dumps(draft_data(champions, tiers), ensure_ascii=False, separators=(',', ':'))
+    roster = draft_data(champions, tiers)
+    for slug, hero in roster['champions'].items():
+        hero['zhHans'] = champions[slug]['zhHans']
+    payload = json.dumps(roster, ensure_ascii=False, separators=(',', ':'))
     payload = payload.replace('<', r'\u003c')
     content = f'''<main id="main" class="shell draft-page">
     <div class="draft-intro">
       <div>
-        <h1>模擬選角</h1>
+        <h1 {i18n('模拟选角', 'Draft')}>模擬選角</h1>
         <p id="draft-hint">先選自己的分路，再加入隊友和對手。</p>
       </div>
-      <button id="open-matchups" type="button" aria-haspopup="dialog" aria-controls="team-matchups" disabled>
+      <button id="open-matchups" type="button" {i18n('双方对战', 'Matchups')} aria-haspopup="dialog" aria-controls="team-matchups" disabled>
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg>雙方對戰
       </button>
-      <button id="reset-draft" type="button" disabled>
+      <button id="reset-draft" type="button" {i18n('重置', 'Reset')} disabled>
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.4 7"/></svg>重設
       </button>
     </div>
     <noscript>請開啟 JavaScript 以使用模擬選角。</noscript>
     <section id="start-roles" aria-labelledby="start-roles-title" hidden>
-      <p class="role-step">第一步</p>
-      <h2 id="start-roles-title">這場你走哪一路？</h2>
-      <p class="role-guide">選好位置就能看推薦，之後可在「我的位置」換路。</p>
+      <p class="role-step" {i18n('第一步', 'Step 1')}>第一步</p>
+      <h2 id="start-roles-title" {i18n('这场你走哪一路？', 'Which role are you playing?')}>這場你走哪一路？</h2>
+      <p class="role-guide" {i18n('选好位置就能看推荐，之后可在「我的位置」换路。', 'Choose a role for recommendations. You can change it later under “My role”.')}>選好位置就能看推薦，之後可在「我的位置」換路。</p>
       <div class="role-choices">{role_choices}</div>
     </section>
     <div class="draft-board">
-      <section class="lineup allies" aria-label="我方隊友">
-        <h2>我方 <span id="allies-count"></span><span class="lineup-total" hidden>合計 <strong id="allies-total"></strong></span></h2>
+      <section class="lineup allies" aria-label="我方隊友" {i18n('我方队友', 'Allies', 'aria-label')}>
+        <h2 {i18n('我方', 'Allies')}>我方 <span id="allies-count"></span><span class="lineup-total" hidden {i18n('合计', 'Total')}>合計 <strong id="allies-total"></strong></span></h2>
         <div class="lineup-slots" id="allies">
           <label class="self-slot">
             <span id="my-role-icon" aria-hidden="true">
@@ -279,25 +334,25 @@ def draft_page(champions, tiers):
               </svg>
             </span>
             <span id="my-role-label" aria-hidden="true">我的位置</span>
-            <select id="my-role" aria-label="我的位置" autocomplete="off">
-              <option value="" disabled selected>我的位置</option>{roles}
+            <select id="my-role" aria-label="我的位置" {i18n('我的位置', 'My role', 'aria-label')} autocomplete="off">
+              <option value="" disabled selected {i18n('我的位置', 'My role')}>我的位置</option>{roles}
             </select>
           </label>
         </div>
       </section>
-      <section class="lineup enemies" aria-label="敵方英雄">
-        <h2>敵方 <span id="enemies-count"></span><span class="lineup-total" hidden>合計 <strong id="enemies-total"></strong></span></h2>
+      <section class="lineup enemies" aria-label="敵方英雄" {i18n('敌方英雄', 'Enemies', 'aria-label')}>
+        <h2 {i18n('敌方', 'Enemies')}>敵方 <span id="enemies-count"></span><span class="lineup-total" hidden {i18n('合计', 'Total')}>合計 <strong id="enemies-total"></strong></span></h2>
         <div class="lineup-slots" id="enemies"></div>
       </section>
     </div>
     <section class="suggestions" aria-labelledby="result-title" hidden>
       <div class="result-heading">
         <h2 id="result-title">推薦英雄</h2>
-        <button type="button" id="explain" aria-expanded="false" aria-controls="score-rules">計分說明</button>
+        <button type="button" id="explain" aria-expanded="false" aria-controls="score-rules" {i18n('计分说明', 'Scoring')}>計分說明</button>
       </div>
       <div id="score-rules" hidden>
-        <p>每位能搭配的隊友、能克制的對手各加 1 分，被一位對手克制扣 1 分。兩站都推薦也只算一次。雙向克制或沒有紀錄都不計分。分數用來比較陣容搭配，不代表勝率。</p>
-        <p>只篩選你的分路，其他英雄不限定分路。慨影兩種形態分開計算，顯示排序較前的形態。同分時依序比較有利關係數、兩站都支持的有利關係數、可用評級的平均排名，最後按英文名排序。</p>
+        <p {i18n('每位能搭配的队友、能克制的对手各加 1 分，被一位对手克制扣 1 分。两站都推荐也只算一次。双向克制或没有记录都不计分。分数用来比较阵容搭配，不代表胜率。', 'Gain 1 point per ally you synergize with or enemy you counter. Lose 1 point per enemy who counters you. Each matchup counts once across both sources. Conflicting or missing matchups score zero. Scores measure team fit and do not predict win rates.')}>每位能搭配的隊友、能克制的對手各加 1 分，被一位對手克制扣 1 分。兩站都推薦也只算一次。雙向克制或沒有紀錄都不計分。分數用來比較陣容搭配，不代表勝率。</p>
+        <p {i18n('只筛选你的分路，其他英雄不限定分路。凯隐两种形态分开计算，显示排名靠前的形态。同分时依次比较有利关系数、两站都支持的有利关系数、可用评级的平均排名，最后按英文名排序。', 'Only your picks are filtered by role. Both Kayn forms are scored separately and the higher-ranked form is shown. Ties favor more positive matchups, then more positives backed by both sources, then a better average tier, then English name.')}>只篩選你的分路，其他英雄不限定分路。慨影兩種形態分開計算，顯示排序較前的形態。同分時依序比較有利關係數、兩站都支持的有利關係數、可用評級的平均排名，最後按英文名排序。</p>
       </div>
       <p id="draft-status" role="status"></p>
       <div id="draft-results"></div>
@@ -305,43 +360,43 @@ def draft_page(champions, tiers):
     </section>
     <dialog id="role-prompt" aria-labelledby="role-prompt-title" aria-describedby="role-prompt-hint">
       <div class="role-prompt-heading">
-        <h2 id="role-prompt-title">先選擇你的分路</h2>
-        <button type="button" id="close-role-prompt">取消</button>
+        <h2 id="role-prompt-title" {i18n('先选择你的分路', 'Choose your role first')}>先選擇你的分路</h2>
+        <button type="button" id="close-role-prompt" {i18n('取消', 'Cancel')}>取消</button>
       </div>
       <p class="role-guide" id="role-prompt-hint"></p>
       <div class="role-choices">{role_choices}</div>
     </dialog>
     <dialog id="team-matchups" aria-labelledby="matchups-title">
       <div class="matchup-heading">
-        <h2 id="matchups-title">雙方對戰</h2>
-        <button id="close-matchups" type="button" autofocus>關閉</button>
+        <h2 id="matchups-title" {i18n('双方对战', 'Team matchups')}>雙方對戰</h2>
+        <button id="close-matchups" type="button" autofocus {i18n('关闭', 'Close')}>關閉</button>
       </div>
       <div class="matchup-scroll">
         <div class="matchup-teams">
-          <section id="matchup-allies" aria-label="我方對戰計分">
-            <h3>我方合計 <span class="team-total"></span></h3>
+          <section id="matchup-allies" aria-label="我方對戰計分" {i18n('我方对战计分', 'Ally matchup scores', 'aria-label')}>
+            <h3 {i18n('我方合计', 'Allies total')}>我方合計 <span class="team-total"></span></h3>
             <div class="team-cards"></div>
           </section>
-          <section id="matchup-enemies" aria-label="敵方對戰計分">
-            <h3>敵方合計 <span class="team-total"></span></h3>
+          <section id="matchup-enemies" aria-label="敵方對戰計分" {i18n('敌方对战计分', 'Enemy matchup scores', 'aria-label')}>
+            <h3 {i18n('敌方合计', 'Enemies total')}>敵方合計 <span class="team-total"></span></h3>
             <div class="team-cards"></div>
           </section>
         </div>
         <div class="matchup-notes">
-          <p>各隊加總已選英雄的分數。隊友搭配兩人各 +1，克制對手 +1，被克制 −1。</p>
-          <p>已選英雄不限定分路或形態，同一對象只計一次。雙向判定或無紀錄計 0 分。分數不代表勝率。</p>
+          <p {i18n('各队加总已选英雄的分数。队友搭配两人各 +1，克制对手 +1，被克制 −1。', 'Team totals add up the selected champions’ scores. Both allies gain 1 for synergy. Countering an enemy adds 1 and being countered costs 1.')}>各隊加總已選英雄的分數。隊友搭配兩人各 +1，克制對手 +1，被克制 −1。</p>
+          <p {i18n('已选英雄不限定分路或形态，同一对象只计一次。双向判定或无记录计 0 分。分数不代表胜率。', 'Each matchup counts once across all roles and forms. Conflicting or missing matchups score zero. These scores do not predict win rates.')}>已選英雄不限定分路或形態，同一對象只計一次。雙向判定或無紀錄計 0 分。分數不代表勝率。</p>
         </div>
       </div>
     </dialog>
     <dialog id="picker" aria-labelledby="picker-title">
       <div class="picker-heading">
-        <h2 id="picker-title">選擇英雄</h2>
-        <div class="picker-sides" role="group" aria-label="選擇隊伍">
-          <button type="button" data-picker-side="allies">我方 <span></span></button>
-          <button type="button" data-picker-side="enemies">敵方 <span></span></button>
+        <h2 id="picker-title" {i18n('选择英雄', 'Pick champions')}>選擇英雄</h2>
+        <div class="picker-sides" role="group" aria-label="選擇隊伍" {i18n('选择队伍', 'Choose a team', 'aria-label')}>
+          <button type="button" data-picker-side="allies" {i18n('我方', 'Allies')}>我方 <span></span></button>
+          <button type="button" data-picker-side="enemies" {i18n('敌方', 'Enemies')}>敵方 <span></span></button>
         </div>
-        <button id="close-picker" type="button">取消</button>
-        <button id="apply-picker" type="button">完成</button>
+        <button id="close-picker" type="button" {i18n('取消', 'Cancel')}>取消</button>
+        <button id="apply-picker" type="button" {i18n('完成', 'Done')}>完成</button>
       </div>
       <div class="picker-roster">
         <div id="picker-lineup"></div>
@@ -349,11 +404,11 @@ def draft_page(champions, tiers):
       </div>
       <div class="picker-tools">
         {champion_search(picker=True)}
-        <div class="picker-filters" role="group" aria-label="依位置篩選">
-          <button type="button" class="role-filter" data-picker-role="all" aria-pressed="true">All</button>{filters}
+        <div class="picker-filters" role="group" aria-label="依位置篩選" {i18n('按分路筛选', 'Filter by role', 'aria-label')}>
+          <button type="button" class="role-filter" data-picker-role="all" aria-pressed="true" {i18n('全部', 'All')}>全部</button>{filters}
         </div>
       </div>
-      <p id="picker-empty" role="status" hidden>找不到符合的英雄，請更換名稱或分路。</p>
+      <p id="picker-empty" role="status" hidden {i18n('找不到符合的英雄，请更换名称或分路。', 'No matches. Try another name or role.')}>找不到符合的英雄，請更換名稱或分路。</p>
       <div id="picker-grid"></div>
     </dialog>
     <script id="draft-data" type="application/json">{payload}</script>
@@ -364,7 +419,10 @@ def draft_page(champions, tiers):
       setupDraft(rankDraft, scoreLineups, championSearch);
     </script>
   </main>'''
-    return shell('模擬選角', '選擇位置、隊友及對手，依搭配與剋制關係推薦英雄。', '../', content, draft=True)
+    return shell(('模擬選角', '模拟选角', 'Draft'),
+                 ('選擇位置、隊友及對手，依搭配與剋制關係推薦英雄。', '选择分路、队友及对手，根据搭配与克制关系推荐英雄。',
+                  'Choose a role, allies and enemies for draft recommendations based on synergies and counters.'),
+                 '../', content, draft=True)
 
 
 def matchup_card(entry, champions, prefix):
@@ -382,25 +440,31 @@ def matchup_card(entry, champions, prefix):
     badges = []
     for site, source_names in sites.items():
         title = '、'.join(source_names)
+        cn = title.replace('由對手頁反查', '由对手页面反查')
+        en = title.replace('（由對手頁反查）', ' (from the opponent’s page)').replace('、', ', ')
         if site == 'guides':
             title += '。原攻略列出英雄，未標對手或隊友的位置'
-        badges.append(f'<span class="match-source" data-source="{site}" title="{escape(title)}">{site}</span>')
+            cn += '。原攻略列出英雄，未标注对手或队友的分路'
+            en += '. The guide lists the champion without specifying their role.'
+        translation = i18n(cn, en, 'title') if title != en else ''
+        badges.append(f'<span class="match-source" data-source="{site}" title="{escape(title)}" {translation}>{site}</span>')
     link_role = entry.get('linkRole', entry['role'])
     notes = sorted(entry.get('counterNotes', ()))
     context = entry.get('opponentForm')
     if not context and not position and ('scope', '位置不同') in notes:
         context = ROLES.get(link_role)
     if context:
-        badges.append(f'<span class="match-context">{escape(context)}</span>')
+        label = i18n(*ROLE_NAMES[link_role]) if context in ROLES.values() else ''
+        badges.append(f'<span class="match-context" {label}>{escape(context)}</span>')
     for kind, text in notes:
         symbol = {'fire': '↔', 'sources': '⇄', 'scope': '≠'}[kind]
-        badges.append(f'<span class="match-note" data-matchup-note="{kind}">'
+        badges.append(f'<span class="match-note" data-matchup-note="{kind}" {i18n(*NOTE_LABELS[text])}>'
                       f'<span aria-hidden="true">{symbol}</span> {escape(text)}</span>')
     return f'''<li><a class="matchup-card" href="{champion_href(champion['slug'], prefix, link_role)}">
       {avatar(prefix, champion['slug'], classes='match-avatar', size=64)}
       <span class="match-copy">
         <span class="match-heading">
-          <span class="match-names" title="{name} {zh}"><span class="match-name">{name}</span> <span class="match-zh">{zh}</span></span>{position}
+          <span class="match-names" title="{name} {zh}" {i18n(champion['name'] + ' ' + champion['zhHans'], champion['name'], 'title')}><span class="match-name">{name}</span> <span class="match-zh" {i18n(champion['zhHans'], '')}>{zh}</span></span>{position}
         </span>
         <span class="match-sources">{''.join(badges)}</span>
       </span>
@@ -408,11 +472,12 @@ def matchup_card(entry, champions, prefix):
 
 
 def matchup_panel(position, kind, champions, prefix):
-    english, chinese = KINDS[kind]
+    english, chinese, simplified = KINDS[kind]
     cards = '\n'.join(matchup_card(entry, champions, prefix) for entry in position[kind])
-    body = f'<ul class="matchup-list">{cards}</ul>' if cards else '<p class="no-matchups">資料未列出</p>'
+    body = (f'<ul class="matchup-list">{cards}</ul>' if cards else
+            f'<p class="no-matchups" {i18n("暂无数据", "No data listed")}>資料未列出</p>')
     return f'''<section class="matchup-panel" data-kind="{kind}">
-      <h3 class="panel-heading"><span class="panel-kicker">{chinese}</span>{english}</h3>
+      <h3 class="panel-heading"><span class="panel-kicker" {i18n(simplified, '')}>{chinese}</span>{english}</h3>
       {body}
     </section>'''
 
@@ -448,7 +513,7 @@ def build_option(entry):
 
 def build_groups(entries, default_label, *, first_row=(), first_row_class='build-group-row'):
     if not entries:
-        return f'<p class="build-missing"><span lang="en">{default_label}</span> 未列出</p>'
+        return f'<p class="build-missing" {i18n("未列出", "not listed")}><span lang="en">{default_label}</span> 未列出</p>'
 
     groups = defaultdict(list)
     for entry in entries:
@@ -457,8 +522,8 @@ def build_groups(entries, default_label, *, first_row=(), first_row_class='build
     for label, options in groups.items():
         layout = f' {SITUATIONAL_CLASSES[label]}' if label in SITUATIONAL_CLASSES else ''
         sections[label] = (
-            f'<div class="build-group" lang="en"><h5>{escape(label)}</h5>'
-            f'<ul class="build-options{layout}">{"".join(options)}</ul></div>'
+            f'<div class="build-group"><h5>{escape(label)}</h5>'
+            f'<ul lang="en" class="build-options{layout}">{"".join(options)}</ul></div>'
         )
     row = ''.join(sections.pop(label, '') for label in first_row)
     if row:
@@ -481,13 +546,14 @@ def skill_order(skills):
             f'<span class="skill-slot">{skill["slot"]}</span></li>'
         )
     return f'''<div class="build-category skill-order">
-            <h4 lang="en">Skill Order</h4>
-            <ol aria-label="技能點滿優先順序">{"".join(icons)}</ol>
+            <h4>Skill Order</h4>
+            <ol aria-label="技能點滿優先順序" {i18n('技能加点优先顺序', 'Skill max order', 'aria-label')}>{"".join(icons)}</ol>
           </div>'''
 
 
 def build_source_panel(source, recommendations):
     label, _ = BUILD_SOURCES[source]
+    guide_label = i18n(MATCHUP_SOURCES[source] + ' 原攻略', 'View guide on ' + MATCHUP_SOURCES[source], 'aria-label')
     rune_row = ('Keystone', 'Primary', 'Secondary') if source == 'guides' else ()
     profiles = []
     for record in recommendations:
@@ -498,20 +564,21 @@ def build_source_panel(source, recommendations):
           {skill_order(record['skillOrder'])}
           <div class="build-category">
             <div class="build-category-header">
-              <h4 lang="en">Item Build</h4>
-              <a class="source-link" href="{source_url}" aria-label="{MATCHUP_SOURCES[source]} 原攻略"><span class="source-link-label">原攻略</span></a>
+              <h4>Item Build</h4>
+              <a class="source-link" href="{source_url}" aria-label="{MATCHUP_SOURCES[source]} 原攻略" {guide_label}><span class="source-link-label" {i18n('原攻略', 'Full guide')}>原攻略</span></a>
             </div>
             {build_groups(record['items'], 'Items', first_row=('Starting Item', 'Boots'))}
           </div>
           <div class="build-category">
-            <h4 lang="en">Spells &amp; Runes</h4>
+            <h4>Spells &amp; Runes</h4>
             {build_groups(record['spells'], 'Summoner Spells')}
             {build_groups(record['runes'], 'Runes', first_row=rune_row, first_row_class='build-rune-row')}
           </div>
         </div>''')
-    body = '\n'.join(profiles) or '<p class="build-missing build-profile">此位置未列出配置推薦。</p>'
+    missing = i18n('此分路暂无推荐配置。', 'No build listed for this role.')
+    body = '\n'.join(profiles) or f'<p class="build-missing build-profile" {missing}>此位置未列出配置推薦。</p>'
     return f'''<section class="build-source" data-build-source="{source}">
-        <h3 class="build-source-heading">{label}</h3>
+        <h3 class="build-source-heading" {i18n(source.title() + ' 推荐', source.title() + ' build')}>{label}</h3>
         {body}
       </section>'''
 
@@ -523,6 +590,8 @@ def rated_source(prefix, source, url, ratings, guide_role=None):
         attributes = ''
         if guide_role:
             attributes = f' data-guide-role="{guide_role}" aria-label="{name} · {ROLES[guide_role]}"'
+            cn, en = ROLE_NAMES[guide_role]
+            attributes += ' ' + i18n(f'{name} · {cn}', f'{name} · {en}', 'aria-label')
         link = (f'<a class="source-link"{attributes} href="{escape(url)}">'
                 f'<span class="source-link-label">{label}</span></a>')
     else:
@@ -532,9 +601,12 @@ def rated_source(prefix, source, url, ratings, guide_role=None):
     for role in ([guide_role] if guide_role else ratings):
         tier = ratings[role].get(source, '未評級')
         icon = role_symbol(prefix, role) if len(ratings) > 1 else ''
+        cn, en = ROLE_NAMES[role]
+        tooltip = i18n(f'{name} · {cn}评级', f'{name} · {en} tier', 'title')
+        grade = i18n('未评级', 'Unrated') if tier == '未評級' else ''
         badges.append(
             f'<span class="source-tier" data-tier-role="{role}" data-tier="{TIER_CLASSES[tier]}" '
-            f'title="{name} · {ROLES[role]}評級">{icon}<strong>{tier}</strong></span>'
+            f'title="{name} · {ROLES[role]}評級" {tooltip}>{icon}<strong {grade}>{tier}</strong></span>'
         )
     return (f'<span class="detail-source" data-tier-source="{source}">{link}'
             f'<span class="source-grades">{"".join(badges)}</span></span>')
@@ -560,7 +632,7 @@ def champion_page(champion, champions, tiers):
     position_nav = ''
     if len(options) > 1:
         filters = role_filter_controls(prefix, options, 'position-button', 'data-position-filter')
-        position_nav = f'''<div class="position-nav" role="group" aria-label="英雄位置篩選" hidden data-position-nav>
+        position_nav = f'''<div class="position-nav" role="group" aria-label="英雄位置篩選" {i18n('英雄分路筛选', 'Filter champion roles', 'aria-label')} hidden data-position-nav>
       {filters}
     </div>'''
     rows = []
@@ -587,8 +659,8 @@ def champion_page(champion, champions, tiers):
       <div class="detail-profile">
         {portrait}
         <div class="detail-intro">
-          <h1 class="detail-title"><span class="detail-name" lang="en">{name}</span> <span class="detail-subtitle">{zh}</span></h1>
-          <div class="detail-sources" role="group" aria-label="原攻略與評級">
+          <h1 class="detail-title"><span class="detail-name" lang="en">{name}</span> <span class="detail-subtitle" {i18n(champion['zhHans'], '')}>{zh}</span></h1>
+          <div class="detail-sources" role="group" aria-label="原攻略與評級" {i18n('原攻略与评级', 'Guides and tiers', 'aria-label')}>
             {sources_html}
           </div>
         </div>
@@ -597,7 +669,9 @@ def champion_page(champion, champions, tiers):
 {position_nav}
     {''.join(rows)}
   </main>'''
-    return shell(f'{champion["name"]} {champion["zh"]}', '對戰、推薦隊友、裝備、召喚師技能與符文。', prefix, content)
+    return shell((f'{champion["name"]} {champion["zh"]}', f'{champion["name"]} {champion["zhHans"]}', champion['name']),
+                 ('對戰、推薦隊友、裝備、召喚師技能與符文。', '对战、推荐队友、装备、召唤师技能与符文。',
+                  'Matchups, synergies, items, summoner spells and runes.'), prefix, content)
 
 
 def check_data(champions, rank_data, image_sources, patch):
@@ -814,6 +888,11 @@ def main():
     champions = {entry['slug']: entry for entry in data['champions']}
     if len(champions) != len(data['champions']):
         raise ValueError('Duplicate hero slug')
+    simplified = load('champion-names-zh-Hans')
+    if simplified.keys() != champions.keys() or not all(simplified.values()):
+        raise ValueError('Expected a Simplified Chinese name for every champion')
+    for slug, hero in champions.items():
+        hero['zhHans'] = simplified[slug]
     check_data(champions, ranks, image_sources, data['patch'])
     # Both Kayn forms share the tier assigned to the jungle role.
     tiers = defaultdict(dict)

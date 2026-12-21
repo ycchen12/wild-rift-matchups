@@ -96,6 +96,7 @@
   .role-choices { gap: 0.35rem; }
   .role-choices button { padding-block: 0.75rem; gap: 0.4rem; font-size: 0.82rem; }
   .role-choices .role-icon { width: 1.625rem; height: 1.625rem; }
+  .role-choices:lang(en) button { font-size: clamp(0.65rem, 3.8cqi, 0.82rem); }
 }
 
 @media (max-width: 680px) {
@@ -187,6 +188,20 @@
 .enemies :is(.slot, .inline-matchups > div, .inline-matchups ul) { flex-direction: row-reverse; }
 .enemies .no-record { text-align: right; }
 
+/* Keep long English labels clear of the matchup portraits in the narrow board. */
+@container (max-width: 27rem) {
+  .lineup:lang(en) h2 { gap: 0.2rem; font-size: 0.82rem; }
+  .lineup:lang(en) h2 span { font-size: 0.72rem; }
+  .inline-matchups:lang(en) > div { flex-direction: column; align-items: flex-start; }
+  .enemies .inline-matchups:lang(en) > div { align-items: flex-end; }
+  .inline-matchups:lang(en) ul { width: 100%; }
+}
+
+@container (max-width: 22rem) {
+  .lineup:lang(en) .lineup-total { flex-basis: 100%; order: 1; }
+  .enemies:lang(en) .lineup-total { text-align: right; }
+}
+
 .pick, .self-slot {
   display: flex;
   width: 100%;
@@ -226,7 +241,7 @@
 #my-role-icon svg { display: block; }
 #my-role-icon img { filter: var(--role-icon-filter); }
 @container (min-width: 3.75rem) {
-  .self-slot:has(img) #my-role-label::before { content: "我 · "; }
+  .self-slot:has(img) #my-role-label:lang(zh)::before { content: "我 · "; }
 }
 
 .self-slot::after {
@@ -389,7 +404,7 @@
 .reasons li { display: flex; gap: 0.4rem; align-items: center; font-size: 0.82rem; }
 .reasons img { width: 1.4rem; height: 1.4rem; border-radius: 50%; }
 .suggestion .reasons img { flex: none; width: 2rem; height: 2rem; }
-.reasons .target { text-wrap: balance; }
+.reasons .target { text-wrap: balance; overflow-wrap: anywhere; }
 .relation { color: var(--muted); font-weight: 700; white-space: nowrap; }
 .synergies .relation { color: var(--synergies); }
 .counters .relation { color: var(--counters); }
@@ -451,7 +466,8 @@ body:has(.draft-page dialog[open]) { overflow: hidden; }
   border-radius: 0.6rem 0.6rem 0 0;
 }
 .matchup-hero h4 img { width: 2rem; height: 2rem; border-radius: 0.38rem; }
-.matchup-hero .points { margin-left: auto; }
+.matchup-hero h4 span { overflow-wrap: anywhere; }
+.matchup-hero .points { flex: none; margin-left: auto; }
 .matchup-hero li .points { font-size: 1rem; }
 .no-matchups, .matchup-notes { color: var(--muted); font-size: 0.82rem; }
 .no-matchups { padding: 0.5rem 0.7rem; }
@@ -525,7 +541,7 @@ button.picker-thumb::after {
   line-height: 1rem;
   width: 1.1rem;
 }
-#picker-status { color: var(--side); font-weight: 650; font-size: 0.85rem; }
+#picker-status { color: var(--side); font-weight: 650; font-size: 0.85rem; overflow-wrap: anywhere; }
 .picker-tools { padding: 0 var(--picker-pad) 0.8rem; border-bottom: 1px solid var(--line); }
 .picker-filters { display: flex; gap: 0.35rem; }
 .picker-filters button { padding: 0.4rem; }
@@ -558,6 +574,7 @@ button.picker-thumb::after {
 }
 
 .choice img { width: 4rem; aspect-ratio: 1; border-radius: 0.45rem; }
+.choice span { overflow-wrap: anywhere; }
 .choice:enabled:hover { border-color: var(--selected-border); background: var(--selected-surface); }
 .choice:disabled { cursor: default; }
 .choice:disabled img { filter: grayscale(1); opacity: 0.5; }
@@ -567,7 +584,7 @@ button.picker-thumb::after {
   color: var(--side);
 }
 .choice[data-picked]::after {
-  content: attr(data-picked) "已選";
+  content: attr(data-picked);
   position: absolute;
   top: 1.65rem;
   border-radius: 0.25rem;
@@ -601,6 +618,12 @@ button.picker-thumb::after {
   .points { font-size: 1.16rem; }
   .reasons { padding: 0.4rem 0.5rem; }
   .reasons li { gap: 0.3rem; font-size: 0.8rem; }
+}
+
+/* Stack the relationship and target name when both cannot fit beside an icon. */
+@container (max-width: 14rem) {
+  .suggestion:lang(en) .reasons li { display: grid; grid-template-columns: auto 1fr; row-gap: 0; }
+  .suggestion:lang(en) .reasons img { grid-row: 1 / 3; }
 }
 
 @container (max-width: 10.5rem) {
@@ -663,6 +686,12 @@ button.picker-thumb::after {
   #picker-status { font-size: 0.78rem; }
 }
 
+@media (max-width: 640px) {
+  .picker-heading:lang(en) { gap: 0.3rem; }
+  .picker-heading:lang(en) h2 { font-size: 1rem; }
+  #picker:lang(en) .picker-heading button { padding-inline: 0.35rem; min-width: min-content; font-size: 0.85rem; }
+}
+
 @media (max-height: 460px) {
   #start-roles { padding-block: 0.75rem; }
   #start-roles .role-step, #start-roles .role-guide { display: none; }
@@ -689,6 +718,9 @@ button.picker-thumb::after {
   .matchup-hero .reasons, .no-matchups { padding: 0.4rem; }
   .matchup-hero .reasons li { font-size: 0.76rem; gap: 0.25rem; }
   .matchup-hero .reasons img { width: 1.1rem; height: 1.1rem; }
+  .matchup-hero:lang(en) .reasons li { display: grid; grid-template-columns: auto 1fr auto; row-gap: 0; }
+  .matchup-hero:lang(en) .reasons img { grid-area: 1 / 1 / 3; }
+  .matchup-hero:lang(en) .reasons .points { grid-area: 1 / 3 / 3; }
   .draft-intro p, #draft-status, #score-rules { font-size: 0.82rem; }
   #draft-results { gap: 0.55rem; margin-top: 0.6rem; }
 }
