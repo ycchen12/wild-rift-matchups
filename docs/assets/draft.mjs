@@ -284,6 +284,15 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
       lineup.setAttribute('aria-labelledby', tab.id + ' ' + lineup.id);
       lineup.addEventListener('click', () => tab.click());
     }
+    // The player's role is a visual reference, separate from the four editable picks.
+    if (side === 'allies') {
+      const me = t('我', '我', 'You');
+      const self = node('span', 'picker-self', picture('roles', state.role), me);
+      self.title = me + ' · ' + roles.get(state.role).label;
+      self.setAttribute('role', 'img');
+      self.setAttribute('aria-label', self.title);
+      slots.append(self);
+    }
     team.forEach((slug, index) => {
       let thumb;
       if (!slug) {

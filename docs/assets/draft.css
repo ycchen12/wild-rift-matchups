@@ -232,6 +232,8 @@
   font-weight: 700;
   font-size: clamp(0.7rem, 1.15vw, 0.85rem);
   gap: 0.35rem;
+}
+.self-slot, .picker-self {
   color: var(--brass);
   border: 1px solid color-mix(in srgb, var(--gold) 65%, var(--line));
   background: color-mix(in srgb, var(--gold) 16%, var(--surface));
@@ -239,7 +241,7 @@
 
 #my-role-icon { width: 34%; }
 #my-role-icon svg { display: block; }
-#my-role-icon img { filter: var(--role-icon-filter); }
+#my-role-icon img, .picker-self img { filter: var(--role-icon-filter); }
 @container (min-width: 3.75rem) {
   .self-slot:has(img) #my-role-label:lang(zh)::before { content: "我 · "; }
 }
@@ -557,7 +559,7 @@ body:has(.draft-page dialog[open]) { overflow: hidden; }
 .picker-lineup {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.6rem;
   min-width: 0;
   padding: 0.6rem;
   border: 1px solid var(--line);
@@ -573,15 +575,29 @@ button.picker-lineup:hover { background: var(--surface-deep); }
   box-shadow: inset 0 0 0 1px var(--side);
   background: color-mix(in srgb, var(--side) 8%, var(--surface));
 }
-.picker-slots { --slot-gap: 0.55rem; display: flex; gap: var(--slot-gap); min-width: 0; }
+#picker-allies { flex-direction: row-reverse; }
+#picker-allies .picker-status { text-align: left; }
+.picker-slots { display: flex; gap: 0.4rem; min-width: 0; }
+.picker-thumb, .picker-self {
+  width: 3rem;
+  min-width: 0;
+  aspect-ratio: 1;
+  border-radius: 0.45rem;
+}
+.picker-self {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.58rem, 2.65vw, 0.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.picker-self img { width: 52%; }
 .picker-thumb {
   display: grid;
   place-items: center;
-  width: 2.7rem;
-  min-width: 0;
-  aspect-ratio: 1;
   border: 1px dashed var(--line);
-  border-radius: 0.45rem;
   padding: 0;
   background: var(--surface-deep);
   color: var(--muted);
@@ -590,7 +606,15 @@ button.picker-lineup:hover { background: var(--surface-deep); }
 .picker-thumb img { width: 100%; height: 100%; border-radius: inherit; }
 .picker-thumb.next-pick { color: var(--side); border-color: currentColor; background: color-mix(in srgb, var(--side) 9%, var(--surface)); }
 button.picker-thumb.next-pick { outline: 2px solid var(--side); outline-offset: 1px; }
-.picker-status { flex: 1; text-align: right; font-weight: 650; font-size: 0.85rem; text-wrap: balance; overflow-wrap: anywhere; }
+.picker-status {
+  flex: 1 0 5rem;
+  text-align: right;
+  font-weight: 650;
+  font-size: 0.85rem;
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
 .picker-tools { padding: 0 var(--picker-pad) 0.8rem; border-bottom: 1px solid var(--line); }
 .picker-filters { display: flex; gap: 0.35rem; }
 .picker-filters button { padding: 0.4rem; }
@@ -705,10 +729,14 @@ button.picker-thumb.next-pick { outline: 2px solid var(--side); outline-offset: 
   .draft-page { grid-template-columns: minmax(0, 1fr); }
 }
 
+@media (min-width: 761px) and (max-width: 860px) {
+  .picker-lineup { padding-inline: 0.4rem; gap: 0.4rem; }
+  .picker-slots { gap: 0.25rem; }
+  .picker-status { font-size: 0.75rem; }
+}
+
 @media (max-width: 760px) {
   .picker-heading { --team-gap: 0.75rem; }
-  .picker-slots { width: 100%; justify-content: center; }
-  .picker-thumb { max-width: calc((100% - 4 * var(--slot-gap)) / 5); }
   .picker-status { display: none; }
 }
 
@@ -742,16 +770,16 @@ button.picker-thumb.next-pick { outline: 2px solid var(--side); outline-offset: 
 
 @media (max-width: 610px) {
   .picker-heading { --row-gap: 0.5rem; }
-  .picker-lineup { padding: 0.5rem 0.4rem; }
-  .picker-slots { --slot-gap: 0.32rem; }
-  .picker-thumb { border-radius: 0.32rem; }
+  .picker-lineup { padding: 0.5rem 0.25rem; }
+  .picker-slots { gap: 0.22rem; }
+  .picker-thumb, .picker-self { border-radius: 0.32rem; }
 }
 
 @media (max-width: 370px) {
   #picker { --picker-pad: 0.5rem; }
   .picker-heading { --team-gap: 0.625rem; }
   .picker-lineup { padding-inline: 0.2rem; }
-  .picker-slots { --slot-gap: 0.2rem; }
+  .picker-slots { gap: 0.17rem; }
 }
 
 @media (max-width: 700px) {
@@ -769,7 +797,7 @@ button.picker-thumb.next-pick { outline: 2px solid var(--side); outline-offset: 
   .picker-heading { --row-gap: 0.35rem; padding-top: 0.35rem; }
   .picker-sides button { padding-inline: 0.55rem; }
   .picker-lineup { padding-block: 0.4rem; }
-  .picker-thumb { width: 2.15rem; }
+  .picker-thumb, .picker-self { width: 2.35rem; }
   .picker-tools { padding-bottom: 0.4rem; }
   #picker-grid { padding-block: 0.4rem; }
   .picker-actions { padding-block: 0.4rem; }
