@@ -77,7 +77,7 @@ export function setupTierList(root, championSearch) {
       element.hidden = rowCount === 0;
       visible += rowCount;
     }
-    status.textContent = window.riftI18n.t(`${visible} 筆英雄位置紀錄`, `${visible} 条英雄分路记录`,
+    status.textContent = window.riftI18n.t(`共 ${visible} 筆`, `共 ${visible} 条`,
       `${visible} ${visible === 1 ? 'result' : 'results'}`);
     empty.hidden = visible !== 0;
   }

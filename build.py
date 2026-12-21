@@ -222,24 +222,6 @@ def tier_row(label, rankings, champions):
     </section>'''
 
 
-def catalog_versions(patches):
-    rows = []
-    sections_cn = {'評級': '评级', '對戰': '对战', '出裝': '出装'}
-    sections_en = {'評級': 'Tiers', '對戰': 'Matchups', '出裝': 'Builds'}
-    for source, sections in patches.items():
-        by_patch = defaultdict(list)
-        for section, patch in sections.items():
-            by_patch[patch or '版本未標'].append(section)
-        parts = []
-        for patch, labels in by_patch.items():
-            names = i18n('、'.join(map(sections_cn.get, labels)), ', '.join(map(sections_en.get, labels)))
-            missing = i18n('版本未标', 'Unknown patch') if patch == '版本未標' else ''
-            parts.append(f'<span {names}>{"、".join(labels)} <strong {missing}>{escape(patch)}</strong></span>')
-        groups = ' '.join(parts)
-        rows.append(f'<div><dt>{source}</dt><dd>{groups}</dd></div>')
-    return f'<dl class="catalog-versions" aria-label="資料版本" {i18n("数据版本", "Patch versions", "aria-label")}>{"".join(rows)}</dl>'
-
-
 def draft_feature():
     roles = ''.join(f'''<a class="draft-start" data-draft-role="{role}" href="draft/index.html?role={role}"
          aria-label="模擬選角，選擇{ROLES[role]}" {i18n('模拟选角，选择' + ROLE_NAMES[role][0], 'Draft as ' + ROLE_NAMES[role][1], 'aria-label')}>
@@ -259,21 +241,22 @@ def draft_feature():
     </nav>'''
 
 
-def tier_page(champions, rank_data, patches):
+def tier_page(champions, rank_data):
     buckets = defaultdict(list)
     for entry in rank_data['entries']:
         buckets[entry['tier']].append(entry)
     buckets['未評級'] = rank_data['unrated']
     rows = '\n'.join(tier_row(tier, buckets[tier], champions) for tier in TIER_CLASSES if buckets[tier])
     filters = role_filter_controls('', ROLES, 'role-filter', 'data-filter')
+    description = i18n(
+        '汇总 Wild Rift Fire 和 Wild Rift Guides 的英雄评级。榜单按 Fire 排序，点击英雄即可对比。',
+        'Select a champion to compare ratings from Wild Rift Fire and Wild Rift Guides. This list follows Fire’s tiers.',
+    )
     content = f'''<main id="main" data-tier-page>
     <div class="shell">{draft_feature()}</div>
     <div class="shell catalog-intro">
-      <div>
-        <h1 class="catalog-title" {i18n('英雄评级榜', 'Champion Tier List')}>英雄分級表</h1>
-        <p class="catalog-description" {i18n(f'按分路查看 {len(champions)} 位英雄的评级、克制与搭配。', f'Explore tiers, counters and synergies for {len(champions)} champions by role.')}>依分路查看 {len(champions)} 位英雄的評級與剋制搭配。</p>
-      </div>
-      {catalog_versions(patches)}
+      <h1 class="catalog-title" {i18n('英雄评级榜', 'Champion Tier List')}>英雄分級表</h1>
+      <p class="catalog-description" {description}>彙整 Wild Rift Fire 與 Wild Rift Guides 的英雄評級。榜單依 Fire 排序，點選英雄即可比較。</p>
     </div>
     <div class="shell catalog">
       <div class="catalog-tools" hidden data-catalog-tools>
@@ -761,8 +744,6 @@ def merge_guides(champions, guides):
 
 def merge_builds(champions, source, snapshot):
     _, host = BUILD_SOURCES[source]
-    default_patch = snapshot.get('patch')
-    patches = set()
     for slug, roles in snapshot['champions'].items():
         positions = champions[slug]['positions']
         for role, recommendations in roles.items():
@@ -801,8 +782,6 @@ def merge_builds(champions, source, snapshot):
                     position = {'role': role, 'label': label}
                     positions.append(position)
                 position.setdefault('builds', {}).setdefault(source, []).append(record)
-                patches.add(record.get('patch', default_patch) or '版本未標')
-    return '、'.join(sorted(patches)) or default_patch
 
 
 def position_form(position):
@@ -914,15 +893,11 @@ def main():
         for role, tier in roles.items():
             tiers[slug, role]['guides'] = tier
     merge_guides(champions, guides['guides'])
-    build_patches = {source: merge_builds(champions, source, load(f'{source}-builds'))
-                     for source in BUILD_SOURCES}
-    patches = {
-        'Fire': {'評級': ranks['patch'], '對戰': data['patch'], '出裝': build_patches['fire']},
-        'Guides': {'評級': guide_ranks['patch'], '對戰': guides.get('patch'), '出裝': build_patches['guides']},
-    }
+    for source in BUILD_SOURCES:
+        merge_builds(champions, source, load(f'{source}-builds'))
     reverse_counters(champions)
     (OUTPUT / '.nojekyll').touch()
-    (OUTPUT / 'index.html').write_text(tier_page(champions, ranks, patches), encoding='utf-8')
+    (OUTPUT / 'index.html').write_text(tier_page(champions, ranks), encoding='utf-8')
     (OUTPUT / 'draft').mkdir(exist_ok=True)
     (OUTPUT / 'draft' / 'index.html').write_text(draft_page(champions, tiers), encoding='utf-8')
     for slug, record in champions.items():
