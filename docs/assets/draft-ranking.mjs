@@ -75,9 +75,9 @@ export function rankDraft(data, role, allies, enemies) {
     .filter((p) => p.role === role && !team.has(p.slug) && !opponents.has(p.slug))
     .map((p) => evaluate(p, team, opponents))
     .sort((a, b) => b.result.score - a.result.score
+      || a.tier - b.tier
       || b.favorable - a.favorable
       || b.consensus - a.consensus
-      || a.tier - b.tier
       || data.champions[a.result.slug].name.localeCompare(data.champions[b.result.slug].name, 'en'));
 
   // Sort forms independently so only the strongest form represents each champion.
