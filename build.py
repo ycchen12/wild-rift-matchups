@@ -341,7 +341,7 @@ def draft_page(champions, tiers):
       </div>
       <div id="score-rules" hidden>
         <p {i18n('每位能搭配的队友、能克制的对手各加 1 分，被一位对手克制扣 1 分。两站都推荐也只算一次。双向克制或没有记录都不计分。分数用来比较阵容搭配，不代表胜率。', 'Gain 1 point per ally you synergize with or enemy you counter. Lose 1 point per enemy who counters you. Each matchup counts once across both sources. Conflicting or missing matchups score zero. Scores measure team fit and do not predict win rates.')}>每位能搭配的隊友、能克制的對手各加 1 分，被一位對手克制扣 1 分。兩站都推薦也只算一次。雙向克制或沒有紀錄都不計分。分數用來比較陣容搭配，不代表勝率。</p>
-        <p {i18n('只筛选你的分路，其他英雄不限定分路。凯隐两种形态分开计算，显示排名靠前的形态。同分时依次比较有利关系数、两站都支持的有利关系数、可用评级的平均排名，最后按英文名排序。', 'Only your picks are filtered by role. Both Kayn forms are scored separately and the higher-ranked form is shown. Ties favor more positive matchups, then more positives backed by both sources, then a better average tier, then English name.')}>只篩選你的分路，其他英雄不限定分路。慨影兩種形態分開計算，顯示排序較前的形態。同分時依序比較有利關係數、兩站都支持的有利關係數、可用評級的平均排名，最後按英文名排序。</p>
+        <p {i18n('只筛选你的分路，其他英雄不限定分路。凯隐两种形态分开计算，显示排名靠前的形态。同分时，Fire 和 Guides 的平均评级较高者优先。若评级也相同，依次比较有利关系数、两站都支持的有利关系数，最后按英文名排序。', 'Only your picks are filtered by role. Both Kayn forms are scored separately and the higher-ranked form is shown. Tied scores favor the higher average tier across Fire and Guides. Remaining ties favor more positive matchups, then more positives backed by both sources, then English name.')}>只篩選你的分路，其他英雄不限定分路。慨影兩種形態分開計算，顯示排序較前的形態。同分時，Fire 與 Guides 的平均評級較高者優先。若評級也相同，依序比較有利關係數、兩站都支持的有利關係數，最後按英文名排序。</p>
       </div>
       <p id="draft-status" role="status"></p>
       <div id="draft-results"></div>

@@ -97,15 +97,32 @@ test('empty draft ranks by mean available tier, then English name, with unrated 
   assert.ok(rows.every((row) => row.score === 0));
 });
 
-test('score outranks favorable count, then agreement on favorable relations, then tier', () => {
+test('equal scores favor the higher average tier even when both sources back a lower-tier pick', () => {
+  const duo = (slug, fireTier, guidesTier, sources) => profile(slug, {
+    role: 'duo', tiers: { fire: fireTier, guides: guidesTier }, synergies: { morgana: sources },
+  });
+  const data = draft(
+    duo('caitlyn', 'B', 'A', both),
+    duo('draven', 'B', 'A', guides),
+    duo('jinx', 'A', 'A', fire),
+    duo('jhin', 'A', 'A', guides),
+    duo('xayah', 'S', 'S', fire),
+  );
+  const rows = rankDraft(data, 'duo', ['morgana', 'nasus', 'aurora'], []);
+  assert.ok(rows.every((row) => row.score === 1));
+  assert.deepEqual(rows.map((row) => row.slug), ['xayah', 'jhin', 'jinx', 'caitlyn', 'draven']);
+});
+
+test('score outranks tier, then favorable count and agreement break remaining ties', () => {
   const data = draft(
     profile('tier', { counters: { x: fire }, tiers: { fire: 'S+' } }),
     profile('agreement', { synergies: { ally: both } }),
     profile('more', { counters: { x: fire, y: guides }, counteredBy: { z: both } }),
+    profile('alpha', { synergies: { ally: fire } }),
     profile('highest', { counters: { x: fire, y: fire } }),
   );
   const rows = rankDraft(data, 'mid', ['ally'], ['x', 'y', 'z']);
-  assert.deepEqual(rows.map((row) => row.slug), ['highest', 'more', 'agreement', 'tier']);
+  assert.deepEqual(rows.map((row) => row.slug), ['highest', 'tier', 'more', 'agreement', 'alpha']);
 });
 
 test('uses only the requested role and the best individual form, never a merged profile', () => {
