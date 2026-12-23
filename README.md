@@ -97,12 +97,12 @@
 
 ## 資料來源
 
-收錄 **League of Legends: Wild Rift** 的 **144 位英雄**。首頁依 **Wild Rift Fire** 的分路評級排序，英雄頁可比較 **Wild Rift Guides** 的評級。選角推薦同時參考兩站的對戰資料。本文範例使用 [7.3h 版本](https://wildrift.leagueoflegends.com/zh-tw/news/game-updates/wild-rift-patch-notes-7-3h/) 的資料。
+收錄 **League of Legends: Wild Rift** 的 **144 位英雄**。首頁依 **Wild Rift Fire** 的分路評級排序，英雄頁可比較 **Wild Rift Guides** 的評級。選角推薦同時參考兩站的對戰資料。
 
 <details>
 <summary><strong>查看評級、對戰、出裝與圖片來源</strong></summary>
 
-兩站的評級、對戰與配置均為 7.3h，Guides 於 2026-12-20 同步。慨影在首頁以打野列出，英雄頁分開顯示兩種形態，兩者共用打野評級。
+評級、對戰與配置依各站版本收錄。Wild Rift Fire 為 **7.3i**，Wild Rift Guides 為 **7.3h**。慨影在首頁以打野列出，英雄頁分開顯示兩種形態，兩者共用打野評級。
 
 - **分路評級。** 分別取自 [Wild Rift Fire 分級表](https://www.wildriftfire.com/tier-list) 和 [Wild Rift Guides 分級表](https://www.wildriftguides.com/tier-list)。[Fire 評級快照](data/tiers.json) · [Guides 評級快照](data/guides-tiers.json)
 - **Wild Rift Fire 對戰。** 從其他英雄的「被誰剋制」名單反查本頁英雄能剋制誰。推薦隊友合併原攻略與其他英雄的反向推薦，依英雄與位置去除重複。位置圖示也來自該站。
