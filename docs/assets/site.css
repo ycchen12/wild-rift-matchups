@@ -157,10 +157,11 @@ ol {
 }
 
 .header-inner {
+  --header-gap: 0.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1.5rem;
+  gap: var(--header-gap);
   min-height: 4.15rem;
 }
 
@@ -235,7 +236,17 @@ ol {
 
 .language-picker {
   position: relative;
-  margin-right: -0.85rem;
+  margin-inline-start: var(--header-gap);
+}
+
+.language-picker::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + var(--header-gap));
+  width: 1px;
+  height: 1.5rem;
+  background: color-mix(in srgb, var(--line), var(--muted) 35%);
+  pointer-events: none;
 }
 
 .language-picker:focus-within {
@@ -980,8 +991,16 @@ img.card-image {
   margin-top: 1.4rem;
 }
 
+.position-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  margin-bottom: 0.65rem;
+}
+
 .position-heading {
-  margin-bottom: 0.85rem;
   color: var(--text);
   font-size: clamp(1.08rem, 2.5vw, 1.35rem);
   font-weight: 780;
@@ -991,6 +1010,55 @@ img.card-image {
 .position-heading .role-icon {
   width: 1.5rem;
   height: 1.5rem;
+}
+
+.guide-traits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--surface);
+}
+
+.guide-trait {
+  --accent: var(--synergies);
+  margin-block: 0.85rem;
+  padding-inline: 1rem;
+}
+
+.guide-trait + .guide-trait {
+  --accent: var(--countered-by);
+  border-inline-start: 1px solid var(--line);
+}
+
+.guide-trait h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.25rem;
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.guide-trait h3::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-top: 0.25rem;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(-45deg);
+}
+
+.guide-trait + .guide-trait h3::before {
+  margin-top: -0.25rem;
+  transform: rotate(135deg);
+}
+
+.guide-trait p {
+  font-size: 0.94rem;
+  line-height: 1.65;
 }
 
 .matchup-panels {
@@ -1498,6 +1566,21 @@ img.card-image {
 }
 
 @media (max-width: 710px) {
+  .guide-traits {
+    grid-template-columns: 1fr;
+    padding-inline: 0.9rem;
+  }
+
+  .guide-trait {
+    margin-block: 0;
+    padding: 0.75rem 0;
+  }
+
+  .guide-trait + .guide-trait {
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
+
   .draft-feature {
     --slant: 0px;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1646,14 +1729,13 @@ img.card-image {
 }
 
 @media (max-width: 620px) {
-  .header-inner { column-gap: 0.5rem; }
-  .language-picker { margin-right: 0; }
+  .header-inner { --header-gap: 0.5rem; }
   .page-switch { padding-inline: 0.5rem; }
 }
 
 @media (max-width: 420px) {
   .wordmark { font-size: 0.92rem; gap: 0.3rem; }
-  .header-inner { column-gap: 0.4rem; }
+  .header-inner { --header-gap: 0.4rem; }
   .page-switch { font-size: 0.84rem; }
 }
 
@@ -1690,7 +1772,7 @@ img.card-image {
 
 @media (max-width: 370px) {
   .wordmark-mark, .page-switch svg { display: none; }
-  .header-inner { column-gap: 0.3rem; }
+  .header-inner { --header-gap: 0.3rem; }
   .wordmark { font-size: 0.84rem; }
   .page-switch { padding-inline: 0.35rem; font-size: 0.78rem; }
 }

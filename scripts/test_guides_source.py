@@ -4,7 +4,8 @@ import unittest
 
 from lxml import html
 
-from guides_source import HOST, build_options, kayn_forms, page_matchups, skill_order, tier_list
+from guides_source import (HOST, build_options, kayn_forms, page_matchups, page_trait_hash,
+                           skill_order, tier_list, trait_hash)
 
 
 class GuideSourceTests(unittest.TestCase):
@@ -60,9 +61,26 @@ class GuideSourceTests(unittest.TestCase):
             'synergies': [],
         })
 
+    def test_traits_only_read_both_lists_in_the_named_panel(self):
+        page = '''<main><section><h3>Strengths</h3><ul><li>Ignore</li></ul></section>
+          <section id="strengths-weaknesses">
+            <section><h3>Weaknesses</h3><ul><li>Short range</li></ul></section>
+            <section><h3><svg></svg>Strengths</h3>
+              <ul><li><span aria-hidden="true"></span><span>Strong   <b>shield</b></span></li>
+                  <li>Quick dash</li></ul>
+            </section>
+          </section></main>'''
+        digest = page_trait_hash(html.fromstring(page))
+        self.assertEqual(digest, trait_hash(['Strong shield', 'Quick dash'], ['Short range']))
+        self.assertNotEqual(digest, trait_hash(['Quick dash', 'Strong shield'], ['Short range']))
+        self.assertNotEqual(digest, trait_hash(['Strong shield', 'Quick dash'], ['Slow attack']))
+        for modified in (page.replace('Short range', ' '), page.replace('Weaknesses', 'Notes')):
+            with self.assertRaises(ValueError):
+                page_trait_hash(html.fromstring(modified))
+
     def test_kayn_reads_both_forms_from_data(self):
         root = html.fromstring('<script src="/assets/js/index-aa.js"></script>')
-        forms = [{'id': form, 'label': form,
+        forms = [{'id': form, 'label': form, 'strengths': [form], 'weaknesses': ['Weak early'],
                   'matchups': {'good_against': [{'champion': opponent}], 'weak_against': []}}
                  for form, opponent in [('rhaast', 'shyvana'), ('shadow-assassin', 'diana')]]
         pages = {HOST + '/assets/js/index-aa.js': '"./ChampionGuide-bb.js"',
@@ -71,6 +89,8 @@ class GuideSourceTests(unittest.TestCase):
         result = kayn_forms(root, pages.__getitem__)
         self.assertEqual(result['rhaast'][1]['counters'][0]['slug'], 'shyvana')
         self.assertEqual(result['shadow-assassin'][1]['counters'][0]['slug'], 'diana')
+        self.assertEqual(result['rhaast'][2], trait_hash(['rhaast'], ['Weak early']))
+        self.assertEqual(result['shadow-assassin'][2], trait_hash(['shadow-assassin'], ['Weak early']))
         with self.assertRaises(ValueError):
             kayn_forms(root, lambda _: '')
 

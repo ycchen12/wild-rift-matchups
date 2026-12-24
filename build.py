@@ -608,6 +608,18 @@ def rated_source(prefix, source, url, ratings, guide_role=None):
             f'<span class="source-grades">{"".join(badges)}</span></span>')
 
 
+def guide_traits(record):
+    panels = []
+    for key, title, hans, en in (('strengths', '優勢', '优势', 'Strengths'),
+                                 ('weaknesses', '弱點', '弱点', 'Weaknesses')):
+        summary = record[key]
+        panels.append(f'''<div class="guide-trait" data-trait="{key}">
+          <h3 {i18n(hans, en)}>{title}</h3>
+          <p {i18n(summary['zh-Hans'], summary['en'])}>{escape(summary['zh-Hant'])}</p>
+        </div>''')
+    return f'<div class="guide-traits">{"".join(panels)}</div>'
+
+
 def champion_page(champion, champions, tiers):
     prefix = '../../'
     slug = champion['slug']
@@ -633,6 +645,14 @@ def champion_page(champion, champions, tiers):
     rows = []
     for position in positions:
         position_parts = []
+        attribution = ''
+        if traits := position.get('traits'):
+            url = escape(traits['sourceUrl']) + '#strengths-weaknesses'
+            attribution = f'''
+        <a class="source-link trait-source" href="{url}">
+          <span class="source-link-label" {i18n('Wild Rift Guides 原文', 'Wild Rift Guides')}>Wild Rift Guides 原文</span>
+        </a>'''
+            position_parts.append(guide_traits(traits))
         if all(kind in position for kind in KINDS):
             panels = '\n'.join(matchup_panel(position, kind, champions, prefix) for kind in KINDS)
             position_parts.append(f'<div class="matchup-panels">{panels}</div>')
@@ -644,7 +664,9 @@ def champion_page(champion, champions, tiers):
         role = position['role']
         heading = role_symbol(prefix, role, position['label'])
         rows.append(f'''<section class="matchup-position" data-position="{position['role'] or 'unknown'}">
-      <h2 class="position-heading">{heading}</h2>
+      <div class="position-header">
+        <h2 class="position-heading">{heading}</h2>{attribution}
+      </div>
       {position_content}
     </section>''')
     portrait = avatar(prefix, slug, classes='detail-portrait', lazy=False)
@@ -665,8 +687,8 @@ def champion_page(champion, champions, tiers):
     {''.join(rows)}
   </main>'''
     return shell((f'{champion["zh"]} {champion["name"]}', f'{champion["zhHans"]} {champion["name"]}', champion['name']),
-                 ('對戰、推薦隊友、裝備、召喚師技能與符文。', '对战、推荐队友、装备、召唤师技能与符文。',
-                  'Matchups, synergies, items, summoner spells and runes.'), prefix, content)
+                 ('優勢、弱點、對戰、推薦隊友、裝備、召喚師技能與符文。', '优势、弱点、对战、推荐队友、装备、召唤师技能与符文。',
+                  'Strengths, weaknesses, matchups, synergies, items, summoner spells and runes.'), prefix, content)
 
 
 def check_data(champions, rank_data, image_sources, patch):
@@ -691,7 +713,11 @@ def check_data(champions, rank_data, image_sources, patch):
                         raise ValueError(f'Missing matchup target: {entry["slug"]}')
 
 
-def merge_guides(champions, guides):
+def merge_guides(champions, guides, traits):
+    # Kayn's two forms share a guide URL but have different strengths and weaknesses.
+    by_guide = {(row['sourceUrl'], row.get('form')): row for row in traits}
+    if len(by_guide) != len(traits):
+        raise ValueError('Duplicate Wild Rift Guides traits')
     seen_guides = set()
     for guide in guides:
         slug, role = guide['slug'], guide['role']
@@ -720,6 +746,10 @@ def merge_guides(champions, guides):
             positions.append(position)
         position['label'] = position['label'].replace('（僅反查）', '（Fire 僅反查）')
         position.setdefault('guideLinks', []).append(('guides', source_url))
+        record = by_guide.pop(guide_key, None)
+        if not record or (record['slug'], record['role']) != (slug, role) or 'traits' in position:
+            raise ValueError(f'Check Wild Rift Guides traits for {slug}/{role}/{form}')
+        position['traits'] = record
 
         for kind in KINDS:
             entries = position[kind]
@@ -740,6 +770,8 @@ def merge_guides(champions, guides):
                     entry = {'slug': target_slug, 'role': None, 'label': None, 'linkRole': link_role, 'sources': ['guides']}
                     existing[unknown_key] = entry
                     entries.append(entry)
+    if by_guide:
+        raise ValueError(f'Unmatched Wild Rift Guides traits: {list(by_guide)}')
 
 
 def merge_builds(champions, source, snapshot):
@@ -892,7 +924,7 @@ def main():
     for slug, roles in guide_ranks['champions'].items():
         for role, tier in roles.items():
             tiers[slug, role]['guides'] = tier
-    merge_guides(champions, guides['guides'])
+    merge_guides(champions, guides['guides'], load('guides-traits')['guides'])
     for source in BUILD_SOURCES:
         merge_builds(champions, source, load(f'{source}-builds'))
     reverse_counters(champions)

@@ -164,7 +164,9 @@
   padding-block: 0.5rem;
   border-top: 1px solid var(--line);
 }
-.allies .slot:last-of-type { border-bottom: 1px solid var(--line); }
+/* The role selector has its own card border, so draw its row divider above it. */
+.lineup-slots:has(> .self-slot:first-child) { border-top: 1px solid var(--line); }
+.slot:has(+ .self-slot) { border-bottom: 1px solid var(--line); }
 .pick-portrait { position: relative; flex: none; width: var(--portrait-size); }
 .inline-matchups {
   display: grid;

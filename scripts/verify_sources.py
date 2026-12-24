@@ -243,7 +243,7 @@ def audit_guides(report):
         listed = sitemap(index[GUIDES_MAP], GUIDES_PAGE)
         report.check('Guides/sitemap', sorted(urls), sorted(listed))
     pages = fetch_pages(urls, report)
-    guides_source.verify(pages, matchups, builds, tiers['champions'],
+    guides_source.verify(pages, matchups, builds, tiers['champions'], read_snapshot('guides-traits'),
                          report.check, report.error, fetch=fetch)
     report.notes.append(f'Guides 已下載 {len(pages)} / {len(urls)} 份攻略')
 

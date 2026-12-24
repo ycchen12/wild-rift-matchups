@@ -1,6 +1,7 @@
 """Compare Wild Rift Guides' public champion guides with the local snapshots."""
 
 from collections import defaultdict
+from hashlib import sha256
 from http.client import HTTPException
 import json
 import re
@@ -61,6 +62,27 @@ def page_matchups(root):
     return result
 
 
+def trait_hash(strengths, weaknesses):
+    """Track changes to both lists without republishing the original prose."""
+    groups = []
+    for items in (strengths, weaknesses):
+        if not isinstance(items, list) or not items or not all(
+                isinstance(item, str) and item.strip() for item in items):
+            raise ValueError('Missing or empty Guides strengths or weaknesses')
+        groups.append([' '.join(item.split()) for item in items])
+    encoded = json.dumps(groups, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    return sha256(encoded).hexdigest()
+
+
+def page_trait_hash(root):
+    panel, = root.xpath('//section[@id="strengths-weaknesses"]')
+    groups = []
+    for heading in ('Strengths', 'Weaknesses'):
+        entries, = panel.xpath('.//section[normalize-space(h3)=$heading]/ul', heading=heading)
+        groups.append([item.text_content() for item in entries.xpath('./li')])
+    return trait_hash(*groups)
+
+
 def kayn_forms(root, fetch):
     # Only the default form is present in the initial matchup panel. The form
     # switcher reads its two lists from embedded JSON. Never execute remote JS.
@@ -87,7 +109,7 @@ def kayn_forms(root, fetch):
                           ('synergies', 'synergies')]:
             panels[key] = [dict(slug=SLUGS.get(x['champion'], x['champion']), linkedRole='jungle')
                            for x in links.get(slug, [])]
-        result[form['id']] = (form['label'], panels)
+        result[form['id']] = (form['label'], panels, trait_hash(form['strengths'], form['weaknesses']))
     return result
 
 
@@ -218,8 +240,14 @@ def build_options(root, form):
     return options
 
 
-def verify(pages, matchups, builds, tiers, check, on_error, fetch):
+def verify(pages, matchups, builds, tiers, traits, check, on_error, fetch):
     """Report each discrepancy independently, including missing and duplicate forms."""
+    def trait_keys(snapshot):
+        return sorted((r['sourceUrl'], r['slug'], r['role'], r.get('form', '')) for r in snapshot['guides'])
+
+    check('Guides/trait profiles', trait_keys(traits), trait_keys(matchups))
+    check('Guides/trait patch', traits['patch'], matchups['patch'])
+    hashes = {(row['sourceUrl'], row.get('form', '')): row['sourceHash'] for row in traits['guides']}
     guides = defaultdict(list)
     profiles = defaultdict(list)
     for row in matchups['guides']:
@@ -247,11 +275,13 @@ def verify(pages, matchups, builds, tiers, check, on_error, fetch):
             check(label + '/tier', tiers.get(slug, {}).get(role),
                   tier_link.text_content().strip().removesuffix(' Tier'))
             panels = page_matchups(root)
+            digest = page_trait_hash(root)
             if slug == 'kayn':
                 forms = kayn_forms(root, fetch)
                 check(label + '/default matchups', forms['rhaast'][1], panels)
+                check(label + '/default traits', forms['rhaast'][2], digest)
             else:
-                forms = {'': (None, panels)}
+                forms = {'': (None, panels, digest)}
             check(label + '/matchup forms', sorted(row.get('form', '') for row in rows), sorted(forms))
             check(label + '/build forms', sorted(b.get('form', '') for _, _, b in profiles[url]),
                   sorted(forms))
@@ -262,6 +292,7 @@ def verify(pages, matchups, builds, tiers, check, on_error, fetch):
                 key = label + ('/' + form if form else '')
                 check(key + '/position', (row['slug'], row['role']), (slug, role))
                 check(key + '/patch', row['patch'], patch)
+                check(key + '/strengths and weaknesses', hashes.get((url, form)), forms[form][2])
                 for category in PANELS:
                     check(key + '/' + category, row[category], forms[form][1][category])
             for champion, lane, record in profiles[url]:

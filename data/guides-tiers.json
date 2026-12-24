@@ -1,6 +1,6 @@
 {
   "source": "https://www.wildriftguides.com/tier-list",
-  "patch": "7.3h",
+  "patch": "7.3i",
   "champions": {
     "aatrox": {
       "baron": "S",
@@ -70,7 +70,7 @@
     },
     "diana": {
       "jungle": "A",
-      "mid": "B"
+      "mid": "A"
     },
     "dr-mundo": {
       "baron": "B",
@@ -87,7 +87,7 @@
       "jungle": "A"
     },
     "ezreal": {
-      "duo": "S"
+      "duo": "S+"
     },
     "fiddlesticks": {
       "jungle": "S"
@@ -170,7 +170,7 @@
       "mid": "A"
     },
     "kayle": {
-      "baron": "C",
+      "baron": "B",
       "mid": "B"
     },
     "kayn": {
