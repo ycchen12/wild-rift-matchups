@@ -111,11 +111,11 @@ def verify_draft_role(page):
     check('Draft self slot count', 1, len(slots))
     selectors = slots[0].xpath('.//select[@id="my-role"]')
     check('Draft role selector in self slot', 1, len(selectors))
-    expected = Counter((role, name, False) for role, name in DRAFT_ROLES.items())
-    expected['', '我的位置', True] = 1
-    actual = Counter((o.get('value'), o.text_content().strip(), 'disabled' in o.attrib)
-                     for o in selectors[0].iter('option'))
-    require_same('Draft role options', expected, actual)
+    # The option index determines the player's row in both the board and picker.
+    expected = [('', '我的位置', True)] + [(role, name, False) for role, name in DRAFT_ROLES.items()]
+    actual = [(o.get('value'), o.text_content().strip(), 'disabled' in o.attrib)
+              for o in selectors[0].iter('option')]
+    check('Draft role order', expected, actual)
 
 
 def verify_start_roles(page):
@@ -241,7 +241,23 @@ def verify_profile(label, record, profile):
     check(f'{label} missing groups', [], list(expected))
 
 
-def verify_champion(page, slug, builds, fire, guides):
+def verify_traits(position, label, record):
+    links = position.find_class('trait-source')
+    expected = [record['sourceUrl'] + '#strengths-weaknesses'] if record else []
+    check(f'{label} trait source', expected, [link.get('href') for link in links])
+    panels = position.xpath('.//*[@data-trait]')
+    kinds = ['strengths', 'weaknesses'] if record else []
+    check(f'{label} traits', kinds, [panel.get('data-trait') for panel in panels])
+    for key, panel in zip(kinds, panels):
+        paragraph, = panel.findall('p')
+        text = {'zh-Hant': paragraph.text, 'zh-Hans': paragraph.get('data-hans-text'),
+                'en': paragraph.get('data-en-text')}
+        if not all((value or '').strip() for value in text.values()):
+            raise ValueError(f'{label} missing {key} translation')
+        check(f'{label} {key}', record[key], text)
+
+
+def verify_champion(page, slug, builds, fire, guides, traits):
     expected = {}
     for source, snapshot in builds.items():
         for role, records in snapshot['champions'][slug].items():
@@ -256,9 +272,12 @@ def verify_champion(page, slug, builds, fire, guides):
     links = {(role if source == 'guides' else None, record['sourceUrl'])
              for (source, role, _), record in expected.items()}
     verify_source_tiers(page, slug, fire, guides, links)
+    check(f'{slug} trait profiles', {(role, form) for source, role, form in expected if source == 'guides'},
+          set(traits))
     for position in page.xpath('//section[@data-position]'):
         role = position.get('data-position')
-        form = displayed_form(position.find('h2').text_content())
+        form = displayed_form(position.find('.//h2').text_content())
+        verify_traits(position, f'{slug}/{role}/{form}', traits.pop((role, form), None))
         for panel in position.xpath('.//section[@data-build-source]'):
             source = panel.get('data-build-source')
             label = f'{source}/{slug}/{role}/{form}'.rstrip('/')
@@ -269,6 +288,7 @@ def verify_champion(page, slug, builds, fire, guides):
                     raise ValueError(f'{label}: unexpected or duplicate profile')
                 verify_profile(label, record, profile)
     check(f'{slug} missing profiles', [], list(expected))
+    check(f'{slug} missing traits', [], list(traits))
     return count
 
 
@@ -280,6 +300,12 @@ def verify(output):
         fire[entry['id']][entry['role'].lower()] = entry.get('tier', '未評級')
     matchups = read_snapshot('matchups')
     builds = {source: read_snapshot(f'{source}-builds') for source in ('fire', 'guides')}
+    traits = defaultdict(dict)
+    for row in read_snapshot('guides-traits')['guides']:
+        key = row['role'], FORMS[row['form']] if 'form' in row else ''
+        traits[row['slug']][key] = row
+    check('Trait coverage', {c['slug'] for c in matchups['champions']}, set(traits))
+    trait_count = sum(map(len, traits.values()))
 
     simplified = read_snapshot('champion-names-zh-Hans')
     names = {c['slug']: (c['zh'], simplified[c['slug']], c['name']) for c in matchups['champions']}
@@ -302,8 +328,9 @@ def verify(output):
         verify_names(page, 'detail', names[slug])
         for card in page.find_class('matchup-card'):
             verify_names(card, 'match', names[read_champion_link(card.get('href'), '../../').champion])
-        profiles += verify_champion(page, slug, builds, fire[slug], guides['champions'].get(slug, {}))
-    print(f'Verified three languages, tier list introduction, tier rows, source tiers and {profiles} rendered builds.')
+        profiles += verify_champion(page, slug, builds, fire[slug], guides['champions'].get(slug, {}), traits[slug])
+    print(f'Verified three languages, tier list introduction, tier rows, source tiers, '
+          f'{trait_count} strengths and weaknesses profiles and {profiles} rendered builds.')
 
 
 if __name__ == '__main__':

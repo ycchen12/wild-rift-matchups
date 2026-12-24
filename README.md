@@ -40,7 +40,7 @@
 1. **選好你的分路**，先看這條路的英雄評級。<br>
    [上路](https://ycchen12.github.io/wild-rift-matchups/draft/index.html?role=baron) · [打野](https://ycchen12.github.io/wild-rift-matchups/draft/index.html?role=jungle) · [中路](https://ycchen12.github.io/wild-rift-matchups/draft/index.html?role=mid) · [雙人路](https://ycchen12.github.io/wild-rift-matchups/draft/index.html?role=duo) · [輔助](https://ycchen12.github.io/wild-rift-matchups/draft/index.html?role=support)
 2. **按「＋」加入隊友和對手**，知道幾位就填幾位。按「完成」後，推薦會隨陣容更新。
-3. **看推薦卡上的搭配與剋制關係**，再點英雄名稱查看技能加點、出裝和符文。手機上往下滑就能看到推薦。
+3. **看推薦卡上的搭配與剋制關係**，再點英雄名稱查看分路優勢與弱點、技能加點、出裝和符文。手機上往下滑就能看到推薦。
 
 每位能搭配的隊友或能剋制的對手各加 1 分，每位會剋制你的對手扣 1 分。**分數只用來比較陣容搭配，不代表勝率。**
 
@@ -49,7 +49,7 @@
 
 - **選人。** 金色「我」格代表你的分路。藍框選我方 4 位隊友，紅框選敵方 5 位英雄。點隊伍名稱或陣容即可切換，兩隊不能重複選同一位英雄。
 - **換人。** 點陣容裡的頭像，下一位選到的英雄會替換該位置，之後依序填入空格。選角視窗內點已選頭像可移除，按「完成」套用兩隊陣容。右上角的「×」會放棄這次修改。
-- **換路。** 點我方金色的分路圖示換路，保留雙方人選。按「重設」清空選擇。
+- **換路。** 點我方金色的分路圖示換路，保留雙方人選。「我」格依上路、打野、中路、雙人路、輔助的順序移動，選角視窗也會同步。按「重設」清空選擇。
 - **看對戰。** 從大頭像往中間看，小頭像顯示和誰搭配、剋制誰、被誰剋制。點頭像左上角的分數看個人明細，按「雙方對戰」看兩隊總分。
 
 [打開雙方對戰範例](https://ycchen12.github.io/wild-rift-matchups/draft/index.html?role=duo&allies=camille,ashe,leona&enemies=chogath,samira,lux,alistar,caitlyn)，再按「雙方對戰」。雷歐娜搭配卡蜜兒得 1 分，被亞歷斯塔剋制扣 1 分，合計 0 分。
@@ -71,6 +71,7 @@
 | 想查什麼 | 直接試試 |
 | --- | --- |
 | 這條路有哪些強勢英雄？ | [看中路分級表](https://ycchen12.github.io/wild-rift-matchups/?role=mid)，勾選「多選」可同時看幾條路。 |
+| 選這位英雄要注意什麼？ | [看阿璃的優勢與弱點](https://ycchen12.github.io/wild-rift-matchups/champions/ahri/index.html?role=mid)，點「Wild Rift Guides 原文」可查看完整分析。 |
 | 只記得暱稱，找得到嗎？ | 搜尋 [小法師](https://ycchen12.github.io/wild-rift-matchups/?q=小法師)、[MF](https://ycchen12.github.io/wild-rift-matchups/?q=MF) 或 [J4](https://ycchen12.github.io/wild-rift-matchups/?q=J4)。試試看 [老鼠](https://ycchen12.github.io/wild-rift-matchups/?q=老鼠) 會找到哪兩位。 |
 | 同一位英雄，兩站怎麼出裝？ | [看加里歐輔助攻略](https://ycchen12.github.io/wild-rift-matchups/champions/galio/index.html?role=support)，比較 Fire 和 Guides 的評級、加點和出裝。 |
 
@@ -102,11 +103,12 @@
 <details>
 <summary><strong>查看評級、對戰、出裝與圖片來源</strong></summary>
 
-評級、對戰與配置依各站版本收錄。Wild Rift Fire 為 **7.3i**，Wild Rift Guides 為 **7.3h**。慨影在首頁以打野列出，英雄頁分開顯示兩種形態，兩者共用打野評級。
+Wild Rift Fire 和 Wild Rift Guides 的資料版本均為 **7.3i**。慨影在首頁以打野列出，英雄頁分開顯示兩種形態，兩者共用打野評級。
 
 - **分路評級。** 分別取自 [Wild Rift Fire 分級表](https://www.wildriftfire.com/tier-list) 和 [Wild Rift Guides 分級表](https://www.wildriftguides.com/tier-list)。[Fire 評級快照](data/tiers.json) · [Guides 評級快照](data/guides-tiers.json)
 - **Wild Rift Fire 對戰。** 從其他英雄的「被誰剋制」名單反查本頁英雄能剋制誰。推薦隊友合併原攻略與其他英雄的反向推薦，依英雄與位置去除重複。位置圖示也來自該站。
-- **Wild Rift Guides 對戰。** 收錄 188 份 7.3h 的英雄位置攻略（含雷珂煞打野與慨影雙形態）。原站的 `Good Matchups`、`英雄名 Counters` 和 `Synergies` 分別對應本網站的 `Counters`、`Countered By` 和 `Synergizes With`。對手或隊友的位置圖示依 Wild Rift Fire 資料顯示。 [對戰快照](data/guides-matchups.json) · [位置攻略清單](https://www.wildriftguides.com/sitemap.xml)
+- **Wild Rift Guides 對戰。** 收錄 188 份英雄位置攻略（含雷珂煞打野與慨影雙形態）。原站的 `Good Matchups`、`英雄名 Counters` 和 `Synergies` 分別對應本網站的 `Counters`、`Countered By` 和 `Synergizes With`。對手或隊友的位置圖示依 Wild Rift Fire 資料顯示。 [對戰快照](data/guides-matchups.json) · [位置攻略清單](https://www.wildriftguides.com/sitemap.xml)
+- **優勢與弱點。** 依各分路攻略的 Strengths 與 Weaknesses 整理成[三語短評](data/guides-traits.json)，共 144 位英雄、189 組分路與形態。只在 Guides 有該分路攻略時顯示，短評不影響推薦分數。
 - **出裝、技能與符文。** [Fire 配置快照](data/fire-builds.json) 與 [Guides 配置快照](data/guides-builds.json) 各涵蓋 144 位英雄，以原站收錄的位置為準。保留各組內的推薦順序、分類、圖示和攻略網址。Guides 採用 Expert Build。情境裝備和符文以「原圖示 → 替換圖示」顯示，滑鼠移至圖示可查看名稱。只有一個圖示的 Build early 代表建議提早購買。 [Fire 原攻略範例](https://www.wildriftfire.com/guide/galio) · [Guides 原攻略範例](https://www.wildriftguides.com/champion/galio/support)
 - **中文名與圖片。** 正體中文英雄名與英雄橫幅採用 Riot《激鬥峽谷》官網資料，[簡體中文英雄名](data/champion-names-zh-Hans.json)採用[《英雄聯盟手遊》官網](https://lolm.qq.com/v2/champions.html)的譯名，方形頭像使用 Wild Rift Fire 攻略引用的圖。 [台灣英雄名單](https://wildrift.leagueoflegends.com/zh-tw/champions/) · [頭像來源](data/avatar-sources.json) · [橫幅來源](data/banner-sources.json)
 - **英雄別名。** [搜尋詞表](data/champion-aliases.json) 收錄玩家常用暱稱、英文縮寫及[簡中版《英雄聯盟手遊》](https://lolm.qq.com/v2/champions.html)的譯名與稱號。新增暱稱時，請依英雄 ID 加入詞表。若用到新的繁簡字對，也要補進[搜尋程式](docs/assets/champion-search.mjs)的字表。這些別名只用於搜尋。
@@ -170,6 +172,7 @@ CI 不會改寫快照。若資料有變動，請檢查原攻略和版本、更�
 - 模擬選角會核對英雄名單、分路、形態、評級和對戰來源，並測試選角排除、衝突處理、推薦排序與雙方對戰計分。
 - 比對兩站的公開攻略清單、英雄位置、慨影形態、版本和攻略連結。Fire 尚標為 TBD 且沒有對戰區塊的預告頁會列在報告供參考。
 - 比對兩站分級表與各自的評級快照，另核對 Guides 每份攻略上的評級。逐頁檢查首頁的 Fire 排名，以及英雄頁各位置的 Fire 和 Guides 評級與「未評級」標示。
+- 核對各分路與形態的優勢、弱點、三語短評和原文連結。即時驗證會比較原站兩份清單的內容指紋。若原文改動，請先重新核對短評，再更新 `sourceHash`。
 - 依各站定義核對剋制、被剋制、推薦隊友，再核對網站的反向紀錄、來源與判定標註。兩站各自比對，允許兩站意見不同。
 - 依分路和形態核對 Fire 的 Quick Skill Order 與 Guides 的 Max order，檢查技能優先順序、編號、名稱和圖示網址。
 - 比對網站收錄的裝備、召喚師技能、符文的順序、分類、名稱和圖示網址。兩站都核對情境裝備與符文的替換對象和條件。Fire 另核對附魔隱藏規則。Guides 依 Expert Build 核對配置，並區分提早購買與替換。圖片檔內容及 Riot 的中文譯名不在原站比對範圍。

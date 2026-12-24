@@ -1,0 +1,3032 @@
+{
+  "source": "Wild Rift Guides",
+  "patch": "7.3i",
+  "guides": [
+    {
+      "slug": "aatrox",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/aatrox/baron",
+      "sourceHash": "b4c7fbaed57527e5695e93b76d288955a06b1403512f24f3bcc88be46764a786",
+      "strengths": {
+        "zh-Hant": "劍鋒命中能一次擊飛多人，開大後愈打愈能回血，尤其擅長對付高血量對手。",
+        "zh-Hans": "剑锋命中能一次击飞多人，开大后愈打愈能回血，尤其擅长对付高血量对手。",
+        "en": "Blade edges can knock up several enemies. His ultimate sustains long trades, especially against opponents who stack health."
+      },
+      "weaknesses": {
+        "zh-Hant": "沒打中劍鋒就容易換血吃虧，重創和連續控場都能壓制他的回復。",
+        "zh-Hans": "没打中剑锋就容易换血吃亏，重伤和连续控制都能压制他的回复。",
+        "en": "Missing the blade edges costs him trades. Grievous Wounds and chained crowd control limit his healing."
+      }
+    },
+    {
+      "slug": "aatrox",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/aatrox/jungle",
+      "sourceHash": "946792af1236e3d40e80e737bf4fb76d9eb5b05093f887da0c7d131ab18c29f0",
+      "strengths": {
+        "zh-Hant": "爭奪地圖物件時，敵人愈集中就愈容易同時打出高傷害和大量回血。",
+        "zh-Hans": "争夺地图资源时，敌人愈集中就愈容易同时打出高伤害和大量回血。",
+        "en": "Clustered fights around objectives let his sweeping strikes damage several enemies and restore more health at once."
+      },
+      "weaknesses": {
+        "zh-Hant": "位移用掉後怕被控場集火，重創會削弱續戰力，後期也不擅長單挑分推。",
+        "zh-Hans": "位移用掉后怕被控制集火，重伤会削弱续战力，后期也不擅长单挑分推。",
+        "en": "After dashing, he struggles against lockdown and healing reduction. Late duels and split pushing also favor his opponents."
+      }
+    },
+    {
+      "slug": "ahri",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ahri/mid",
+      "sourceHash": "2a4173e026654afbbf6ab8dddce2af00eab9b854e1b5c38d25fc0bb33e4429c3",
+      "strengths": {
+        "zh-Hant": "大招能多次位移，方便遊走支援和脫身，魅惑命中後能接一套爆發。",
+        "zh-Hans": "大招能多次位移，方便游走支援和脱身，魅惑命中后能接一套爆发。",
+        "en": "Repeated dashes let her roam and escape safely. Landing Charm sets up a burst combo."
+      },
+      "weaknesses": {
+        "zh-Hant": "魅惑落空就很難施壓，若前期遊走沒收穫，後期容易被成長型法師超越。",
+        "zh-Hans": "魅惑落空就很难施压，若前期游走没收获，后期容易被成长型法师超越。",
+        "en": "A missed Charm gives opponents breathing room. If early roams fail, scaling mages can overtake her."
+      }
+    },
+    {
+      "slug": "akali",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/akali/mid",
+      "sourceHash": "08e65fbb6e76b184b1e4de94311d3b013e10230d70760cdd64505f8c37656430",
+      "strengths": {
+        "zh-Hant": "煙幕能隱身回能量，裝備成形後可多次位移切入後排，再從容脫身。",
+        "zh-Hans": "烟幕能隐身回能量，装备成形后可多次位移切入后排，再从容脱身。",
+        "en": "Her shroud restores energy and conceals her. With items, she can burst a carry and dash back out."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期能量吃緊，容易被壓線，煙幕用掉後尤其怕硬控和爆發。",
+        "zh-Hans": "前期能量吃紧，容易被压线，烟幕用掉后尤其怕硬控和爆发。",
+        "en": "Limited energy makes early lane pressure difficult to handle. Without her shroud, lockdown and burst can end her dive."
+      }
+    },
+    {
+      "slug": "akshan",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/akshan/mid",
+      "sourceHash": "75fae8f97b0320527931d404a879d317d7acd483b32e7780fd1db4ba57d2df9c",
+      "strengths": {
+        "zh-Hant": "靠地形偽裝和鉤索遊走追擊，能遠距收頭，擊殺關鍵目標還能復活隊友。",
+        "zh-Hans": "靠地形伪装和钩索游走追击，能远距收头，击杀关键目标还能复活队友。",
+        "en": "Camouflage and grappling help him roam and finish distant targets. Killing the right enemy can even revive teammates."
+      },
+      "weaknesses": {
+        "zh-Hant": "身板薄又缺乏硬控，鉤索被打斷就難脫身，後期也仰賴前期累積的優勢。",
+        "zh-Hans": "身板薄又缺乏硬控，钩索被打断就难脱身，后期也仰赖前期累积的优势。",
+        "en": "He lacks hard crowd control and needs an early lead. Interrupting his swing leaves him exposed."
+      }
+    },
+    {
+      "slug": "alistar",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/alistar/support",
+      "sourceHash": "02fec583c36bb127cd89ac2637499b9cf543209fce6026a4af9dc33347db57ec",
+      "strengths": {
+        "zh-Hant": "能突進擊飛或把敵人頂回隊友身邊，大招解控後還能繼續扛傷害。",
+        "zh-Hans": "能突进击飞或把敌人顶回队友身边，大招解控后还能继续扛伤害。",
+        "en": "He can knock enemies up or push them into his team. His ultimate clears crowd control and keeps him fighting."
+      },
+      "weaknesses": {
+        "zh-Hant": "手短又難清兵，前期開戰失誤很耗魔，連招用完也缺乏退路。",
+        "zh-Hans": "手短又难清兵，前期开战失误很耗蓝，连招用完也缺乏退路。",
+        "en": "Short reach and poor waveclear invite poke. Failed engages drain mana and leave him without an escape."
+      }
+    },
+    {
+      "slug": "ambessa",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ambessa/baron",
+      "sourceHash": "fda5de182810731528bc0b08d6a0774b1c2f2c79e6390c4a44ae30db73055e9c",
+      "strengths": {
+        "zh-Hant": "施放技能後能接位移，靈活換血，取得優勢後可用大招遠距壓制後排。",
+        "zh-Hans": "施放技能后能接位移，灵活换血，取得优势后可用大招远距压制后排。",
+        "en": "Dashes after abilities help her control trades. A lane lead lets her threaten backline carries with long-range suppression."
+      },
+      "weaknesses": {
+        "zh-Hant": "連招打完難以脫身，接近前怕遠距消耗，進場後怕格擋和連續控場。",
+        "zh-Hans": "连招打完难以脱身，接近前怕远距消耗，进场后怕格挡和连续控制。",
+        "en": "Poke wears her down on approach. Parries or chained disables leave her stranded once she commits."
+      }
+    },
+    {
+      "slug": "ambessa",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ambessa/jungle",
+      "sourceHash": "54f9d1376dbd7c7e68ef874e75084af56eb5684ab2e073c03e4efeac9273cd70",
+      "strengths": {
+        "zh-Hant": "連續位移方便繞背抓人，大招可壓制關鍵對手，在爭奪物件時搶先開戰。",
+        "zh-Hans": "连续位移方便绕背抓人，大招可压制关键对手，在争夺资源时抢先开战。",
+        "en": "Chained dashes create gank angles. Her ultimate can pin a key opponent before a contested objective fight."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期清野較慢，沒大招時不易抓人，位移用完後容易被控制集火。",
+        "zh-Hans": "前期清野较慢，没大招时不易抓人，位移用完后容易被控制集火。",
+        "en": "Slow early clears and limited ganks before her ultimate cost tempo. Lockdown punishes her after the last dash."
+      }
+    },
+    {
+      "slug": "amumu",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/amumu/jungle",
+      "sourceHash": "1f46a8dcd74bed52d977d7313d6cf428e297099d6b024743f448ace7ac19c973",
+      "strengths": {
+        "zh-Hant": "大招能一次控住多人，靠百分比傷害與物理減傷，和坦克打持久戰也有利。",
+        "zh-Hans": "大招能一次控住多人，靠百分比伤害与物理减伤，和坦克打持久战也有利。",
+        "en": "His ultimate can disable a whole group. Health-based damage and physical damage reduction help him outlast tanks."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期耗魔且單挑弱，怕被入侵野區，繃帶落空就難進場，深入後也難撤退。",
+        "zh-Hans": "前期耗蓝且单挑弱，怕被入侵野区，绷带落空就难进场，深入后也难撤退。",
+        "en": "Early mana costs and weak dueling invite invades. A missed bandage stalls engages, and retreating is difficult."
+      }
+    },
+    {
+      "slug": "annie",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/annie/mid",
+      "sourceHash": "fd1b5cf908d3bc7e6f527fea755285c7f4fd087b0b12962aa5a299c1e77208df",
+      "strengths": {
+        "zh-Hant": "存好被動後能用多種技能暈人，配合大招爆發高，遊走時也方便隊友跟上。",
+        "zh-Hans": "存好被动后能用多种技能晕人，配合大招爆发高，游走时也方便队友跟上。",
+        "en": "A charged passive gives her several ways to stun, setting up a Tibbers burst combo or an ally’s follow-up."
+      },
+      "weaknesses": {
+        "zh-Hant": "射程短又沒位移，被動層數容易被看穿，一套打空就容易遭到反擊。",
+        "zh-Hans": "射程短又没位移，被动层数容易被看穿，一套打空就容易遭到反击。",
+        "en": "Her short range and visible stun stacks telegraph engages. Without a dash, she struggles to escape a failed combo."
+      }
+    },
+    {
+      "slug": "ashe",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ashe/dragon",
+      "sourceHash": "28423c0cfdbb1457da1f533d5c3402914603841f1dd2457620e38c4b04760889",
+      "strengths": {
+        "zh-Hant": "普攻緩速能邊打邊退，也能放鷹探視野，再用全圖冰箭遠距開戰。",
+        "zh-Hans": "普攻减速能边打边退，也能放鹰探视野，再用全图冰箭远距开战。",
+        "en": "Slowing attacks help her kite. She can scout with her hawk and start fights from across the map."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺乏位移和瞬間爆發，遭刺客切入時，很仰賴站位與隊友保護。",
+        "zh-Hans": "缺乏位移和瞬间爆发，遭刺客切入时，很仰赖站位与队友保护。",
+        "en": "She lacks both a dash and burst damage. Surviving dives depends on careful positioning and nearby allies."
+      }
+    },
+    {
+      "slug": "aurelion-sol",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/aurelion-sol/mid",
+      "sourceHash": "efbd7323ade24bd7cde0f1220782671eca35724e3e3f4b664bb81aef8e17bf7b",
+      "strengths": {
+        "zh-Hant": "後期能用大範圍技能封鎖龍區入口，還能飛越地形，威脅敵方後排。",
+        "zh-Hans": "后期能用大范围技能封锁龙区入口，还能飞越地形，威胁敌方后排。",
+        "en": "His growing area spells can seal entrances to objective pits, while flight lets him cross walls to reach carries."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期手短耗魔，容易被壓制，黑洞和飛行都在冷卻時尤其怕被突進。",
+        "zh-Hans": "前期手短耗蓝，容易被压制，黑洞和飞行都在冷却时尤其怕被突进。",
+        "en": "Short early range and high mana costs invite pressure. Divers can punish him when flight and Singularity are unavailable."
+      }
+    },
+    {
+      "slug": "aurora",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/aurora/mid",
+      "sourceHash": "1a6f068072c16b5320a16e3a09fe13a90f8e9b046e02292c61265788a26610ab",
+      "strengths": {
+        "zh-Hant": "位移、隱身和緩速方便拉開距離，大招能限制敵方走位，自己還能穿越邊界。",
+        "zh-Hans": "位移、隐身和减速方便拉开距离，大招能限制敌方走位，自己还能穿越边界。",
+        "en": "Dashes, stealth and slows keep her safe. She can cross her ultimate’s boundary while enemies slow down on contact."
+      },
+      "weaknesses": {
+        "zh-Hant": "一技能沒命中就很難疊滿被動，位移交掉後也怕被貼身，遭壓線時難遊走。",
+        "zh-Hans": "一技能没命中就很难叠满被动，位移交掉后也怕被贴身，遭压线时难游走。",
+        "en": "Missing her first spell makes stacking the passive difficult. She is vulnerable up close after using her escape."
+      }
+    },
+    {
+      "slug": "bard",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/bard/support",
+      "sourceHash": "2cbe7db1fb5f182fd8415e4924bb0d2d94bf28a775d1c6b95f2d5822ded09849",
+      "strengths": {
+        "zh-Hant": "遊走時能從視野死角把敵人暈在牆邊，也能用祭壇回血加速，開大保人。",
+        "zh-Hans": "游走时能从视野死角把敌人晕在墙边，也能用祭坛回血加速，开大保人。",
+        "en": "He can roam for surprise stuns near walls, heal and speed up teammates with shrines, or save them with stasis."
+      },
+      "weaknesses": {
+        "zh-Hant": "暈人需要地形或第二個目標，遊走會讓射手落單，大招時機不對還會救到敵人。",
+        "zh-Hans": "晕人需要地形或第二个目标，游走会让射手落单，大招时机不对还会救到敌人。",
+        "en": "Stuns need a wall or another target. Roaming leaves his carry alone, and mistimed stasis can save an opponent."
+      }
+    },
+    {
+      "slug": "blitzcrank",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/blitzcrank/support",
+      "sourceHash": "3dc1ed57876f986ac3303929aab9a44c40ca76061c727e38146928eb4387da69",
+      "strengths": {
+        "zh-Hant": "光是保留鉤子就能讓對手不敢上前吃兵，加速遊走也容易抓到落單的後排。",
+        "zh-Hans": "光是保留钩子就能让对手不敢上前吃兵，加速游走也容易抓到落单的后排。",
+        "en": "The threat of a hook denies farm. A burst of speed helps him catch isolated enemies while roaming."
+      },
+      "weaknesses": {
+        "zh-Hant": "鉤子落空後只能冒險衝上前，開戰若用完控場技能，就很難回頭保護射手。",
+        "zh-Hans": "钩子落空后只能冒险冲上前，开战若用完控制技能，就很难回头保护射手。",
+        "en": "A missed hook forces a risky approach. Spending both disables to engage leaves little protection for his carry."
+      }
+    },
+    {
+      "slug": "brand",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/brand/mid",
+      "sourceHash": "1c3a17ae0deee5f29e3939ad33416206233571c1aa815b28bb743353a857ed15",
+      "strengths": {
+        "zh-Hant": "能同時清兵和消耗短手對手，推完線遊走時，暈眩接爆發就能威脅敵方後排。",
+        "zh-Hans": "能同时清兵和消耗短手对手，推完线游走时，眩晕接爆发就能威胁敌方后排。",
+        "en": "He can clear waves while harassing short-range opponents. Lane priority lets him roam for a stun and burst combo."
+      },
+      "weaknesses": {
+        "zh-Hant": "得先點燃目標才能暈人，關鍵技能落空就沒招自保，又缺乏位移，容易被抓。",
+        "zh-Hans": "得先点燃目标才能晕人，关键技能落空就没招自保，又缺乏位移，容易被抓。",
+        "en": "His stun needs a burning target. Missing it leaves him vulnerable to ganks because he has no dash."
+      }
+    },
+    {
+      "slug": "brand",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/brand/support",
+      "sourceHash": "172bccc329c9ccab57d750f12f4906298bdcbf3c01c0a5152a185e6db6947d0c",
+      "strengths": {
+        "zh-Hant": "靠指定技消耗，百分比灼燒也能威脅坦克，敵人聚集時大招彈射能引爆被動。",
+        "zh-Hans": "靠指定技消耗，百分比灼烧也能威胁坦克，敌人聚集时大招弹射能引爆被动。",
+        "en": "Targeted poke pressures the lane, health-based burns threaten tanks, and his bouncing ultimate triggers explosions against clustered teams."
+      },
+      "weaknesses": {
+        "zh-Hant": "沒有補血、護盾或位移，保排只能靠命中已點燃的目標來暈人。",
+        "zh-Hans": "没有补血、护盾或位移，保护后排只能靠命中已点燃的目标来晕人。",
+        "en": "Without healing, shields or a dash, he relies on stunning a burning target to protect his carry."
+      }
+    },
+    {
+      "slug": "braum",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/braum/support",
+      "sourceHash": "8d60024ffb78008df0264cb9ac5de491bd65658507291788d583ff428b5c0684",
+      "strengths": {
+        "zh-Hant": "能跳到隊友身邊提高雙方防禦，舉盾攔截飛行道具，還能配合隊友疊出暈眩。",
+        "zh-Hans": "能跳到队友身边提高双方防御，举盾拦截飞行道具，还能配合队友叠出眩晕。",
+        "en": "He can leap to an ally, boost both champions’ defenses and intercept projectiles while teammates help stack his stun."
+      },
+      "weaknesses": {
+        "zh-Hant": "手短且前期回復有限，怕遠距消耗，隊友無法跟上普攻就難疊滿暈眩。",
+        "zh-Hans": "手短且前期回复有限，怕远距消耗，队友无法跟上普攻就难叠满眩晕。",
+        "en": "Limited reach and early sustain make poke difficult. Without allied attacks, his stun takes time to trigger."
+      }
+    },
+    {
+      "slug": "caitlyn",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/caitlyn/dragon",
+      "sourceHash": "c9ca4119b3e4718663f90627f43809dae7b320e35e063c662f0ae8c62036941b",
+      "strengths": {
+        "zh-Hant": "靠長射程壓線磨塔，陷阱能封鎖草叢與狹窄入口，還能遠距收掉殘血敵人。",
+        "zh-Hans": "靠长射程压线磨塔，陷阱能封锁草丛与狭窄入口，还能远距收掉残血敌人。",
+        "en": "Her range pressures lanes and towers. Traps control brush and narrow entrances, while her ultimate finishes distant targets."
+      },
+      "weaknesses": {
+        "zh-Hant": "中期火力成長較慢，唯一的位移冷卻長，敵人躲過繩網就容易追上她。",
+        "zh-Hans": "中期火力成长较慢，唯一的位移冷却长，敌人躲过绳网就容易追上她。",
+        "en": "Other carries hit their midgame spikes sooner. Divers who dodge her net can chase her through its long cooldown."
+      }
+    },
+    {
+      "slug": "camille",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/camille/baron",
+      "sourceHash": "7e38a4c160f9732fda36c6c7986b26aa366deb676902580900dbd6cf8fd88c47",
+      "strengths": {
+        "zh-Hant": "能借牆切入，用大招困住後排，真實傷害隨等級提升，分推遇包夾也容易脫身。",
+        "zh-Hans": "能借墙切入，用大招困住后排，真实伤害随等级提升，分推遇包夹也容易脱身。",
+        "en": "Wall jumps and her ultimate isolate carries. Scaling true damage and mobility also make her a strong split pusher."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期怕強勢對線角，鉤索冷卻時難逃，對手若能格擋也容易反制她的換血。",
+        "zh-Hans": "前期怕强势对线角，钩索冷却时难逃，对手若能格挡也容易反制她的换血。",
+        "en": "Lane bullies and well-timed parries disrupt her trades. Without Hookshot, she has little chance to escape."
+      }
+    },
+    {
+      "slug": "camille",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/camille/jungle",
+      "sourceHash": "ed40f8fe1a2cdb67aa8a885d8c2a3775d926cc1d31d5f6dbd5ef510c933b45d5",
+      "strengths": {
+        "zh-Hant": "能借牆從不同角度抓人，大招留住目標讓隊友跟上，首件裝備成形後單體傷害強。",
+        "zh-Hans": "能借墙从不同角度抓人，大招留住目标让队友跟上，首件装备成形后单体伤害强。",
+        "en": "Wall jumps open unusual gank routes. Her ultimate holds targets for allies, and her first item boosts single-target damage."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期怕反野，鉤索失手就少了進退手段，大招也擋不住圈外敵人的攻擊。",
+        "zh-Hans": "前期怕反野，钩索失手就少了进退手段，大招也挡不住圈外敌人的攻击。",
+        "en": "Early invades punish her. A missed wall jump costs her escape, and enemies outside the arena can still hit her."
+      }
+    },
+    {
+      "slug": "chogath",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/cho-gath/baron",
+      "sourceHash": "867dcb3c14306b48e135ed3cedaac5cf9326403dd34a5973b4fc6ce5f8f8e573",
+      "strengths": {
+        "zh-Hant": "吃兵能回復狀態，擊飛、沉默和緩速方便留人，大招收頭還能永久增加血量。",
+        "zh-Hans": "吃兵能回复状态，击飞、沉默和减速方便留人，大招收头还能永久增加血量。",
+        "en": "Farming sustains him in lane. Multiple disables keep enemies close, and finishing targets with his ultimate grants permanent health."
+      },
+      "weaknesses": {
+        "zh-Hant": "沒有位移，容易被拉打，體型愈大愈容易吃招，堆血量也怕百分比傷害。",
+        "zh-Hans": "没有位移，容易被拉扯，体型愈大愈容易吃招，堆血量也怕百分比伤害。",
+        "en": "He is easy to kite and becomes a larger target as he grows. Health-based damage punishes his health stacking."
+      }
+    },
+    {
+      "slug": "chogath",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/cho-gath/jungle",
+      "sourceHash": "db80ecce50da3c0c9e5752a001b5081def9433c0a58b481e747e7b68022438e7",
+      "strengths": {
+        "zh-Hant": "大招的真實傷害能搭配重擊搶龍，擊飛和沉默既能抓人也能掩護後排。",
+        "zh-Hans": "大招的真实伤害能搭配重击抢龙，击飞和沉默既能抓人也能掩护后排。",
+        "en": "His ultimate pairs with Smite to secure monsters. Knockups and silence help him gank or protect teammates."
+      },
+      "weaknesses": {
+        "zh-Hant": "沒有位移，容易被擋在龍區外，擊飛有延遲，得靠隊友先手才容易命中。",
+        "zh-Hans": "没有位移，容易被挡在龙区外，击飞有延迟，得靠队友先手才容易命中。",
+        "en": "Without a dash, he can be kept away from objectives. His delayed knockup needs setup to land reliably."
+      }
+    },
+    {
+      "slug": "corki",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/corki/dragon",
+      "sourceHash": "d69730c2fe17b5a924c88debf5ca5730f4b36239d98329f1ec846775362b4d07",
+      "strengths": {
+        "zh-Hant": "隊友控住目標後能迅速接上多段爆發，普攻附帶真實傷害，還有位移可脫身。",
+        "zh-Hans": "队友控住目标后能迅速接上多段爆发，普攻附带真实伤害，还有位移可脱身。",
+        "en": "Allied lockdown sets up his burst. Attacks add true damage between spells, and he can dash to safety."
+      },
+      "weaknesses": {
+        "zh-Hant": "技能耗魔又受冷卻限制，本身沒有控場，需要輔助幫忙留人和保護。",
+        "zh-Hans": "技能耗蓝又受冷却限制，本身没有控制，需要辅助帮忙留人和保护。",
+        "en": "Mana costs and cooldowns limit repeated combos. He depends on his support to hold enemies or stop dives."
+      }
+    },
+    {
+      "slug": "darius",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/darius/baron",
+      "sourceHash": "6d933a82889e00d5766bb5319e577f9f2dc1064008285668fa1f6022177dda07",
+      "strengths": {
+        "zh-Hant": "前期擅長壓制近戰，外圈斧刃能回血，靠大招收頭重置便有機會連續擊殺。",
+        "zh-Hans": "前期擅长压制近战，外圈斧刃能回血，靠大招收头重置便有机会连续击杀。",
+        "en": "He dominates early melee trades, heals with the outer blade and can chain kills by resetting his ultimate."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺乏位移，壓線太深容易被抓，後期對手能保持距離時很難靠近輸出。",
+        "zh-Hans": "缺乏位移，压线太深容易被抓，后期对手能保持距离时很难靠近输出。",
+        "en": "Pushing up without an escape invites ganks. Ranged carries can keep him out of fights as the game progresses."
+      }
+    },
+    {
+      "slug": "darius",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/darius/jungle",
+      "sourceHash": "1e6b057e7ea3b7b71b2e727ff67417c2362c908cffb7f42d7541629b5924c5ac",
+      "strengths": {
+        "zh-Hant": "前期近身單挑強，範圍斧擊清野快，爭奪物件時可疊流血搭配大招連續收頭。",
+        "zh-Hans": "前期近身单挑强，范围斧击清野快，争夺资源时可叠流血搭配大招连续收头。",
+        "en": "Wide swings clear camps and strong melee dueling rewards early contests. Bleed and ultimate resets can turn fights into multikills."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺乏突進，抓人容易被拉開，遠距打野能在流血疊滿前拉打或越牆離開。",
+        "zh-Hans": "缺乏突进，抓人容易被拉开，远距打野能在流血叠满前拉扯或越墙离开。",
+        "en": "He struggles to close gaps on ganks. Ranged junglers can kite or cross walls before he stacks enough bleed."
+      }
+    },
+    {
+      "slug": "diana",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/diana/jungle",
+      "sourceHash": "bf8da56b2a4fdf28ec7db7fb0fa290b911118f437053ca8d876b437daa500633",
+      "strengths": {
+        "zh-Hant": "護盾讓清野少掉血，能及早爭奪河蟹，團戰切入後可用大招聚集後排打爆發。",
+        "zh-Hans": "护盾让清野少掉血，能及早争夺河蟹，团战切入后可用大招聚集后排打爆发。",
+        "en": "Shields keep her healthy for early river contests. In teamfights, she can dive in and pull enemy carries together."
+      },
+      "weaknesses": {
+        "zh-Hant": "一技能落空很難順利切入，前期怕被反蹲，突進後若被連續控場就難脫身。",
+        "zh-Hans": "一技能落空很难顺利切入，前期怕被反蹲，突进后若被连续控制就难脱身。",
+        "en": "Missing her opening arc limits her approach. Early counterganks and chained disables can punish her commitment."
+      }
+    },
+    {
+      "slug": "diana",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/diana/mid",
+      "sourceHash": "2b71538c006c249a8981dfd9e2976deee58a2a16f259c02fbc130f0b803b6f75",
+      "strengths": {
+        "zh-Hant": "護盾能抵消消耗，利用月光印記重置突進，貼近後再開大招把敵人拉在一起。",
+        "zh-Hans": "护盾能抵消消耗，利用月光印记重置突进，贴近后再开大招把敌人拉在一起。",
+        "en": "Shields absorb poke and Moonlight refreshes her dash. Once in range, her ultimate groups enemies for teammates to attack."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期手短怕被拉打，突進後難以撤退，敵方坦克和硬控都能化解她的爆發。",
+        "zh-Hans": "前期手短怕被拉扯，突进后难以撤退，敌方坦克和硬控都能化解她的爆发。",
+        "en": "Ranged opponents can kite her early. After she jumps, tanks and hard crowd control can absorb or interrupt her burst."
+      }
+    },
+    {
+      "slug": "dr-mundo",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/dr-mundo/baron",
+      "sourceHash": "f56ba22243daefd789b0127ada956c86337890b4caa0d2ca7104da3774d98ef5",
+      "strengths": {
+        "zh-Hant": "飛刀能遠距消耗兼緩速，被動可擋住關鍵控場，血量成長和大招回復讓他很難倒下。",
+        "zh-Hans": "飞刀能远距消耗兼减速，被动可挡住关键控制，血量成长和大招回复让他很难倒下。",
+        "en": "Cleavers slow from range and his passive blocks a key disable. High health and ultimate healing make him hard to kill."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期用技能會消耗寶貴的血量，容易被拉打，重創也會大幅削弱回復。",
+        "zh-Hans": "前期用技能会消耗宝贵的血量，容易被拉扯，重伤也会大幅削弱回复。",
+        "en": "Spells cost precious health early. Ranged opponents can kite him, and Grievous Wounds cuts his healing."
+      }
+    },
+    {
+      "slug": "dr-mundo",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/dr-mundo/jungle",
+      "sourceHash": "6f10b505ea514030c80e621c5e359a96baca198f2881997d19206908f2dbb6b5",
+      "strengths": {
+        "zh-Hant": "能先用飛刀緩速再進場，被動可擋住一次定身，裝備成形後能反覆扛傷回血。",
+        "zh-Hans": "能先用飞刀减速再进场，被动可挡住一次定身，装备成形后能反覆扛伤回血。",
+        "en": "Cleavers slow enemies before he commits. His passive blocks an immobilizing effect, and regeneration helps him frontline repeatedly."
+      },
+      "weaknesses": {
+        "zh-Hant": "沒有突進或硬控，前期抓人要隊友先手，重創和百分比傷害都能削弱坦度。",
+        "zh-Hans": "没有突进或硬控，前期抓人要队友先手，重伤和百分比伤害都能削弱坦度。",
+        "en": "He needs allies to set up early ganks. Healing reduction and health-based damage undermine his durability."
+      }
+    },
+    {
+      "slug": "draven",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/draven/dragon",
+      "sourceHash": "c93713bc0acca08e89fe6a98a4169afb0cc63ea18d8a3da05c6c058f6abfc253",
+      "strengths": {
+        "zh-Hant": "旋轉飛斧讓前期換血很強勢，擊殺能換取額外金錢，還能用全圖大招追擊殘血。",
+        "zh-Hans": "旋转飞斧让前期换血很强势，击杀能换取额外金钱，还能用全图大招追击残血。",
+        "en": "Spinning axes dominate early trades. Kills cash in bonus gold, and his global ultimate can finish fleeing enemies."
+      },
+      "weaknesses": {
+        "zh-Hant": "接斧落點會暴露走位，容易被預判控住，缺乏退路，前期沒打出優勢就難追上。",
+        "zh-Hans": "接斧落点会暴露走位，容易被预判控住，缺乏退路，前期没打出优势就难追上。",
+        "en": "Axe catches telegraph his movement. He has no escape and struggles to recover if early pressure produces no kills."
+      }
+    },
+    {
+      "slug": "ekko",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ekko/jungle",
+      "sourceHash": "95fba0910598fc9c826125da8c3d89ef84571279a86190a338c25b56de07551d",
+      "strengths": {
+        "zh-Hant": "抓人能接上緩速、暈眩和爆發，切進後排後還能靠大招回到原位並回復血量。",
+        "zh-Hans": "抓人能接上减速、眩晕和爆发，切进后排后还能靠大招回到原位并回复血量。",
+        "en": "Slows and stuns set up his burst on ganks. After diving a carry, he can rewind to safety and heal."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期清野速度普通，怕被入侵，若在暈眩或大招生效前被控住很容易陣亡。",
+        "zh-Hans": "前期清野速度普通，怕被入侵，若在眩晕或大招生效前被控住很容易阵亡。",
+        "en": "Average early clears leave him open to invades. Lockdown before his stun or rewind can stop him outright."
+      }
+    },
+    {
+      "slug": "ekko",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ekko/mid",
+      "sourceHash": "4634794c42cb886e40ab74b51bac702d91799371e8f6c081fd399ae6f4012b4a",
+      "strengths": {
+        "zh-Hant": "推線後能靠位移迅速支援邊路，裝備成形後有範圍暈眩和爆發，大招還能保命。",
+        "zh-Hans": "推线后能靠位移迅速支援边路，装备成形后有范围眩晕和爆发，大招还能保命。",
+        "en": "He can shove and roam quickly. His area stun and burst reward aggressive dives, with a rewind for safety."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期近戰怕消耗，位移用完後容易被控住，若沒靠遊走取得優勢，後期容易落後。",
+        "zh-Hans": "前期近战怕消耗，位移用完后容易被控住，若没靠游走取得优势，后期容易落后。",
+        "en": "Early poke and lockdown after his dashes punish him. Scaling opponents can overtake him if his roams fall flat."
+      }
+    },
+    {
+      "slug": "evelynn",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/evelynn/jungle",
+      "sourceHash": "37b3cef7124a5895be90fa2cd362ab43a63e2d4af41d48da044ed3f4e881f42d",
+      "strengths": {
+        "zh-Hant": "有偽裝後能避開一般守衛繞背，等魅惑蓄滿再接爆發，特別擅長獵殺落單後排。",
+        "zh-Hans": "有伪装后能避开一般守卫绕背，等魅惑蓄满再接爆发，特别擅长猎杀落单后排。",
+        "en": "Camouflage lets her approach past ordinary wards. A fully charged charm sets up lethal burst against isolated carries."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期清野和單挑偏弱，怕被入侵，控制守衛與掃描也會限制她的繞背路線。",
+        "zh-Hans": "前期清野和单挑偏弱，怕被入侵，控制守卫与扫描也会限制她的绕背路线。",
+        "en": "Weak early clearing and dueling invite invades. Control Wards and sweepers restrict her flanking routes."
+      }
+    },
+    {
+      "slug": "ezreal",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ezreal/dragon",
+      "sourceHash": "3e7b5deca0551527230a10b37cb914d8bb5f6732bba5945c7b9652a47f489827",
+      "strengths": {
+        "zh-Hant": "能在遠處持續消耗，遇襲可瞬移越牆，裝備成形後還能靠大招跨圖支援。",
+        "zh-Hans": "能在远处持续消耗，遇袭可瞬移越墙，装备成形后还能靠大招跨图支援。",
+        "en": "He can poke from a distance, blink over walls to escape and contribute across the map with his ultimate."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺乏控場，清兵慢又耗魔，前期容易被壓線，主動交掉瞬移後就很難保命。",
+        "zh-Hans": "缺乏控制，清兵慢又耗蓝，前期容易被压线，主动交掉瞬移后就很难保命。",
+        "en": "Weak waveclear, mana costs and limited control concede lane pressure. Blinking forward leaves him open to dives."
+      }
+    },
+    {
+      "slug": "fiddlesticks",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/fiddlesticks/jungle",
+      "sourceHash": "5c2af0a82eecbfdfced7553cfe901c63c0f611e0229a6b4be70cac11d2c018fa",
+      "strengths": {
+        "zh-Hant": "能從視野死角開大進場，配合範圍恐懼扭轉團戰，尤其擅長伏擊聚在龍區的敵人。",
+        "zh-Hans": "能从视野死角开大进场，配合范围恐惧扭转团战，尤其擅长伏击聚在龙区的敌人。",
+        "en": "An unseen ultimate can spread fear across a clustered team, making him especially dangerous around contested objectives."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期脆弱且缺乏位移，怕被反野，大招若在引導時被打斷就很難再進場。",
+        "zh-Hans": "前期脆弱且缺乏位移，怕被反野，大招若在引导时被打断就很难再进场。",
+        "en": "He is vulnerable to early invades. Interrupting his channel or fighting while his ultimate is down limits his options."
+      }
+    },
+    {
+      "slug": "fiora",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/fiora/baron",
+      "sourceHash": "626c20d5abda2c9f493d8b62895bb38279695b1bdc5451ad53020cbf8592eed7",
+      "strengths": {
+        "zh-Hant": "核心裝備成形後單挑強，能用格擋反制關鍵控場，分推時常逼對手派多人防守。",
+        "zh-Hans": "核心装备成形后单挑强，能用格挡反制关键控制，分推时常逼对手派多人防守。",
+        "en": "Core items make her a dangerous duelist and split pusher. A well-timed parry can turn enemy lockdown against them."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期落後就難發揮，格擋時機不對容易輸掉換血，團戰也得設法接近關鍵目標。",
+        "zh-Hans": "前期落后就难发挥，格挡时机不对容易输掉换血，团战也得设法接近关键目标。",
+        "en": "She struggles from behind. Mistiming a parry costs trades, and teamfights require access to the right target."
+      }
+    },
+    {
+      "slug": "fizz",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/fizz/jungle",
+      "sourceHash": "bc1172f1a64c2b2be2c60b205a5f845e467330e26ec28c8454aece9f2f2f606c",
+      "strengths": {
+        "zh-Hant": "開大後擅長抓壓線過深或缺乏位移的敵人，撐竿跳還能躲招越牆撤退。",
+        "zh-Hans": "开大后擅长抓压线过深或缺乏位移的敌人，撑竿跳还能躲招越墙撤退。",
+        "en": "His ultimate punishes immobile or overextended laners. He can dodge attacks and hop over walls to escape a failed gank."
+      },
+      "weaknesses": {
+        "zh-Hant": "清野速度普通，可能錯失前期物件，撐竿跳用掉後容易被敵方保排技能控住。",
+        "zh-Hans": "清野速度普通，可能错失前期资源，撑竿跳用掉后容易被敌方保护后排技能控住。",
+        "en": "Faster junglers can reach objectives first. Once he uses his hop, enemy peel and lockdown can stop his dive."
+      }
+    },
+    {
+      "slug": "fizz",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/fizz/mid",
+      "sourceHash": "0a0acf5f62159f3e0feebe370463091f5d41e6e0a77d4a33a0de4a38e1ed1bfd",
+      "strengths": {
+        "zh-Hant": "撐竿跳能避開關鍵技能，出裝後單體爆發強，推線後適合遊走邊路抓人。",
+        "zh-Hans": "撑竿跳能避开关键技能，出装后单体爆发强，推线后适合游走边路抓人。",
+        "en": "His hop dodges key spells. With items and lane priority, he can roam to burst isolated enemies in side lanes."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期近戰怕手長對手消耗，若被前排擋住或控場打斷，連招用完就難脫身。",
+        "zh-Hans": "前期近战怕手长对手消耗，若被前排挡住或控制打断，连招用完就难脱身。",
+        "en": "Ranged mids can bully him early. Tanks and hard crowd control can stop his combo and leave him stranded."
+      }
+    },
+    {
+      "slug": "galio",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/galio/mid",
+      "sourceHash": "93bb18d4463a5da866c1a4d1436c42cbf6fcd053d3b8bf1eb057a5326ffd1399",
+      "strengths": {
+        "zh-Hant": "魔法護盾與減傷擅長應付法傷陣容，能用大招遠距支援、保護隊友並嘲諷留人。",
+        "zh-Hans": "魔法护盾与减伤擅长应付法伤阵容，能用大招远距支援、保护队友并嘲讽留人。",
+        "en": "A magic shield and damage reduction help against mages. His ultimate reinforces distant allies, and taunt holds enemies for follow-up."
+      },
+      "weaknesses": {
+        "zh-Hant": "蓄力嘲諷和直線突進容易被躲開，怕長手法師消耗，也仰賴隊友補足傷害。",
+        "zh-Hans": "蓄力嘲讽和直线突进容易被躲开，怕长手法师消耗，也仰赖队友补足伤害。",
+        "en": "Enemies can sidestep his dash or leave his charging taunt. Ranged mages outrange him, and he needs allies for damage."
+      }
+    },
+    {
+      "slug": "galio",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/galio/support",
+      "sourceHash": "b21d45754f9f7123837cf5a29c9c92bea9a98e98ee867cf8d1ce0e24e46e4f81",
+      "strengths": {
+        "zh-Hant": "靠減傷扛住魔法消耗，貼近後能擊飛接嘲諷，大招還能遠距支援並替隊友上盾。",
+        "zh-Hans": "靠减伤扛住魔法消耗，贴近后能击飞接嘲讽，大招还能远距支援并替队友上盾。",
+        "en": "Damage reduction helps against magic poke. He can chain knockup into taunt or shield distant allies with his ultimate."
+      },
+      "weaknesses": {
+        "zh-Hant": "直線突進容易被預判，嘲諷又得貼身，遇到能打斷進場的輔助就容易陷入敵陣。",
+        "zh-Hans": "直线突进容易被预判，嘲讽又得贴身，遇到能打断进场的辅助就容易陷入敌阵。",
+        "en": "His predictable dash and short taunt range let supports with disengage break his combo and leave him exposed."
+      }
+    },
+    {
+      "slug": "garen",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/garen/baron",
+      "sourceHash": "b17ffcd9b24e99e6b05ff358d5a1d6f9e942c6f4bdb471373cb2d1f2228f91d7",
+      "strengths": {
+        "zh-Hant": "技能不耗魔，換血後能自行回血，沉默可打斷連招，再用真實傷害收掉殘血敵人。",
+        "zh-Hans": "技能不耗蓝，换血后能自行回血，沉默可打断连招，再用真实伤害收掉残血敌人。",
+        "en": "He trades without mana and regenerates afterward. Silence disrupts combos, and true damage finishes wounded opponents."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺乏突進和硬控，進攻套路容易預判，遇到能拉開距離的對手很難持續輸出。",
+        "zh-Hans": "缺乏突进和硬控，进攻套路容易预判，遇到能拉开距离的对手很难持续输出。",
+        "en": "His approach is predictable. Without a dash or hard crowd control, he struggles to stick to mobile targets."
+      }
+    },
+    {
+      "slug": "gnar",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/gnar/baron",
+      "sourceHash": "e3f206ff484c5f5b69cf260e246fefd37f3590bcb85fd2a4e2d3799548c0aedb",
+      "strengths": {
+        "zh-Hant": "小型態能遠距緩速拉打，變大後耐打又能開戰，靠牆時大招更能扭轉團戰。",
+        "zh-Hans": "小型态能远距减速拉扯，变大后耐打又能开战，靠墙时大招更能扭转团战。",
+        "en": "Mini Gnar can kite melee opponents with ranged slows. Mega Gnar can start fights and slam enemies into walls."
+      },
+      "weaknesses": {
+        "zh-Hant": "變身時機受怒氣限制，小型態怕突進，對手也能等他變小再開戰。",
+        "zh-Hans": "变身时机受怒气限制，小型态怕突进，对手也能等他变小再开战。",
+        "en": "Rage dictates when he transforms. Enemies can wait out Mega Gnar and dive his fragile smaller form."
+      }
+    },
+    {
+      "slug": "gragas",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/gragas/baron",
+      "sourceHash": "dafeb5eacdfda0a3a5ee725f70d7b0871bd56615a09a66c470d92f2ea8ed2c5c",
+      "strengths": {
+        "zh-Hant": "靠回復和短時間換血穩住對線，多種控場能開戰也能保排，出魔攻裝還有爆發。",
+        "zh-Hans": "靠回复和短时间换血稳住对线，多种控制能开战也能保护后排，出法强装还有爆发。",
+        "en": "Healing favors short trades. His crowd control works for engaging or peeling, while ability power adds burst."
+      },
+      "weaknesses": {
+        "zh-Hant": "頻繁丟桶容易缺魔，撞空後怕被纏住久戰，大招角度不對還會把敵人炸出隊友射程。",
+        "zh-Hans": "频繁丢桶容易缺蓝，撞空后怕被缠住久战，大招角度不对还会把敌人炸出队友射程。",
+        "en": "Repeated barrels drain mana. A missed slam invites a long duel, and a misplaced ultimate can knock enemies to safety."
+      }
+    },
+    {
+      "slug": "gragas",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/gragas/jungle",
+      "sourceHash": "10ba8b017fb7e6691d9205df24f0a8e8b6bc9d483f3c61ab77ebd631ac90eac4",
+      "strengths": {
+        "zh-Hant": "清野快又能回血，爭奪地圖物件時能用酒桶封路，再開大把關鍵敵人炸回隊伍。",
+        "zh-Hans": "清野快又能回血，争夺地图资源时能用酒桶封路，再开大把关键敌人炸回队伍。",
+        "en": "Fast, healthy clears help him contest objectives. Barrels block approaches, and his ultimate can knock priority targets toward allies."
+      },
+      "weaknesses": {
+        "zh-Hant": "酒桶和衝撞冷卻時難追擊，後期單體傷害漸弱，大招失準還可能打散敵人。",
+        "zh-Hans": "酒桶和冲撞冷却时难追击，后期单体伤害渐弱，大招失准还可能打散敌人。",
+        "en": "Cooldowns limit follow-up and single-target damage fades late. A poorly aimed ultimate can scatter enemies and ruin an engage."
+      }
+    },
+    {
+      "slug": "gragas",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/gragas/support",
+      "sourceHash": "aa48c510b310e56fd810a9099eef585b4a689a129fc8b656995726421bd2b54f",
+      "strengths": {
+        "zh-Hant": "靠減傷和回血反覆換血，不用堆傷害裝就能開戰或掩護撤退，也擅長接隊友的控場。",
+        "zh-Hans": "靠减伤和回血反覆换血，不用堆伤害装就能开战或掩护撤退，也擅长接队友的控制。",
+        "en": "Healing and damage reduction sustain repeated trades. He can start fights, extend allied lockdown or cover a retreat on limited income."
+      },
+      "weaknesses": {
+        "zh-Hant": "遠距消耗會壓低進場所需的血量，撞空就難保射手，大招失準也可能救走敵人。",
+        "zh-Hans": "远距消耗会压低进场所需的血量，撞空就难保射手，大招失准也可能救走敌人。",
+        "en": "Long-range poke limits his engages. Missing a slam exposes his carry, and a misplaced ultimate can rescue the target."
+      }
+    },
+    {
+      "slug": "graves",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/graves/jungle",
+      "sourceHash": "51bfbc304b2bb8bf17c41ed2998f2832fa2778216c41c6fc59b5fc4f0ca97662",
+      "strengths": {
+        "zh-Hant": "清野快，能提早反野和爭奪物件，貼身霰彈爆發高，靠位移與疊加防禦反覆進出。",
+        "zh-Hans": "清野快，能提早反野和争夺资源，贴身霰弹爆发高，靠位移与叠加防御反覆进出。",
+        "en": "Fast clears enable early invades. Close-range shotgun bursts, dashes and stacking defenses make him a strong duelist."
+      },
+      "weaknesses": {
+        "zh-Hant": "霰彈距離愈遠傷害愈低，怕被拉打或指定控場限制走位，前期落後也難追回。",
+        "zh-Hans": "霰弹距离愈远伤害愈低，怕被拉扯或指定控制限制走位，前期落后也难追回。",
+        "en": "Distance weakens his shotgun, and targeted disables stop him repositioning. He struggles to recover from an early deficit."
+      }
+    },
+    {
+      "slug": "gwen",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/gwen/baron",
+      "sourceHash": "20bcbcc2a764dd5126e8c3d64fc0a7b021495f157738ce96e94fe64c2bc873d9",
+      "strengths": {
+        "zh-Hant": "按最大生命值造成傷害並回血，開霧能擋下遠程干擾，後期擅長單帶。",
+        "zh-Hans": "按最大生命值造成伤害并回血，开雾能挡下远程干扰，后期擅长单带。",
+        "en": "Health-based damage and healing help Gwen duel tanks. Her mist screens out ranged threats while she split pushes."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期裝備不足時難打強勢鬥士，霧一消失就容易被遠程消耗。",
+        "zh-Hans": "前期装备不足时难打强势斗士，雾一消失就容易被远程消耗。",
+        "en": "Early bruisers can overpower her before she gets items. Ranged opponents can wear her down between casts of mist."
+      }
+    },
+    {
+      "slug": "gwen",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/gwen/jungle",
+      "sourceHash": "3bc4d4a6926e5b728c201bde38ed745ccd62db125675e464b08b063c2931a3ce",
+      "strengths": {
+        "zh-Hant": "開霧隔開遠處敵人，持續輸出能切坦，打贏團戰後也能迅速吃龍。",
+        "zh-Hans": "开雾隔开远处敌人，持续输出能切坦，打赢团战后也能迅速吃龙。",
+        "en": "Mist keeps distant enemies out of a duel. Sustained damage cuts through tanks and helps secure objectives after fights."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期怕敵人入侵野區，缺少暈眩或定身，單靠自己難抓到靈活的對手。",
+        "zh-Hans": "前期怕敌人入侵野区，缺少眩晕或定身，单靠自己难抓到灵活的对手。",
+        "en": "Early invades can set Gwen back. Without a stun or root, she needs help catching mobile targets."
+      }
+    },
+    {
+      "slug": "hecarim",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/hecarim/jungle",
+      "sourceHash": "8b3afdc7f909a4e25e648d9603826d05e33842e5a16cce39ec8b23f1bdab4d9e",
+      "strengths": {
+        "zh-Hant": "跑速能轉為傷害，大招可遠距離衝入人群造成恐懼，還能靠回血打持久戰。",
+        "zh-Hans": "跑速能转为伤害，大招可远距离冲入人群造成恐惧，还能靠回血打持久战。",
+        "en": "Speed boosts his damage, his ultimate can fear several enemies at once, and healing keeps him fighting."
+      },
+      "weaknesses": {
+        "zh-Hant": "衝鋒需要助跑，緩速和控場都能打斷節奏，路線被插眼就難突襲。",
+        "zh-Hans": "冲锋需要助跑，减速和控制都能打断节奏，路线被插眼就难突袭。",
+        "en": "Hecarim needs space to accelerate. Slows and hard control can stop his charge, while wards give opponents time to retreat."
+      }
+    },
+    {
+      "slug": "heimerdinger",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/heimerdinger/mid",
+      "sourceHash": "2171c22c78e17e48a60e325fbc5500e167c2c66f87bb6e54c003eca367930da2",
+      "strengths": {
+        "zh-Hant": "砲台交叉火力能封住狹窄路口，手榴彈可越牆，爆炸中心能暈眩敵人。",
+        "zh-Hans": "炮台交叉火力能封住狭窄路口，手榴弹可越墙，爆炸中心能眩晕敌人。",
+        "en": "Overlapping turrets guard chokepoints. His grenade clears walls and stuns enemies caught in the center."
+      },
+      "weaknesses": {
+        "zh-Hant": "沒有位移，敵人突破砲陣後難以脫身，離開線上遊走也會損失火力。",
+        "zh-Hans": "没有位移，敌人突破炮阵后难以脱身，离开线上游走也会损失火力。",
+        "en": "Without a dash, he struggles to escape divers who reach him. Roaming means leaving his turrets behind."
+      }
+    },
+    {
+      "slug": "hwei",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/hwei/mid",
+      "sourceHash": "f1938688cacbb248a468b77a65e9f64f50bca19754450b48f13547fbc1074d50",
+      "strengths": {
+        "zh-Hant": "可靈活選擇傷害、保護或控場技能，遠距清兵快，對聚在龍區的敵人威脅大。",
+        "zh-Hans": "可灵活选择伤害、保护或控制技能，远距清兵快，对聚在龙区的敌人威胁大。",
+        "en": "Flexible spells offer damage, protection or control. Hwei clears waves from range and punishes teams clustered around objectives."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期耗魔快，混戰中選錯技能代價高，交掉三技後缺乏位移自保。",
+        "zh-Hans": "前期耗蓝快，混战中选错技能代价高，交掉三技能后缺乏位移自保。",
+        "en": "Early pressure drains mana. Choosing the wrong spell is costly, especially without a dash once his third ability is down."
+      }
+    },
+    {
+      "slug": "irelia",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/irelia/baron",
+      "sourceHash": "8717c4b3ee884ec8149d6ce4d43e12fc94a893727f043ee92b832847ff92e7f7",
+      "strengths": {
+        "zh-Hant": "藉小兵和標記連續突進，二技減傷方便換血，中期小規模團戰容易切入後排。",
+        "zh-Hans": "借小兵和标记连续突进，二技能减伤方便换血，中期小规模团战容易切入后排。",
+        "en": "Minions and marks let Irelia chain dashes into the backline. Her second ability softens retaliation during trades."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期被動沒疊起來時傷害低，缺少小兵和標記就難撤退，劣勢時難翻身。",
+        "zh-Hans": "前期被动没叠起来时伤害低，缺少小兵和标记就难撤退，劣势时难翻身。",
+        "en": "Low passive stacks weaken early trades. Without minions or marks, she struggles to escape or recover a losing lane."
+      }
+    },
+    {
+      "slug": "irelia",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/irelia/mid",
+      "sourceHash": "0fdc823d4580d2597133170d7ec91c785c7567b58e856bed9b39ef5ff43a5142",
+      "strengths": {
+        "zh-Hant": "可沿兵線連續突進追擊，裝備成形後靠暈眩、減傷和持續輸出贏下單挑。",
+        "zh-Hans": "可沿兵线连续突进追击，装备成形后靠眩晕、减伤和持续输出赢下单挑。",
+        "en": "Irelia can chase through a wave. Once equipped, she duels well by combining a stun, damage reduction and sustained attacks."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期怕遠程消耗，兵線被控住就少了跳板，硬控也會中斷追擊。",
+        "zh-Hans": "前期怕远程消耗，兵线被控住就少了跳板，硬控也会中断追击。",
+        "en": "Ranged harass hurts early. A frozen wave limits her dash targets, and a stun can end her pursuit."
+      }
+    },
+    {
+      "slug": "janna",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/janna/support",
+      "sourceHash": "ac83006bd01c876e51c0da8361ec0d769937fa5c2a2a5f01e92f75cb71e10507",
+      "strengths": {
+        "zh-Hant": "龍捲風和大招能拆解敵方攻勢，護盾還能增加射手攻擊力，跑線支援快。",
+        "zh-Hans": "龙卷风和大招能拆解敌方攻势，护盾还能增加射手攻击力，跑线支援快。",
+        "en": "Janna can interrupt dives, shield her marksman while boosting their attacks, and reach other lanes quickly."
+      },
+      "weaknesses": {
+        "zh-Hant": "身板脆，怕鉤子和連續控場，龍捲風有延遲，主動抓人較難命中。",
+        "zh-Hans": "身板脆，怕钩子和连续控制，龙卷风有延迟，主动抓人较难命中。",
+        "en": "Hooks and chained disables punish her low durability. The tornado takes time to arrive, making proactive picks unreliable."
+      }
+    },
+    {
+      "slug": "jarvan-iv",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/jarvan-iv/jungle",
+      "sourceHash": "9cfe2883551c460eb655d5976a7e574fc5796d1d04311fa2ddb70bd202f3a7d6",
+      "strengths": {
+        "zh-Hant": "旗槍連招擊飛敵人，抓人和搶龍都能先手，出坦裝仍可靠大招困住後排。",
+        "zh-Hans": "旗枪连招击飞敌人，抓人和抢龙都能先手，出坦装仍可靠大招困住后排。",
+        "en": "His flag combo sets up ganks and dragon fights with a knockup. Even a tank build can trap a carry."
+      },
+      "weaknesses": {
+        "zh-Hant": "突進落空就難撤退，敵人用位移或凝滯躲過連招就難再留人。",
+        "zh-Hans": "突进落空就难撤退，敌人用位移或凝滞躲过连招就难再留人。",
+        "en": "Missing the dash leaves Jarvan stranded. If opponents dodge or use stasis, he has little left for a prolonged fight."
+      }
+    },
+    {
+      "slug": "jax",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/jax/baron",
+      "sourceHash": "cece9673bd4cb601a3b2914829df7796b1545c316894d5d562756d2658375262",
+      "strengths": {
+        "zh-Hant": "三技可閃避普攻並暈眩敵人，跳斬攻守兼備，裝備成形後單挑和單帶都很強。",
+        "zh-Hans": "三技能可闪避普攻并眩晕敌人，跳斩攻守兼备，装备成形后单挑和单带都很强。",
+        "en": "Jax can dodge attacks, stun opponents and leap in or out. Items turn him into a dangerous split pusher."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期怕遠程消耗，裝備落後時作用有限，三技被騙掉後容易遭到反打。",
+        "zh-Hans": "前期怕远程消耗，装备落后时作用有限，三技能被骗掉后容易遭到反打。",
+        "en": "Ranged pressure can delay his crucial items. Baiting out his dodge gives opponents a chance to punish him."
+      }
+    },
+    {
+      "slug": "jax",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/jax/jungle",
+      "sourceHash": "c7d93f0e26e2a69491f2ce0665999618b5f6080d070895d9d0d9c77257f43d2a",
+      "strengths": {
+        "zh-Hant": "三技可閃避普攻並暈眩周圍敵人，適合抓人或保排，核心裝備成形後混合傷害高。",
+        "zh-Hans": "三技能可闪避普攻并眩晕周围敌人，适合抓人或保护后排，核心装备成形后混合伤害高。",
+        "en": "Dodging attacks and stunning nearby foes helps Jax gank or peel. Core items unlock sustained physical and magic damage."
+      },
+      "weaknesses": {
+        "zh-Hant": "首輪清野怕入侵，閃避擋不住技能和控場，先手跳入也會少了退路。",
+        "zh-Hans": "首轮清野怕入侵，闪避挡不住技能和控制，先手跳入也会少了退路。",
+        "en": "His first clear is vulnerable. Spells and disables bypass his dodge, and leaping in can cost him his escape."
+      }
+    },
+    {
+      "slug": "jayce",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/jayce/baron",
+      "sourceHash": "dc5247c874b920ca4f2146650b64f6c0560bb18cf5e98c64cbf5626a40413624",
+      "strengths": {
+        "zh-Hant": "一級就能遠程壓制近戰英雄，對手突進時還能切換成戰鎚，打出爆發再擊退。",
+        "zh-Hans": "一级就能远程压制近战英雄，对手突进时还能切换成战锤，打出爆发再击退。",
+        "en": "Jayce pressures melee opponents from level one. Hammer form adds burst and a knockback when they close in."
+      },
+      "weaknesses": {
+        "zh-Hant": "技能打空容易耗盡魔力，被貼身後難脫逃，後期團戰多半只能遠程消耗。",
+        "zh-Hans": "技能打空容易耗尽魔力，被贴身后难脱逃，后期团战多半只能远程消耗。",
+        "en": "Missed shots waste mana. He struggles to escape once caught and relies mostly on poke in late fights."
+      }
+    },
+    {
+      "slug": "jayce",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/jayce/mid",
+      "sourceHash": "2efff314358d0ae52bd91ee7268d2dd65785e86aa7e25c3ddf7f2ef9d35ce68f",
+      "strengths": {
+        "zh-Hant": "遠程消耗搭配近戰爆發，能壓制缺乏位移的中路英雄，加速門也方便隊友突襲。",
+        "zh-Hans": "远程消耗搭配近战爆发，能压制缺乏位移的中路英雄，加速门也方便队友突袭。",
+        "en": "Ranged pressure and melee burst punish immobile mids. His gate also speeds teammates into ganks."
+      },
+      "weaknesses": {
+        "zh-Hant": "切換型態失誤會打斷連招，撤退仰賴加速或擊退，後期爆發較難秒人。",
+        "zh-Hans": "切换型态失误会打断连招，撤退仰赖加速或击退，后期爆发较难秒人。",
+        "en": "A mistimed stance change ruins combos. Escape depends on speed or knockback, and his burst loses impact late."
+      }
+    },
+    {
+      "slug": "jhin",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/jhin/dragon",
+      "sourceHash": "db941018d1514153b2a2c4f0ee59ebf1b247815b5201afb3a7c9ec820acad3e9",
+      "strengths": {
+        "zh-Hant": "第四發專治殘血，暴擊加速方便走位，遠程定身和大招能支援隊友收頭。",
+        "zh-Hans": "第四发专治残血，暴击加速方便走位，远程定身和大招能支援队友收头。",
+        "en": "The fourth shot punishes wounded enemies. Crits help Jhin reposition, while his root and ultimate support distant skirmishes."
+      },
+      "weaknesses": {
+        "zh-Hant": "換彈時容易被搶先換血，錯過第四發就難補傷害，也缺乏位移躲突進。",
+        "zh-Hans": "换弹时容易被抢先换血，错过第四发就难补伤害，也缺乏位移躲突进。",
+        "en": "Reloads invite retaliation. Wasting the fourth shot leaves a damage gap, and Jhin has no dash to escape divers."
+      }
+    },
+    {
+      "slug": "jinx",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/jinx/dragon",
+      "sourceHash": "f4af6676d581457f9b396d9cefdccf898df92aa62f61de8edca1bbdea6f48d72",
+      "strengths": {
+        "zh-Hant": "近距用機槍、遠距用火箭，參與擊殺後靠加速和範圍傷害收割，大招能跨圖補刀。",
+        "zh-Hans": "近距用机枪、远距用火箭，参与击杀后靠加速和范围伤害收割，大招能跨图补刀。",
+        "en": "Jinx adapts her range by switching weapons. After a takedown, rockets help her clean up. Her ultimate can finish distant enemies."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期對線弱又沒有位移，陷阱放偏就容易被抓，裝備成形前特別需要隊友保護。",
+        "zh-Hans": "前期对线弱又没有位移，陷阱放偏就容易被抓，装备成形前特别需要队友保护。",
+        "en": "Weak early and unable to dash, Jinx needs protection until she gets items, especially if her traps miss."
+      }
+    },
+    {
+      "slug": "kaisa",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kai-sa/dragon",
+      "sourceHash": "34e26487f757f85ec229fdc2fe904387050cd9157c728eb3869c581815bddc21",
+      "strengths": {
+        "zh-Hant": "隊友控場能疊加電漿，技能進化後擅長擊殺落單目標，大招能突進並獲得護盾。",
+        "zh-Hans": "队友控制能叠加电浆，技能进化后擅长击杀落单目标，大招能突进并获得护盾。",
+        "en": "Allied disables build Plasma. Evolved abilities punish isolated targets, and her ultimate shields her as she dives in."
+      },
+      "weaknesses": {
+        "zh-Hant": "射程偏短，前期易被消耗，發育落後會拖慢進化，切入時機不對仍會被秒殺。",
+        "zh-Hans": "射程偏短，前期易被消耗，发育落后会拖慢进化，切入时机不对仍会被秒杀。",
+        "en": "Short range invites early poke. Poor farm delays evolutions, and even full items cannot save a mistimed dive."
+      }
+    },
+    {
+      "slug": "kalista",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kalista/dragon",
+      "sourceHash": "ee9f8fef06bfcacf9a3a04a844f681b33d22161dcd3fb4f2d6943d6a58f9fedc",
+      "strengths": {
+        "zh-Hant": "普攻後跳躍能閃招拉距離，長時間交戰可疊矛爆發，大招能救回搭檔或配合開戰。",
+        "zh-Hans": "普攻后跳跃能闪招拉距离，长时间交战可叠矛爆发，大招能救回搭档或配合开战。",
+        "en": "Repeated hops help Kalista dodge attacks while stacking spears for a finisher. Her ultimate can rescue a partner or start fights."
+      },
+      "weaknesses": {
+        "zh-Hant": "定身會阻止跳躍，降攻速會打亂走位節奏，搭檔離得太遠也無法開大。",
+        "zh-Hans": "定身会阻止跳跃，降攻速会打乱走位节奏，搭档离得太远也无法开大。",
+        "en": "Roots stop her hops and attack speed slows disrupt her rhythm. Her ultimate requires her bound ally nearby."
+      }
+    },
+    {
+      "slug": "karma",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/karma/support",
+      "sourceHash": "d63316909718f172b5850aa4061c3f246ccc2f532c3d0ecc389e184e55689340",
+      "strengths": {
+        "zh-Hant": "可選擇強化消耗、定身或群體護盾，能壓線，也能幫隊友加速進退。",
+        "zh-Hans": "可选择强化消耗、定身或群体护盾，能压线，也能帮队友加速进退。",
+        "en": "Empowered spells give Karma flexible poke, roots and team shields. Speed boosts help allies engage or retreat."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期耗魔快，護盾擋不住鉤子，對手拉開距離也能躲過牽線定身和大招。",
+        "zh-Hans": "前期耗蓝快，护盾挡不住钩子，对手拉开距离也能躲过牵线定身和大招。",
+        "en": "Casting often drains mana early. Shields cannot stop hooks, and opponents can break her tether or escape her delayed ultimate."
+      }
+    },
+    {
+      "slug": "kassadin",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kassadin/mid",
+      "sourceHash": "7fe0d19dd76c2b5dfacd7e50ee88adf22d71ed15ec4ede2c13a0ad51bbd44c3a",
+      "strengths": {
+        "zh-Hant": "魔法護盾方便短暫換血，發育成形後可連續穿牆，繞到側翼擊殺落單後排。",
+        "zh-Hans": "魔法护盾方便短暂换血，发育成形后可连续穿墙，绕到侧翼击杀落单后排。",
+        "en": "A magic shield favors short trades. With items, he can blink across walls to flank exposed carries."
+      },
+      "weaknesses": {
+        "zh-Hant": "五級前射程短又怕物理傷害，連放大招耗魔愈來愈高，追太深可能無魔撤退。",
+        "zh-Hans": "五级前射程短又怕物理伤害，连放大招耗蓝愈来愈高，追太深可能无魔撤退。",
+        "en": "Short range and physical damage threaten him before level five. Repeated blinks cost progressively more mana and can strand him."
+      }
+    },
+    {
+      "slug": "katarina",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/katarina/mid",
+      "sourceHash": "5b6d84360c06d079aa7e4164eb3c594e2950f402f92c1cff1aa59b9f2e373040",
+      "strengths": {
+        "zh-Hant": "推線後遊走能力強，能用匕首連續瞬移切入後排，參與擊殺後刷新技能繼續收割。",
+        "zh-Hans": "推线后游走能力强，能用匕首连续瞬移切入后排，参与击杀后刷新技能继续收割。",
+        "en": "Katarina can push and roam, then blink past the frontline using daggers. Takedown resets let her chain kills."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期近戰容易被壓，瞬移後吃到硬控就難自保，沒能滾起優勢時影響力有限。",
+        "zh-Hans": "前期近战容易被压，瞬移后吃到硬控就难自保，没能滚起优势时影响力有限。",
+        "en": "Melee range hurts her early. Getting stunned after a blink can end her combo, and she struggles without a lead."
+      }
+    },
+    {
+      "slug": "kayle",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kayle/baron",
+      "sourceHash": "b938415ad715cc5c3030b65efe532103ab4590774f8b8bf891c12a0858ea7f32",
+      "strengths": {
+        "zh-Hant": "回血和加速能撐過對線，大招可讓自己或隊友無敵，後期遠程輸出和單挑能力出色。",
+        "zh-Hans": "回血和加速能撑过对线，大招可让自己或队友无敌，后期远程输出和单挑能力出色。",
+        "en": "Healing and speed help Kayle survive lane. She can grant invulnerability to herself or an ally and excels at late duels."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期容易被壓制甚至越塔，沒有大招時依然脆弱，快節奏對局常等不到強勢期。",
+        "zh-Hans": "前期容易被压制甚至越塔，没有大招时依然脆弱，快节奏对局常等不到强势期。",
+        "en": "Early dives are dangerous. Kayle remains fragile without her ultimate, and fast games can end before she scales."
+      }
+    },
+    {
+      "slug": "kayle",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kayle/mid",
+      "sourceHash": "8cd0bdff06a37ab4ab98f4cc3d5ac6635ad458d9335f80a1ab4e0fab92f62fb6",
+      "strengths": {
+        "zh-Hant": "等級提升後射程和清兵能力大增，後期團戰靠範圍普攻和大招無敵扭轉戰局。",
+        "zh-Hans": "等级提升后射程和清兵能力大增，后期团战靠范围普攻和大招无敌扭转战局。",
+        "en": "Levels improve her range and waveclear. In late fights, area attacks and well-timed invulnerability can turn the tide."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期手短又沒位移，怕刺客和打野反覆突襲，補兵受阻就難及時成形。",
+        "zh-Hans": "前期手短又没位移，怕刺客和打野反覆突袭，补兵受阻就难及时成形。",
+        "en": "Short reach and no dash leave Kayle open to assassins and repeated ganks. Denying farm delays her late power."
+      }
+    },
+    {
+      "slug": "kayn",
+      "role": "jungle",
+      "form": "rhaast",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kayn/jungle",
+      "sourceHash": "2087077016407e0e8985bb8cc82c0ff30f034ca4e8d6f4326cc2658219a38645",
+      "strengths": {
+        "zh-Hant": "二技可擊飛開戰，技能回血讓他能扛住持久戰，按生命值造成的傷害特別克制坦克。",
+        "zh-Hans": "二技能可击飞开战，技能回血让他能扛住持久战，按生命值造成的伤害特别克制坦克。",
+        "en": "Rhaast initiates with a knockup, heals through extended brawls and punishes tanks with health-based damage."
+      },
+      "weaknesses": {
+        "zh-Hant": "重創會削弱續戰力，爆發不足又怕被拉打，前期不順也會拖慢變身。",
+        "zh-Hans": "重伤会削弱续战力，爆发不足又怕被拉扯，前期不顺也会拖慢变身。",
+        "en": "Healing reduction limits his durability. Low burst leaves him vulnerable to kiting, and a poor start delays transformation."
+      }
+    },
+    {
+      "slug": "kayn",
+      "role": "jungle",
+      "form": "shadow-assassin",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kayn/jungle",
+      "sourceHash": "59aab225e569d8cd0173a25abce90505167797a90df92edd0b4c53aa15c5456e",
+      "strengths": {
+        "zh-Hant": "穿牆切入後排，突進冷卻短，方便追擊，大招能避開反打並再次觸發被動增傷。",
+        "zh-Hans": "穿墙切入后排，突进冷却短，方便追击，大招能避开反打并再次触发被动增伤。",
+        "en": "Shadow Assassin crosses walls to burst carries. Frequent dashes sustain pursuit, and his ultimate dodges retaliation while renewing bonus damage."
+      },
+      "weaknesses": {
+        "zh-Hant": "變身前需要累積能量，身板脆又怕硬控，遇上難以秒殺的前排容易有去無回。",
+        "zh-Hans": "变身前需要累积能量，身板脆又怕硬控，遇上难以秒杀的前排容易有去无回。",
+        "en": "Slow orb collection delays transformation. Hard control can stop him cold, and durable targets can leave him stranded."
+      }
+    },
+    {
+      "slug": "kennen",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kennen/baron",
+      "sourceHash": "27b73127f67766719d2a338448f0c9611595f5173142efdbab33cdb768ddd0f1",
+      "strengths": {
+        "zh-Hant": "遠程消耗和反覆暈眩能限制近戰補兵，能量回復快，大招可控住聚集的敵人。",
+        "zh-Hans": "远程消耗和反覆眩晕能限制近战补兵，能量回复快，大招可控住聚集的敌人。",
+        "en": "Quick energy recovery sustains ranged pressure against melee opponents. His ultimate can stun several enemies fighting close together."
+      },
+      "weaknesses": {
+        "zh-Hant": "暈眩需要先疊印記，對手能趁空檔換血，脆弱的身板也怕被突進貼身。",
+        "zh-Hans": "眩晕需要先叠印记，对手能趁空档换血，脆弱的身板也怕被突进贴身。",
+        "en": "Opponents can trade before he stacks enough marks to stun. His low durability makes close-range dives dangerous."
+      }
+    },
+    {
+      "slug": "kennen",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kennen/mid",
+      "sourceHash": "452a8787d1c1007ca974d859b5a3f9fcbaf2e88473605eb37fe1c2d822ed52a6",
+      "strengths": {
+        "zh-Hant": "能量回復快，遠距消耗清兵後能遊走支援，大招適合繞側暈住多名敵人。",
+        "zh-Hans": "能量回复快，远距消耗清兵后能游走支援，大招适合绕侧晕住多名敌人。",
+        "en": "Fast energy recovery and ranged waveclear give Kennen time to roam. A flank can stun an entire cluster of enemies."
+      },
+      "weaknesses": {
+        "zh-Hant": "裝備不足時難單殺，對手分散站位會削弱控場效果，繞側被發現也很難撤退。",
+        "zh-Hans": "装备不足时难单杀，对手分散站位会削弱控制效果，绕侧被发现也很难撤退。",
+        "en": "Early solo kills are difficult. Spreading out limits his stuns, and a spotted flank can leave him trapped."
+      }
+    },
+    {
+      "slug": "khazix",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/khazix/jungle",
+      "sourceHash": "5699037ec4efcc75465e0bdca05e8589604a50597633f801316c43725ea4e707",
+      "strengths": {
+        "zh-Hant": "擅長爆發擊殺落單敵人，可依陣容選擇進化，進化跳躍後參與擊殺能接連追擊。",
+        "zh-Hans": "擅长爆发击杀落单敌人，可依阵容选择进化，进化跳跃后参与击杀能接连追击。",
+        "en": "Kha’Zix bursts isolated opponents and adapts through evolution. Upgrading his leap lets him jump again after a takedown."
+      },
+      "weaknesses": {
+        "zh-Hant": "敵方抱團會讓孤立傷害難以觸發，跳入後怕硬控，前期沒抓到人便難滾起優勢。",
+        "zh-Hans": "敌方抱团会让孤立伤害难以触发，跳入后怕硬控，前期没抓到人便难滚起优势。",
+        "en": "Grouping denies isolation, and hard control punishes a committed leap. Missing early picks makes it harder to stay ahead."
+      }
+    },
+    {
+      "slug": "kindred",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kindred/jungle",
+      "sourceHash": "951913a7eb9f4b020680ec792a0959bd3de6e1543c6a4935d8e282e6cb53b5ac",
+      "strengths": {
+        "zh-Hant": "狩獵印記提升射程與傷害，位移配緩速方便拉打，大招能保住瀕死隊友。",
+        "zh-Hans": "狩猎印记提升射程与伤害，位移配减速方便拉扯，大招能保住濒死队友。",
+        "en": "Marks extend attack range and boost damage. Dashes and slows enable kiting, while the ultimate can save a wounded ally."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期清野慢，印記被搶會拖累發育，本身脆弱又缺乏穩定控場，怕被強開。",
+        "zh-Hans": "前期清野慢，印记被抢会拖累发育，本身脆弱又缺乏稳定控制，怕被强开。",
+        "en": "A slow first clear and contested marks delay growth. Limited reliable control makes sudden engages especially dangerous."
+      }
+    },
+    {
+      "slug": "kogmaw",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/kogmaw/dragon",
+      "sourceHash": "bd3122a750ac9caca684ca12503f31655a3209c9fcf2db602dacddec2f505d42",
+      "strengths": {
+        "zh-Hant": "二技延長射程並按最大生命值造成魔法傷害，擅長打高血量前排，大招可遠距收尾。",
+        "zh-Hans": "二技能延长射程并按最大生命值造成魔法伤害，擅长打高血量前排，大招可远距收尾。",
+        "en": "Extra range and health-based magic damage let Kog’Maw wear down bulky frontliners. His ultimate threatens wounded enemies from afar."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期耗魔又依賴裝備，沒有位移躲刺客，對線需要搭檔保護。",
+        "zh-Hans": "前期耗蓝又依赖装备，没有位移躲刺客，对线需要搭档保护。",
+        "en": "Mana and item needs limit his early pressure. Without a dash, he relies on his partner to keep assassins away."
+      }
+    },
+    {
+      "slug": "ksante",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ksante/baron",
+      "sourceHash": "23ecfc79a8efc04e727d97d4ad1722b2fb96d78c8619f269320d548b3d80e32e",
+      "strengths": {
+        "zh-Hant": "能從前排坦克切換成單挑鬥士，二技蓄力可減傷抗擊退，大招能把敵人帶到牆後單挑。",
+        "zh-Hans": "能从前排坦克切换成单挑斗士，二技能蓄力可减伤抗击退，大招能把敌人带到墙后单挑。",
+        "en": "K’Sante can switch from tank to duelist. He resists displacement while charging and can isolate a carry across a wall."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期怕遠程消耗和強勢鬥士，大招講究地形與角度，變身時機不對會失去坦度。",
+        "zh-Hans": "前期怕远程消耗和强势斗士，大招讲究地形与角度，变身时机不对会失去坦度。",
+        "en": "Early poke and strong duelists threaten him. His ultimate needs good positioning near terrain, and transforming sacrifices defenses."
+      }
+    },
+    {
+      "slug": "lee-sin",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/lee-sin/jungle",
+      "sourceHash": "9f10a7bb248f00a19725f399a67697ac304a5f25beee099f8c464ad6b9aa1ea5",
+      "strengths": {
+        "zh-Hant": "前期清野快、單挑強，能越牆入侵或突襲，還能用大招把敵方後排踢回隊伍。",
+        "zh-Hans": "前期清野快、单挑强，能越墙入侵或突袭，还能用大招把敌方后排踢回队伍。",
+        "en": "Fast clears and strong early duels favor invades. Lee Sin can cross walls to kick a carry toward his team."
+      },
+      "weaknesses": {
+        "zh-Hant": "位移時機和連招要求高，前期沒打出優勢時，後期往往得靠大招創造機會。",
+        "zh-Hans": "位移时机和连招要求高，前期没打出优势时，后期往往得靠大招创造机会。",
+        "en": "Combos demand precise dash timing. Without an early lead, he relies heavily on a decisive kick in late fights."
+      }
+    },
+    {
+      "slug": "leona",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/leona/support",
+      "sourceHash": "9e5019c04d9ca5f7e5b521b32311e266ce70b36f3b9d454557ed077049b0a67f",
+      "strengths": {
+        "zh-Hant": "三技突進接暈眩，雙防加成能幫她扛住反打，遊走時擅長連續控場留人。",
+        "zh-Hans": "三技能突进接眩晕，双防加成能帮她扛住反打，游走时擅长连续控制留人。",
+        "en": "Leona closes in to chain stuns on roams. Extra armor and magic resistance help her survive the counterattack."
+      },
+      "weaknesses": {
+        "zh-Hant": "突進後沒有退路，怕解控和反開，對手不接戰時也缺乏消耗和回復手段。",
+        "zh-Hans": "突进后没有退路，怕解控和反开，对手不接战时也缺乏消耗和回复手段。",
+        "en": "Cleanses and disengage can strand her after she dives. She lacks poke and sustain when opponents refuse to fight."
+      }
+    },
+    {
+      "slug": "lillia",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/lillia/jungle",
+      "sourceHash": "1c9f29f1cbddbb1eb039b630816e2b014631e8c8008d71c0a5662649c7af27ea",
+      "strengths": {
+        "zh-Hant": "首件裝備成形後清野快，疊跑速能拉打笨重前排，大招群體睡眠可開戰或保排。",
+        "zh-Hans": "首件装备成形后清野快，叠跑速能拉扯笨重前排，大招群体睡眠可开战或保护后排。",
+        "en": "Her first item speeds up clears. Stacking movement speed helps kite tanks, and group sleep can initiate or protect carries."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期持續傷害拚不過爆發，逃生仰賴跑速，沒大招時缺乏硬控。",
+        "zh-Hans": "前期持续伤害拚不过爆发，逃生仰赖跑速，没大招时缺乏硬控。",
+        "en": "Lillia struggles against early burst. She relies on speed to escape and needs her ultimate for hard control."
+      }
+    },
+    {
+      "slug": "lissandra",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/lissandra/mid",
+      "sourceHash": "122e5a4fbb704db893a11515dab92e85b7a4364f07bfb98470c4eaf6afa6e47e",
+      "strengths": {
+        "zh-Hant": "範圍定身和緩速能反制突進，大招可穩定控住主力，也能用在自己身上扛過爆發。",
+        "zh-Hans": "范围定身和减速能反制突进，大招可稳定控住主力，也能用在自己身上扛过爆发。",
+        "en": "Roots and slows punish divers. Lissandra can freeze a priority enemy or cast her ultimate on herself to survive burst."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期射程短、清兵慢，需要隊友補傷害，大招用來自保後可能被包圍。",
+        "zh-Hans": "前期射程短、清兵慢，需要队友补伤害，大招用来自保后可能被包围。",
+        "en": "Poke punishes her short reach and sluggish early push. She needs teammates to finish kills and cover her during stasis."
+      }
+    },
+    {
+      "slug": "lucian",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/lucian/dragon",
+      "sourceHash": "134f9027d53d081e592445d3cc2a5d1d6ad37e8129eca6eaa4cad103e81e4655",
+      "strengths": {
+        "zh-Hant": "技能穿插雙槍普攻能快速換血，位移方便閃招接連段，前中期小規模交戰強勢。",
+        "zh-Hans": "技能穿插双枪普攻能快速换血，位移方便闪招接连段，前中期小规模交战强势。",
+        "en": "Lucian weaves double shots between abilities to win early trades. His dash dodges attacks and extends combos in skirmishes."
+      },
+      "weaknesses": {
+        "zh-Hant": "射程短且耗魔快，缺魔時難以觸發雙槍和刷新位移，後期容易被其他射手超越。",
+        "zh-Hans": "射程短且耗蓝快，缺蓝时难以触发双枪和刷新位移，后期容易被其他射手超越。",
+        "en": "Short range and high mana use limit sustained pressure. Without spells he loses double shots, and other carries can outscale him."
+      }
+    },
+    {
+      "slug": "lulu",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/lulu/support",
+      "sourceHash": "37cf4d801835fb3a6010c0b1a831b984b595268556e8d9377d123b5bfe38f8ad",
+      "strengths": {
+        "zh-Hant": "變形和大招擊飛能阻止突進，還能給主力護盾、攻速和額外生命值。",
+        "zh-Hans": "变形和大招击飞能阻止突进，还能给主力护盾、攻速和额外生命值。",
+        "en": "Polymorph and a knockup can stop divers. Lulu protects a carry with shields, bonus health and faster attacks."
+      },
+      "weaknesses": {
+        "zh-Hant": "護盾和變形都只能指定單一目標，多人突進時難以兼顧，自己也怕被鉤住集火。",
+        "zh-Hans": "护盾和变形都只能指定单一目标，多人突进时难以兼顾，自己也怕被钩住集火。",
+        "en": "Her shield and polymorph each cover one target. Multiple threats can overwhelm her, especially if a hook catches her first."
+      }
+    },
+    {
+      "slug": "lux",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/lux/mid",
+      "sourceHash": "6c094f3188e3161a5e78b5e4f168187d1ae706df134221023a790d18782c8c84",
+      "strengths": {
+        "zh-Hant": "遠距清兵能搶先推線，一技可穿過小兵定住兩人，大招能跨圖支援或搶龍。",
+        "zh-Hans": "远距清兵能抢先推线，一技能可穿过小兵定住两人，大招能跨图支援或抢龙。",
+        "en": "Lux clears waves safely and can root two champions through minions. Her laser can help distant fights or contest objectives."
+      },
+      "weaknesses": {
+        "zh-Hant": "沒有位移，一技落空就只能靠緩速和護盾自保，特別怕刺客近身。",
+        "zh-Hans": "没有位移，一技能落空就只能靠减速和护盾自保，特别怕刺客近身。",
+        "en": "Without a dash, missing her root leaves only a slow and shield to survive an assassin’s dive."
+      }
+    },
+    {
+      "slug": "lux",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/lux/support",
+      "sourceHash": "95a45c5e3613f4efa8d628e52bf1e5f0436fd11c2b5c3c92a14d074302969838",
+      "strengths": {
+        "zh-Hant": "遠程消耗能壓制對線，穿兵定身可同時抓住兩人接爆發，護盾能減輕反擊傷害。",
+        "zh-Hans": "远程消耗能压制对线，穿兵定身可同时抓住两人接爆发，护盾能减轻反击伤害。",
+        "en": "Lux pokes from safety and can bind both opponents through the wave. Her shield softens the return trade."
+      },
+      "weaknesses": {
+        "zh-Hant": "身板脆又沒有位移，定身落空就缺乏硬控，對手踏入三技範圍後便會立即引爆。",
+        "zh-Hans": "身板脆又没有位移，定身落空就缺乏硬控，对手踏入三技能范围后便会立即引爆。",
+        "en": "A missed root exposes her lack of mobility. She cannot delay her third ability’s detonation once an enemy enters."
+      }
+    },
+    {
+      "slug": "malphite",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/malphite/baron",
+      "sourceHash": "0ad2f0100a39e83cc3bf194bab728dc086310b20b4bd5ca062e7d28c48380717",
+      "strengths": {
+        "zh-Hant": "護盾可反覆吸收消耗，堆物防也能提高傷害，大招不受阻擋，適合先手開團。",
+        "zh-Hans": "护盾可反覆吸收消耗，堆物防也能提高伤害，大招不受阻挡，适合先手开团。",
+        "en": "A recharging shield absorbs poke, and armor boosts damage as well as defense. His unstoppable ultimate can open teamfights."
+      },
+      "weaknesses": {
+        "zh-Hant": "五級前和大招冷卻時容易被拉打，真實傷害還能無視他的高物防。",
+        "zh-Hans": "五级前和大招冷却时容易被拉扯，真实伤害还能无视他的高物防。",
+        "en": "Enemies can kite him before level five or between ultimates. True damage bypasses even heavy armor."
+      }
+    },
+    {
+      "slug": "maokai",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/maokai/jungle",
+      "sourceHash": "b094db8cdc3beab9c4d66f8f9a95cb74f36d5157b2fb67648acea44e816b6624",
+      "strengths": {
+        "zh-Hant": "指定定身方便配合線上抓人，樹苗和大招能封鎖龍區入口，被動回血適合扛傷。",
+        "zh-Hans": "指定定身方便配合线上抓人，树苗和大招能封锁龙区入口，被动回血适合扛伤。",
+        "en": "A targeted root sets up ganks. Saplings and his ultimate guard objective entrances, while passive healing sustains him in front."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺隊友跟進時傷害有限，前期怕入侵，遇到免控或擅長拉打的敵人也難留人。",
+        "zh-Hans": "缺队友跟进时伤害有限，前期怕入侵，遇到免控或擅长拉扯的敌人也难留人。",
+        "en": "Maokai needs allies for damage and early jungle defense. Enemies with control immunity or strong kiting can slip away."
+      }
+    },
+    {
+      "slug": "maokai",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/maokai/support",
+      "sourceHash": "2466ec88936e4986a22c0963a1683f04b774cde9f53e77366f31a55a1d90b174",
+      "strengths": {
+        "zh-Hant": "樹苗能探草消耗，突進定身接大招方便射手輸出，被動回血能撐住第一波反打。",
+        "zh-Hans": "树苗能探草消耗，突进定身接大招方便射手输出，被动回血能撑住第一波反打。",
+        "en": "Saplings scout bushes and chip opponents. Maokai can chain roots for his marksman and heal through the counterattack."
+      },
+      "weaknesses": {
+        "zh-Hant": "突進距離短，定身被法術護盾擋下或遭解除就容易受困，落後時也難補足傷害。",
+        "zh-Hans": "突进距离短，定身被法术护盾挡下或遭解除就容易受困，落后时也难补足伤害。",
+        "en": "His short dash can strand him if a spell shield or cleanse negates the root. He offers little burst when behind."
+      }
+    },
+    {
+      "slug": "master-yi",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/master-yi/jungle",
+      "sourceHash": "85764b3e96df212370e048ff8eff9469d3316df630a1767dde3e661c7e063428",
+      "strengths": {
+        "zh-Hant": "成形後真實傷害能切坦，一技可避開關鍵技能，開大參與擊殺能縮短冷卻繼續收割。",
+        "zh-Hans": "成形后真实伤害能切坦，一技能可避开关键技能，开大参与击杀能缩短冷却继续收割。",
+        "en": "True damage cuts through armor. Yi can vanish to dodge spells, then shorten cooldowns with takedowns during his ultimate."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺乏控場，前期抓人仰賴隊友，怕野區被入侵，也怕一技現身時被控住。",
+        "zh-Hans": "缺乏控制，前期抓人仰赖队友，怕野区被入侵，也怕一技能现身时被控住。",
+        "en": "Early ganks need allied control, and invades disrupt his farm. A stun as he reappears can halt his attack."
+      }
+    },
+    {
+      "slug": "mel",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/mel/mid",
+      "sourceHash": "60e7c168f98bead486c556c0f4533f1c04fb1ca53a8a42c125feb0d22206f9b3",
+      "strengths": {
+        "zh-Hant": "能遠距消耗和定身，二技可反彈飛行道具，大招可跨圖攻擊已疊上印記的敵人。",
+        "zh-Hans": "能远距消耗和定身，二技能可反弹飞行道具，大招可跨图攻击已叠上印记的敌人。",
+        "en": "Mel pokes and roots from range, reflects projectiles and can hit marked enemies anywhere with her ultimate."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期頻繁清兵消耗容易缺魔，定身落空又交掉反彈後，沒有位移躲避突進。",
+        "zh-Hans": "前期频繁清兵消耗容易缺蓝，定身落空又交掉反弹后，没有位移躲避突进。",
+        "en": "Repeated waveclear drains mana early. If her root misses and reflection is unavailable, she has no dash to escape."
+      }
+    },
+    {
+      "slug": "milio",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/milio/support",
+      "sourceHash": "0cf993f91c459414159ce31d8691059edc0b2b9807c62e5bc5c6227aeff94b0d",
+      "strengths": {
+        "zh-Hant": "延長射程搭配緩速方便射手拉打，治療和護盾能穩住對線，大招可解多種控場。",
+        "zh-Hans": "延长射程搭配减速方便射手拉扯，治疗和护盾能稳住对线，大招可解多种控制。",
+        "en": "Extra range and slows help his marksman kite. Healing and shields sustain the lane, while his ultimate clears many disables."
+      },
+      "weaknesses": {
+        "zh-Hant": "身板脆又沒有位移，怕鉤子和繞側，踢球適合保排，主動抓人和跑線較弱。",
+        "zh-Hans": "身板脆又没有位移，怕钩子和绕侧，踢球适合保护后排，主动抓人和跑线较弱。",
+        "en": "Hooks and flanks punish his low mobility. His kick works better defensively, and he struggles to match enemy roams."
+      }
+    },
+    {
+      "slug": "miss-fortune",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/miss-fortune/dragon",
+      "sourceHash": "b6eaaea7c37c32504b73fe5ed18c34808d0bf4c7f1e98f0c594746b2bae0d344",
+      "strengths": {
+        "zh-Hant": "彈射和被動從第一波兵就能壓線，跑速方便調整角度，配合隊友控場能打滿大招。",
+        "zh-Hans": "弹射和被动从第一波兵就能压线，跑速方便调整角度，配合队友控制能打满大招。",
+        "en": "Bouncing shots pressure lane immediately. Extra movement speed helps her line up a full ultimate behind allied crowd control."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺乏位移和硬控，被強開時難脫身，大招容易被打斷，後期輸出也可能被超越。",
+        "zh-Hans": "缺乏位移和硬控，被强开时难脱身，大招容易被打断，后期输出也可能被超越。",
+        "en": "No dash or hard control makes dives dangerous. Stuns interrupt her ultimate, and other marksmen can outscale her."
+      }
+    },
+    {
+      "slug": "mordekaiser",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/mordekaiser/baron",
+      "sourceHash": "b3654a0043ee12893937b05849dcce4d0d5d7792d1aa4a5181cb5881fca11c99",
+      "strengths": {
+        "zh-Hant": "近身持續傷害配合護盾和回血，愈打愈有利，大招能隔離關鍵敵人並奪取能力值。",
+        "zh-Hans": "近身持续伤害配合护盾和回血，愈打愈有利，大招能隔离关键敌人并夺取能力值。",
+        "en": "Sustained damage, shields and healing favor long melee fights. His ultimate isolates one enemy and steals some of their stats."
+      },
+      "weaknesses": {
+        "zh-Hant": "首件裝備前較弱，沒位移又怕緩速和遠程拉打，大招選錯對象可能賠掉團戰。",
+        "zh-Hans": "首件装备前较弱，没位移又怕减速和远程拉扯，大招选错对象可能赔掉团战。",
+        "en": "Slows and ranged attacks punish his low mobility, especially before his first item. Isolating the wrong opponent can cost the fight."
+      }
+    },
+    {
+      "slug": "morgana",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/morgana/jungle",
+      "sourceHash": "ace30bf95b91673425c3c5e3177937f7a6855a3a678eee704c02303ee65bd145",
+      "strengths": {
+        "zh-Hant": "清野穩定，黑盾能化解先手控場，定身接大招可長時間限制關鍵敵人。",
+        "zh-Hans": "清野稳定，黑盾能化解先手控制，定身接大招可长时间限制关键敌人。",
+        "en": "Morgana farms camps reliably. Black Shield can foil an engage, and chaining her root into her ultimate locks down key threats."
+      },
+      "weaknesses": {
+        "zh-Hant": "身板脆、移動慢，前期怕靈活的打野入侵，一技落空就難抓人，單殺能力也有限。",
+        "zh-Hans": "身板脆、移动慢，前期怕灵活的打野入侵，一技能落空就难抓人，单杀能力也有限。",
+        "en": "Mobile junglers can hunt her down early. Missing her root makes ganks difficult, and she rarely secures kills alone."
+      }
+    },
+    {
+      "slug": "morgana",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/morgana/mid",
+      "sourceHash": "1a51a9d28104024d40f143902cafcaf1a153752ce9437c4958f01b1bcf1a6704",
+      "strengths": {
+        "zh-Hant": "長時間定身能創造吃龍機會，黑盾未破時可免控，閃現接大招能牽制多人。",
+        "zh-Hans": "长时间定身能创造吃龙机会，黑盾未破时可免控，闪现接大招能牵制多人。",
+        "en": "A long root buys time for objectives. Black Shield stops control while intact, and flashing in can tether multiple foes."
+      },
+      "weaknesses": {
+        "zh-Hant": "沒有位移，一技落空容易被貼身，黑盾擋不住物理爆發，大招也得保持連線才能暈眩。",
+        "zh-Hans": "没有位移，一技能落空容易被贴身，黑盾挡不住物理爆发，大招也得保持连线才能眩晕。",
+        "en": "A missed root invites dives. Black Shield cannot absorb physical burst, and her ultimate needs an unbroken tether to stun."
+      }
+    },
+    {
+      "slug": "morgana",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/morgana/support",
+      "sourceHash": "742904633dc75fd5bf7d8b3a88154e13106dad3450ab63a35d7f690e3abf6cda",
+      "strengths": {
+        "zh-Hant": "黑盾能替射手擋下魔法傷害和控場，定身接大招能留人，二技可消耗近戰輔助。",
+        "zh-Hans": "黑盾能替射手挡下魔法伤害和控制，定身接大招能留人，二技能可消耗近战辅助。",
+        "en": "Black Shield protects an ally from magic damage and disables. Morgana can chain control and wear down melee supports."
+      },
+      "weaknesses": {
+        "zh-Hant": "沒有位移，定身落空容易被打野抓，靈活的敵人也能拉斷大招連線。",
+        "zh-Hans": "没有位移，定身落空容易被打野抓，灵活的敌人也能拉断大招连线。",
+        "en": "Missing her root exposes her to ganks. Mobile enemies can dodge the bind or break her ultimate’s tether."
+      }
+    },
+    {
+      "slug": "nami",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nami/support",
+      "sourceHash": "2f3c78cba89ce39932deff9817398f299b4b5e3adc6ffbaec0057ef345783029",
+      "strengths": {
+        "zh-Hant": "水泡命中就能搶攻，水流攻守兼備，大招可擊飛緩速，開戰或掩護撤退。",
+        "zh-Hans": "水泡命中就能抢攻，水流攻守兼备，大招可击飞减速，开战或掩护撤退。",
+        "en": "A bubble sets up kills, her bouncing heal sustains trades, and her wave can initiate or stop fights."
+      },
+      "weaknesses": {
+        "zh-Hant": "身板脆又沒位移，水泡有延遲、落空就難留人，前期也容易缺魔。",
+        "zh-Hans": "身板脆又没位移，水泡有延迟、落空就难留人，前期也容易缺蓝。",
+        "en": "She lacks a dash, burns mana quickly early on, and risks getting caught if opponents dodge her delayed bubble."
+      }
+    },
+    {
+      "slug": "nasus",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nasus/baron",
+      "sourceHash": "c90bdf428c0ceed010e979f370124cd98b570f3049c69849ca321b3c42530df8",
+      "strengths": {
+        "zh-Hant": "尾兵能持續疊高一技能傷害，出坦裝也有威脅，二技能可限制敵方主力輸出。",
+        "zh-Hans": "补刀能持续叠高一技能伤害，出肉装也有威胁，二技能可限制敌方主力输出。",
+        "en": "Farming steadily builds damage even on a tank build. Wither shuts down enemy carries or helps secure a kill."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期容易被壓制或遭越塔，疊層需要時間，缺乏位移也怕被遠程風箏。",
+        "zh-Hans": "前期容易被压制或遭越塔，叠层需要时间，缺乏位移也怕被远程风筝。",
+        "en": "Early dives and zoning delay his stacks and items. Ranged opponents can kite him throughout the game."
+      }
+    },
+    {
+      "slug": "nasus",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nasus/mid",
+      "sourceHash": "5f1c0370b3fb416cec38bb0803ac77b77e1b53043457cd73f2ca911daef39f5c",
+      "strengths": {
+        "zh-Hant": "中路線短，較能安全疊層，緩速能壓制普攻型英雄，成形後分推拆塔快。",
+        "zh-Hans": "中路线短，较能安全叠层，减速能压制普攻型英雄，成形后分推拆塔快。",
+        "en": "Mid’s shorter lane helps him stack safely. His slow punishes auto attackers, and he becomes a potent split-pusher."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期清線支援慢，隊友爭河道資源時容易少人，也怕遠程消耗和控場。",
+        "zh-Hans": "前期清线支援慢，队友争河道资源时容易少人，也怕远程消耗和控制。",
+        "en": "Slow early rotations leave his jungler exposed. Enemy poke and crowd control also limit his farm and reach."
+      }
+    },
+    {
+      "slug": "nautilus",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nautilus/baron",
+      "sourceHash": "ba58a706c9aa58ee598ba833a760cc1ee43f529d4450b8bec4ac8c23dae89fc0",
+      "strengths": {
+        "zh-Hant": "護盾方便短換血，普攻定身接指定大招能配合打野抓人，逆風仍有控場。",
+        "zh-Hans": "护盾方便短换血，普攻定身接指定大招能配合打野抓人，逆风仍有控制。",
+        "en": "A shield favors short trades, while his root and targeted ultimate set up ganks and remain useful from behind."
+      },
+      "weaknesses": {
+        "zh-Hant": "長時間纏鬥怕百分比傷害，頻繁清線容易缺魔，出鉤落空也會少了退路。",
+        "zh-Hans": "长时间缠斗怕百分比伤害，频繁清线容易缺蓝，出钩落空也会少了退路。",
+        "en": "Health-based damage wears his shield down, waveclear costs mana, and a missed hook can strand him far from safety."
+      }
+    },
+    {
+      "slug": "nautilus",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nautilus/support",
+      "sourceHash": "4d6b401b1b2922c60c3dbb97d90d0ef37b1bf3fabd72bbe0c60c9154df3fe295",
+      "strengths": {
+        "zh-Hant": "鉤中後能連續定身、緩速，大招沿途擊飛多人，坦度足以黏住敵方後排。",
+        "zh-Hans": "钩中后能连续定身、减速，大招沿途击飞多人，坦度足以黏住敌方后排。",
+        "en": "He can survive a dive, chain disables after hooking a carry, and knock up multiple enemies along his ultimate’s path."
+      },
+      "weaknesses": {
+        "zh-Hant": "鉤空就難進退，容易被擊退或拉開距離，單靠自己通常打不出足夠傷害。",
+        "zh-Hans": "钩空就难进退，容易被击退或拉开距离，单靠自己通常打不出足够伤害。",
+        "en": "Missing his hook leaves few options to engage or escape. Strong peel disrupts him, and kills usually require follow-up."
+      }
+    },
+    {
+      "slug": "nidalee",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nidalee/jungle",
+      "sourceHash": "3fd9b39925200cd71ef1d0ad94600409aa1b71e8503e9086a913308d2ac0f2a6",
+      "strengths": {
+        "zh-Hant": "豹型態清野快，能搶先入侵，遠距離隔牆投矛逼退對手，領先後容易滾雪球。",
+        "zh-Hans": "豹型态清野快，能抢先入侵，远距离隔墙投矛逼退对手，领先后容易滚雪球。",
+        "en": "A fast cougar clear enables early invades. Long spears over walls deny space around objectives and help extend a lead."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺乏硬控，標槍沒中就很難安全近身，後期爆發也逐漸跟不上敵方血量。",
+        "zh-Hans": "缺乏硬控，标枪没中就很难安全近身，后期爆发也逐渐跟不上敌方血量。",
+        "en": "Without hard crowd control, missing a spear makes diving risky. Her burst loses impact as enemies build more health."
+      }
+    },
+    {
+      "slug": "nilah",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nilah/jungle",
+      "sourceHash": "6a67635c30f3e38303a4c2339bd1e10eff26a4b502ddd36592127ef913fd83e5",
+      "strengths": {
+        "zh-Hant": "後期靠吸血擅長持久戰，能閃避普攻並減免魔傷，大招能聚攏敵人開團。",
+        "zh-Hans": "后期靠吸血擅长持久战，能闪避普攻并减免魔伤，大招能聚拢敌人开团。",
+        "en": "She sustains long duels late, dodges attacks, reduces magic damage and can pull several enemies together to start a fight."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期清野和抓人較弱，手短怕控場與反開，落後時難以湊齊吸血和暴擊裝。",
+        "zh-Hans": "前期清野和抓人较弱，手短怕控制与反开，落后时难以凑齐吸血和暴击装。",
+        "en": "Slow early farming and weak ganks delay item spikes. Her short reach leaves her vulnerable to lockdown and disengage."
+      }
+    },
+    {
+      "slug": "nocturne",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nocturne/jungle",
+      "sourceHash": "169f79725699049d799b1317bb551dfb4c204b17d14d4fb446e2b29d7d1038ee",
+      "strengths": {
+        "zh-Hant": "大招能跨區支援、反蹲或直取後排，法術護盾可擋掉關鍵控制或爆發。",
+        "zh-Hans": "大招能跨区支援、反蹲或直取后排，法术护盾可挡掉关键控制或爆发。",
+        "en": "His ultimate threatens distant lanes, turns ganks around and isolates carries. A spell shield can neutralize a crucial enemy ability."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期清野慢、怕入侵，大招冷卻時抓人難，護盾用掉後也缺少退路。",
+        "zh-Hans": "前期清野慢、怕入侵，大招冷却时抓人难，护盾用掉后也缺少退路。",
+        "en": "Slow early clears invite invades. Ganks depend heavily on his ultimate, and losing the shield leaves him little escape."
+      }
+    },
+    {
+      "slug": "norra",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/norra/mid",
+      "sourceHash": "2d6a8c325bc2b6cfa4ce15bf95a154ccfafad0eb301642fd55f285e6ecc77c8e",
+      "strengths": {
+        "zh-Hant": "能靠傳送門遠程清線消耗，大招多波緩速和傷害有利於封鎖龍區。",
+        "zh-Hans": "能靠传送门远程清线消耗，大招多波减速和伤害有利于封锁龙区。",
+        "en": "Portals extend her poke and waveclear. Repeated slowing volleys give her control over crowded fights and paths to objectives."
+      },
+      "weaknesses": {
+        "zh-Hant": "撤退手段受限，連招需要蓄力和距離，怕刺客貼身或射程更遠的對手壓制。",
+        "zh-Hans": "撤退手段受限，连招需要蓄力和距离，怕刺客贴身或射程更远的对手压制。",
+        "en": "Her escapes are conditional. Divers and longer-range opponents can deny the time and space she needs to charge abilities."
+      }
+    },
+    {
+      "slug": "nunu-amp-willump",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/nunu-willump/jungle",
+      "sourceHash": "51f4f542d73d107d0533c7c5f21bd19ae2eb59768a4780e1887f4068a31e44f4",
+      "strengths": {
+        "zh-Hant": "吞噬能回血、快速清野和搶龍，滾雪球擊飛再接大招緩速，適合帶頭開團。",
+        "zh-Hans": "吞噬能回血、快速清野和抢龙，滚雪球击飞再接大招减速，适合带头开团。",
+        "en": "Consuming monsters restores health and secures objectives. A rolling snowball initiates fights, and the ultimate slows groups of enemies."
+      },
+      "weaknesses": {
+        "zh-Hant": "雪球路線容易預判，大招蓄力怕被打斷，前期單挑弱，需要隊友跟上補傷害。",
+        "zh-Hans": "雪球路线容易预判，大招蓄力怕被打断，前期单挑弱，需要队友跟上补伤害。",
+        "en": "Enemies can anticipate the snowball and interrupt the ultimate. Weak early dueling makes allied follow-up important."
+      }
+    },
+    {
+      "slug": "olaf",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/olaf/jungle",
+      "sourceHash": "9152beb5d7979daa77b331f16aa56b8c1b0e753b2ac3c5174e703fe929f37a6e",
+      "strengths": {
+        "zh-Hant": "清野快，真實傷害和回血讓前期單挑強勢，大招免疫控場，能直衝後排。",
+        "zh-Hans": "清野快，真实伤害和回血让前期单挑强势，大招免疫控制，能直冲后排。",
+        "en": "Fast farming, true damage and healing give him an early dueling edge. His ultimate bypasses crowd control to reach carries."
+      },
+      "weaknesses": {
+        "zh-Hant": "沒有位移，對手能拖過大招再風箏集火，拖到後期也更難威脅坦克和後排。",
+        "zh-Hans": "没有位移，对手能拖过大招再风筝集火，拖到后期也更难威胁坦克和后排。",
+        "en": "He lacks a dash, so opponents can kite him once his ultimate expires. Tanks and carries eventually outscale him."
+      }
+    },
+    {
+      "slug": "orianna",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/orianna/mid",
+      "sourceHash": "5330975b7e6b0272fa5a3b42e0471cacac06600461a48acea41c0ae4f20f87e2",
+      "strengths": {
+        "zh-Hant": "魔球能清線消耗，也能替突進的隊友加盾和雙防，大招可把多名敵人拉在一起。",
+        "zh-Hans": "魔球能清线消耗，也能替突进的队友加盾和双防，大招可把多名敌人拉在一起。",
+        "en": "The Ball clears waves, pokes opponents and protects divers with shielding and resistances. Her ultimate pulls grouped enemies together."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺乏位移，容易遭突襲或越塔，魔球放錯位置會同時影響輸出和保護能力。",
+        "zh-Hans": "缺乏位移，容易遭突袭或越塔，魔球放错位置会同时影响输出和保护能力。",
+        "en": "She has no dash to escape ganks or dives. Poor Ball positioning limits both her damage and defensive options."
+      }
+    },
+    {
+      "slug": "ornn",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ornn/baron",
+      "sourceHash": "7076ed682f7f3bb5d81529052cf0e7b31301c60a2aa39b0d8410945ecc03f5f2",
+      "strengths": {
+        "zh-Hant": "能在線上購物，後期可讓隊友遠端買裝，坦度隨等級提升，大招能遠距離開團。",
+        "zh-Hans": "能在线上购物，后期可让队友远端买装，坦度随等级提升，大招能远距离开团。",
+        "en": "He shops in lane and later shares that benefit. His durability scales well, and his ultimate sets up teamfights from range."
+      },
+      "weaknesses": {
+        "zh-Hant": "招式起手慢，石柱被躲開就難接連招，單殺能力有限，也容易被遠程風箏。",
+        "zh-Hans": "招式起手慢，石柱被躲开就难接连招，单杀能力有限，也容易被远程风筝。",
+        "en": "His pillar is predictable, limiting solo kills against agile duelists. Ranged champions can kite him between combos."
+      }
+    },
+    {
+      "slug": "ornn",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ornn/support",
+      "sourceHash": "d829c37d18022604a0e9184466edc79d0f86befaab59c0feab4c62644de2d741",
+      "strengths": {
+        "zh-Hant": "連續控場適合下路強開，低經濟也能撐坦，爭奪物件前可就地補裝。",
+        "zh-Hans": "连续控制适合下路强开，低经济也能撑坦，争夺资源前可就地补装。",
+        "en": "Chained disables threaten all-ins. He stays durable on a support budget and can shop without recalling before objectives."
+      },
+      "weaknesses": {
+        "zh-Hant": "開戰動作慢、容易被打斷，五級前怕遠程消耗，雙人分經驗也讓成長較慢。",
+        "zh-Hans": "开战动作慢、容易被打断，五级前怕远程消耗，双人分经验也让成长较慢。",
+        "en": "His engage is slow and interruptible. Poke weakens him before level five, and shared experience delays level benefits."
+      }
+    },
+    {
+      "slug": "pantheon",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/pantheon/jungle",
+      "sourceHash": "6b5fefa70ec7ddd76538dc6499613b4d02779b8906109f557e5c90d542b0d1d7",
+      "strengths": {
+        "zh-Hant": "前期跳暈接爆發容易抓人，舉盾可擋正面傷害，大招能快速支援其他路。",
+        "zh-Hans": "前期跳晕接爆发容易抓人，举盾可挡正面伤害，大招能快速支援其他路。",
+        "en": "A leap and stun enable early burst kills. His shield absorbs frontal damage, while his ultimate spreads pressure across lanes."
+      },
+      "weaknesses": {
+        "zh-Hant": "近身爆發打完就缺少後續傷害和續戰力，對手撐高血量和雙防後威脅下降。",
+        "zh-Hans": "近身爆发打完就缺少后续伤害和续战力，对手撑高血量和双防后威胁下降。",
+        "en": "His short-range combo offers little sustained damage or healing. Enemies with more health and resistances can outlast his early advantage."
+      }
+    },
+    {
+      "slug": "poppy",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/poppy/baron",
+      "sourceHash": "3365c74782cf9c233172c076dbb99175eb93158d76a84f9c45ae7d458ce1bc9b",
+      "strengths": {
+        "zh-Hant": "被動能消耗、取得護盾，二技能可攔截突進，靠牆能撞暈，大招能把人擊飛出場。",
+        "zh-Hans": "被动能消耗、取得护盾，二技能可拦截突进，靠墙能撞晕，大招能把人击飞出场。",
+        "en": "Her passive provides poke and shielding. She stops dashes, stuns near walls and can knock enemies out of a fight."
+      },
+      "weaknesses": {
+        "zh-Hant": "離開牆邊就難暈人，單殺威脅有限，對上不靠突進的遠程英雄容易被風箏。",
+        "zh-Hans": "离开墙边就难晕人，单杀威胁有限，对上不靠突进的远程英雄容易被风筝。",
+        "en": "Without a wall she can only shove. Solo kills are difficult, especially against ranged opponents who can kite without dashing."
+      }
+    },
+    {
+      "slug": "pyke",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/pyke/support",
+      "sourceHash": "4ffbccdbffdab520380db3c1f85ed46fb048dc2117ca370d2b6e55f858a8800f",
+      "strengths": {
+        "zh-Hant": "潛行遊走接鉤子和暈眩，適合突襲落單對手，大招斬殺還能和隊友共享擊殺金錢。",
+        "zh-Hans": "潜行游走接钩子和眩晕，适合突袭落单对手，大招斩杀还能和队友共享击杀金钱。",
+        "en": "Stealth, a hook and a stun create roaming picks. Executions reward both Pyke and an assisting teammate with gold."
+      },
+      "weaknesses": {
+        "zh-Hant": "身板脆，鉤空或進場被控住就難撤退，若對手不露破綻就很難累積優勢。",
+        "zh-Hans": "身板脆，钩空或进场被控住就难撤退，若对手不露破绽就很难累积优势。",
+        "en": "He is fragile when caught or stranded after a missed hook. Cautious opponents give him few chances to snowball."
+      }
+    },
+    {
+      "slug": "rakan",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/rakan/support",
+      "sourceHash": "eec6672422dfcd2cba6474822897e2fb4eff0efd8874fec99a2f2461af4cc48c",
+      "strengths": {
+        "zh-Hant": "多段位移方便遊走、擊飛開戰或回頭套盾保人，繞側開大可魅惑多名敵人。",
+        "zh-Hans": "多段位移方便游走、击飞开战或回头套盾保人，绕侧开大可魅惑多名敌人。",
+        "en": "His mobility supports roams, knockups and quick retreats to shield allies. A well-timed flank can charm several enemies."
+      },
+      "weaknesses": {
+        "zh-Hant": "身板脆又怕連續控場，進場時機失誤或用完位移，容易困在敵方後排。",
+        "zh-Hans": "身板脆又怕连续控制，进场时机失误或用完位移，容易困在敌方后排。",
+        "en": "Chained disables punish his low durability. Mistiming a combo or spending both dashes can trap him behind enemy lines."
+      }
+    },
+    {
+      "slug": "rammus",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/rammus/jungle",
+      "sourceHash": "8cd24cd69b53ebdebf62c4c90d1ba5484f2312323b0adac70f78fa47b0e2e157",
+      "strengths": {
+        "zh-Hant": "高速滾動能迅速支援，指定嘲諷逼主力攻擊自己，靠高物防和反傷克制普攻陣容。",
+        "zh-Hans": "高速滚动能迅速支援，指定嘲讽逼主力攻击自己，靠高物防和反伤克制普攻阵容。",
+        "en": "Rolling accelerates ganks, and a targeted taunt forces carries to attack. Armor and reflected damage punish teams built around basic attacks."
+      },
+      "weaknesses": {
+        "zh-Hant": "對方避開攻擊就難打傷害，滾動怕被硬控攔截，高魔傷和百分比傷害也難扛。",
+        "zh-Hans": "对方避开攻击就难打伤害，滚动怕被硬控拦截，高魔伤和百分比伤害也难扛。",
+        "en": "Enemies who ignore him limit his damage. Disables interrupt his roll, while magic and health-based damage undermine his defenses."
+      }
+    },
+    {
+      "slug": "reksai",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/reksai/jungle",
+      "sourceHash": "5945a6e2f09236bddb392a8afd49244529f223d365d474490c7d826aa2bd324b",
+      "strengths": {
+        "zh-Hant": "能穿牆突襲、擊飛目標配合隊友，怒氣可用來回血或強化撕咬，攻守皆宜。",
+        "zh-Hans": "能穿墙突袭、击飞目标配合队友，怒气可用来回血或强化撕咬，攻守皆宜。",
+        "en": "Tunnels open unexpected gank routes, and knockups set up allies. Fury supports recovery between fights or a stronger bite."
+      },
+      "weaknesses": {
+        "zh-Hant": "鑽地時視野有限，近身連招怕緩速和擊退，用隧道進場後可能無路可退。",
+        "zh-Hans": "钻地时视野有限，近身连招怕减速和击退，用隧道进场后可能无路可退。",
+        "en": "Burrowing restricts vision. Slows and knockbacks disrupt melee combos, and tunneling into a fight can leave no safe exit."
+      }
+    },
+    {
+      "slug": "rell",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/rell/support",
+      "sourceHash": "a7576cc2b9f59985a9b4ede06315862b60a1e1bae3471f081dcd7495d072cf4c",
+      "strengths": {
+        "zh-Hant": "能帶隊友加速進場，跳入人群後聚攏敵人並削減雙防，自身也夠坦。",
+        "zh-Hans": "能带队友加速进场，跳入人群后聚拢敌人并削减双防，自身也够坦。",
+        "en": "She speeds up an ally, dives into groups and pulls enemies together. Her durability and resistance reduction help teammates follow up."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺少遠程消耗和退場手段，跳空容易陷入包圍，也怕被擊退而跟隊友脫節。",
+        "zh-Hans": "缺少远程消耗和退场手段，跳空容易陷入包围，也怕被击退而跟队友脱节。",
+        "en": "She offers little poke or escape. Mobile opponents can dodge her leap, and disengage can split her from teammates."
+      }
+    },
+    {
+      "slug": "renekton",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/renekton/baron",
+      "sourceHash": "c0e6d08a26e22a59a0ee133e0ef9987db2187a209001f95bfea8dd8611b0225f",
+      "strengths": {
+        "zh-Hant": "前期強化技能能壓制近戰，借兵線位移接暈眩換血，回血和大招加血利於越塔。",
+        "zh-Hans": "前期强化技能能压制近战，借兵线位移接眩晕换血，回血和大招加血利于越塔。",
+        "en": "Empowered abilities bully melee opponents early. He can dash through minions to stun, then survive dives with healing and bonus health."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺怒氣時換血較弱，兩段位移用完容易被風箏，前期優勢也會隨時間縮小。",
+        "zh-Hans": "缺怒气时换血较弱，两段位移用完容易被风筝，前期优势也会随时间缩小。",
+        "en": "Low Fury weakens trades. He is easy to kite after spending both dashes, and his lane advantage fades over time."
+      }
+    },
+    {
+      "slug": "rengar",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/rengar/jungle",
+      "sourceHash": "82da512d6b7a194a6fa883839bce5753cb7b80e70b12f8f520223b375bbcb1df",
+      "strengths": {
+        "zh-Hant": "蓄滿被動後從草叢撲出能瞬間爆發，強化咆哮可回血，大招便於追殺殘血對手。",
+        "zh-Hans": "蓄满被动后从草丛扑出能瞬间爆发，强化咆哮可回血，大招便于追杀残血对手。",
+        "en": "Brush leaps with full Ferocity deliver quick burst. An empowered roar restores health, and his ultimate helps hunt wounded targets."
+      },
+      "weaknesses": {
+        "zh-Hant": "依賴草叢突襲，敵方視野齊全時難抓人，怕控場集火，前期沒領先就難發揮。",
+        "zh-Hans": "依赖草丛突袭，敌方视野齐全时难抓人，怕控制集火，前期没领先就难发挥。",
+        "en": "Vision around brush spoils ganks. He is vulnerable to lockdown and concentrated fire, especially without an early lead."
+      }
+    },
+    {
+      "slug": "riven",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/riven/baron",
+      "sourceHash": "66456a0d57455619c915193daad83aafc2ecb831f8eb5406d90c9b54f21ceafa",
+      "strengths": {
+        "zh-Hant": "前期能把暈眩、擊飛和護盾串進爆發連招，多段位移方便進退，領先後能持續壓線。",
+        "zh-Hans": "前期能把眩晕、击飞和护盾串进爆发连招，多段位移方便进退，领先后能持续压线。",
+        "en": "Early combos combine burst, stuns, knockups and shielding. Multiple dashes offer flexible trades and help turn a lead into lane control."
+      },
+      "weaknesses": {
+        "zh-Hant": "很吃連招和冷卻時間，失誤容易被反打，經濟落後或遇到高物防對手就難打出傷害。",
+        "zh-Hans": "很吃连招和冷却时间，失误容易被反打，经济落后或遇到高物防对手就难打出伤害。",
+        "en": "Mistimed combos leave her exposed while abilities recharge. Falling behind or facing heavy armor sharply reduces her impact."
+      }
+    },
+    {
+      "slug": "riven",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/riven/jungle",
+      "sourceHash": "94f0e7200ad1dbc686a46d95d79f1b1ad7d863f352627091c78b33768cdae642",
+      "strengths": {
+        "zh-Hant": "不耗魔且有護盾，能快速清野、搶河蟹和入侵，位移接暈眩與爆發利於抓人。",
+        "zh-Hans": "不耗蓝且有护盾，能快速清野、抢河蟹和入侵，位移接眩晕与爆发利于抓人。",
+        "en": "A shield and manaless clear enable early invades and river contests. Dashes and stuns bring burst damage into ganks quickly."
+      },
+      "weaknesses": {
+        "zh-Hant": "防禦仰賴護盾，暈眩落空就可能輸掉小規模團戰，後期容易被發育型打野超越。",
+        "zh-Hans": "防御仰赖护盾，眩晕落空就可能输掉小规模团战，后期容易被发育型打野超越。",
+        "en": "Damage beyond her shield is hard to withstand. Missing a stun can lose a skirmish, and farming junglers eventually outscale her."
+      }
+    },
+    {
+      "slug": "rumble",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/rumble/baron",
+      "sourceHash": "8d49fdb892ac07deaf73c36a816224720b7f38682374ad57ccac31c84f65854a",
+      "strengths": {
+        "zh-Hant": "不耗魔，有護盾，火焰能壓制上前吃兵的近戰，大招適合分割戰場、封鎖龍區。",
+        "zh-Hans": "不耗蓝，有护盾，火焰能压制上前吃兵的近战，大招适合分割战场、封锁龙区。",
+        "en": "Shields and manaless flames punish melee opponents approaching the wave. His ultimate splits teams and blocks access to objectives."
+      },
+      "weaknesses": {
+        "zh-Hant": "手短怕遠程消耗，過熱時暫時無法施法，大招放偏就難再封鎖關鍵區域。",
+        "zh-Hans": "手短怕远程消耗，过热时暂时无法施法，大招放偏就难再封锁关键区域。",
+        "en": "Longer-range opponents can poke him down. Overheating locks his abilities briefly, and a misplaced ultimate costs valuable zone control."
+      }
+    },
+    {
+      "slug": "ryze",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ryze/mid",
+      "sourceHash": "62454ce3b6a748cb24426498a2b757d9478dbeb6f990efcbdeb67c4dff18de1d",
+      "strengths": {
+        "zh-Hant": "裝備成形後持續傷害高，標記後能定身配合抓人，大招可帶隊友繞後、搶龍或撤退。",
+        "zh-Hans": "装备成形后持续伤害高，标记后能定身配合抓人，大招可带队友绕后、抢龙或撤退。",
+        "en": "Items unlock strong sustained damage. He can root marked targets and transport teammates to flank, contest objectives or retreat."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期弱又缺魔，手短身板脆，容易被刺客近身，連招失誤也會大幅減少輸出。",
+        "zh-Hans": "前期弱又缺蓝，手短身板脆，容易被刺客近身，连招失误也会大幅减少输出。",
+        "en": "Low early mana limits trades. Short range exposes him to assassins, and mistakes in his spell sequence cut damage sharply."
+      }
+    },
+    {
+      "slug": "samira",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/samira/dragon",
+      "sourceHash": "a66e158be0e520b7a799466ecde15016438750ffd9a08835b16ff21d92a90a47",
+      "strengths": {
+        "zh-Hant": "能配合隊友控場疊評價，也能擋下飛行道具，等對方交出關鍵控制後可開大收割。",
+        "zh-Hans": "能配合队友控制叠评价，也能挡下飞行道具，等对方交出关键控制后可开大收割。",
+        "en": "Allied disables build Style, and she can block projectiles. Her ultimate excels at cleaning up once enemies spend their key disables."
+      },
+      "weaknesses": {
+        "zh-Hant": "手短又需要疊評價，進場怕被硬控打斷或集火，經濟落後時很難收割。",
+        "zh-Hans": "手短又需要叠评价，进场怕被硬控打断或集火，经济落后时很难收割。",
+        "en": "She needs Style and gold to threaten at close range. Diving exposes her to focus fire and combo-ending crowd control."
+      }
+    },
+    {
+      "slug": "senna",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/senna/support",
+      "sourceHash": "ac4ede8982de609aa849adeb6f8dcb2db6393bc9b81a8403477c78ea5f310d9d",
+      "strengths": {
+        "zh-Hant": "遠距離消耗時也能替射手回血，靈魂能提升射程和暴擊，還有全圖大招支援。",
+        "zh-Hans": "远距离消耗时也能替射手回血，灵魂能提升射程和暴击，还有全图大招支援。",
+        "en": "Long-range poke doubles as healing for her carry. Souls increase reach and critical chance, while her ultimate helps allies across the map."
+      },
+      "weaknesses": {
+        "zh-Hant": "身板脆又不靈活，收集靈魂需要時間，前期怕被鉤中，也難擋住直撲射手的強開。",
+        "zh-Hans": "身板脆又不灵活，收集灵魂需要时间，前期怕被钩中，也难挡住直扑射手的强开。",
+        "en": "Slow soul collection delays her power. Limited mobility makes hooks dangerous, and committed dives can overwhelm her protection."
+      }
+    },
+    {
+      "slug": "seraphine",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/seraphine/support",
+      "sourceHash": "3d5cc13032218067585ea3b7563243ff66d4be6bd0ab0607c3464c0cc47e2e5a",
+      "strengths": {
+        "zh-Hant": "能遠程消耗，替隊友加盾、回血和加速，大招穿過英雄會延伸，可魅惑多人開戰。",
+        "zh-Hans": "能远程消耗，替队友加盾、回血和加速，大招穿过英雄会延伸，可魅惑多人开战。",
+        "en": "She pokes while shielding, healing and speeding up allies. Her charm extends through champions to catch groups farther away."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期頻繁消耗容易缺魔，大招出手慢，落空後缺乏位移，很容易被集火。",
+        "zh-Hans": "前期频繁消耗容易缺蓝，大招出手慢，落空后缺乏位移，很容易被集火。",
+        "en": "Frequent early poke drains mana. Mobile enemies can dodge her slow ultimate, leaving her fragile and unable to escape."
+      }
+    },
+    {
+      "slug": "sett",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/sett/baron",
+      "sourceHash": "c1dd7fef2db3f29affb2a286775083c9d43299b2930670af1a7835043bc6d4ec",
+      "strengths": {
+        "zh-Hant": "能靠回血在線上站穩，挨打後可用真實傷害反擊，拉人接大招能打亂敵方陣型。",
+        "zh-Hans": "能靠回血在线上站稳，挨打后可用真实伤害反击，拉人接大招能打乱敌方阵型。",
+        "en": "Regeneration sustains him in lane, and taking hits fuels a true-damage punch. Pulls and throws disrupt enemy formations."
+      },
+      "weaknesses": {
+        "zh-Hant": "接近對手需要條件，蓄力重拳容易被躲，後期傷害下降，更依賴開戰時機。",
+        "zh-Hans": "接近对手需要条件，蓄力重拳容易被躲，后期伤害下降，更依赖开战时机。",
+        "en": "Limited mobility lets enemies kite him or sidestep his punch. As damage falls off, landing a good engage matters more."
+      }
+    },
+    {
+      "slug": "shen",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/shen/baron",
+      "sourceHash": "df7cc5b6f75ecd214e845096f3ecb6a04a3fa0ef8a0c6a8b0affffc1b9e97e0d",
+      "strengths": {
+        "zh-Hant": "對線穩健，嘲諷方便配合抓人，劍陣能替隊友擋普攻，大招可跨圖支援。",
+        "zh-Hans": "对线稳健，嘲讽方便配合抓人，剑阵能替队友挡普攻，大招可跨图支援。",
+        "en": "He holds lane reliably, sets up ganks with taunt and blocks attacks for allies. His ultimate can reinforce distant fights."
+      },
+      "weaknesses": {
+        "zh-Hant": "單殺能力有限，怕遠程消耗，若大招時機不對或被打斷，可能錯失支援機會。",
+        "zh-Hans": "单杀能力有限，怕远程消耗，若大招时机不对或被打断，可能错失支援机会。",
+        "en": "Limited kill pressure and ranged harassment complicate laning. An interrupted or mistimed ultimate can leave teammates without crucial help."
+      }
+    },
+    {
+      "slug": "shen",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/shen/jungle",
+      "sourceHash": "bf6cf148013e972ce38761fff9e8890868502f045d9f07ac7b3e1b44ba06fb14",
+      "strengths": {
+        "zh-Hant": "大招能遠端套盾再趕到戰場，嘲諷和擋普攻的劍陣適合抓人、反蹲與保護後排。",
+        "zh-Hans": "大招能远端套盾再赶到战场，嘲讽和挡普攻的剑阵适合抓人、反蹲与保护后排。",
+        "en": "His ultimate shields distant allies and brings reinforcements. Taunt and attack protection help him gank, countergank and guard carries."
+      },
+      "weaknesses": {
+        "zh-Hant": "頻繁支援會拖慢發育，大招可能被打斷，爭龍時飛走也會讓隊伍少了重擊。",
+        "zh-Hans": "频繁支援会拖慢发育，大招可能被打断，争龙时飞走也会让队伍少了重击。",
+        "en": "Poor rotations cost farm, and interruptions can prevent his arrival. Leaving an objective takes Smite away from his team."
+      }
+    },
+    {
+      "slug": "shyvana",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/shyvana/jungle",
+      "sourceHash": "e10506b4c9bd326be4863df22fadb88b79e4137354bdc1d07c91ad55284e1b00",
+      "strengths": {
+        "zh-Hant": "清野快、續戰力強，前期能單吃小龍累積永久優勢，後期變龍能扛能回血。",
+        "zh-Hans": "清野快、续战力强，前期能单吃小龙累积永久优势，后期变龙能扛能回血。",
+        "en": "Efficient farming and early solo dragons build permanent power. Dragon form makes her durable and self-sustaining in late fights."
+      },
+      "weaknesses": {
+        "zh-Hant": "變龍前缺乏位移和硬控，抓人要隊友配合，野怪和龍被搶會拖慢成形。",
+        "zh-Hans": "变龙前缺乏位移和硬控，抓人要队友配合，野怪和龙被抢会拖慢成形。",
+        "en": "Before transforming she lacks dashes and hard disables, so ganks need help. Stolen camps and dragons delay her scaling."
+      }
+    },
+    {
+      "slug": "singed",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/singed/baron",
+      "sourceHash": "5ca4ceb514a97a3b76fd94c6e331161b2dc22632e639ece788412e7659c3fa46",
+      "strengths": {
+        "zh-Hant": "跑速快，繞到塔後斷兵能牽制對手，將敵人過肩摔進黏膠區還能定身。",
+        "zh-Hans": "跑速快，绕到塔后断兵能牵制对手，将敌人过肩摔进黏胶区还能定身。",
+        "en": "He is hard to chase and draws attention by farming behind towers. Throwing an enemy into adhesive roots them."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺乏爆發和單殺壓力，怕遠程消耗與緩速，對手不追他時牽制效果有限。",
+        "zh-Hans": "缺乏爆发和单杀压力，怕远程消耗与减速，对手不追他时牵制效果有限。",
+        "en": "Low burst limits solo kills. Poke and slows hinder his movement, and coordinated teams can simply ignore him."
+      }
+    },
+    {
+      "slug": "sion",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/sion/baron",
+      "sourceHash": "12e808373c945e8e97d12651eb84631c5c005fd9549c09458901ccd25b2a48a2",
+      "strengths": {
+        "zh-Hant": "護盾讓對線穩定，後期坦度高，大招能從遠處衝入戰場，即使陣亡仍可短暫作戰。",
+        "zh-Hans": "护盾让对线稳定，后期坦度高，大招能从远处冲入战场，即使阵亡仍可短暂作战。",
+        "en": "Shields sustain his lane, and his durability scales well. He can charge into distant fights and keep attacking briefly after death."
+      },
+      "weaknesses": {
+        "zh-Hant": "蓄力擊飛容易被躲，大招轉向慢，沒大招時怕被風箏，單殺壓力也有限。",
+        "zh-Hans": "蓄力击飞容易被躲，大招转向慢，没大招时怕被风筝，单杀压力也有限。",
+        "en": "Opponents can dodge his charged knockup and outmaneuver his slow turns. He struggles to secure solo kills or chase ranged opponents without his ultimate."
+      }
+    },
+    {
+      "slug": "sivir",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/sivir/dragon",
+      "sourceHash": "26354d656a6214c4f02fa3695b710baf9210a53edb0e1d4a8df113d17e24208b",
+      "strengths": {
+        "zh-Hant": "快速清兵能製造推塔壓力，法術護盾可擋關鍵技能，大招能帶全隊加速追擊。",
+        "zh-Hans": "快速清兵能制造推塔压力，法术护盾可挡关键技能，大招能带全队加速追击。",
+        "en": "Rapid waveclear creates tower pressure. Her spell shield blocks crucial abilities, and her ultimate accelerates the whole team."
+      },
+      "weaknesses": {
+        "zh-Hant": "射程短，前期雙人換血較弱，單挑時缺少彈射目標，傷害也會受限。",
+        "zh-Hans": "射程短，前期双人换血较弱，单挑时缺少弹射目标，伤害也会受限。",
+        "en": "Short range and weak early trades hurt her in lane. Without nearby targets for ricochets, isolated duels are especially difficult."
+      }
+    },
+    {
+      "slug": "skarner",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/skarner/jungle",
+      "sourceHash": "11fcaf17bb294b058f65593907aba76eb7287b2503e4f6e2e2569745445c9943",
+      "strengths": {
+        "zh-Hant": "能穿牆抓人並把敵人撞暈，護盾讓他能在前排扛傷，大招在狹窄地形可拖走最多三人。",
+        "zh-Hans": "能穿墙抓人并把敌人撞晕，护盾让他能在前排扛伤，大招在狭窄地形可拖走最多三人。",
+        "en": "He crosses walls to stun targets and shields himself on the frontline. His ultimate can drag three opponents through tight spaces."
+      },
+      "weaknesses": {
+        "zh-Hant": "突進和大招容易預判，前排還能替後排擋撞，若大招落空就很難留人。",
+        "zh-Hans": "突进和大招容易预判，前排还能替后排挡撞，若大招落空就很难留人。",
+        "en": "His engage is predictable, and a frontline blocker can protect a carry. Missing his ultimate leaves him vulnerable to kiting."
+      }
+    },
+    {
+      "slug": "smolder",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/smolder/dragon",
+      "sourceHash": "c32cd026815c2e178504b04596aac39a5846c3c40553ce0d1bead966d2cf6cad",
+      "strengths": {
+        "zh-Hant": "疊層後能斬殺殘血對手，飛行可越牆脫險，大招能範圍緩速並替自己回血。",
+        "zh-Hans": "叠层后能斩杀残血对手，飞行可越墙脱险，大招能范围减速并替自己回血。",
+        "en": "Stacks unlock late executes, flight offers an escape over walls, and his ultimate slows groups while restoring health."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期容易被強勢對手壓線，若無法穩定吃兵疊層，斬殺能力就會延後成形。",
+        "zh-Hans": "前期容易被强势对手压线，若无法稳定吃兵叠层，斩杀能力就会延后成形。",
+        "en": "Early lane pressure can deny farm. Losing access to stacks delays the execute that drives his late-game threat."
+      }
+    },
+    {
+      "slug": "sona",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/sona/support",
+      "sourceHash": "3cbd4f3a2d7bb0487f0fb315ec8d23defce553277eaee89a78e2dcd8e7ef89e8",
+      "strengths": {
+        "zh-Hant": "光環能持續消耗、回血和加速，大招先暈再緩速並強化光環，裝備需求低。",
+        "zh-Hans": "光环能持续消耗、回血和加速，大招先晕再减速并强化光环，装备需求低。",
+        "en": "Her auras sustain trades with little gold. Her ultimate stuns, then slows groups and strengthens her auras."
+      },
+      "weaknesses": {
+        "zh-Hant": "身板脆又沒位移，怕被鉤或遭突進，大招用完後只能靠短距離光環和單體暈眩。",
+        "zh-Hans": "身板脆又没位移，怕被钩或遭突进，大招用完后只能靠短距离光环和单体眩晕。",
+        "en": "Hooks and dives threaten her fragile, immobile frame. Without her ultimate, she relies on nearby auras and single-target stuns."
+      }
+    },
+    {
+      "slug": "soraka",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/soraka/support",
+      "sourceHash": "ec5ce8d8bfff1c84879cf143799efc1132351ee2667ee7a8ec0d81f26a6a90a1",
+      "strengths": {
+        "zh-Hant": "持續治療能抵銷消耗，大招可為全圖隊友回血，沉默區還能定身逗留的突進者。",
+        "zh-Hans": "持续治疗能抵销消耗，大招可为全图队友回血，沉默区还能定身逗留的突进者。",
+        "en": "Repeated healing counters poke, and her ultimate reaches distant allies. Her silence zone roots divers who stay too long."
+      },
+      "weaknesses": {
+        "zh-Hant": "身板脆、難自保，治療受魔力和冷卻限制，自己缺乏開戰和爆發能力。",
+        "zh-Hans": "身板脆、难自保，治疗受魔力和冷却限制，自己缺乏开战和爆发能力。",
+        "en": "She struggles to escape dives. Mana and cooldowns limit healing, while little burst or engage makes forcing kills difficult."
+      }
+    },
+    {
+      "slug": "swain",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/swain/mid",
+      "sourceHash": "ec18630b6fc74ae2f4ce6da5e414a9707cc786e697a669c9424b9ce5440efb84",
+      "strengths": {
+        "zh-Hant": "靈魂碎片和大招吸血讓他耐打，定身接拉回可抓人，敵人聚集時回血和傷害更強。",
+        "zh-Hans": "灵魂碎片和大招吸血让他耐打，定身接拉回可抓人，敌人聚集时回血和伤害更强。",
+        "en": "Soul fragments and draining nearby enemies keep him alive. A root into a pull sets up picks and grouped fights."
+      },
+      "weaknesses": {
+        "zh-Hant": "沒位移，怕被風箏，定身有延遲容易被躲，重創也會削弱大招的回血效果。",
+        "zh-Hans": "没位移，怕被风筝，定身有延迟容易被躲，重伤也会削弱大招的回血效果。",
+        "en": "Mobile enemies dodge the delayed root and kite him. Grievous Wounds reduces the healing he relies on during his ultimate."
+      }
+    },
+    {
+      "slug": "swain",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/swain/support",
+      "sourceHash": "d8f96d7f3a8c603646aa305c3fa3daf9fbc24f1128c60bdbdbf18c0c88d93eac",
+      "strengths": {
+        "zh-Hant": "回程定身拉人能替射手製造機會，不必吃兵也能疊血量，近身團戰可持續緩速輸出。",
+        "zh-Hans": "回程定身拉人能替射手制造机会，不必吃兵也能叠血量，近身团战可持续减速输出。",
+        "en": "Returning roots and pulls set up his carry. Souls grant health without farming, and repeated slows punish close-range groups."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺乏位移，輔助經濟限制坦度和傷害，遇到重創或對手拉開距離時難以續戰。",
+        "zh-Hans": "缺乏位移，辅助经济限制坦度和伤害，遇到重伤或对手拉开距离时难以续战。",
+        "en": "He lacks mobility, and support income limits damage and durability. Healing reduction and enemies leaving drain range weaken his ultimate."
+      }
+    },
+    {
+      "slug": "sylas",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/sylas/jungle",
+      "sourceHash": "d1662879a57015f8b5ec822408562252725e1a3eb95fde49b50a4c9bb63d87a0",
+      "strengths": {
+        "zh-Hant": "被動和一技能能同時打多隻野怪，側翼出鏈可接隊友控場，搶龍時能偷大招開戰或反開。",
+        "zh-Hans": "被动和一技能能同时打多只野怪，侧翼出链可接队友控制，抢龙时能偷大招开战或反开。",
+        "en": "Area attacks clear grouped camps. Chains follow allied disables from the flank, and stolen ultimates can turn objective fights."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期怕反野，二技能打野怪無法回血，抓人時鎖鏈若被小兵擋下就難跟進。",
+        "zh-Hans": "前期怕反野，二技能打野怪无法回血，抓人时锁链若被小兵挡下就难跟进。",
+        "en": "Early invades threaten his clear. His healing strike requires champions, and minions blocking his chains can spoil ganks."
+      }
+    },
+    {
+      "slug": "sylas",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/sylas/mid",
+      "sourceHash": "9ef8ee69cef916124e47a0093297a4cdb31384ac9a5e0527d6cdc4dbac42bf69",
+      "strengths": {
+        "zh-Hant": "穿插普攻能範圍清線，殘血時靠二技能回血反打，偷來的大招可用於強開、爆發或保人。",
+        "zh-Hans": "穿插普攻能范围清线，残血时靠二技能回血反打，偷来的大招可用于强开、爆发或保人。",
+        "en": "Empowered attacks clear waves, and healing reverses close trades. Stolen ultimates offer initiation, burst or protection depending on the enemy lineup."
+      },
+      "weaknesses": {
+        "zh-Hant": "怕遠程消耗，小兵能擋鎖鏈，交完兩段位移就難撤退，重創與連續控場會妨礙回血。",
+        "zh-Hans": "怕远程消耗，小兵能挡锁链，交完两段位移就难撤退，重伤与连续控制会妨碍回血。",
+        "en": "Poke and minions blocking his chains hinder entry. Once committed, healing reduction and chained disables can prevent recovery."
+      }
+    },
+    {
+      "slug": "syndra",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/syndra/mid",
+      "sourceHash": "cf7b032aa9556696df6c374c169392c42607fead53c6f69a15bb44fea909bf49",
+      "strengths": {
+        "zh-Hant": "遠距清兵兼消耗，推球能暈人自保，場上的球越多，大招爆發越高。",
+        "zh-Hans": "远距清兵兼消耗，推球能晕人自保，场上的球越多，大招爆发越高。",
+        "en": "She can poke while clearing waves, stun through spheres and stockpile them for a devastating ultimate."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期耗魔又吃裝備，暈眩落空後缺乏位移，很怕刺客貼身。",
+        "zh-Hans": "前期耗蓝又吃装备，眩晕落空后缺乏位移，很怕刺客贴身。",
+        "en": "She needs mana and items early. Dodging her stun leaves her stranded against assassins."
+      }
+    },
+    {
+      "slug": "taliyah",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/taliyah/jungle",
+      "sourceHash": "37321b25b573f15224490efac8c6c0636b336a0739432db6d7e0bb3658940cde",
+      "strengths": {
+        "zh-Hant": "大招封路包夾，推人接石陣能留人或救隊友，遠距消耗也能磨掉坦克血量。",
+        "zh-Hans": "大招封路包夹，推人接石阵能留人或救队友，远距消耗也能磨掉坦克血量。",
+        "en": "Her wall cuts off retreats, her shove sets up traps and her ranged damage wears down tanks."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期清野與單挑偏弱，怕被入侵。技能落空或大招用掉後很難脫身。",
+        "zh-Hans": "前期清野与单挑偏弱，怕被入侵。技能落空或大招用掉后很难脱身。",
+        "en": "Early invaders can exploit her modest clear and dueling. Missed skillshots leave her exposed without her wall."
+      }
+    },
+    {
+      "slug": "taliyah",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/taliyah/mid",
+      "sourceHash": "a2c44492b71eb0049dab966758d7b8a9ad6277e22d85a9fcf144b3563b66688a",
+      "strengths": {
+        "zh-Hant": "清兵時就能消耗對手，再用大招支援邊線，團戰能用石陣擋住突進。",
+        "zh-Hans": "清兵时就能消耗对手，再用大招支援边线，团战能用石阵挡住突进。",
+        "en": "She can poke while pushing, roam with her wall and protect teammates by mining enemy approaches."
+      },
+      "weaknesses": {
+        "zh-Hant": "被迫離開掘石場會影響輸出，推人用掉後很難擋住刺客或打野突襲。",
+        "zh-Hans": "被迫离开掘石场会影响输出，推人用掉后很难挡住刺客或打野突袭。",
+        "en": "Forced movement disrupts her volleys. Once she spends her shove, she has little defense against dives or ganks."
+      }
+    },
+    {
+      "slug": "talon",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/talon/jungle",
+      "sourceHash": "b6c9fe6008437cad47047ebdac5abbe97ccadb57925b67da8d8d6acbd308a7a5",
+      "strengths": {
+        "zh-Hant": "清野快，能提早抓人。前期單挑強，適合入侵野區、爭奪河蟹。",
+        "zh-Hans": "清野快，能提早抓人。前期单挑强，适合入侵野区、争夺河蟹。",
+        "en": "Fast clears free him to gank early, while strong dueling helps him invade and contest river crabs."
+      },
+      "weaknesses": {
+        "zh-Hant": "突進後沒能擊殺就難撤退，怕硬控和坦鬥士，落後時團戰影響力低。",
+        "zh-Hans": "突进后没能击杀就难撤退，怕硬控和坦斗士，落后时团战影响力低。",
+        "en": "Unsuccessful dives leave him exposed. Stuns and durable fighters blunt his burst, and he struggles to teamfight from behind."
+      }
+    },
+    {
+      "slug": "teemo",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/teemo/baron",
+      "sourceHash": "3d063fbcb25c6d731dd6057e97423b25843e697f7f3ed808f2c2381520829f9d",
+      "strengths": {
+        "zh-Hant": "致盲能壓制普攻型英雄，遠距毒傷干擾近戰補兵，蘑菇還能探視野、封路。",
+        "zh-Hans": "致盲能压制普攻型英雄，远距毒伤干扰近战补兵，蘑菇还能探视野、封路。",
+        "en": "Blind shuts down basic attacks, poison punishes melee farming and mushrooms cover approaches with vision and damage."
+      },
+      "weaknesses": {
+        "zh-Hant": "怕突進和能回血的對手，沒預先布好蘑菇，正面團戰能做的事有限。",
+        "zh-Hans": "怕突进和能回血的对手，没预先布好蘑菇，正面团战能做的事有限。",
+        "en": "Divers can catch him and sustain offsets his poke. He contributes little to teamfights without prepared traps."
+      }
+    },
+    {
+      "slug": "teemo",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/teemo/mid",
+      "sourceHash": "ceb10de02d37328e4eca5467bc50c94198e2e9340557087d68ba4234d7e5ac4a",
+      "strengths": {
+        "zh-Hant": "致盲能打亂普攻換血，毒傷壓制缺乏位移的對手，隱身與蘑菇適合埋伏。",
+        "zh-Hans": "致盲能打乱普攻换血，毒伤压制缺乏位移的对手，隐身和蘑菇适合埋伏。",
+        "en": "Blind punishes basic attackers, poison pressures immobile opponents and stealth lets him ambush enemies near his traps."
+      },
+      "weaknesses": {
+        "zh-Hant": "射程短、爆發與清兵有限，致盲也擋不住法師和刺客的技能。",
+        "zh-Hans": "射程短、爆发与清兵有限，致盲也挡不住法师和刺客的技能。",
+        "en": "Short range, limited burst and modest waveclear hurt his lane. Blind offers little protection against spell damage."
+      }
+    },
+    {
+      "slug": "thresh",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/thresh/support",
+      "sourceHash": "b5ce473926e4243a502aace0dd37505a4989f1a8b1cf3cb882028b6eb8f44b51",
+      "strengths": {
+        "zh-Hant": "鉤子能開戰，燈籠能救人，還能擊退突進的敵人。收集靈魂後更能扛傷。",
+        "zh-Hans": "钩子能开战，灯笼能救人，还能击退突进的敌人。收集灵魂后更能扛伤。",
+        "en": "He hooks enemies, rescues allies with his lantern and peels divers off carries. Souls improve his durability."
+      },
+      "weaknesses": {
+        "zh-Hant": "空鉤後威脅大減，連招很吃時機，命中也可能被黑暗之盾或反開化解。",
+        "zh-Hans": "空钩后威胁大减，连招很吃时机，命中也可能被黑暗之盾或反开化解。",
+        "en": "A missed hook costs pressure. Even a hit needs precise follow-up and can be neutralized by Black Shield or disengage."
+      }
+    },
+    {
+      "slug": "tristana",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/tristana/dragon",
+      "sourceHash": "1925f90519df2e8cffb8c5cc6436540c037d9578646f2ef8bb8309a69a08c925",
+      "strengths": {
+        "zh-Hant": "跳躍配合炸彈能快速擊殺脆皮，重置跳躍後可追擊或撤退，後期射程長。",
+        "zh-Hans": "跳跃配合炸弹能快速击杀脆皮，重置跳跃后可追击或撤退，后期射程长。",
+        "en": "Jumping onto a bomb target delivers burst, and resets let her chase or escape. She gains range as she levels."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期手短又吃裝備。跳進去沒能重置技能，就容易被困在敵陣。",
+        "zh-Hans": "前期手短又吃装备。跳进去没能重置技能，就容易被困在敌阵。",
+        "en": "Her early range and damage are limited. Jumping in without securing a reset can leave her trapped."
+      }
+    },
+    {
+      "slug": "tryndamere",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/tryndamere/baron",
+      "sourceHash": "c67db5bb6d2aaeaba72f339b361f58dbb76b6590534e5a2c575defd5592028e0",
+      "strengths": {
+        "zh-Hant": "怒氣能提升暴擊與續航，大招讓他敢越塔，單帶往往能逼出兩人回防。",
+        "zh-Hans": "怒气能提升暴击与续航，大招让他敢越塔，单带往往能逼出两人回防。",
+        "en": "Fury fuels critical hits and healing, while his ultimate enables tower dives. His split push often demands two defenders."
+      },
+      "weaknesses": {
+        "zh-Hant": "怕被連控或風箏拖完大招。大招冷卻時容易陣亡，摸不到後排就難打團。",
+        "zh-Hans": "怕被连控或风筝拖完大招。大招冷却时容易阵亡，摸不到后排就难打团。",
+        "en": "Kiting and crowd control waste his ultimate. Without it he is vulnerable, especially when he cannot reach enemy carries."
+      }
+    },
+    {
+      "slug": "tryndamere",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/tryndamere/jungle",
+      "sourceHash": "ab7ba7cda3cb37612f38ae98a59b45cf6818dc6364903962597c4ec26875f88d",
+      "strengths": {
+        "zh-Hant": "累積怒氣後持續輸出高，旋斬可穿牆突襲或撤退，開大後能在殘血時繼續打。",
+        "zh-Hans": "累积怒气后持续输出高，旋斩可穿墙突袭或撤退，开大后能在残血时继续打。",
+        "en": "Fury rewards sustained melee attacks, his spin opens routes through walls and his ultimate extends fights at low health."
+      },
+      "weaknesses": {
+        "zh-Hant": "低怒氣時難打前期遭遇戰，控場會浪費大招，單帶太久也會錯過重擊搶龍的時機。",
+        "zh-Hans": "低怒气时难打前期遭遇战，控制会浪费大招，单带太久也会错过重击抢龙的时机。",
+        "en": "Low Fury weakens early fights. Control wastes his ultimate, and late rotations can leave teammates contesting objectives without Smite."
+      }
+    },
+    {
+      "slug": "twisted-fate",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/twisted-fate/mid",
+      "sourceHash": "1ef58da8f4e4799bda471f922c5a2a8b30e5ab3feaf8741558f3c63ad0b3b30d",
+      "strengths": {
+        "zh-Hant": "推線快，開大能看見敵方動向並傳送支援，黃牌的指定暈眩方便隊友接招。",
+        "zh-Hans": "推线快，开大能看见敌方动向并传送支援，黄牌的指定眩晕方便队友接招。",
+        "en": "Fast waveclear frees him to reveal enemies and teleport into side lanes, where a targeted gold card sets up kills."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期傷害有限又沒有位移，黃牌切得太慢或交掉後，很怕刺客貼身。",
+        "zh-Hans": "前期伤害有限又没有位移，黄牌切得太慢或交掉后，很怕刺客贴身。",
+        "en": "His damage starts low. If he cycles cards too slowly or spends his stun, he cannot dash away from assassins."
+      }
+    },
+    {
+      "slug": "twitch",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/twitch/dragon",
+      "sourceHash": "18d5e3a2bd9ba3b9e7ec8fe4c0af571e89b1d91b95fe8f1e5d7ac45084d8b967",
+      "strengths": {
+        "zh-Hant": "偽裝讓他能挑角度開戰，大招可貫穿密集敵陣，撤退時也能引爆毒層收尾。",
+        "zh-Hans": "伪装让他能挑角度开战，大招可贯穿密集敌阵，撤退时也能引爆毒层收尾。",
+        "en": "Camouflage lets him line up piercing attacks against clustered teams. Detonating poison finishes enemies even as he pulls away."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期仰賴輔助保護，現身後缺乏逃生手段，怕控場接爆發。",
+        "zh-Hans": "前期仰赖辅助保护，现身后缺乏逃生手段，怕控制接爆发。",
+        "en": "He needs support early. Once revealed, he has few ways to escape control and burst damage."
+      }
+    },
+    {
+      "slug": "twitch",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/twitch/jungle",
+      "sourceHash": "19fe77df7846ab5ea3607d04b8db40de45431c2c82be4775de9e40bf29942e94",
+      "strengths": {
+        "zh-Hant": "偽裝能繞過常見眼位突襲，魔攻出裝兼具毒傷與引爆傷害，大招可同時疊毒。",
+        "zh-Hans": "伪装能绕过常见眼位突袭，法强出装兼具毒伤与引爆伤害，大招可同时叠毒。",
+        "en": "Camouflage opens unusual gank paths. Ability power boosts poison and its detonation, while piercing attacks spread stacks across teams."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期怕被入侵或反蹲，抓人失敗會拖累發育。現身後被控就難疊毒或逃跑。",
+        "zh-Hans": "前期怕被入侵或反蹲，抓人失败会拖累发育。现身后被控就难叠毒或逃跑。",
+        "en": "Invades and counterganks punish his risky start. Failed ganks cost farm, and control prevents stacking poison or escaping."
+      }
+    },
+    {
+      "slug": "urgot",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/urgot/baron",
+      "sourceHash": "8c92f1f99e2f0163ef0efad82605f20b40c7d089dc7c857340ca523a573810d0",
+      "strengths": {
+        "zh-Hant": "繞著近戰對手走位能持續觸發腿砲，也能背摔突進者，處決殘血還能恐懼周圍敵人。",
+        "zh-Hans": "绕着近战对手走位能持续触发腿炮，也能背摔突进者，处决残血还能恐惧周围敌人。",
+        "en": "Circling melee opponents triggers repeated shotgun blasts. He can flip divers away and frighten nearby enemies with an execution."
+      },
+      "weaknesses": {
+        "zh-Hant": "移速慢、射程短，突進用掉就容易被風箏，前期技能耗魔且冷卻長。",
+        "zh-Hans": "移速慢、射程短，突进用掉就容易被风筝，前期技能耗蓝且冷却长。",
+        "en": "Short range and slow movement make him easy to kite after dashing. Early spells cost considerable mana and recover slowly."
+      }
+    },
+    {
+      "slug": "varus",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/varus/dragon",
+      "sourceHash": "0f0fccedf848d4fb0f24a0e44287e5ccf389b450614925d45aa6d0b49d789c69",
+      "strengths": {
+        "zh-Hant": "普攻疊滿印記再引爆，能對高血量前排造成大量傷害，大招還能連鎖定身。",
+        "zh-Hans": "普攻叠满印记再引爆，能对高血量前排造成大量伤害，大招还能连锁禁锢。",
+        "en": "Detonating three Blight stacks punishes high-health frontliners. His ultimate can root several nearby enemies in succession."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺乏位移，進入普攻距離後容易被突襲。疊滿印記卻沒命中技能會少掉大量爆發。",
+        "zh-Hans": "缺乏位移，进入普攻距离后容易被突袭。叠满印记却没命中技能会少掉大量爆发。",
+        "en": "He must step into attack range without a dash. Missing the follow-up spell wastes much of his burst."
+      }
+    },
+    {
+      "slug": "vayne",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/vayne/baron",
+      "sourceHash": "b27f9baa0280a45e3c7ac580a67e89e385b690d0c68cd853d2fe45a6fe7bab0f",
+      "strengths": {
+        "zh-Hant": "百分比真實傷害能打穿坦克，翻滾配合釘牆擅長風箏，後期單挑和分推都強。",
+        "zh-Hans": "百分比真实伤害能打穿坦克，翻滚配合钉墙擅长风筝，后期单挑和分推都强。",
+        "en": "Health-based true damage wears down tanks. Rolling and pinning enemies to walls make her a formidable late-game split pusher."
+      },
+      "weaknesses": {
+        "zh-Hant": "對線前期怕被強開或包夾，翻滾和擊退用完後，一旦被控就難逃生。",
+        "zh-Hans": "对线前期怕被强开或包夹，翻滚和击退用完后，一旦被控就难逃生。",
+        "en": "Early ganks and all-ins are dangerous. After using her roll and knockback, she struggles to survive crowd control."
+      }
+    },
+    {
+      "slug": "vayne",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/vayne/dragon",
+      "sourceHash": "932fbf650b66d3fefc8c71abf4f3d59e02f4045741c4973de30b4d01ac11f6d7",
+      "strengths": {
+        "zh-Hant": "真實傷害能處理厚實前排，翻滾、隱身和釘牆讓她後期能邊拉開距離邊輸出。",
+        "zh-Hans": "真实伤害能处理厚实前排，翻滚、隐身和钉墙让她后期能边拉开距离边输出。",
+        "en": "True damage cuts through tanks. Rolls, stealth and wall stuns help her maintain distance and win extended late-game duels."
+      },
+      "weaknesses": {
+        "zh-Hant": "手短又脆，前期被壓掉補兵會延後攻速裝成形，遭到控場時也很難反打。",
+        "zh-Hans": "手短又脆，前期被压掉补兵会延后攻速装成形，遭到控制时也很难反打。",
+        "en": "Her short range leaves her open to control and burst. Losing farm early delays the attack speed she needs."
+      }
+    },
+    {
+      "slug": "veigar",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/veigar/mid",
+      "sourceHash": "f293dd8954a64608a01569a9d5f3e1282d79f8f0534e7cf5895bd3b59dc5d9ab",
+      "strengths": {
+        "zh-Hant": "魔攻能無限成長，暈眩牢籠可自保或接連招，指定大招對殘血敵人特別致命。",
+        "zh-Hans": "法强能无限成长，眩晕牢笼可自保或接连招，指定大招对残血敌人特别致命。",
+        "en": "His ability power keeps growing. The cage protects him or sets up burst, and his targeted ultimate punishes wounded enemies."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期層數和裝備不足時威脅低，牢籠一旦落空或進入冷卻，就難擺脫刺客。",
+        "zh-Hans": "前期层数和装备不足时威胁低，牢笼一旦落空或进入冷却，就难摆脱刺客。",
+        "en": "He needs stacks and items to threaten opponents. Assassins can run him down if they avoid or bait out the cage."
+      }
+    },
+    {
+      "slug": "veigar",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/veigar/support",
+      "sourceHash": "0ccc63dfc7631256121a55b444e4ce5824d9c4b0140cd7c17ffd01f3743ec3d2",
+      "strengths": {
+        "zh-Hant": "能遠距消耗並累積魔攻，牢籠能留人也能保排，中期就有威脅後排的爆發力。",
+        "zh-Hans": "能远距消耗并累积法强，牢笼能留人也能保护后排，中期就有威胁后排的爆发力。",
+        "en": "Ranged poke builds lasting power for mid-game burst. His cage catches opponents or keeps divers away from his carry."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺乏位移，怕被鉤中，牢籠放空後難保人，也沒有護盾和治療能幫隊友換血。",
+        "zh-Hans": "缺乏位移，怕被钩中，牢笼放空后难保人，也没有护盾和治疗能帮队友换血。",
+        "en": "Hooks punish his lack of mobility. Without the cage he offers little protection, and he cannot shield or heal allies."
+      }
+    },
+    {
+      "slug": "velkoz",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/vel-koz/mid",
+      "sourceHash": "03a1a43e12d9c567978a0348b6e626f71c8c90f3156aeba2268e6b203a92ac7d",
+      "strengths": {
+        "zh-Hant": "長射程適合消耗和封路，疊滿被動能打出真實傷害，大招尤其適合掃射密集敵人。",
+        "zh-Hans": "长射程适合消耗和封路，叠满被动能打出真实伤害，大招尤其适合扫射密集敌人。",
+        "en": "Long-range spells deny space and trigger true damage at three stacks. His beam punishes teams that bunch together."
+      },
+      "weaknesses": {
+        "zh-Hant": "傷害仰賴技能命中，空招後容易被突進。自身沒有位移，引導大招也怕硬控打斷。",
+        "zh-Hans": "伤害仰赖技能命中，空招后容易被突进。自身没有位移，引导大招也怕硬控打断。",
+        "en": "Missed skillshots let divers close in. He cannot dash away, and hard control interrupts his beam."
+      }
+    },
+    {
+      "slug": "velkoz",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/vel-koz/support",
+      "sourceHash": "1ff44d1aacc11129f6b87790a1f5601e0c7b7c1681921fcfbb8436106c7d9900",
+      "strengths": {
+        "zh-Hant": "遠距消耗能壓制雙人路，隊友定身後容易接滿技能，真實傷害也打得動前排。",
+        "zh-Hans": "远距消耗能压制双人路，队友定身后容易接满技能，真实伤害也打得动前排。",
+        "en": "He pokes from safety and follows allied stuns with a sequence of spells that deals true damage even to tanks."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺乏位移，怕鉤子和側襲。輔助經濟難負擔輸出裝，開大時站著不動也容易被打斷。",
+        "zh-Hans": "缺乏位移，怕钩子和侧袭。辅助经济难负担输出装，开大时站着不动也容易被打断。",
+        "en": "Damage items strain a support budget. Hooks and flanks threaten him, especially while he stands still to channel."
+      }
+    },
+    {
+      "slug": "vex",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/vex/mid",
+      "sourceHash": "1a503a5034b2f73446c60bd7b929b505752bd9a38d2ac57d338cc09fe00f71b7",
+      "strengths": {
+        "zh-Hant": "敵人突進會送上印記，讓她更快再次恐懼。大招能遠距切後排，擊殺後繼續追。",
+        "zh-Hans": "敌人突进会送上印记，让她更快再次恐惧。大招能远距切后排，击杀后继续追。",
+        "en": "Enemy dashes fuel bonus damage and more frequent fears. Her long-range ultimate lets her burst carries and chain kills."
+      },
+      "weaknesses": {
+        "zh-Hant": "射程不及長手法師，對手少用位移時恐懼回得慢，大招進場後也不好撤退。",
+        "zh-Hans": "射程不及长手法师，对手少用位移时恐惧回得慢，大招进场后也不好撤退。",
+        "en": "Longer-range mages can poke her down. Fewer enemy dashes mean fewer fears, and her ultimate leaves no easy retreat."
+      }
+    },
+    {
+      "slug": "vi",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/vi/jungle",
+      "sourceHash": "375ad9a929aea5145d408491e0f48d9fe54551daf670f5d0636cc94dc818dda3",
+      "strengths": {
+        "zh-Hant": "清野快，能提早爭河道。蓄力擊飛配上鎖定大招，隔牆也能追到敵方主力。",
+        "zh-Hans": "清野快，能提早争河道。蓄力击飞配上锁定大招，隔墙也能追到敌方主力。",
+        "en": "Fast clears give her an early river presence. A charged knockup and targeted ultimate let her chase carries across walls."
+      },
+      "weaknesses": {
+        "zh-Hant": "突進後缺乏退路，大招可能追到隊友跟不上的位置，落地時怕被敵方保排技能控住。",
+        "zh-Hans": "突进后缺乏退路，大招可能追到队友跟不上的位置，落地时怕被敌方保护后排技能控住。",
+        "en": "She can follow a target beyond allied reach. Once she commits, enemy peel can trap her without an exit."
+      }
+    },
+    {
+      "slug": "viego",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/viego/jungle",
+      "sourceHash": "65e5320342e161fc19c61c63b51b258366a73cddcdd67dca0e8d7413f64c3ba4",
+      "strengths": {
+        "zh-Hant": "連擊回血和蓄力暈眩適合小規模交戰，大招收掉殘血後可附身回血、接力追擊。",
+        "zh-Hans": "连击回血和蓄力眩晕适合小规模交战，大招收掉残血后可附身回血、接力追击。",
+        "en": "Double strikes, healing and a stun help secure the first takedown. Possession then restores health and opens another chase."
+      },
+      "weaknesses": {
+        "zh-Hant": "首輪清野速度普通，蓄力暈容易被看穿。沒能擊殺就無法附身，追得太深也怕被風箏。",
+        "zh-Hans": "首轮清野速度一般，蓄力眩晕容易被看穿。没能击杀就无法附身，追得太深也怕被风筝。",
+        "en": "An average first clear and a visible stun charge hinder early contests. Without a takedown he risks being kited."
+      }
+    },
+    {
+      "slug": "viktor",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/viktor/mid",
+      "sourceHash": "33ae4bc4be5ffa58b71bae90f242a949509241cc86564a00ffb01c680b01cb47",
+      "strengths": {
+        "zh-Hant": "雷射能兼顧清兵與消耗，重力場可緩速再暈人，技能進化後團戰威力大增。",
+        "zh-Hans": "雷射能兼顾清兵与消耗，重力场可减速再晕人，技能进化后团战威力大增。",
+        "en": "His laser pressures opponents through the wave, his field slows then stuns, and upgrades greatly improve his teamfighting."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期需要裝備，怕被強開。沒有位移，重力場被躲過後就很難擋住刺客。",
+        "zh-Hans": "前期需要装备，怕被强开。没有位移，重力场被躲过后就很难挡住刺客。",
+        "en": "He needs items to survive early all-ins. Assassins who avoid his gravity field can exploit his lack of mobility."
+      }
+    },
+    {
+      "slug": "vladimir",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/vladimir/mid",
+      "sourceHash": "85ec3f410c17528149a082971e8bfba40c22dc3a36a7770b418ee2f2bdd9c354",
+      "strengths": {
+        "zh-Hant": "能反覆回血，用血池躲關鍵技能，裝備成形後能一邊承傷一邊打出範圍傷害。",
+        "zh-Hans": "能反覆回血，用血池躲关键技能，装备成形后能一边承伤一边打出范围伤害。",
+        "en": "Repeated healing and a pool that dodges key spells let him survive while dealing heavy area damage late."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期手短怕被壓和被抓，缺乏硬控，血池交得太早就很難逃走。",
+        "zh-Hans": "前期手短怕被压和被抓，缺乏硬控，血池交得太早就很难逃走。",
+        "en": "Short reach invites early pressure and ganks. He lacks hard control and has little escape if he pools too soon."
+      }
+    },
+    {
+      "slug": "volibear",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/volibear/baron",
+      "sourceHash": "42d39dd81b0bb03f89493bcfbb46ee3c0a688b51ff0112022277131ea40d73d6",
+      "strengths": {
+        "zh-Hant": "前期能暈人接護盾換血，持續近戰能靠第二口回血，大招還能讓防禦塔暫時失效。",
+        "zh-Hans": "前期能晕人接护盾换血，持续近战能靠第二口回血，大招还能让防御塔暂时失效。",
+        "en": "An early stun, shield and healing from a second bite reward extended trades. His ultimate enables dives by disabling towers."
+      },
+      "weaknesses": {
+        "zh-Hant": "衝鋒路線容易預判，怕遠距消耗和緩速，被定身拖住就難以貼近對手。",
+        "zh-Hans": "冲锋路线容易预判，怕远距消耗和减速，被定身拖住就难以贴近对手。",
+        "en": "His charge is easy to anticipate. Slows, roots and ranged attacks can keep him from reaching melee range."
+      }
+    },
+    {
+      "slug": "volibear",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/volibear/jungle",
+      "sourceHash": "b95e66b15b64a40b5643329a34c88dcb17e5d7082933aa24c3e37c2343a48082",
+      "strengths": {
+        "zh-Hant": "暈眩、護盾和第二口回血讓他擅長近戰，傷害類型多元，五級後能配合隊友越塔。",
+        "zh-Hans": "眩晕、护盾和第二口回血让他擅长近战，伤害类型多元，五级后能配合队友越塔。",
+        "en": "Stuns, shielding, mixed damage and a healing bite give him strong skirmishes. Level five opens coordinated tower dives."
+      },
+      "weaknesses": {
+        "zh-Hant": "進場路線好猜，怕被反蹲或風箏，咬不到第二口就無法回血，大招跳太深也難獲支援。",
+        "zh-Hans": "进场路线好猜，怕被反蹲或风筝，咬不到第二口就无法回血，大招跳太深也难获支援。",
+        "en": "Predictable approaches invite counterganks. Kiting denies his second bite, and a deep jump can isolate him from teammates."
+      }
+    },
+    {
+      "slug": "warwick",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/warwick/jungle",
+      "sourceHash": "334edb425eca7a22a8f31c3e9d3278b576dab6cbecce5ed542e50150e8ea2cc3",
+      "strengths": {
+        "zh-Hant": "普攻回血讓清野和單挑更穩，能追蹤殘血敵人，再用大招飛撲壓制。",
+        "zh-Hans": "普攻回血让清野和单挑更稳，能追踪残血敌人，再用大招飞扑压制。",
+        "en": "Healing on attacks sustains his clears and duels. He tracks wounded enemies and leaps in to suppress them."
+      },
+      "weaknesses": {
+        "zh-Hant": "大招被打斷或進入冷卻時很難留人，遇到重創也難靠回血扭轉殘局。",
+        "zh-Hans": "大招被打断或进入冷却时很难留人，遇到重伤也难靠回血扭转残局。",
+        "en": "An interrupted or unavailable ultimate makes catches difficult. Grievous Wounds weakens his ability to turn close fights."
+      }
+    },
+    {
+      "slug": "wukong",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/wukong/baron",
+      "sourceHash": "8d6d960eb6d479e2b65d9b481d80f68e9101f1a9c34341e56841b775f66dc097",
+      "strengths": {
+        "zh-Hant": "分身能騙掉關鍵技能，強化普攻爆發高，大招分兩次施放可連續擊飛敵人。",
+        "zh-Hans": "分身能骗掉关键技能，强化普攻爆发高，大招分两次施放可连续击飞敌人。",
+        "en": "His clone baits crucial spells, his empowered strike delivers burst and both casts of his ultimate can knock enemies up."
+      },
+      "weaknesses": {
+        "zh-Hant": "突進和分身用完後難撤退，怕被遠距消耗，後期面對滿裝主力也較吃力。",
+        "zh-Hans": "突进和分身用完后难撤退，怕被远距消耗，后期面对满装主力也较吃力。",
+        "en": "Spending his dash and clone leaves no exit. Ranged poke and fully equipped late-game carries threaten him."
+      }
+    },
+    {
+      "slug": "wukong",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/wukong/jungle",
+      "sourceHash": "4605a611d7bebb0df393cdcb0aa0ea977cd32ccc0af001a358e2a99a0671a419",
+      "strengths": {
+        "zh-Hant": "分身能騙招，大招擊飛能抓人和反蹲，前中期單挑強，還能靈活切入後排。",
+        "zh-Hans": "分身能骗招，大招击飞能抓人和反蹲，前中期单挑强，还能灵活切入后排。",
+        "en": "Clone feints and airborne control create strong ganks and counterganks. Early dueling power helps him challenge carries and steal objectives."
+      },
+      "weaknesses": {
+        "zh-Hant": "位移和分身用完就怕被控住，對手若不急著交招，或前期刷野領先，就難滾起優勢。",
+        "zh-Hans": "位移和分身用完就怕被控住，对手若不急着交招，或前期刷野领先，就难滚起优势。",
+        "en": "Patient opponents can save control until he spends both escapes. Faster farmers can deny his early lead."
+      }
+    },
+    {
+      "slug": "xayah",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/xayah/dragon",
+      "sourceHash": "b3698e8bea95f25fcb43826a1870d85b82e5b257c8df7f2fad47737eac9e518a",
+      "strengths": {
+        "zh-Hant": "羽毛能定身留人，團戰可持續打出範圍傷害，面對突進還能開大躲掉爆發。",
+        "zh-Hans": "羽毛能定身留人，团战可持续打出范围伤害，面对突进还能开大躲掉爆发。",
+        "en": "Recalling feathers roots enemies and sustains area damage in teamfights. Her ultimate lets her dodge a diver’s burst."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期怕遠距消耗，羽毛沒鋪好就難定身或打滿傷害，大招冷卻時容易被切入。",
+        "zh-Hans": "前期怕远距消耗，羽毛没铺好就难定身或打满伤害，大招冷却时容易被切入。",
+        "en": "Early poke hurts her. Rushed feather placement costs damage and roots, and she is vulnerable between ultimates."
+      }
+    },
+    {
+      "slug": "xin-zhao",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/xin-zhao/jungle",
+      "sourceHash": "5d438e352cde3cddb0094da560bf6ff04f2808a32774aa6b5239fe7fcdc2e6a3",
+      "strengths": {
+        "zh-Hant": "清野快，突進、擊飛和回血讓他能提早入侵或搶河蟹，大招能擋圈外傷害。",
+        "zh-Hans": "清野快，突进、击飞和回血让他能提早入侵或抢河蟹，大招能挡圈外伤害。",
+        "en": "Fast clears, a dash, a knockup and healing favor early invades. His ultimate shields him from damage outside its radius."
+      },
+      "weaknesses": {
+        "zh-Hant": "後期相對乏力，突進後怕被控場或拉開距離，難追到站位靠後的主力。",
+        "zh-Hans": "后期相对乏力，突进后怕被控制或拉开距离，难追到站位靠后的主力。",
+        "en": "He loses ground as carries finish their builds. Control and careful spacing keep him off targets after his dash."
+      }
+    },
+    {
+      "slug": "yasuo",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/yasuo/baron",
+      "sourceHash": "9e9a3d2e76d1f41aab55bcf57c81ef357bcc5fb7e1181d9aaa27141f224a7d5d",
+      "strengths": {
+        "zh-Hant": "能借小兵連續位移，自行擊飛接大招。風牆能擋飛行道具，暴擊裝的收益也高。",
+        "zh-Hans": "能借小兵连续位移，自行击飞接大招。风墙能挡飞行道具，暴击装的收益也高。",
+        "en": "He dashes through minions to set up his own knockup and ultimate. Wind Wall blocks projectiles, and critical items scale quickly."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期怕強勢鬥士壓線。沒有兵線就難位移，沒擊飛也開不了大，落後時很難追回來。",
+        "zh-Hans": "前期怕强势斗士压线。没有兵线就难位移，没击飞也开不了大，落后时很难追回来。",
+        "en": "Early duelists can put him behind. Without minions he has limited mobility, and his ultimate requires an airborne target."
+      }
+    },
+    {
+      "slug": "yasuo",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/yasuo/mid",
+      "sourceHash": "116de1424e638f1277d6eccbd9bb685885726e5edd64f2409654f7ec6f4e48e4",
+      "strengths": {
+        "zh-Hant": "風牆可攔截關鍵飛行道具，能穿兵突進再擊飛接大招，暴擊裝成形後遊走威脅高。",
+        "zh-Hans": "风墙可拦截关键飞行道具，能穿兵突进再击飞接大招，暴击装成形后游走威胁高。",
+        "en": "Wind Wall blocks key projectiles. Dashing through waves into a knockup creates roaming opportunities, especially after buying critical strike items."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期容易被壓制，一旦沒有兵線或遭到硬控就難脫身，裝備落後也很難發揮。",
+        "zh-Hans": "前期容易被压制，一旦没有兵线或遭到硬控就难脱身，装备落后也很难发挥。",
+        "en": "He struggles before his first critical items. Hard control or an empty lane leaves him exposed, particularly from behind."
+      }
+    },
+    {
+      "slug": "yone",
+      "role": "baron",
+      "sourceUrl": "https://www.wildriftguides.com/champion/yone/baron",
+      "sourceHash": "29a17615b79870788896ab76062ed9da7405c283e944aa45579f9012636ea15c",
+      "strengths": {
+        "zh-Hant": "靈體能進場換血再回到原位，混合傷害難防，後期有護盾和群體擊飛，擅長混戰。",
+        "zh-Hans": "灵体能进场换血再回到原位，混合伤害难防，后期有护盾和群体击飞，擅长混战。",
+        "en": "Spirit trades end back at his starting point. Mixed damage, shielding and group knockups make him a strong late skirmisher."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期怕強勢對手壓制，裝備落後時輸出低，敵人還能守在靈體返回的位置等他。",
+        "zh-Hans": "前期怕强势对手压制，装备落后时输出低，敌人还能守在灵体返回的位置等他。",
+        "en": "Early pressure can delay crucial items. Opponents can see where he will return and wait there to punish him."
+      }
+    },
+    {
+      "slug": "yone",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/yone/jungle",
+      "sourceHash": "f0feda6adf53ed8365d94d56bf72db575fc158e0031eb53a433262c79584e2a3",
+      "strengths": {
+        "zh-Hant": "穩定刷野能養出混合傷害，預先疊好擊飛可接隊友控場，靈體能先探龍區入口。",
+        "zh-Hans": "稳定刷野能养出混合伤害，预先叠好击飞可接队友控制，灵体能先探龙区入口。",
+        "en": "Farming scales his mixed damage. A prepared knockup follows allied control, while spirit form lets him pressure objective entrances."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期怕被入侵，進場落空後歸位點容易被守，強制返回也可能錯過搶龍時機。",
+        "zh-Hans": "前期怕被入侵，进场落空后归位点容易被守，强制返回也可能错过抢龙时机。",
+        "en": "Invaders exploit his slow start. Enemies can camp his return point, and a forced return can cost an objective."
+      }
+    },
+    {
+      "slug": "yone",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/yone/mid",
+      "sourceHash": "06f338e7f2c0696921b568aed8bb0b3e4054819ff79d3104493cc6287f29f7bf",
+      "strengths": {
+        "zh-Hant": "護盾和吸血能抵消換血損失，靈體可進退，後期能靠大招越過前排持續輸出。",
+        "zh-Hans": "护盾和吸血能抵消换血损失，灵体可进退，后期能靠大招越过前排持续输出。",
+        "en": "Shielding and lifesteal soften poke during spirit trades. His ultimate bypasses the frontline to deliver sustained damage late."
+      },
+      "weaknesses": {
+        "zh-Hant": "進場前怕長手消耗，突進時怕硬控，對手也能守在歸位點，等他交完位移再反打。",
+        "zh-Hans": "进场前怕长手消耗，突进时怕硬控，对手也能守在返回位置，等他交完位移再反打。",
+        "en": "Ranged opponents can harass him before he commits. Hard control and a guarded return point can trap him after dashing."
+      }
+    },
+    {
+      "slug": "yunara",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/yunara/dragon",
+      "sourceHash": "ff22f73cdc86b3ecdc71d16caaa89ac20d2186d97f55121d59fcb633bb592d01",
+      "strengths": {
+        "zh-Hant": "普攻兼具物理和魔法傷害，裝備成形後能持續打出擴散傷害，緩速和加速可自保。",
+        "zh-Hans": "普攻兼具物理和魔法伤害，装备成形后能持续打出扩散伤害，减速和加速可自保。",
+        "en": "Her attacks deal mixed damage and spread through groups as attack speed builds. Slows and a speed boost create distance."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期換血弱，很吃發育。加速用掉後缺乏其他逃生手段，容易成為集火目標。",
+        "zh-Hans": "前期换血弱，很吃发育。加速用掉后缺乏其他逃生手段，容易成为集火目标。",
+        "en": "She needs farm and loses early trades. Once her speed boost ends, she has few answers to a coordinated dive."
+      }
+    },
+    {
+      "slug": "yuumi",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/yuumi/support",
+      "sourceHash": "44947022586fcc27f8b45ae10c7079fc4e690ac96d002632eb054f1627f648ca",
+      "strengths": {
+        "zh-Hant": "附身後不易被鎖定，能跟著隊友支援，提供護盾、攻速、治療和緩速來保護主力。",
+        "zh-Hans": "附身后不易被锁定，能跟着队友支援，提供护盾、攻速、治疗和减速来保护主力。",
+        "en": "Attaching keeps her safe on rotations. Shields, attack speed, healing and slows help her partner carry fights."
+      },
+      "weaknesses": {
+        "zh-Hant": "離開隊友或附身被打斷時很脆弱，前期壓線能力有限，也需要別人扛傷和開戰。",
+        "zh-Hans": "离开队友或附身被打断时很脆弱，前期压线能力有限，也需要别人扛伤和开战。",
+        "en": "Control can interrupt attachment and expose her. She offers limited early pressure and needs teammates to initiate and absorb damage."
+      }
+    },
+    {
+      "slug": "zed",
+      "role": "jungle",
+      "sourceUrl": "https://www.wildriftguides.com/champion/zed/jungle",
+      "sourceHash": "b1f2f7b6e6c0a3aaa1b7f49f6386e1ed01f94569ae0d7e39ba14b8ea34dddc87",
+      "strengths": {
+        "zh-Hant": "單體爆發能快速擊殺後排，影分身可突進也能撤退，抓到落單目標後容易擴大優勢。",
+        "zh-Hans": "单体爆发能快速击杀后排，影分身可突进也能撤退，抓到落单目标后容易扩大优势。",
+        "en": "He swaps with shadows to burst an isolated carry and escape, turning successful ganks into a growing lead."
+      },
+      "weaknesses": {
+        "zh-Hant": "沒有硬控也不擅長保人，前排擋路就難碰到主力，換位冷卻時被控容易遭到秒殺。",
+        "zh-Hans": "没有硬控也不擅长保人，前排挡路就难碰到主力，换位冷却时被控容易遭到秒杀。",
+        "en": "He lacks lockdown and peel. A protective frontline limits his targets, and getting caught without a swap can be fatal."
+      }
+    },
+    {
+      "slug": "zed",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/zed/mid",
+      "sourceHash": "3f533f6317572942c0cd9e0f77d659f97ec34993197ad0e9923a7ad1f9ba06f2",
+      "strengths": {
+        "zh-Hant": "本體與影子同時命中能回能量，大招威脅缺乏位移的後排，擊殺後適合遊走擴大優勢。",
+        "zh-Hans": "本体与影子同时命中能回能量，大招威胁缺乏位移的后排，击杀后适合游走扩大优势。",
+        "en": "Overlapping shadow hits restore energy. His ultimate punishes immobile carries, letting him turn lane kills into successful roams."
+      },
+      "weaknesses": {
+        "zh-Hant": "進場前要留好換位退路，怕坦克和指定控場。前期沒帶起節奏，後期威脅就會下降。",
+        "zh-Hans": "进场前要留好换位退路，怕坦克和指定控制。前期没带起节奏，后期威胁就会下降。",
+        "en": "He must plan his return points. Durable targets and targeted control frustrate his combo, and he needs an early lead."
+      }
+    },
+    {
+      "slug": "zeri",
+      "role": "duo",
+      "sourceUrl": "https://www.wildriftguides.com/champion/zeri/dragon",
+      "sourceHash": "c69b1a1ef1dbdac154a940c8aea3ad2ce51999574a8371025c9492d280e2d7ee",
+      "strengths": {
+        "zh-Hant": "能滑過牆壁，普攻可縮短位移冷卻，大招命中英雄後加速並打出連鎖傷害。",
+        "zh-Hans": "能滑过墙壁，普攻可缩短位移冷却，大招命中英雄后加速并打出连锁伤害。",
+        "en": "Attacks recharge her wall-crossing dash. Hitting a champion with her ultimate grants speed and lets her shots chain between enemies."
+      },
+      "weaknesses": {
+        "zh-Hant": "前期手短又脆，怕遠距消耗和硬控，附近沒牆時比較難甩開追兵。",
+        "zh-Hans": "前期手短又脆，怕远距消耗和硬控，附近没墙时比较难甩开追兵。",
+        "en": "Short range makes early poke dangerous. Crowd control stops her momentum, and open terrain limits her escape routes."
+      }
+    },
+    {
+      "slug": "ziggs",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/ziggs/mid",
+      "sourceHash": "83ebf7f013d06318be2832ed938beeb4af1981a621d58a6f9b02bd88ac653d79",
+      "strengths": {
+        "zh-Hant": "遠距消耗和清兵方便拆塔，地雷能封住狹口，大招能從遠處支援邊線或龍區。",
+        "zh-Hans": "远距消耗和清兵方便拆塔，地雷能封住狭口，大招能从远处支援边线或龙区。",
+        "en": "Long-range waveclear and poke enable sieges. Mines restrict narrow paths, and his ultimate can influence distant objective fights."
+      },
+      "weaknesses": {
+        "zh-Hant": "技能有延遲，缺少穩定控場，炸藥包一旦交掉就很難擺脫近身敵人。",
+        "zh-Hans": "技能有延迟，缺少稳定控制，炸药包一旦交掉就很难摆脱近身敌人。",
+        "en": "Delayed bombs are easy to miss. He lacks reliable lockdown and depends on his satchel to escape divers."
+      }
+    },
+    {
+      "slug": "zilean",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/zilean/support",
+      "sourceHash": "2c92a925eca893396950c84e2022f57f7fb412cfd5993553e25cd2a6a19f3f50",
+      "strengths": {
+        "zh-Hant": "雙炸彈能消耗兼群暈，護盾和加速能幫雙人路換血，大招能復活主力扭轉戰局。",
+        "zh-Hans": "双炸弹能消耗兼群晕，护盾和加速能帮双人路换血，大招能复活主力扭转战局。",
+        "en": "Double bombs stun grouped enemies. Shields and speed help both partners trade, and reviving a carry can reverse a fight."
+      },
+      "weaknesses": {
+        "zh-Hant": "身板脆又怕被鉤，炸彈暈眩落空就難攔住敵人，大招被騙掉後保人能力大減。",
+        "zh-Hans": "身板脆又怕被钩，炸弹眩晕落空就难拦住敌人，大招被骗掉后保人能力大减。",
+        "en": "Hooks threaten him before his bombs detonate. Dodging the stun or baiting his revive leaves little protection for teammates."
+      }
+    },
+    {
+      "slug": "zoe",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/zoe/mid",
+      "sourceHash": "8dfed832a52ba011a8f996332dffd28ad608cdd5ab8ff2467fafe7df3c783618",
+      "strengths": {
+        "zh-Hant": "遠距爆發能壓制對線，遊走時可從視野外丟出睡眠氣泡，命中就有機會秒殺脆皮。",
+        "zh-Hans": "远距爆发能压制对线，游走时可从视野外丢出睡眠气泡，命中就有机会秒杀脆皮。",
+        "en": "Long-range burst pressures her lane. On roams she can put enemies to sleep from fog and pick off fragile targets."
+      },
+      "weaknesses": {
+        "zh-Hant": "氣泡飛得慢，落空後威脅大減。缺乏可靠的逃生手段，逆風時尤其難發揮。",
+        "zh-Hans": "气泡飞得慢，落空后威胁大减。缺乏可靠的逃生手段，逆风时尤其难发挥。",
+        "en": "Enemies can sidestep her slow bubble, leaving her with limited impact. She lacks a reliable escape, especially when behind."
+      }
+    },
+    {
+      "slug": "zyra",
+      "role": "mid",
+      "sourceUrl": "https://www.wildriftguides.com/champion/zyra/mid",
+      "sourceHash": "ee837780ae153295ef2194b14d155a7dbdd6e483c891f574da18fdd9f484cc8d",
+      "strengths": {
+        "zh-Hant": "遠距清兵兼消耗，定身配合植物能封鎖大片區域，大招群體擊飛方便隊友接招。",
+        "zh-Hans": "远距清兵兼消耗，定身配合植物能封锁大片区域，大招群体击飞方便队友接招。",
+        "en": "She pokes through the wave and controls space with roots and plants. Her wide knockup sets up allied follow-up."
+      },
+      "weaknesses": {
+        "zh-Hant": "缺乏位移，前期耗魔又缺爆發，植物若被快速清掉就難擋住對手突進。",
+        "zh-Hans": "缺乏位移，前期耗蓝又缺爆发，植物若被快速清掉就难挡住对手突进。",
+        "en": "Early mana costs and limited burst hurt her lane. Clearing her plants leaves her exposed to divers without a dash."
+      }
+    },
+    {
+      "slug": "zyra",
+      "role": "support",
+      "sourceUrl": "https://www.wildriftguides.com/champion/zyra/support",
+      "sourceHash": "0730965cff82af11b292529188d216c12f324d892d5d51daee8595c2cc4d1113",
+      "strengths": {
+        "zh-Hant": "植物能持續消耗並封鎖龍區入口，大招能擊飛聚在一起的敵人，方便隊友跟進。",
+        "zh-Hans": "植物能持续消耗并封锁龙区入口，大招能击飞聚在一起的敌人，方便队友跟进。",
+        "en": "Plants maintain lane pressure and guard objective entrances. Her ultimate knocks up clustered opponents so allies can follow through."
+      },
+      "weaknesses": {
+        "zh-Hant": "沒有護盾、治療或位移，植物還沒長出來就被強開，或交掉定身和大招後都很危險。",
+        "zh-Hans": "没有护盾、治疗或位移，植物还没长出来就被强开，或交掉定身和大招后都很危险。",
+        "en": "She lacks healing, shields and mobility. Fast engages punish her before plants appear or after she spends both control spells."
+      }
+    }
+  ]
+}

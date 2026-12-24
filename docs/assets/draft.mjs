@@ -260,6 +260,13 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
     grid.scrollTop = 0;
   }
 
+  // The role menu starts with a placeholder, then the five lanes in board order.
+  // Insert picks around the player so editable indices and the focused select stay intact.
+  function addPickSlot(slots, pick, index, self) {
+    if (self && (!state.role || index < roles.get(state.role).index - 1)) self.before(pick);
+    else slots.append(pick);
+  }
+
   function pickerLineup(tab) {
     const side = tab.dataset.pickerSide;
     const active = side === activeSide;
@@ -285,9 +292,10 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
       lineup.addEventListener('click', () => tab.click());
     }
     // The player's role is a visual reference, separate from the four editable picks.
+    let self = null;
     if (side === 'allies') {
       const me = t('我', '我', 'You');
-      const self = node('span', 'picker-self', picture('roles', state.role), me);
+      self = node('span', 'picker-self', picture('roles', state.role), me);
       self.title = me + ' · ' + roles.get(state.role).label;
       self.setAttribute('role', 'img');
       self.setAttribute('aria-label', self.title);
@@ -308,7 +316,7 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
         thumb.title = image.alt;
       }
       if (active && index === slot) thumb.classList.add('next-pick');
-      slots.append(thumb);
+      addPickSlot(slots, thumb, index, self);
     });
     if (active && team[slot]) status.textContent = t('更換', '更换', 'Replace ') + heroName(champions[team[slot]]);
     else if (count === team.length) status.textContent = t('已選滿', '已选满', 'Team full');
@@ -433,7 +441,6 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
       t('尚未選擇英雄', '尚未选择英雄', 'No champions picked')));
 
     const slots = byId(side);
-    // Insert allies above the role selector without moving it or losing focus.
     const self = slots.querySelector('.self-slot');
     slots.querySelectorAll('.slot').forEach((slot) => slot.remove());
     const team = state[side];
@@ -472,7 +479,7 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
       } else {
         pick.append(node('span', 'add-pick', '+'));
       }
-      slots.insertBefore(slot, self);
+      addPickSlot(slots, slot, index, self);
     });
   }
 

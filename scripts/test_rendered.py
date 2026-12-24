@@ -5,7 +5,7 @@ import unittest
 from lxml import html
 
 from verify_rendered import (DRAFT_ROLES, verify_draft_links, verify_draft_role, verify_home, verify_option,
-                             verify_profile, verify_source_tiers, verify_start_roles)
+                             verify_profile, verify_source_tiers, verify_start_roles, verify_traits)
 
 
 class RenderedTests(unittest.TestCase):
@@ -28,11 +28,30 @@ class RenderedTests(unittest.TestCase):
             <option value="mid">中路</option><option value="duo">雙人路</option>
             <option value="support">輔助</option></select></div></div>'''
         verify_draft_role(html.fromstring(markup))
+        lanes = '<option value="mid">中路</option><option value="duo">雙人路</option>'
+        swapped = '<option value="duo">雙人路</option><option value="mid">中路</option>'
+        with self.assertRaises(ValueError):
+            verify_draft_role(html.fromstring(markup.replace(lanes, swapped)))
         for before, after in [('disabled', ''), ('self-slot', 'ally'), ('輔助', '中路'),
                               ('<option value="mid">中路</option>', ''), ('value="duo"', 'value="baron"'),
                               ('</select>', '</select><select id="my-role"></select>')]:
             with self.subTest(before=before), self.assertRaises(ValueError):
                 verify_draft_role(html.fromstring(markup.replace(before, after)))
+
+    def test_traits_match_source_and_all_three_languages(self):
+        record = {'sourceUrl': '/guide',
+                  'strengths': {'zh-Hant': '爆發高', 'zh-Hans': '爆发高', 'en': 'High burst'},
+                  'weaknesses': {'zh-Hant': '怕控場', 'zh-Hans': '怕控制', 'en': 'Vulnerable to control'}}
+        markup = '''<section><a class="trait-source" href="/guide#strengths-weaknesses"></a>
+            <div data-trait="strengths"><p data-hans-text="爆发高" data-en-text="High burst">爆發高</p></div>
+            <div data-trait="weaknesses"><p data-hans-text="怕控制" data-en-text="Vulnerable to control">怕控場</p></div>
+            </section>'''
+        verify_traits(html.fromstring(markup), 'example', record)
+        verify_traits(html.fromstring('<section/>'), 'without guide', None)
+        for before, after in [('/guide#', '/wrong#'), ('爆發高', '怕控場'), ('爆发高', ''),
+                              ('High burst', 'Other'), ('data-trait="weaknesses"', '')]:
+            with self.subTest(before=before), self.assertRaises(ValueError):
+                verify_traits(html.fromstring(markup.replace(before, after)), 'example', record)
 
     def test_both_start_role_groups_require_all_five_matching_icons_and_labels(self):
         buttons = [f'<button type="button" data-start-role="{role}">'
