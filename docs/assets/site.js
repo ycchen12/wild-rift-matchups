@@ -49,7 +49,7 @@ function setupRoleFilters(scope, roleAttribute, render, syncParams = () => {}) {
   return { refresh, updateLocation };
 }
 
-export function setupTierList(root, championSearch) {
+export function setupTierList(root, championSearch, setupSearchHistory) {
   const tools = root.querySelector('[data-catalog-tools]');
   const search = root.querySelector('[data-champion-search]');
   const rows = [...root.querySelectorAll('.tier-row')].map((row) => ({
@@ -89,6 +89,7 @@ export function setupTierList(root, championSearch) {
   }
 
   const { refresh, updateLocation } = setupRoleFilters(tools, 'data-filter', update, syncSearch);
+  setupSearchHistory(search, () => empty.hidden);
   document.addEventListener('rift-languagechange', refresh);
   search.addEventListener('input', refresh);
   search.addEventListener('change', updateLocation);

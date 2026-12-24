@@ -32,3 +32,114 @@ export function createChampionSearch(termsBySlug) {
     return { query, matches: slug => index.get(slug).includes(query) };
   };
 }
+
+const historyKey = 'rift-matchups-recent-searches';
+
+// Keep the latest spelling for equivalent searches, including mixed Chinese scripts.
+export function recentTerms(values) {
+  const terms = new Map();
+  if (!Array.isArray(values)) return [];
+  for (const value of values) {
+    if (typeof value !== 'string' || value.length > 64) continue;
+    const key = searchKey(value);
+    if (key && !terms.has(key)) terms.set(key, value.trim());
+    if (terms.size === 5) break;
+  }
+  return [...terms.values()];
+}
+
+function readHistory() {
+  try {
+    return recentTerms(JSON.parse(localStorage.getItem(historyKey)));
+  } catch {
+    return [];
+  }
+}
+
+export function setupSearchHistory(input, hasResults) {
+  const field = input.closest('.champion-search');
+  const panel = field.querySelector('#recent-searches');
+  const list = panel.querySelector('.recent-terms');
+  let edited = false;
+
+  function remember() {
+    if (!edited) return;
+    edited = false;
+    const term = input.value.trim();
+    if (!term || !hasResults() || !searchKey(term)) return;
+    try {
+      localStorage.setItem(historyKey, JSON.stringify(recentTerms([term, ...readHistory()])));
+    } catch {
+      // Filtering still works when the browser blocks storage.
+    }
+  }
+
+  function hide() {
+    panel.hidden = true;
+  }
+
+  function show() {
+    if (input.value || !panel.hidden) return;
+    const terms = readHistory();
+    if (!terms.length) return;
+    list.replaceChildren(...terms.map(term => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = term;
+      button.addEventListener('click', () => {
+        input.value = term;
+        input.dispatchEvent(new Event('input'));
+        input.dispatchEvent(new Event('change'));
+        input.focus();
+      });
+      return button;
+    }));
+    panel.hidden = false;
+  }
+
+  // Don't cover the champion grid when the picker automatically focuses its search.
+  input.addEventListener('click', show);
+  input.addEventListener('focus', () => { if (!input.autofocus) show(); });
+  input.addEventListener('input', () => {
+    edited = true;
+    if (input.value) hide();
+    else show();
+  });
+  input.addEventListener('change', remember);
+  window.addEventListener('pagehide', () => {
+    remember();
+    hide();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === historyKey || event.key === null) hide();
+  });
+  field.addEventListener('keydown', event => {
+    if (event.isComposing) return;
+    if (event.target === input && event.key === 'Enter') remember();
+    if (event.target === input && event.key === 'ArrowDown') {
+      show();
+      if (!panel.hidden) {
+        event.preventDefault();
+        list.firstElementChild.focus();
+      }
+    }
+    if (event.key === 'Escape' && !panel.hidden) {
+      event.preventDefault();
+      input.focus();
+      hide();
+    }
+  });
+  panel.querySelector('.clear-searches').addEventListener('click', () => {
+    try {
+      localStorage.removeItem(historyKey);
+    } catch {
+      // Storage access may have changed since the panel opened.
+    }
+    input.focus();
+    hide();
+  });
+  document.addEventListener('pointerdown', event => { if (!field.contains(event.target)) hide(); });
+  document.addEventListener('focusin', event => { if (!field.contains(event.target)) hide(); });
+  field.closest('dialog')?.addEventListener('close', hide);
+  return remember;
+}

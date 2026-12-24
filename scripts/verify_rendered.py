@@ -242,6 +242,10 @@ def verify_profile(label, record, profile):
 
 
 def verify_traits(position, label, record):
+    if record:
+        order = ['matchup-panels', 'guide-traits', 'build-compare']
+        check(f'{label} section order', order,
+              [el.get('class') for el in position if el.get('class') in order])
     links = position.find_class('trait-source')
     expected = [record['sourceUrl'] + '#strengths-weaknesses'] if record else []
     check(f'{label} trait source', expected, [link.get('href') for link in links])
