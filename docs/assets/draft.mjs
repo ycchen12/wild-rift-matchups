@@ -200,7 +200,7 @@ function recommendation(result, champions, showScore) {
   return card;
 }
 
-export function setupDraft(rankDraft, scoreLineups, championSearch) {
+export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchHistory) {
   const data = JSON.parse(byId('draft-data').textContent);
   const { champions } = data;
   const roleSelect = byId('my-role');
@@ -217,6 +217,7 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
   const picker = byId('picker');
   const grid = byId('picker-grid');
   const search = byId('picker-search');
+  const rememberSearch = setupSearchHistory(search, () => byId('picker-empty').hidden);
   // Leave the champion grid visible above the fold on touch devices.
   search.autofocus = matchMedia('(pointer: fine)').matches;
   const filters = [...document.querySelectorAll('[data-picker-role]')];
@@ -346,6 +347,7 @@ export function setupDraft(rankDraft, scoreLineups, championSearch) {
     drawPicker();
     // Preserve the grid position for consecutive taps, but clear a name search.
     if (search.value) {
+      rememberSearch();
       search.value = '';
       filterChoices();
       if (search.autofocus) search.focus();

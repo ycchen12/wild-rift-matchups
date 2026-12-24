@@ -749,7 +749,7 @@ button.picker-thumb.next-pick { outline: 2px solid var(--side); outline-offset: 
 
 @media (max-width: 610px) and (min-height: 461px), (max-width: 459px) {
   .picker-tools { flex-direction: column; align-items: stretch; gap: 0.5rem; padding-bottom: 0.55rem; }
-  .picker-tools .search-field { flex: auto; }
+  .picker-tools .champion-search { flex: auto; }
   .picker-filters { display: grid; grid-template-columns: repeat(6, 1fr); }
   .picker-filters button { min-width: 0; }
 }

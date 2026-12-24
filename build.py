@@ -104,12 +104,20 @@ def role_filter_controls(prefix, roles, class_name, filter_attribute):
 
 
 def champion_search(*, picker=False):
-    attributes = 'id="picker-search" autocomplete="off" autofocus' if picker else 'data-champion-search'
-    return f'''<label class="search-field">
-          <span class="search-icon" aria-hidden="true"></span>
-          <input type="search" {attributes} aria-label="搜尋英雄" placeholder="搜尋中英文名稱或暱稱"
-                 {i18n('搜索英雄', 'Search champions', 'aria-label')} {i18n('搜索中英文名称或昵称', 'Name or nickname', 'placeholder')}>
-        </label>'''
+    attributes = 'id="picker-search" autofocus' if picker else 'data-champion-search'
+    return f'''<div class="champion-search">
+          <label class="search-field">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input type="search" {attributes} autocomplete="off" aria-controls="recent-searches"
+                   aria-label="搜尋英雄" placeholder="搜尋中英文名稱或暱稱"
+                   {i18n('搜索英雄', 'Search champions', 'aria-label')} {i18n('搜索中英文名称或昵称', 'Name or nickname', 'placeholder')}>
+          </label>
+          <div id="recent-searches" role="group" aria-labelledby="recent-title" hidden>
+            <span id="recent-title" {i18n('最近搜索', 'Recent searches')}>最近搜尋</span>
+            <button type="button" class="clear-searches" {i18n('清除记录', 'Clear history')}>清除紀錄</button>
+            <div class="recent-terms"></div>
+          </div>
+        </div>'''
 
 
 def search_script(champions, prefix):
@@ -118,7 +126,7 @@ def search_script(champions, prefix):
         raise ValueError(f'Check champion search aliases: {aliases.keys() ^ champions.keys()}')
     terms = {slug: [hero['name'], hero['zh'], hero['zhHans'], *aliases[slug]] for slug, hero in champions.items()}
     payload = json.dumps(terms, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
-    return f'''import {{ createChampionSearch }} from '{prefix}assets/champion-search.mjs?v={ASSET_VERSIONS["champion-search.mjs"]}';
+    return f'''import {{ createChampionSearch, setupSearchHistory }} from '{prefix}assets/champion-search.mjs?v={ASSET_VERSIONS["champion-search.mjs"]}';
       const championSearch = createChampionSearch({payload});'''
 
 
@@ -272,7 +280,7 @@ def tier_page(champions, rank_data):
     <script type="module">
       import {{ setupTierList }} from './assets/site.js?v={ASSET_VERSIONS['site.js']}';
       {search_script(champions, './')}
-      setupTierList(document.querySelector('[data-tier-page]'), championSearch);
+      setupTierList(document.querySelector('[data-tier-page]'), championSearch, setupSearchHistory);
     </script>
   </main>'''
     return shell(('英雄分級表', '英雄评级榜', 'Champion Tier List'),
@@ -410,7 +418,7 @@ def draft_page(champions, tiers):
       import {{ rankDraft, scoreLineups }} from '../assets/draft-ranking.mjs?v={ASSET_VERSIONS['draft-ranking.mjs']}';
       import {{ setupDraft }} from '../assets/draft.mjs?v={ASSET_VERSIONS['draft.mjs']}';
       {search_script(champions, '../')}
-      setupDraft(rankDraft, scoreLineups, championSearch);
+      setupDraft(rankDraft, scoreLineups, championSearch, setupSearchHistory);
     </script>
   </main>'''
     return shell(('模擬選角', '模拟选角', 'Draft'),
@@ -617,7 +625,13 @@ def guide_traits(record):
           <h3 {i18n(hans, en)}>{title}</h3>
           <p {i18n(summary['zh-Hans'], summary['en'])}>{escape(summary['zh-Hant'])}</p>
         </div>''')
-    return f'<div class="guide-traits">{"".join(panels)}</div>'
+    url = escape(record['sourceUrl']) + '#strengths-weaknesses'
+    return f'''<div class="guide-traits">
+        {"".join(panels)}
+        <a class="source-link trait-source" href="{url}">
+          <span class="source-link-label" {i18n('Wild Rift Guides 原文', 'Wild Rift Guides')}>Wild Rift Guides 原文</span>
+        </a>
+      </div>'''
 
 
 def champion_page(champion, champions, tiers):
@@ -645,17 +659,11 @@ def champion_page(champion, champions, tiers):
     rows = []
     for position in positions:
         position_parts = []
-        attribution = ''
-        if traits := position.get('traits'):
-            url = escape(traits['sourceUrl']) + '#strengths-weaknesses'
-            attribution = f'''
-        <a class="source-link trait-source" href="{url}">
-          <span class="source-link-label" {i18n('Wild Rift Guides 原文', 'Wild Rift Guides')}>Wild Rift Guides 原文</span>
-        </a>'''
-            position_parts.append(guide_traits(traits))
         if all(kind in position for kind in KINDS):
             panels = '\n'.join(matchup_panel(position, kind, champions, prefix) for kind in KINDS)
             position_parts.append(f'<div class="matchup-panels">{panels}</div>')
+        if traits := position.get('traits'):
+            position_parts.append(guide_traits(traits))
         if recommendations := position.get('builds'):
             panels = '\n'.join(build_source_panel(source, recommendations.get(source, ()))
                                for source in BUILD_SOURCES)
@@ -664,9 +672,7 @@ def champion_page(champion, champions, tiers):
         role = position['role']
         heading = role_symbol(prefix, role, position['label'])
         rows.append(f'''<section class="matchup-position" data-position="{position['role'] or 'unknown'}">
-      <div class="position-header">
-        <h2 class="position-heading">{heading}</h2>{attribution}
-      </div>
+      <h2 class="position-heading">{heading}</h2>
       {position_content}
     </section>''')
     portrait = avatar(prefix, slug, classes='detail-portrait', lazy=False)

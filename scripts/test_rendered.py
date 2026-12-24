@@ -42,12 +42,20 @@ class RenderedTests(unittest.TestCase):
         record = {'sourceUrl': '/guide',
                   'strengths': {'zh-Hant': '爆發高', 'zh-Hans': '爆发高', 'en': 'High burst'},
                   'weaknesses': {'zh-Hant': '怕控場', 'zh-Hans': '怕控制', 'en': 'Vulnerable to control'}}
-        markup = '''<section><a class="trait-source" href="/guide#strengths-weaknesses"></a>
+        markup = '''<section><div class="matchup-panels"></div><div class="guide-traits">
+            <a class="trait-source" href="/guide#strengths-weaknesses"></a>
             <div data-trait="strengths"><p data-hans-text="爆发高" data-en-text="High burst">爆發高</p></div>
             <div data-trait="weaknesses"><p data-hans-text="怕控制" data-en-text="Vulnerable to control">怕控場</p></div>
-            </section>'''
+            </div><div class="build-compare"></div></section>'''
         verify_traits(html.fromstring(markup), 'example', record)
         verify_traits(html.fromstring('<section/>'), 'without guide', None)
+        for index in (0, 2):
+            reordered = html.fromstring(markup)
+            traits = reordered[1]
+            reordered.remove(traits)
+            reordered.insert(index, traits)
+            with self.assertRaisesRegex(ValueError, 'section order'):
+                verify_traits(reordered, 'example', record)
         for before, after in [('/guide#', '/wrong#'), ('爆發高', '怕控場'), ('爆发高', ''),
                               ('High burst', 'Other'), ('data-trait="weaknesses"', '')]:
             with self.subTest(before=before), self.assertRaises(ValueError):

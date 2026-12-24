@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { createChampionSearch } from '../docs/assets/champion-search.mjs';
+import { createChampionSearch, recentTerms } from '../docs/assets/champion-search.mjs';
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const { champions } = read('../data/matchups.json');
@@ -59,4 +59,15 @@ test('reset returns the full roster and queries never span different aliases', (
   assert.equal(search('  - ').query, '');
   assert.deepEqual(results('小法師小法'), []);
   assert.deepEqual(results('unknown champion'), []);
+});
+
+test('recent searches keep the newest five distinct terms with their original spelling', () => {
+  assert.deepEqual(recentTerms(['  小法師 ', 'MF', '小法师', ' ｍ．Ｆ ', 'J4', '老鼠', '阿璃', '電老鼠']),
+    ['小法師', 'MF', 'J4', '老鼠', '阿璃']);
+});
+
+test('malformed, empty and oversized history entries are skipped', () => {
+  assert.deepEqual(recentTerms(null), []);
+  assert.deepEqual(recentTerms('J4'), []);
+  assert.deepEqual(recentTerms([false, {}, '  ', '---', 'a'.repeat(65), '李星']), ['李星']);
 });
