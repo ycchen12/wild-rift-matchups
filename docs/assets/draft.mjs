@@ -345,6 +345,7 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
   function togglePick(slug) {
     editor.toggle(activeSide, slug);
     drawPicker();
+    drawTeams(editor.teams);
     // Preserve the grid position for consecutive taps, but clear a name search.
     if (search.value) {
       rememberSearch();
@@ -373,7 +374,7 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
   }
 
   function openPicker(side, index) {
-    originSlot = { side, index };
+    originSlot = { side, index, scrollY: window.scrollY };
     if (!state.role) {
       updateRolePrompt();
       rolePrompt.showModal();
@@ -383,6 +384,18 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
     selectSide(side);
     picker.showModal();
     grid.scrollTop = 0;
+  }
+
+  function focusPick({ side, index }) {
+    byId(side).querySelector('[data-slot="' + index + '"]').focus({ preventScroll: true });
+  }
+
+  function cancelPicker() {
+    picker.close();
+    // A preview replaces the original slot and may shorten the page.
+    drawTeams(state);
+    focusPick(originSlot);
+    window.scrollTo({ top: originSlot.scrollY, behavior: 'instant' });
   }
 
   for (const tab of sides) tab.addEventListener('click', () => {
@@ -408,7 +421,11 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
     filterChoices();
   });
   byId('close-role-prompt').addEventListener('click', () => rolePrompt.close());
-  byId('close-picker').addEventListener('click', () => picker.close());
+  byId('close-picker').addEventListener('click', cancelPicker);
+  picker.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    cancelPicker();
+  });
   byId('apply-picker').addEventListener('click', (event) => {
     Object.assign(state, editor.teams);
     picker.close();
@@ -418,7 +435,10 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
     if (event.target !== dialog) return;
     const box = dialog.getBoundingClientRect();
     if (event.clientX < box.left || event.clientX > box.right ||
-        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+        event.clientY < box.top || event.clientY > box.bottom) {
+      if (dialog === picker) cancelPicker();
+      else dialog.close();
+    }
   });
 
   function openMatchups(slug) {
@@ -435,7 +455,7 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
   matchupButton.addEventListener('click', () => openMatchups());
   byId('close-matchups').addEventListener('click', () => matchups.close());
 
-  function drawLineup(side, report) {
+  function drawLineup(side, team, report) {
     const group = byId('matchup-' + side);
     const total = byId(side + '-total');
     total.textContent = signed(report.score);
@@ -449,7 +469,6 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
     const slots = byId(side);
     const self = slots.querySelector('.self-slot');
     slots.querySelectorAll('.slot').forEach((slot) => slot.remove());
-    const team = state[side];
     byId(side + '-count').textContent = team.filter(Boolean).length + ' / ' + team.length;
     const sideName = t(...sideNames[side]);
     team.forEach((slug, index) => {
@@ -464,7 +483,7 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
         if (event.key === 'Enter' && event.repeat) event.preventDefault();
       });
       pick.addEventListener('click', () => {
-        // The dialog returns focus to this slot on cancel or Escape.
+        // Keep the slot focused if the role prompt is dismissed.
         pick.focus({ preventScroll: true });
         openPicker(side, index);
       });
@@ -493,7 +512,7 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
     });
   }
 
-  function drawResults() {
+  function drawResults(teams) {
     const results = byId('draft-results');
     const status = byId('draft-status');
     const title = byId('result-title');
@@ -507,8 +526,8 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
       more.textContent = '';
       return;
     }
-    const allies = state.allies.filter(Boolean);
-    const enemies = state.enemies.filter(Boolean);
+    const allies = teams.allies.filter(Boolean);
+    const enemies = teams.enemies.filter(Boolean);
     const active = allies.length + enemies.length > 0;
     const ranked = rankDraft(data, state.role, allies, enemies);
     const count = recommendedCount(ranked);
@@ -533,6 +552,14 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
     more.setAttribute('aria-expanded', String(expanded));
   }
 
+  function drawTeams(teams) {
+    const report = scoreLineups(data, teams.allies, teams.enemies);
+    matchupButton.disabled = !report.allies.heroes.length && !report.enemies.heroes.length;
+    drawLineup('allies', teams.allies, report.allies);
+    drawLineup('enemies', teams.enemies, report.enemies);
+    drawResults(teams);
+  }
+
   function drawDraft() {
     roleSelect.value = state.role;
     roleIcon.replaceChildren(state.role ? picture('roles', state.role) : rolePlaceholder);
@@ -543,11 +570,7 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
         'Tap your role to change it, + to pick champions, or a score to see matchups.')
       : t('先選自己的分路，再加入隊友和對手。', '先选自己的分路，再加入队友和对手。',
         'Choose your role first, then add allies and enemies.');
-    const report = scoreLineups(data, state.allies, state.enemies);
-    matchupButton.disabled = !report.allies.heroes.length && !report.enemies.heroes.length;
-    drawLineup('allies', report.allies);
-    drawLineup('enemies', report.enemies);
-    drawResults();
+    drawTeams(picker.open ? editor.teams : state);
   }
 
   // Relabel in place without resetting the draft, search, filters or expanded list.
@@ -562,10 +585,7 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
     expanded = false;
     drawDraft();
     // Keep keyboard and assistive focus after a redraw, without forcing a slot on tap.
-    if (focusSlot && (!click || click.detail === 0)) {
-      const { side, index } = focusSlot;
-      byId(side).querySelector('[data-slot="' + index + '"]').focus({ preventScroll: true });
-    }
+    if (focusSlot && (!click || click.detail === 0)) focusPick(focusSlot);
     // Return to the top suggestions after editing a sticky team, without
     // scrolling past the teams when suggestions sit below them on phones.
     const title = byId('result-title');
@@ -600,7 +620,7 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
   });
   more.addEventListener('click', () => {
     expanded = !expanded;
-    drawResults();
+    drawResults(state);
     if (!expanded) byId('result-title').scrollIntoView({ block: 'start' });
   });
   byId('explain').addEventListener('click', (event) => {
