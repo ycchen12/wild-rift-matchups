@@ -401,10 +401,10 @@ def draft_page(champions, tiers):
         <div class="picker-roster"></div>
       </div>
       <div class="picker-tools">
-        {champion_search(picker=True)}
         <div class="picker-filters" role="group" aria-label="依位置篩選" {i18n('按分路筛选', 'Filter by role', 'aria-label')}>
           <button type="button" class="role-filter" data-picker-role="all" aria-pressed="true" {i18n('全部', 'All')}>全部</button>{filters}
         </div>
+        {champion_search(picker=True)}
       </div>
       <div id="picker-grid">
         <p id="picker-empty" role="status" hidden {i18n('找不到符合的英雄，请更换名称或分路。', 'No matches. Try another name or role.')}>找不到符合的英雄，請更換名稱或分路。</p>
