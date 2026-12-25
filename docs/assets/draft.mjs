@@ -391,13 +391,17 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
     tab.focus({ preventScroll: true });
   });
   search.addEventListener('input', filterChoices);
-  search.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' || event.isComposing || !championSearch(search.value).query) return;
-    const matches = grid.querySelectorAll('button:not([hidden]):enabled');
-    if (matches.length === 1) {
-      event.preventDefault();
-      matches[0].click();
+  // After a mouse pick, Enter should finish instead of toggling the same champion again.
+  picker.addEventListener('click', (event) => {
+    if (picker.open && search.autofocus && event.detail > 0 && event.target.closest('button')) {
+      search.focus({ preventScroll: true });
     }
+  });
+  picker.addEventListener('keydown', (event) => {
+    if (event.target !== search && event.target !== picker) return;
+    if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
+    event.preventDefault();
+    if (!event.repeat) byId('apply-picker').click();
   });
   for (const b of filters) b.addEventListener('click', () => {
     filterRole = b.dataset.pickerRole;
@@ -455,6 +459,10 @@ export function setupDraft(rankDraft, scoreLineups, championSearch, setupSearchH
       const pick = button('pick', action);
       pick.setAttribute('aria-haspopup', 'dialog');
       pick.dataset.slot = index;
+      // A held Enter must not reopen the picker when focus returns to this slot.
+      pick.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && event.repeat) event.preventDefault();
+      });
       pick.addEventListener('click', () => {
         // The dialog returns focus to this slot on cancel or Escape.
         pick.focus({ preventScroll: true });

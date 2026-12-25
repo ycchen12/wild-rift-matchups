@@ -104,7 +104,7 @@ def role_filter_controls(prefix, roles, class_name, filter_attribute):
 
 
 def champion_search(*, picker=False):
-    attributes = 'id="picker-search" autofocus' if picker else 'data-champion-search'
+    attributes = 'id="picker-search" autofocus enterkeyhint="done"' if picker else 'data-champion-search'
     return f'''<div class="champion-search">
           <label class="search-field">
             <span class="search-icon" aria-hidden="true"></span>
@@ -410,7 +410,7 @@ def draft_page(champions, tiers):
         <p id="picker-empty" role="status" hidden {i18n('找不到符合的英雄，请更换名称或分路。', 'No matches. Try another name or role.')}>找不到符合的英雄，請更換名稱或分路。</p>
       </div>
       <div class="picker-actions">
-        <button id="apply-picker" type="button" {i18n('完成', 'Done')}>完成</button>
+        <button id="apply-picker" type="button" aria-keyshortcuts="Enter" {i18n('完成', 'Done')}>完成</button>
       </div>
     </dialog>
     <script id="draft-data" type="application/json">{payload}</script>
