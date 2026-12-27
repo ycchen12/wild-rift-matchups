@@ -45,7 +45,7 @@
     },
     "brand": {
       "mid": "A",
-      "support": "S"
+      "support": "A"
     },
     "braum": {
       "support": "S+"
@@ -110,7 +110,7 @@
       "baron": "S"
     },
     "gragas": {
-      "baron": "S",
+      "baron": "A",
       "jungle": "A",
       "support": "S"
     },
@@ -228,7 +228,7 @@
       "mid": "B"
     },
     "milio": {
-      "support": "A"
+      "support": "S"
     },
     "miss-fortune": {
       "duo": "B"
