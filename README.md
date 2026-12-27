@@ -1,4 +1,4 @@
-<h1 align="center"><img src="docs/assets/favicon.png" width="28" alt=""> Rift Matchups</h1>
+<h1 align="center"><img src="docs/assets/favicon.svg" width="28" alt=""> Rift Matchups</h1>
 
 <p align="center">
   <strong>《英雄聯盟：激鬥峽谷》非官方選角助手</strong><br>

@@ -16,7 +16,7 @@ GAME_TITLE = 'League of Legends: Wild Rift'
 ASSET_VERSIONS = {
     name: sha256((OUTPUT / 'assets' / name).read_bytes()).hexdigest()[:12]
     for name in ('site.css', 'site.js', 'theme.js', 'draft.css', 'draft.mjs', 'draft-ranking.mjs',
-                 'champion-search.mjs', 'language.js')
+                 'champion-search.mjs', 'language.js', 'favicon.svg', 'favicon.png')
 }
 ROLES = {'baron': '上路', 'jungle': '打野', 'mid': '中路', 'duo': '雙人路', 'support': '輔助'}
 ROLE_NAMES = {
@@ -133,6 +133,7 @@ def search_script(champions, prefix):
 def shell(titles, descriptions, prefix, content, *, current=False, draft=False):
     title, cn_title, en_title = (f'{name} · Rift Matchups' for name in titles)
     description, cn_desc, en_desc = (f'{GAME_TITLE} · {text}' for text in descriptions)
+    logo = f"{prefix}assets/favicon.svg?v={ASSET_VERSIONS['favicon.svg']}"
     page = ' aria-current="page"' if current else ''
     if draft:
         extra = f'\n  <link rel="stylesheet" href="{prefix}assets/draft.css?v={ASSET_VERSIONS["draft.css"]}">'
@@ -151,7 +152,8 @@ def shell(titles, descriptions, prefix, content, *, current=False, draft=False):
   <meta name="description" content="{escape(description)}" {i18n(cn_desc, en_desc, 'content')}>
   <meta name="theme-color" content="#ffffff">
   <title {i18n(cn_title, en_title)}>{escape(title)}</title>
-  <link rel="icon" href="{prefix}assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="{prefix}assets/favicon.png?v={ASSET_VERSIONS['favicon.png']}" type="image/png" sizes="64x64">
+  <link rel="icon" href="{logo}" type="image/svg+xml" sizes="any">
   <script src="{prefix}assets/theme.js?v={ASSET_VERSIONS['theme.js']}"></script>
   <script src="{prefix}assets/language.js?v={ASSET_VERSIONS['language.js']}" defer></script>
   <link rel="stylesheet" href="{prefix}assets/site.css?v={ASSET_VERSIONS['site.css']}">{extra}
@@ -160,7 +162,7 @@ def shell(titles, descriptions, prefix, content, *, current=False, draft=False):
   <a class="skip-link" href="#main" {i18n('跳到主要内容', 'Skip to content')}>跳到主要內容</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="wordmark" href="{prefix}index.html"{page}><span class="wordmark-mark" aria-hidden="true">◈</span> Rift Matchups</a>
+      <a class="wordmark" href="{prefix}index.html"{page}><img class="wordmark-mark" src="{logo}" width="25" height="25" alt=""> Rift Matchups</a>
       {nav}
       <label class="language-picker" title="語言" {i18n('语言', 'Language', 'title')} hidden>
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
