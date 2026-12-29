@@ -1,0 +1,189 @@
+{
+  "guides": [
+    {
+      "slug": "aphelios",
+      "name": "Aphelios",
+      "sourceUrl": "https://www.wildriftfire.com/guide/aphelios",
+      "patch": "7.3i",
+      "role": "duo",
+      "tier": "TBD",
+      "status": "Coming Soon",
+      "statUpgrades": [
+        {
+          "slot": 1,
+          "name": "Attack Damage",
+          "image": "https://www.wildriftfire.com/images/guides/aphelios-skill-1.png",
+          "levels": [
+            1,
+            2,
+            3,
+            6
+          ]
+        },
+        {
+          "slot": 2,
+          "name": "Attack Speed",
+          "image": "https://www.wildriftfire.com/images/guides/aphelios-skill-2.png",
+          "levels": [
+            11,
+            12,
+            14,
+            15
+          ]
+        },
+        {
+          "slot": 3,
+          "name": "Lethality",
+          "image": "https://www.wildriftfire.com/images/guides/aphelios-skill-3.png",
+          "levels": [
+            4,
+            7,
+            8,
+            10
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Long Sword",
+          "image": "https://www.wildriftfire.com/images/items/long-sword.png",
+          "group": "Starting Item"
+        },
+        {
+          "name": "The Collector",
+          "image": "https://www.wildriftfire.com/images/items/the-collector.png",
+          "group": "Core Items"
+        },
+        {
+          "name": "Stormrazor",
+          "image": "https://www.wildriftfire.com/images/items/stormrazor.png",
+          "group": "Core Items"
+        },
+        {
+          "name": "Lord Dominik's Regard",
+          "image": "https://www.wildriftfire.com/images/items/lord-dominiks-regard.png",
+          "group": "Core Items"
+        },
+        {
+          "name": "Gluttonous Greaves",
+          "image": "https://www.wildriftfire.com/images/items/gluttonous-greaves.png",
+          "group": "Boots"
+        },
+        {
+          "name": "The Collector",
+          "image": "https://www.wildriftfire.com/images/items/the-collector.png",
+          "group": "Final Build"
+        },
+        {
+          "name": "Gluttonous Greaves",
+          "image": "https://www.wildriftfire.com/images/items/gluttonous-greaves.png",
+          "group": "Final Build"
+        },
+        {
+          "name": "Stormrazor",
+          "image": "https://www.wildriftfire.com/images/items/stormrazor.png",
+          "group": "Final Build"
+        },
+        {
+          "name": "Lord Dominik's Regard",
+          "image": "https://www.wildriftfire.com/images/items/lord-dominiks-regard.png",
+          "group": "Final Build"
+        },
+        {
+          "name": "Infinity Edge",
+          "image": "https://www.wildriftfire.com/images/items/infinity-edge.png",
+          "group": "Final Build"
+        },
+        {
+          "name": "Bloodthirster",
+          "image": "https://www.wildriftfire.com/images/items/bloodthirster.png",
+          "group": "Final Build"
+        },
+        {
+          "name": "Mortal Reminder",
+          "image": "https://www.wildriftfire.com/images/items/mortal-reminder.png",
+          "group": "Situational Items",
+          "condition": "vs Healing",
+          "replaces": "Lord Dominik's Regard",
+          "replacesImage": "https://www.wildriftfire.com/images/items/lord-dominiks-regard.png"
+        },
+        {
+          "name": "Mercurial Scimitar",
+          "image": "https://www.wildriftfire.com/images/items/mercurial-scimitar.png",
+          "group": "Situational Items",
+          "condition": "vs Crowd Control",
+          "replaces": "Guardian Angel",
+          "replacesImage": "https://www.wildriftfire.com/images/items/guardian-angel.png"
+        },
+        {
+          "name": "Maw of Malmortius",
+          "image": "https://www.wildriftfire.com/images/items/maw-of-malmortius.png",
+          "group": "Situational Items",
+          "condition": "vs Ability Power",
+          "replaces": "Guardian Angel",
+          "replacesImage": "https://www.wildriftfire.com/images/items/guardian-angel.png"
+        }
+      ],
+      "spells": [
+        {
+          "name": "Flash",
+          "image": "https://www.wildriftfire.com/images/summoners/flash.png"
+        },
+        {
+          "name": "Barrier",
+          "image": "https://www.wildriftfire.com/images/summoners/barrier.png"
+        }
+      ],
+      "runes": [
+        {
+          "name": "Empowerment",
+          "image": "https://www.wildriftfire.com/images/runes/empowerment.png"
+        },
+        {
+          "name": "Brutal",
+          "image": "https://www.wildriftfire.com/images/runes/brutal.png"
+        },
+        {
+          "name": "Cut Down",
+          "image": "https://www.wildriftfire.com/images/runes/cut-down.png"
+        },
+        {
+          "name": "Legend: Bloodline",
+          "image": "https://www.wildriftfire.com/images/runes/legend-bloodline.png"
+        },
+        {
+          "name": "Bone Plating",
+          "image": "https://www.wildriftfire.com/images/runes/bone-plating.png"
+        }
+      ],
+      "counteredBy": [
+        {
+          "slug": "samira",
+          "role": "duo"
+        },
+        {
+          "slug": "varus",
+          "role": "duo"
+        },
+        {
+          "slug": "ashe",
+          "role": "duo"
+        }
+      ],
+      "synergies": [
+        {
+          "slug": "braum",
+          "role": "support"
+        },
+        {
+          "slug": "thresh",
+          "role": "support"
+        },
+        {
+          "slug": "rell",
+          "role": "support"
+        }
+      ]
+    }
+  ]
+}

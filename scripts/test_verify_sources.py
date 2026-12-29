@@ -56,14 +56,17 @@ class AuditTests(unittest.TestCase):
         self.assertTrue(report.changes)
 
     def test_multiple_kayn_forms_on_homepage(self):
-        page = """<h1><span class="patch">Patch 7.3h</span></h1>
-            <div class="tier a"><a href="/guide/kayn" data-role="Jungle" data-guide-id="176"></a></div>
-            <div class="tier a"><a href="/guide/kayn" data-role="Jungle" data-guide-id="177"></a></div>"""
-        snapshot = dict(source=audit.TIERS, patch='7.3h', tiers=['A', 'S'],
-                        entries=[dict(id='kayn', role='Jungle', tier='A')], unrated=[])
+        page = """<h1><span class="patch">Patch 7.3i</span></h1>
+            <div class="tier a"><a href="/guide/kayn" data-role="Jungle" data-guide-id="177"><span>Kayn - Rhaast</span></a></div>
+            <div class="tier b"><a href="/guide/kayn" data-role="Jungle" data-guide-id="176"><span>Kayn - Shadow Assassin</span></a></div>"""
+        snapshot = dict(source=audit.TIERS, patch='7.3i', tiers=['A', 'B'],
+                        entries=[dict(id='kayn', role='Jungle', tier='A', form='Rhaast'),
+                                 dict(id='kayn', role='Jungle', tier='B', form='Shadow Assassin')], unrated=[])
         champions = [dict(slug='kayn', roles=['jungle'])]
         report = audit.Report()
         audit.verify_tiers(page, snapshot, champions, report.check)
         self.assertFalse(report.changes)
-        with self.assertRaisesRegex(ValueError, 'conflicting tiers'):
-            audit.verify_tiers(page.replace('tier a', 'tier s', 1), snapshot, champions, report.check)
+        audit.verify_tiers(page.replace('tier b', 'tier a', 1), snapshot, champions, report.check)
+        self.assertTrue(report.changes)
+        with self.assertRaisesRegex(ValueError, 'Duplicate'):
+            audit.verify_tiers(page.replace('Shadow Assassin', 'Rhaast'), snapshot, champions, report.check)

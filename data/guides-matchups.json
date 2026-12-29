@@ -5268,7 +5268,16 @@
           "linkedRole": "support"
         }
       ],
-      "synergies": []
+      "synergies": [
+        {
+          "slug": "xayah",
+          "linkedRole": "duo"
+        },
+        {
+          "slug": "miss-fortune",
+          "linkedRole": "duo"
+        }
+      ]
     },
     {
       "slug": "rammus",
@@ -6208,7 +6217,16 @@
           "linkedRole": "duo"
         }
       ],
-      "synergies": []
+      "synergies": [
+        {
+          "slug": "milio",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "braum",
+          "linkedRole": "support"
+        }
+      ]
     },
     {
       "slug": "sona",
@@ -8524,7 +8542,16 @@
           "linkedRole": "duo"
         }
       ],
-      "synergies": []
+      "synergies": [
+        {
+          "slug": "lulu",
+          "linkedRole": "support"
+        },
+        {
+          "slug": "yuumi",
+          "linkedRole": "support"
+        }
+      ]
     },
     {
       "slug": "ziggs",
@@ -8792,5 +8819,5 @@
       ]
     }
   ],
-  "verifiedOn": "2026-12-24"
+  "verifiedOn": "2026-12-29"
 }

@@ -199,3 +199,39 @@ def verify(pages, matchups, builds, check, on_error):
     # Missing guides would cause false positives on every linked champion.
     if complete:
         compare_positions(champions, graph, check)
+
+
+def preview_guide(root, slug):
+    """An explicitly unfinished, unranked guide can publish provisional picks.
+
+    Keep it out of the ranked/draft roster; verify all published fields and
+    fail once the source completes the guide instead of silently excluding it.
+    """
+    if not root.xpath('//span[contains(@class,"rank") and normalize-space()="TBD"]'):
+        raise ValueError('Preview has a published rank')
+    if not root.xpath('//h2[normalize-space()="Coming Soon"]'):
+        raise ValueError('Preview is no longer marked Coming Soon')
+    canonical, = root.xpath('//link[@rel="canonical"]/@href')
+    if canonical != ORIGIN + '/guide/' + slug:
+        raise ValueError('Unexpected preview URL')
+    patch, = set(root.xpath('//span[text()="Patch"]/following-sibling::span[1]/text()'))
+    (key, blocks), = parse_guide(root, slug)
+    _, role, form = key
+    if form:
+        raise ValueError('Unexpected preview form')
+    skill, = root.find_class('skills-mod--aphelios')
+    upgrades = []
+    for row in skill.xpath('.//ul[@data-row]'):
+        icon, = row.xpath('./li/img')
+        upgrades.append(dict(slot=int(row.get('data-row')), name=icon.get('alt'),
+                             image=urljoin(ORIGIN, icon.attrib['src']),
+                             levels=[int(li.get('level')) for li in row.xpath('./li[@class="lit"]')]))
+    if sorted(x['slot'] for x in upgrades) != [1, 2, 3] or not all(x['levels'] for x in upgrades):
+        raise ValueError('Incomplete provisional stat upgrades')
+    record = dict(slug=slug, name=root.findtext('head/title').split(' :: ')[0],
+                  sourceUrl=canonical, patch=patch, role=role, tier='TBD',
+                  status='Coming Soon', statUpgrades=upgrades)
+    record.update(recommendations(blocks))
+    for category, panel in [('counteredBy','counters'),('synergies','synergies')]:
+        record[category] = [dict(slug=target, role=lane) for target,lane,_ in opponents(blocks,panel)]
+    return record

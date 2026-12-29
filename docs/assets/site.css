@@ -1843,3 +1843,7 @@ img.card-image {
     transition: none !important;
   }
 }
+
+.card-form { color: var(--muted); font-size: .73rem; line-height: 1.2; padding-bottom: .3rem; }
+.preview-guide { margin-block: 1rem; padding: .8rem; border: 1px solid var(--line); border-radius: .5rem; }
+.preview-guide > summary { cursor: pointer; font-weight: 750; }

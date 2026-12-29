@@ -163,3 +163,37 @@ class GuideSourceTests(unittest.TestCase):
         root.xpath('//*[@data-rune-note]')[0].drop_tree()
         with self.assertRaises(ValueError):
             build_options(root, '')
+
+    def test_dashboard_only_expert_selected_runes_and_core_order(self):
+        root = html.fromstring("""<section id="build">
+          <div id="quick-pro-panel" data-build="pro">
+            <section id="runes">
+              <div class="rune-column"><a class="build-pick"><img src="/key"><span><small>Keystone</small>Key</span></a>
+                <a data-selected="true" aria-label="First, selected"><img src="/first"></a>
+                <a aria-label="Not selected"><img src="/unused"></a>
+                <a data-selected="true" aria-label="Second, selected"><img src="/second"></a>
+                <a data-selected="true" aria-label="Third, selected"><img src="/third"></a>
+              </div><div class="rune-column"><a data-selected="true" aria-label="Minor, selected"><img src="/minor"></a></div>
+            </section>
+            <details id="spells"><summary><span class="build-pick"><img src="/flash">Flash</span>
+              <span class="build-pick"><img src="/smite">Smite</span></summary></details>
+            <div id="items"><a class="build-pick"><img src="/start"><span><small>Start</small>Start item</span></a>
+              <a class="build-pick"><img src="/boots"><span><small>Boots</small>Boots item</span></a></div>
+            <ol aria-label="Core items in purchase order">
+              <li><a><img src="/a"><span>A</span></a></li>
+              <li><a><img src="/b"><span>B</span></a></li>
+              <li><a><img src="/c"><span>C</span></a></li></ol>
+            <div class="late-choices"><section><a href="/items/d"><img src="/d">D</a><a href="/items/alt"><img src="/alt">Alternative</a></section>
+              <section><a href="/items/e"><img src="/e">E</a></section></div>
+          </div>
+          <div id="quick-rates-panel" data-build="rates"><a data-selected="true"><img src="/not-expert">Different</a></div>
+          <section id="swaps"><details data-option="alt"><summary><span class="swap-pair">
+              <span data-out="d"><img src="/d"></span><span data-in="alt"><img src="/alt"></span>
+              <span>Alternative<small>for D</small></span></span><span class="swap-when">Armor</span>
+            </summary></details></section>
+        </section>""")
+        result = build_options(root, '')
+        self.assertEqual([x['name'] for x in result['runes']], ['Key','First','Second','Third','Minor'])
+        self.assertEqual([x['name'] for x in result['items']], ['Start item','Boots item','A','B','C','D','E','Alternative'])
+        self.assertEqual(result['items'][-1]['replaces'], 'D')
+        self.assertEqual(result['items'][-1]['condition'], 'Armor')

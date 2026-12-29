@@ -17,43 +17,75 @@
   ],
   "entries": [
     {
-      "id": "mordekaiser",
+      "id": "aatrox",
       "role": "Baron",
       "tier": "S+",
-      "guideId": "227",
+      "guideId": "174",
       "sourceOrder": 0,
-      "name": "Mordekaiser"
+      "name": "Aatrox"
+    },
+    {
+      "id": "ksante",
+      "role": "Baron",
+      "tier": "S+",
+      "guideId": "274",
+      "sourceOrder": 1,
+      "name": "K'Sante"
     },
     {
       "id": "ambessa",
       "role": "Baron",
       "tier": "S+",
       "guideId": "233",
-      "sourceOrder": 1,
+      "sourceOrder": 2,
       "name": "Ambessa"
+    },
+    {
+      "id": "corki",
+      "role": "Duo",
+      "tier": "S+",
+      "guideId": "98",
+      "sourceOrder": 3,
+      "name": "Corki"
+    },
+    {
+      "id": "xayah",
+      "role": "Duo",
+      "tier": "S+",
+      "guideId": "33",
+      "sourceOrder": 4,
+      "name": "Xayah"
     },
     {
       "id": "ezreal",
       "role": "Duo",
       "tier": "S+",
       "guideId": "44",
-      "sourceOrder": 2,
+      "sourceOrder": 5,
       "name": "Ezreal"
     },
     {
-      "id": "smolder",
-      "role": "Duo",
+      "id": "reksai",
+      "role": "Jungle",
       "tier": "S+",
-      "guideId": "270",
-      "sourceOrder": 3,
-      "name": "Smolder"
+      "guideId": "297",
+      "sourceOrder": 6,
+      "name": "Rek'Sai"
+    },
+    {
+      "id": "skarner",
+      "role": "Jungle",
+      "tier": "S+",
+      "guideId": "275",
+      "sourceOrder": 7,
+      "name": "Skarner"
     },
     {
       "id": "nidalee",
       "role": "Jungle",
       "tier": "S+",
       "guideId": "267",
-      "sourceOrder": 4,
+      "sourceOrder": 8,
       "name": "Nidalee"
     },
     {
@@ -61,23 +93,23 @@
       "role": "Jungle",
       "tier": "S+",
       "guideId": "58",
-      "sourceOrder": 5,
+      "sourceOrder": 9,
       "name": "Lee Sin"
     },
     {
-      "id": "shyvana",
-      "role": "Jungle",
+      "id": "syndra",
+      "role": "Mid",
       "tier": "S+",
-      "guideId": "70",
-      "sourceOrder": 6,
-      "name": "Shyvana"
+      "guideId": "215",
+      "sourceOrder": 10,
+      "name": "Syndra"
     },
     {
       "id": "orianna",
       "role": "Mid",
       "tier": "S+",
       "guideId": "67",
-      "sourceOrder": 7,
+      "sourceOrder": 11,
       "name": "Orianna"
     },
     {
@@ -85,15 +117,63 @@
       "role": "Mid",
       "tier": "S+",
       "guideId": "295",
-      "sourceOrder": 8,
+      "sourceOrder": 12,
       "name": "Hwei"
+    },
+    {
+      "id": "braum",
+      "role": "Support",
+      "tier": "S+",
+      "guideId": "37",
+      "sourceOrder": 13,
+      "name": "Braum"
+    },
+    {
+      "id": "karma",
+      "role": "Support",
+      "tier": "S+",
+      "guideId": "151",
+      "sourceOrder": 14,
+      "name": "Karma"
+    },
+    {
+      "id": "senna",
+      "role": "Support",
+      "tier": "S+",
+      "guideId": "107",
+      "sourceOrder": 15,
+      "name": "Senna"
+    },
+    {
+      "id": "rakan",
+      "role": "Support",
+      "tier": "S+",
+      "guideId": "68",
+      "sourceOrder": 16,
+      "name": "Rakan"
+    },
+    {
+      "id": "talon",
+      "role": "Jungle",
+      "tier": "S",
+      "guideId": "218",
+      "sourceOrder": 17,
+      "name": "Talon"
+    },
+    {
+      "id": "shyvana",
+      "role": "Jungle",
+      "tier": "S",
+      "guideId": "70",
+      "sourceOrder": 18,
+      "name": "Shyvana"
     },
     {
       "id": "sylas",
       "role": "Jungle",
       "tier": "S",
       "guideId": "299",
-      "sourceOrder": 9,
+      "sourceOrder": 19,
       "name": "Sylas"
     },
     {
@@ -101,7 +181,7 @@
       "role": "Jungle",
       "tier": "S",
       "guideId": "282",
-      "sourceOrder": 10,
+      "sourceOrder": 20,
       "name": "Gwen"
     },
     {
@@ -109,31 +189,15 @@
       "role": "Jungle",
       "tier": "S",
       "guideId": "90",
-      "sourceOrder": 11,
+      "sourceOrder": 21,
       "name": "Rammus"
-    },
-    {
-      "id": "nocturne",
-      "role": "Jungle",
-      "tier": "S",
-      "guideId": "246",
-      "sourceOrder": 12,
-      "name": "Nocturne"
-    },
-    {
-      "id": "skarner",
-      "role": "Jungle",
-      "tier": "S",
-      "guideId": "275",
-      "sourceOrder": 13,
-      "name": "Skarner"
     },
     {
       "id": "chogath",
       "role": "Jungle",
       "tier": "S",
       "guideId": "294",
-      "sourceOrder": 14,
+      "sourceOrder": 22,
       "name": "Cho'Gath"
     },
     {
@@ -141,23 +205,15 @@
       "role": "Jungle",
       "tier": "S",
       "guideId": "234",
-      "sourceOrder": 15,
+      "sourceOrder": 23,
       "name": "Ambessa"
-    },
-    {
-      "id": "zed",
-      "role": "Jungle",
-      "tier": "S",
-      "guideId": "188",
-      "sourceOrder": 16,
-      "name": "Zed"
     },
     {
       "id": "lillia",
       "role": "Jungle",
       "tier": "S",
       "guideId": "178",
-      "sourceOrder": 17,
+      "sourceOrder": 24,
       "name": "Lillia"
     },
     {
@@ -165,7 +221,7 @@
       "role": "Jungle",
       "tier": "S",
       "guideId": "205",
-      "sourceOrder": 18,
+      "sourceOrder": 25,
       "name": "Hecarim"
     },
     {
@@ -173,23 +229,31 @@
       "role": "Jungle",
       "tier": "S",
       "guideId": "51",
-      "sourceOrder": 19,
+      "sourceOrder": 26,
       "name": "Jarvan IV"
     },
     {
-      "id": "syndra",
+      "id": "swain",
       "role": "Mid",
       "tier": "S",
-      "guideId": "215",
-      "sourceOrder": 20,
-      "name": "Syndra"
+      "guideId": "200",
+      "sourceOrder": 27,
+      "name": "Swain"
+    },
+    {
+      "id": "zoe",
+      "role": "Mid",
+      "tier": "S",
+      "guideId": "185",
+      "sourceOrder": 28,
+      "name": "Zoe"
     },
     {
       "id": "akali",
       "role": "Mid",
       "tier": "S",
       "guideId": "96",
-      "sourceOrder": 21,
+      "sourceOrder": 29,
       "name": "Akali"
     },
     {
@@ -197,7 +261,7 @@
       "role": "Mid",
       "tier": "S",
       "guideId": "261",
-      "sourceOrder": 22,
+      "sourceOrder": 30,
       "name": "Aurora"
     },
     {
@@ -205,7 +269,7 @@
       "role": "Mid",
       "tier": "S",
       "guideId": "235",
-      "sourceOrder": 23,
+      "sourceOrder": 31,
       "name": "Viktor"
     },
     {
@@ -213,7 +277,7 @@
       "role": "Mid",
       "tier": "S",
       "guideId": "226",
-      "sourceOrder": 24,
+      "sourceOrder": 32,
       "name": "Lissandra"
     },
     {
@@ -221,7 +285,7 @@
       "role": "Mid",
       "tier": "S",
       "guideId": "25",
-      "sourceOrder": 25,
+      "sourceOrder": 33,
       "name": "Ahri"
     },
     {
@@ -229,7 +293,7 @@
       "role": "Mid",
       "tier": "S",
       "guideId": "36",
-      "sourceOrder": 26,
+      "sourceOrder": 34,
       "name": "Annie"
     },
     {
@@ -237,7 +301,7 @@
       "role": "Mid",
       "tier": "S",
       "guideId": "89",
-      "sourceOrder": 27,
+      "sourceOrder": 35,
       "name": "Galio"
     },
     {
@@ -245,31 +309,39 @@
       "role": "Mid",
       "tier": "S",
       "guideId": "276",
-      "sourceOrder": 28,
+      "sourceOrder": 36,
       "name": "Taliyah"
     },
     {
-      "id": "aatrox",
+      "id": "jayce",
       "role": "Baron",
       "tier": "S",
-      "guideId": "174",
-      "sourceOrder": 29,
-      "name": "Aatrox"
+      "guideId": "123",
+      "sourceOrder": 37,
+      "name": "Jayce"
     },
     {
-      "id": "garen",
+      "id": "camille",
       "role": "Baron",
       "tier": "S",
-      "guideId": "47",
-      "sourceOrder": 30,
-      "name": "Garen"
+      "guideId": "38",
+      "sourceOrder": 38,
+      "name": "Camille"
+    },
+    {
+      "id": "mordekaiser",
+      "role": "Baron",
+      "tier": "S",
+      "guideId": "227",
+      "sourceOrder": 39,
+      "name": "Mordekaiser"
     },
     {
       "id": "shen",
       "role": "Baron",
       "tier": "S",
       "guideId": "149",
-      "sourceOrder": 31,
+      "sourceOrder": 40,
       "name": "Shen"
     },
     {
@@ -277,31 +349,15 @@
       "role": "Baron",
       "tier": "S",
       "guideId": "61",
-      "sourceOrder": 32,
+      "sourceOrder": 41,
       "name": "Malphite"
-    },
-    {
-      "id": "ksante",
-      "role": "Baron",
-      "tier": "S",
-      "guideId": "274",
-      "sourceOrder": 33,
-      "name": "K'Sante"
-    },
-    {
-      "id": "gwen",
-      "role": "Baron",
-      "tier": "S",
-      "guideId": "166",
-      "sourceOrder": 34,
-      "name": "Gwen"
     },
     {
       "id": "jax",
       "role": "Baron",
       "tier": "S",
       "guideId": "52",
-      "sourceOrder": 35,
+      "sourceOrder": 42,
       "name": "Jax"
     },
     {
@@ -309,7 +365,7 @@
       "role": "Jungle",
       "tier": "S",
       "guideId": "32",
-      "sourceOrder": 36,
+      "sourceOrder": 43,
       "name": "Amumu"
     },
     {
@@ -317,23 +373,39 @@
       "role": "Mid",
       "tier": "S",
       "guideId": "160",
-      "sourceOrder": 37,
+      "sourceOrder": 44,
       "name": "Kassadin"
     },
     {
-      "id": "corki",
+      "id": "yunara",
       "role": "Duo",
       "tier": "S",
-      "guideId": "98",
-      "sourceOrder": 38,
-      "name": "Corki"
+      "guideId": "278",
+      "sourceOrder": 45,
+      "name": "Yunara"
+    },
+    {
+      "id": "varus",
+      "role": "Duo",
+      "tier": "S",
+      "guideId": "78",
+      "sourceOrder": 46,
+      "name": "Varus"
+    },
+    {
+      "id": "smolder",
+      "role": "Duo",
+      "tier": "S",
+      "guideId": "270",
+      "sourceOrder": 47,
+      "name": "Smolder"
     },
     {
       "id": "sivir",
       "role": "Duo",
       "tier": "S",
       "guideId": "210",
-      "sourceOrder": 39,
+      "sourceOrder": 48,
       "name": "Sivir"
     },
     {
@@ -341,7 +413,7 @@
       "role": "Duo",
       "tier": "S",
       "guideId": "186",
-      "sourceOrder": 40,
+      "sourceOrder": 49,
       "name": "Zeri"
     },
     {
@@ -349,71 +421,31 @@
       "role": "Duo",
       "tier": "S",
       "guideId": "55",
-      "sourceOrder": 41,
+      "sourceOrder": 50,
       "name": "Kai'Sa"
-    },
-    {
-      "id": "xayah",
-      "role": "Duo",
-      "tier": "S",
-      "guideId": "33",
-      "sourceOrder": 42,
-      "name": "Xayah"
-    },
-    {
-      "id": "kogmaw",
-      "role": "Duo",
-      "tier": "S",
-      "guideId": "266",
-      "sourceOrder": 43,
-      "name": "Kog'Maw"
     },
     {
       "id": "lulu",
       "role": "Support",
       "tier": "S",
       "guideId": "59",
-      "sourceOrder": 44,
+      "sourceOrder": 51,
       "name": "Lulu"
-    },
-    {
-      "id": "senna",
-      "role": "Support",
-      "tier": "S",
-      "guideId": "107",
-      "sourceOrder": 45,
-      "name": "Senna"
     },
     {
       "id": "galio",
       "role": "Support",
       "tier": "S",
       "guideId": "99",
-      "sourceOrder": 46,
+      "sourceOrder": 52,
       "name": "Galio"
-    },
-    {
-      "id": "leona",
-      "role": "Support",
-      "tier": "S",
-      "guideId": "87",
-      "sourceOrder": 47,
-      "name": "Leona"
-    },
-    {
-      "id": "rakan",
-      "role": "Support",
-      "tier": "S",
-      "guideId": "68",
-      "sourceOrder": 48,
-      "name": "Rakan"
     },
     {
       "id": "rell",
       "role": "Support",
       "tier": "S",
       "guideId": "268",
-      "sourceOrder": 49,
+      "sourceOrder": 53,
       "name": "Rell"
     },
     {
@@ -421,7 +453,7 @@
       "role": "Support",
       "tier": "S",
       "guideId": "203",
-      "sourceOrder": 50,
+      "sourceOrder": 54,
       "name": "Ornn"
     },
     {
@@ -429,7 +461,7 @@
       "role": "Support",
       "tier": "S",
       "guideId": "73",
-      "sourceOrder": 51,
+      "sourceOrder": 55,
       "name": "Soraka"
     },
     {
@@ -437,23 +469,15 @@
       "role": "Support",
       "tier": "S",
       "guideId": "72",
-      "sourceOrder": 52,
+      "sourceOrder": 56,
       "name": "Sona"
-    },
-    {
-      "id": "braum",
-      "role": "Support",
-      "tier": "S",
-      "guideId": "37",
-      "sourceOrder": 53,
-      "name": "Braum"
     },
     {
       "id": "nami",
       "role": "Support",
       "tier": "S",
       "guideId": "64",
-      "sourceOrder": 54,
+      "sourceOrder": 57,
       "name": "Nami"
     },
     {
@@ -461,7 +485,7 @@
       "role": "Support",
       "tier": "S",
       "guideId": "112",
-      "sourceOrder": 55,
+      "sourceOrder": 58,
       "name": "Thresh"
     },
     {
@@ -469,7 +493,7 @@
       "role": "Baron",
       "tier": "S",
       "guideId": "242",
-      "sourceOrder": 56,
+      "sourceOrder": 59,
       "name": "Poppy"
     },
     {
@@ -477,7 +501,7 @@
       "role": "Jungle",
       "tier": "S",
       "guideId": "115",
-      "sourceOrder": 57,
+      "sourceOrder": 60,
       "name": "Nunu & Willump"
     },
     {
@@ -485,7 +509,7 @@
       "role": "Support",
       "tier": "S",
       "guideId": "258",
-      "sourceOrder": 58,
+      "sourceOrder": 61,
       "name": "Zilean"
     },
     {
@@ -493,31 +517,31 @@
       "role": "Jungle",
       "tier": "S",
       "guideId": "155",
-      "sourceOrder": 59,
+      "sourceOrder": 62,
       "name": "Ekko"
     },
     {
-      "id": "ornn",
+      "id": "gwen",
       "role": "Baron",
       "tier": "S",
-      "guideId": "196",
-      "sourceOrder": 60,
-      "name": "Ornn"
+      "guideId": "166",
+      "sourceOrder": 63,
+      "name": "Gwen"
     },
     {
-      "id": "reksai",
-      "role": "Jungle",
-      "tier": "S",
-      "guideId": "297",
-      "sourceOrder": 61,
-      "name": "Rek'Sai"
+      "id": "katarina",
+      "role": "Mid",
+      "tier": "A",
+      "guideId": "56",
+      "sourceOrder": 64,
+      "name": "Katarina"
     },
     {
       "id": "fizz",
       "role": "Mid",
       "tier": "A",
       "guideId": "46",
-      "sourceOrder": 62,
+      "sourceOrder": 65,
       "name": "Fizz"
     },
     {
@@ -525,7 +549,7 @@
       "role": "Mid",
       "tier": "A",
       "guideId": "207",
-      "sourceOrder": 63,
+      "sourceOrder": 66,
       "name": "Vladimir"
     },
     {
@@ -533,23 +557,15 @@
       "role": "Mid",
       "tier": "A",
       "guideId": "29",
-      "sourceOrder": 64,
+      "sourceOrder": 67,
       "name": "Aurelion Sol"
-    },
-    {
-      "id": "swain",
-      "role": "Mid",
-      "tier": "A",
-      "guideId": "200",
-      "sourceOrder": 65,
-      "name": "Swain"
     },
     {
       "id": "velkoz",
       "role": "Mid",
       "tier": "A",
       "guideId": "264",
-      "sourceOrder": 66,
+      "sourceOrder": 68,
       "name": "Vel'Koz"
     },
     {
@@ -557,7 +573,7 @@
       "role": "Mid",
       "tier": "A",
       "guideId": "118",
-      "sourceOrder": 67,
+      "sourceOrder": 69,
       "name": "Veigar"
     },
     {
@@ -565,7 +581,7 @@
       "role": "Mid",
       "tier": "A",
       "guideId": "245",
-      "sourceOrder": 68,
+      "sourceOrder": 70,
       "name": "Ryze"
     },
     {
@@ -573,7 +589,7 @@
       "role": "Mid",
       "tier": "A",
       "guideId": "172",
-      "sourceOrder": 69,
+      "sourceOrder": 71,
       "name": "Vex"
     },
     {
@@ -581,7 +597,7 @@
       "role": "Mid",
       "tier": "A",
       "guideId": "163",
-      "sourceOrder": 70,
+      "sourceOrder": 72,
       "name": "Kennen"
     },
     {
@@ -589,23 +605,15 @@
       "role": "Mid",
       "tier": "A",
       "guideId": "154",
-      "sourceOrder": 71,
+      "sourceOrder": 73,
       "name": "Ekko"
-    },
-    {
-      "id": "heimerdinger",
-      "role": "Mid",
-      "tier": "A",
-      "guideId": "230",
-      "sourceOrder": 72,
-      "name": "Heimerdinger"
     },
     {
       "id": "jayce",
       "role": "Mid",
       "tier": "A",
       "guideId": "124",
-      "sourceOrder": 73,
+      "sourceOrder": 74,
       "name": "Jayce"
     },
     {
@@ -613,7 +621,7 @@
       "role": "Mid",
       "tier": "A",
       "guideId": "77",
-      "sourceOrder": 74,
+      "sourceOrder": 75,
       "name": "Twisted Fate"
     },
     {
@@ -621,16 +629,8 @@
       "role": "Mid",
       "tier": "A",
       "guideId": "167",
-      "sourceOrder": 75,
-      "name": "Yone"
-    },
-    {
-      "id": "zoe",
-      "role": "Mid",
-      "tier": "A",
-      "guideId": "185",
       "sourceOrder": 76,
-      "name": "Zoe"
+      "name": "Yone"
     },
     {
       "id": "morgana",
@@ -641,19 +641,43 @@
       "name": "Morgana"
     },
     {
-      "id": "brand",
-      "role": "Mid",
+      "id": "singed",
+      "role": "Baron",
       "tier": "A",
-      "guideId": "114",
+      "guideId": "71",
       "sourceOrder": 78,
-      "name": "Brand"
+      "name": "Singed"
+    },
+    {
+      "id": "sion",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "161",
+      "sourceOrder": 79,
+      "name": "Sion"
+    },
+    {
+      "id": "ornn",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "196",
+      "sourceOrder": 80,
+      "name": "Ornn"
+    },
+    {
+      "id": "garen",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "47",
+      "sourceOrder": 81,
+      "name": "Garen"
     },
     {
       "id": "akali",
       "role": "Baron",
       "tier": "A",
       "guideId": "34",
-      "sourceOrder": 79,
+      "sourceOrder": 82,
       "name": "Akali"
     },
     {
@@ -661,7 +685,7 @@
       "role": "Baron",
       "tier": "A",
       "guideId": "238",
-      "sourceOrder": 80,
+      "sourceOrder": 83,
       "name": "Rumble"
     },
     {
@@ -669,7 +693,7 @@
       "role": "Baron",
       "tier": "A",
       "guideId": "94",
-      "sourceOrder": 81,
+      "sourceOrder": 84,
       "name": "Riven"
     },
     {
@@ -677,7 +701,7 @@
       "role": "Baron",
       "tier": "A",
       "guideId": "292",
-      "sourceOrder": 82,
+      "sourceOrder": 85,
       "name": "Cho'Gath"
     },
     {
@@ -685,23 +709,15 @@
       "role": "Baron",
       "tier": "A",
       "guideId": "93",
-      "sourceOrder": 83,
+      "sourceOrder": 86,
       "name": "Renekton"
-    },
-    {
-      "id": "jayce",
-      "role": "Baron",
-      "tier": "A",
-      "guideId": "123",
-      "sourceOrder": 84,
-      "name": "Jayce"
     },
     {
       "id": "wukong",
       "role": "Baron",
       "tier": "A",
       "guideId": "103",
-      "sourceOrder": 85,
+      "sourceOrder": 87,
       "name": "Wukong"
     },
     {
@@ -709,32 +725,16 @@
       "role": "Baron",
       "tier": "A",
       "guideId": "187",
-      "sourceOrder": 86,
+      "sourceOrder": 88,
       "name": "Yone"
-    },
-    {
-      "id": "camille",
-      "role": "Baron",
-      "tier": "A",
-      "guideId": "38",
-      "sourceOrder": 87,
-      "name": "Camille"
     },
     {
       "id": "gnar",
       "role": "Baron",
       "tier": "A",
       "guideId": "239",
-      "sourceOrder": 88,
-      "name": "Gnar"
-    },
-    {
-      "id": "volibear",
-      "role": "Baron",
-      "tier": "A",
-      "guideId": "198",
       "sourceOrder": 89,
-      "name": "Volibear"
+      "name": "Gnar"
     },
     {
       "id": "darius",
@@ -745,11 +745,35 @@
       "name": "Darius"
     },
     {
+      "id": "zyra",
+      "role": "Support",
+      "tier": "A",
+      "guideId": "212",
+      "sourceOrder": 91,
+      "name": "Zyra"
+    },
+    {
+      "id": "alistar",
+      "role": "Support",
+      "tier": "A",
+      "guideId": "35",
+      "sourceOrder": 92,
+      "name": "Alistar"
+    },
+    {
+      "id": "leona",
+      "role": "Support",
+      "tier": "A",
+      "guideId": "87",
+      "sourceOrder": 93,
+      "name": "Leona"
+    },
+    {
       "id": "janna",
       "role": "Support",
       "tier": "A",
       "guideId": "50",
-      "sourceOrder": 91,
+      "sourceOrder": 94,
       "name": "Janna"
     },
     {
@@ -757,7 +781,7 @@
       "role": "Support",
       "tier": "A",
       "guideId": "128",
-      "sourceOrder": 92,
+      "sourceOrder": 95,
       "name": "Morgana"
     },
     {
@@ -765,7 +789,7 @@
       "role": "Support",
       "tier": "A",
       "guideId": "157",
-      "sourceOrder": 93,
+      "sourceOrder": 96,
       "name": "Pyke"
     },
     {
@@ -773,7 +797,7 @@
       "role": "Support",
       "tier": "A",
       "guideId": "263",
-      "sourceOrder": 94,
+      "sourceOrder": 97,
       "name": "Bard"
     },
     {
@@ -781,7 +805,7 @@
       "role": "Support",
       "tier": "A",
       "guideId": "228",
-      "sourceOrder": 95,
+      "sourceOrder": 98,
       "name": "Milio"
     },
     {
@@ -789,7 +813,7 @@
       "role": "Support",
       "tier": "A",
       "guideId": "156",
-      "sourceOrder": 96,
+      "sourceOrder": 99,
       "name": "Nautilus"
     },
     {
@@ -797,7 +821,7 @@
       "role": "Support",
       "tier": "A",
       "guideId": "69",
-      "sourceOrder": 97,
+      "sourceOrder": 100,
       "name": "Seraphine"
     },
     {
@@ -805,31 +829,55 @@
       "role": "Mid",
       "tier": "A",
       "guideId": "262",
-      "sourceOrder": 98,
+      "sourceOrder": 101,
       "name": "Teemo"
     },
     {
-      "id": "teemo",
-      "role": "Baron",
-      "tier": "A",
-      "guideId": "74",
-      "sourceOrder": 99,
-      "name": "Teemo"
-    },
-    {
-      "id": "dr-mundo",
+      "id": "fizz",
       "role": "Jungle",
       "tier": "A",
-      "guideId": "281",
-      "sourceOrder": 100,
-      "name": "Dr. Mundo"
+      "guideId": "240",
+      "sourceOrder": 102,
+      "name": "Fizz"
+    },
+    {
+      "id": "jax",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "283",
+      "sourceOrder": 103,
+      "name": "Jax"
+    },
+    {
+      "id": "viego",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "219",
+      "sourceOrder": 104,
+      "name": "Viego"
+    },
+    {
+      "id": "nocturne",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "246",
+      "sourceOrder": 105,
+      "name": "Nocturne"
+    },
+    {
+      "id": "zed",
+      "role": "Jungle",
+      "tier": "A",
+      "guideId": "188",
+      "sourceOrder": 106,
+      "name": "Zed"
     },
     {
       "id": "darius",
       "role": "Jungle",
       "tier": "A",
       "guideId": "280",
-      "sourceOrder": 101,
+      "sourceOrder": 107,
       "name": "Darius"
     },
     {
@@ -837,7 +885,7 @@
       "role": "Jungle",
       "tier": "A",
       "guideId": "293",
-      "sourceOrder": 102,
+      "sourceOrder": 108,
       "name": "Camille"
     },
     {
@@ -845,7 +893,7 @@
       "role": "Jungle",
       "tier": "A",
       "guideId": "208",
-      "sourceOrder": 103,
+      "sourceOrder": 109,
       "name": "Fiddlesticks"
     },
     {
@@ -853,7 +901,7 @@
       "role": "Jungle",
       "tier": "A",
       "guideId": "222",
-      "sourceOrder": 104,
+      "sourceOrder": 110,
       "name": "Nilah"
     },
     {
@@ -861,7 +909,7 @@
       "role": "Jungle",
       "tier": "A",
       "guideId": "110",
-      "sourceOrder": 105,
+      "sourceOrder": 111,
       "name": "Pantheon"
     },
     {
@@ -869,7 +917,7 @@
       "role": "Jungle",
       "tier": "A",
       "guideId": "173",
-      "sourceOrder": 106,
+      "sourceOrder": 112,
       "name": "Warwick"
     },
     {
@@ -877,7 +925,7 @@
       "role": "Jungle",
       "tier": "A",
       "guideId": "170",
-      "sourceOrder": 107,
+      "sourceOrder": 113,
       "name": "Diana"
     },
     {
@@ -885,7 +933,7 @@
       "role": "Jungle",
       "tier": "A",
       "guideId": "80",
-      "sourceOrder": 108,
+      "sourceOrder": 114,
       "name": "Vi"
     },
     {
@@ -893,7 +941,7 @@
       "role": "Jungle",
       "tier": "A",
       "guideId": "66",
-      "sourceOrder": 109,
+      "sourceOrder": 115,
       "name": "Olaf"
     },
     {
@@ -901,7 +949,7 @@
       "role": "Jungle",
       "tier": "A",
       "guideId": "82",
-      "sourceOrder": 110,
+      "sourceOrder": 116,
       "name": "Xin Zhao"
     },
     {
@@ -909,7 +957,7 @@
       "role": "Jungle",
       "tier": "A",
       "guideId": "91",
-      "sourceOrder": 111,
+      "sourceOrder": 117,
       "name": "Rengar"
     },
     {
@@ -917,31 +965,15 @@
       "role": "Jungle",
       "tier": "A",
       "guideId": "92",
-      "sourceOrder": 112,
+      "sourceOrder": 118,
       "name": "Kha'Zix"
-    },
-    {
-      "id": "wukong",
-      "role": "Jungle",
-      "tier": "A",
-      "guideId": "81",
-      "sourceOrder": 113,
-      "name": "Wukong"
-    },
-    {
-      "id": "talon",
-      "role": "Jungle",
-      "tier": "A",
-      "guideId": "218",
-      "sourceOrder": 114,
-      "name": "Talon"
     },
     {
       "id": "zyra",
       "role": "Mid",
       "tier": "A",
       "guideId": "213",
-      "sourceOrder": 115,
+      "sourceOrder": 119,
       "name": "Zyra"
     },
     {
@@ -949,7 +981,7 @@
       "role": "Mid",
       "tier": "A",
       "guideId": "84",
-      "sourceOrder": 116,
+      "sourceOrder": 120,
       "name": "Zed"
     },
     {
@@ -957,7 +989,7 @@
       "role": "Mid",
       "tier": "A",
       "guideId": "272",
-      "sourceOrder": 117,
+      "sourceOrder": 121,
       "name": "Norra"
     },
     {
@@ -965,7 +997,7 @@
       "role": "Baron",
       "tier": "A",
       "guideId": "136",
-      "sourceOrder": 118,
+      "sourceOrder": 122,
       "name": "Sett"
     },
     {
@@ -973,23 +1005,15 @@
       "role": "Baron",
       "tier": "A",
       "guideId": "135",
-      "sourceOrder": 119,
+      "sourceOrder": 123,
       "name": "Olaf"
-    },
-    {
-      "id": "karma",
-      "role": "Support",
-      "tier": "A",
-      "guideId": "151",
-      "sourceOrder": 120,
-      "name": "Karma"
     },
     {
       "id": "vayne",
       "role": "Baron",
       "tier": "A",
       "guideId": "287",
-      "sourceOrder": 121,
+      "sourceOrder": 124,
       "name": "Vayne"
     },
     {
@@ -997,7 +1021,7 @@
       "role": "Jungle",
       "tier": "A",
       "guideId": "217",
-      "sourceOrder": 122,
+      "sourceOrder": 125,
       "name": "Kindred"
     },
     {
@@ -1005,23 +1029,23 @@
       "role": "Jungle",
       "tier": "A",
       "guideId": "120",
-      "sourceOrder": 123,
+      "sourceOrder": 126,
       "name": "Riven"
     },
     {
-      "id": "miss-fortune",
+      "id": "kogmaw",
       "role": "Duo",
       "tier": "A",
-      "guideId": "63",
-      "sourceOrder": 124,
-      "name": "Miss Fortune"
+      "guideId": "266",
+      "sourceOrder": 127,
+      "name": "Kog'Maw"
     },
     {
       "id": "ashe",
       "role": "Duo",
       "tier": "A",
       "guideId": "30",
-      "sourceOrder": 125,
+      "sourceOrder": 128,
       "name": "Ashe"
     },
     {
@@ -1029,7 +1053,7 @@
       "role": "Duo",
       "tier": "A",
       "guideId": "189",
-      "sourceOrder": 126,
+      "sourceOrder": 129,
       "name": "Twitch"
     },
     {
@@ -1037,63 +1061,31 @@
       "role": "Duo",
       "tier": "A",
       "guideId": "162",
-      "sourceOrder": 127,
+      "sourceOrder": 130,
       "name": "Samira"
-    },
-    {
-      "id": "varus",
-      "role": "Duo",
-      "tier": "A",
-      "guideId": "78",
-      "sourceOrder": 128,
-      "name": "Varus"
     },
     {
       "id": "senna",
       "role": "Duo",
       "tier": "A",
       "guideId": "296",
-      "sourceOrder": 129,
+      "sourceOrder": 131,
       "name": "Senna"
-    },
-    {
-      "id": "yunara",
-      "role": "Duo",
-      "tier": "A",
-      "guideId": "278",
-      "sourceOrder": 130,
-      "name": "Yunara"
     },
     {
       "id": "vayne",
       "role": "Duo",
       "tier": "A",
       "guideId": "79",
-      "sourceOrder": 131,
-      "name": "Vayne"
-    },
-    {
-      "id": "jinx",
-      "role": "Duo",
-      "tier": "A",
-      "guideId": "54",
       "sourceOrder": 132,
-      "name": "Jinx"
-    },
-    {
-      "id": "blitzcrank",
-      "role": "Support",
-      "tier": "A",
-      "guideId": "31",
-      "sourceOrder": 133,
-      "name": "Blitzcrank"
+      "name": "Vayne"
     },
     {
       "id": "fiora",
       "role": "Baron",
       "tier": "A",
       "guideId": "45",
-      "sourceOrder": 134,
+      "sourceOrder": 133,
       "name": "Fiora"
     },
     {
@@ -1101,31 +1093,24 @@
       "role": "Baron",
       "tier": "A",
       "guideId": "57",
-      "sourceOrder": 135,
+      "sourceOrder": 134,
       "name": "Kennen"
-    },
-    {
-      "id": "evelynn",
-      "role": "Jungle",
-      "tier": "A",
-      "guideId": "43",
-      "sourceOrder": 136,
-      "name": "Evelynn"
     },
     {
       "id": "kayn",
       "role": "Jungle",
       "tier": "A",
-      "guideId": "176",
-      "sourceOrder": 137,
-      "name": "Kayn"
+      "guideId": "177",
+      "sourceOrder": 135,
+      "name": "Kayn",
+      "form": "Rhaast"
     },
     {
       "id": "maokai",
       "role": "Support",
       "tier": "A",
       "guideId": "225",
-      "sourceOrder": 138,
+      "sourceOrder": 136,
       "name": "Maokai"
     },
     {
@@ -1133,7 +1118,7 @@
       "role": "Duo",
       "tier": "A",
       "guideId": "75",
-      "sourceOrder": 139,
+      "sourceOrder": 137,
       "name": "Tristana"
     },
     {
@@ -1141,7 +1126,7 @@
       "role": "Duo",
       "tier": "A",
       "guideId": "53",
-      "sourceOrder": 140,
+      "sourceOrder": 138,
       "name": "Jhin"
     },
     {
@@ -1149,15 +1134,39 @@
       "role": "Mid",
       "tier": "A",
       "guideId": "298",
-      "sourceOrder": 141,
+      "sourceOrder": 139,
       "name": "Sylas"
+    },
+    {
+      "id": "volibear",
+      "role": "Baron",
+      "tier": "A",
+      "guideId": "198",
+      "sourceOrder": 140,
+      "name": "Volibear"
+    },
+    {
+      "id": "brand",
+      "role": "Mid",
+      "tier": "B",
+      "guideId": "114",
+      "sourceOrder": 141,
+      "name": "Brand"
+    },
+    {
+      "id": "heimerdinger",
+      "role": "Mid",
+      "tier": "B",
+      "guideId": "230",
+      "sourceOrder": 142,
+      "name": "Heimerdinger"
     },
     {
       "id": "yasuo",
       "role": "Mid",
       "tier": "B",
       "guideId": "83",
-      "sourceOrder": 142,
+      "sourceOrder": 143,
       "name": "Yasuo"
     },
     {
@@ -1165,16 +1174,8 @@
       "role": "Mid",
       "tier": "B",
       "guideId": "86",
-      "sourceOrder": 143,
-      "name": "Diana"
-    },
-    {
-      "id": "katarina",
-      "role": "Mid",
-      "tier": "B",
-      "guideId": "56",
       "sourceOrder": 144,
-      "name": "Katarina"
+      "name": "Diana"
     },
     {
       "id": "ziggs",
@@ -1193,12 +1194,12 @@
       "name": "Akshan"
     },
     {
-      "id": "yuumi",
+      "id": "blitzcrank",
       "role": "Support",
       "tier": "B",
-      "guideId": "144",
+      "guideId": "31",
       "sourceOrder": 147,
-      "name": "Yuumi"
+      "name": "Blitzcrank"
     },
     {
       "id": "lux",
@@ -1209,27 +1210,11 @@
       "name": "Lux"
     },
     {
-      "id": "zyra",
-      "role": "Support",
-      "tier": "B",
-      "guideId": "212",
-      "sourceOrder": 149,
-      "name": "Zyra"
-    },
-    {
-      "id": "alistar",
-      "role": "Support",
-      "tier": "B",
-      "guideId": "35",
-      "sourceOrder": 150,
-      "name": "Alistar"
-    },
-    {
       "id": "brand",
       "role": "Support",
       "tier": "B",
       "guideId": "223",
-      "sourceOrder": 151,
+      "sourceOrder": 149,
       "name": "Brand"
     },
     {
@@ -1237,31 +1222,56 @@
       "role": "Mid",
       "tier": "B",
       "guideId": "100",
-      "sourceOrder": 152,
+      "sourceOrder": 150,
       "name": "Lux"
+    },
+    {
+      "id": "evelynn",
+      "role": "Jungle",
+      "tier": "B",
+      "guideId": "43",
+      "sourceOrder": 151,
+      "name": "Evelynn"
+    },
+    {
+      "id": "wukong",
+      "role": "Jungle",
+      "tier": "B",
+      "guideId": "81",
+      "sourceOrder": 152,
+      "name": "Wukong"
+    },
+    {
+      "id": "dr-mundo",
+      "role": "Jungle",
+      "tier": "B",
+      "guideId": "281",
+      "sourceOrder": 153,
+      "name": "Dr. Mundo"
+    },
+    {
+      "id": "kayn",
+      "role": "Jungle",
+      "tier": "B",
+      "guideId": "176",
+      "sourceOrder": 154,
+      "name": "Kayn",
+      "form": "Shadow Assassin"
     },
     {
       "id": "volibear",
       "role": "Jungle",
       "tier": "B",
       "guideId": "199",
-      "sourceOrder": 153,
+      "sourceOrder": 155,
       "name": "Volibear"
-    },
-    {
-      "id": "tryndamere",
-      "role": "Jungle",
-      "tier": "B",
-      "guideId": "76",
-      "sourceOrder": 154,
-      "name": "Tryndamere"
     },
     {
       "id": "aatrox",
       "role": "Jungle",
       "tier": "B",
       "guideId": "179",
-      "sourceOrder": 155,
+      "sourceOrder": 156,
       "name": "Aatrox"
     },
     {
@@ -1269,32 +1279,24 @@
       "role": "Jungle",
       "tier": "B",
       "guideId": "182",
-      "sourceOrder": 156,
-      "name": "Yone"
-    },
-    {
-      "id": "fizz",
-      "role": "Jungle",
-      "tier": "B",
-      "guideId": "240",
       "sourceOrder": 157,
-      "name": "Fizz"
-    },
-    {
-      "id": "viego",
-      "role": "Jungle",
-      "tier": "B",
-      "guideId": "219",
-      "sourceOrder": 158,
-      "name": "Viego"
+      "name": "Yone"
     },
     {
       "id": "gragas",
       "role": "Jungle",
       "tier": "B",
       "guideId": "146",
-      "sourceOrder": 159,
+      "sourceOrder": 158,
       "name": "Gragas"
+    },
+    {
+      "id": "yuumi",
+      "role": "Support",
+      "tier": "B",
+      "guideId": "144",
+      "sourceOrder": 159,
+      "name": "Yuumi"
     },
     {
       "id": "velkoz",
@@ -1305,20 +1307,20 @@
       "name": "Vel'Koz"
     },
     {
+      "id": "jinx",
+      "role": "Duo",
+      "tier": "B",
+      "guideId": "54",
+      "sourceOrder": 161,
+      "name": "Jinx"
+    },
+    {
       "id": "caitlyn",
       "role": "Duo",
       "tier": "B",
       "guideId": "122",
-      "sourceOrder": 161,
-      "name": "Caitlyn"
-    },
-    {
-      "id": "kalista",
-      "role": "Duo",
-      "tier": "B",
-      "guideId": "220",
       "sourceOrder": 162,
-      "name": "Kalista"
+      "name": "Caitlyn"
     },
     {
       "id": "draven",
@@ -1337,20 +1339,20 @@
       "name": "Lucian"
     },
     {
-      "id": "jax",
-      "role": "Jungle",
-      "tier": "B",
-      "guideId": "283",
-      "sourceOrder": 165,
-      "name": "Jax"
-    },
-    {
       "id": "mel",
       "role": "Mid",
       "tier": "B",
       "guideId": "273",
-      "sourceOrder": 166,
+      "sourceOrder": 165,
       "name": "Mel"
+    },
+    {
+      "id": "teemo",
+      "role": "Baron",
+      "tier": "B",
+      "guideId": "74",
+      "sourceOrder": 166,
+      "name": "Teemo"
     },
     {
       "id": "irelia",
@@ -1369,51 +1371,35 @@
       "name": "Dr. Mundo"
     },
     {
-      "id": "sion",
-      "role": "Baron",
-      "tier": "B",
-      "guideId": "161",
-      "sourceOrder": 169,
-      "name": "Sion"
-    },
-    {
-      "id": "singed",
-      "role": "Baron",
-      "tier": "B",
-      "guideId": "71",
-      "sourceOrder": 170,
-      "name": "Singed"
-    },
-    {
       "id": "nasus",
       "role": "Baron",
       "tier": "B",
       "guideId": "65",
-      "sourceOrder": 171,
+      "sourceOrder": 169,
       "name": "Nasus"
-    },
-    {
-      "id": "kayle",
-      "role": "Baron",
-      "tier": "B",
-      "guideId": "127",
-      "sourceOrder": 172,
-      "name": "Kayle"
     },
     {
       "id": "urgot",
       "role": "Baron",
       "tier": "B",
       "guideId": "190",
-      "sourceOrder": 173,
+      "sourceOrder": 170,
       "name": "Urgot"
+    },
+    {
+      "id": "tryndamere",
+      "role": "Jungle",
+      "tier": "C",
+      "guideId": "76",
+      "sourceOrder": 171,
+      "name": "Tryndamere"
     },
     {
       "id": "master-yi",
       "role": "Jungle",
       "tier": "C",
       "guideId": "62",
-      "sourceOrder": 174,
+      "sourceOrder": 172,
       "name": "Master Yi"
     },
     {
@@ -1421,15 +1407,23 @@
       "role": "Jungle",
       "tier": "C",
       "guideId": "49",
-      "sourceOrder": 175,
+      "sourceOrder": 173,
       "name": "Graves"
+    },
+    {
+      "id": "kayle",
+      "role": "Baron",
+      "tier": "C",
+      "guideId": "127",
+      "sourceOrder": 174,
+      "name": "Kayle"
     },
     {
       "id": "tryndamere",
       "role": "Baron",
       "tier": "C",
       "guideId": "116",
-      "sourceOrder": 176,
+      "sourceOrder": 175,
       "name": "Tryndamere"
     },
     {
@@ -1437,7 +1431,7 @@
       "role": "Baron",
       "tier": "C",
       "guideId": "211",
-      "sourceOrder": 177,
+      "sourceOrder": 176,
       "name": "Yasuo"
     },
     {
@@ -1445,8 +1439,24 @@
       "role": "Mid",
       "tier": "C",
       "guideId": "131",
-      "sourceOrder": 178,
+      "sourceOrder": 177,
       "name": "Kayle"
+    },
+    {
+      "id": "miss-fortune",
+      "role": "Duo",
+      "tier": "C",
+      "guideId": "63",
+      "sourceOrder": 178,
+      "name": "Miss Fortune"
+    },
+    {
+      "id": "kalista",
+      "role": "Duo",
+      "tier": "C",
+      "guideId": "220",
+      "sourceOrder": 179,
+      "name": "Kalista"
     }
   ],
   "unrated": []
