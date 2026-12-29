@@ -288,7 +288,9 @@ def verify_draft(data, champions, tier_data, matchups):
 
     tiers = defaultdict(dict)
     for entry in tier_data['entries']:
-        tiers[entry['id'], entry['role'].lower()]['fire'] = entry['tier']
+        key = (entry['id'], entry['role'].lower())
+        if entry.get('form'): key += (entry['form'],)
+        tiers[key]['fire'] = entry['tier']
     for slug, roles in read_snapshot('guides-tiers')['champions'].items():
         for role, tier in roles.items():
             tiers[slug, role]['guides'] = tier
@@ -306,7 +308,8 @@ def verify_draft(data, champions, tier_data, matchups):
         if position not in positions:
             raise ValueError(f'Unexpected or duplicate draft profile: {position}')
         positions.remove(position)
-        if profile['tiers'] != tiers[position.champion, position.role]:
+        if profile['tiers'] != {**tiers[position.champion, position.role],
+                                **tiers.get((position.champion, position.role, position.form), {})}:
             raise ValueError(f'Incorrect draft tiers: {position}')
         shared = Position(position.champion, position.role)
         expected = claims[position] | claims[shared]

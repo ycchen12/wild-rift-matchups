@@ -23,7 +23,9 @@ def draft_data(champions, tiers):
                 continue
             if role not in roles:
                 roles.append(role)
-            profile = dict(slug=slug, role=role, form=_form(position), tiers=tiers.get((slug, role), {}))
+            form = _form(position)
+            profile = dict(slug=slug, role=role, form=form,
+                           tiers={**tiers.get((slug, role), {}), **tiers.get((slug, role, form), {})})
             profile.update({panel: {} for panel in PANELS})
             profiles.append(profile)
             by_role[slug, role].append(profile)

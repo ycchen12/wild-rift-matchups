@@ -79,14 +79,17 @@ def verify_home(page, tiers):
 
     expected = defaultdict(list)
     for entry in tiers['entries'] + tiers['unrated']:
-        expected[entry.get('tier', '未評級')].append((entry['id'], entry['role'].lower()))
+        expected[entry.get('tier', '未評級')].append((entry['id'], entry['role'].lower(), entry.get('form','')))
     for row in page.find_class('tier-row'):
         label = row.findtext('h2/span')
         cards = []
         for card in row.find_class('tier-card'):
             link = read_champion_link(card.find('a').get('href'), '')
             check(f'{link.champion} role filter', link.role, card.get('data-role'))
-            cards.append((link.champion, link.role))
+            form = card.get('data-form', '')
+            check(f'{link.champion} form label', [form] if form else [],
+                  [element.text_content() for element in card.find_class('card-form')])
+            cards.append((link.champion, link.role, form))
         check(f'Tier {label}', expected.pop(label, None), cards)
     check('Missing tier rows', [], list(expected))
 
@@ -135,15 +138,16 @@ def verify_source_tiers(page, slug, fire, guides, links):
     classes = {'S+': 's-plus', 'S': 's', 'A': 'a', 'B': 'b', 'C': 'c', '未評級': 'unrated'}
     # Fire shares one guide across roles. Guides may have no link for a role.
     roles = set(page.xpath('//section/@data-position')) - {'unknown'}
-    check(f'{slug} missing tier roles', set(), (set(fire) | set(guides)) - roles)
+    check(f'{slug} missing tier roles', set(), ({key[0] if isinstance(key, tuple) else key for key in fire} | set(guides)) - roles)
     check(f'{slug} tiers outside header', [],
           page.xpath('//section[@data-position]//*[@data-tier-source or @data-tier]'))
     header, = page.find_class('detail-sources')
     actual = Counter((a.get('data-guide-role'), a.get('href')) for a in header.xpath('.//a'))
     require_same(f'{slug} guide links', Counter(links), actual)
     urls = dict(links)
-    expected = {('guides', role): Counter([role]) for role in roles}
-    expected['fire', None] = Counter(roles)
+    expected = {('guides', role): Counter([(role,'')]) for role in roles}
+    forms = {key for key in fire if isinstance(key, tuple)}
+    expected['fire', None] = Counter(forms | {(role,'') for role in roles if not any(key[0]==role for key in forms)})
     for group in header.find_class('detail-source'):
         source = group.get('data-tier-source')
         badges = group.find_class('source-tier')
@@ -152,7 +156,7 @@ def verify_source_tiers(page, slug, fire, guides, links):
         role = badges[0].get('data-tier-role') if source == 'guides' else None
         label = f'{slug}/{source}/{role or "all"}'
         check(f'{label} tier roles', expected.pop((source, role), None),
-              Counter(b.get('data-tier-role') for b in badges))
+              Counter((b.get('data-tier-role'), b.get('data-form','')) for b in badges))
         name = f'Wild Rift {source.title()}'
         anchors = group.xpath('.//a')
         check(f'{label} link', [(role, urls[role])] if role in urls else [],
@@ -161,8 +165,12 @@ def verify_source_tiers(page, slug, fire, guides, links):
         check(f'{label} label', [name], [' '.join(e.text_content().split()) for e in captions])
         for badge in badges:
             lane = badge.get('data-tier-role')
-            rank = (fire if source == 'fire' else guides).get(lane, '未評級')
-            check(f'{slug}/{source}/{lane} tier', (classes[rank], rank),
+            form = badge.get('data-form','')
+            rank = (fire if source == 'fire' else guides).get((lane,form) if form else lane, '未評級')
+            if form:
+                check(f'{slug}/{source}/{lane} form', [form],
+                      [element.text_content() for element in badge.xpath('./span[not(contains(@class,"role-symbol"))]')])
+            check(f'{slug}/{source}/{lane}/{form} tier', (classes[rank], rank),
                   (badge.get('data-tier'), badge.findtext('strong')))
             for icon in badge.find_class('role-icon'):
                 check(f'{label} role icon', f'../../assets/roles/{lane}.png', icon.get('src'))
@@ -301,7 +309,9 @@ def verify(output):
     guides = read_snapshot('guides-tiers')
     fire = defaultdict(dict)
     for entry in tiers['entries'] + tiers['unrated']:
-        fire[entry['id']][entry['role'].lower()] = entry.get('tier', '未評級')
+        role = entry['role'].lower()
+        key = (role,entry['form']) if entry.get('form') else role
+        fire[entry['id']][key] = entry.get('tier', '未評級')
     matchups = read_snapshot('matchups')
     builds = {source: read_snapshot(f'{source}-builds') for source in ('fire', 'guides')}
     traits = defaultdict(dict)

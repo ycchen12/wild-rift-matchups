@@ -21,9 +21,13 @@ class DraftTests(unittest.TestCase):
                      synergies=[dict(slug='kayn', role='jungle', label='打野／Shadow Assassin')]),
             ]),
         }
-        data = draft_data(champions, {('kayn', 'jungle'): {'fire': 'A'}})
+        data = draft_data(champions, {('kayn', 'jungle'): {'guides': 'A'},
+                                      ('kayn', 'jungle', 'Rhaast'): {'fire': 'A'},
+                                      ('kayn', 'jungle', 'Shadow Assassin'): {'fire': 'B'}})
         self.assertEqual(data['champions']['kayn']['roles'], ['jungle'])
         blue, red, _ = data['profiles']
+        self.assertEqual(blue['tiers'], {'guides': 'A', 'fire': 'B'})
+        self.assertEqual(red['tiers'], {'guides': 'A', 'fire': 'A'})
         self.assertEqual(blue['counters'], {'galio': ['fire', 'guides']})
         self.assertEqual(red['counters'], {'galio': ['fire']})
         self.assertEqual(blue['synergies'], {'galio': ['fire']})

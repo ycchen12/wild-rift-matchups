@@ -211,12 +211,14 @@ def champion_names(champion, primary, secondary):
             f'<span class="{secondary}" lang="en">{escape(name)}</span>')
 
 
-def tier_card(champion, role):
+def tier_card(champion, role, form=""):
     slug = champion['slug']
-    return f'''<li class="tier-card" data-role="{role}" data-slug="{slug}">
+    form_label = f'<span class="card-form">{escape(form)}</span>' if form else ''
+    form_attr = f' data-form="{escape(form)}"' if form else ''
+    return f'''<li class="tier-card" data-role="{role}" data-slug="{slug}"{form_attr}>
       <a class="champion-card" href="{champion_href(slug, '', role)}">
         <span class="card-image">{avatar('', slug)}</span>
-        {champion_names(champion, 'card-name', 'card-en')}
+        {champion_names(champion, 'card-name', 'card-en')}{form_label}
         <span class="card-role">{role_symbol('', role)}</span>
       </a>
     </li>'''
@@ -225,7 +227,7 @@ def tier_card(champion, role):
 def tier_row(label, rankings, champions):
     tier_id = TIER_CLASSES[label]
     translations = i18n('未评级', 'Unrated') if tier_id == 'unrated' else ''
-    cards = '\n'.join(tier_card(champions[rank['id']], rank['role'].lower()) for rank in rankings)
+    cards = '\n'.join(tier_card(champions[rank['id']], rank['role'].lower(), rank.get('form','')) for rank in rankings)
     return f'''<section class="tier-row" data-tier="{tier_id}" aria-labelledby="tier-{tier_id}">
       <h2 class="tier-label" id="tier-{tier_id}"><span class="tier-label-name" {translations}>{label}</span></h2>
       <ul class="tier-cards">{cards}</ul>
@@ -249,6 +251,33 @@ def draft_feature():
       </a>
       {roles}
     </nav>'''
+
+
+def fire_preview_section(champions, previews):
+    """Explicitly incomplete source guides, never used as ranked draft picks."""
+    groups = []
+    for record in previews:
+        name, url = escape(record['name']), escape(record['sourceUrl'])
+        targets = []
+        for key, zh, cn, en in (
+            ('counteredBy', '被克制', '被克制', 'Countered by'),
+            ('synergies', '隊友搭配', '队友搭配', 'Synergies')):
+            names = ', '.join(escape(champions[x['slug']]['name']) for x in record[key])
+            targets.append(f'<p><strong {i18n(cn,en)}>{zh}</strong>: {names}</p>')
+        stats = ' · '.join(escape(x['name']) + ': ' + ', '.join(map(str, x['levels']))
+                           for x in record['statUpgrades'])
+        groups.append(f"""
+        <details class="preview-guide">
+          <summary>{name} · Wild Rift Fire · TBD</summary>
+          <p {i18n('原站仍标记为 Coming Soon，暂不参与排行榜或模拟选角。','Source marked Coming Soon; excluded from ranked and draft recommendations.')}>原站仍標記為 Coming Soon，暫不參與排行榜或模擬選角。</p>
+          <p><a href="{url}" {i18n('查看原攻略', 'View original guide')}>查看原攻略</a> · Patch {escape(record['patch'])}</p>
+          {''.join(targets)}
+          <p><strong {i18n('属性加点等级','Stat upgrade levels')}>屬性加點等級</strong>: {stats}</p>
+          {build_groups(record['items'], 'Items')}
+          {build_groups(record['runes'], 'Runes')}
+          {build_groups(record['spells'], 'Spells')}
+        </details>""")
+    return ''.join(groups).strip()
 
 
 def tier_page(champions, rank_data):
@@ -277,6 +306,7 @@ def tier_page(champions, rank_data):
       </div>
       <p class="listing-info" aria-live="polite" data-count></p>
       <div class="tier-board">{rows}</div>
+      {fire_preview_section(champions, load('fire-previews')['guides'])}
       <p class="empty-state" data-empty hidden {i18n('找不到符合条件的英雄。', 'No champions match these filters.')}>找不到符合條件的英雄。</p>
     </div>
     <script type="module">
@@ -604,15 +634,20 @@ def rated_source(prefix, source, url, ratings, guide_role=None):
         link = f'<span class="source-label">{label}</span>'
 
     badges = []
-    for role in ([guide_role] if guide_role else ratings):
-        tier = ratings[role].get(source, '未評級')
+    for key in ([guide_role] if guide_role else ratings):
+        role, form = key if isinstance(key, tuple) else (key, '')
+        if not guide_role and not form and any(isinstance(k, tuple) and k[0] == role for k in ratings):
+            continue
+        tier = ratings[key].get(source, '未評級')
+        form_label = f'<span>{escape(form)}</span> ' if form else ''
+        form_attr = f' data-form="{escape(form)}"' if form else ''
         icon = role_symbol(prefix, role) if len(ratings) > 1 else ''
         cn, en = ROLE_NAMES[role]
         tooltip = i18n(f'{name} · {cn}评级', f'{name} · {en} tier', 'title')
         grade = i18n('未评级', 'Unrated') if tier == '未評級' else ''
         badges.append(
-            f'<span class="source-tier" data-tier-role="{role}" data-tier="{TIER_CLASSES[tier]}" '
-            f'title="{name} · {ROLES[role]}評級" {tooltip}>{icon}<strong {grade}>{tier}</strong></span>'
+            f'<span class="source-tier" data-tier-role="{role}"{form_attr} data-tier="{TIER_CLASSES[tier]}" '
+            f'title="{name} · {ROLES[role]}評級" {tooltip}>{icon}{form_label}<strong {grade}>{tier}</strong></span>'
         )
     return (f'<span class="detail-source" data-tier-source="{source}">{link}'
             f'<span class="source-grades">{"".join(badges)}</span></span>')
@@ -642,6 +677,10 @@ def champion_page(champion, champions, tiers):
     positions = champion['positions']
     options = dict.fromkeys(position['role'] or 'unknown' for position in positions)
     ratings = {role: tiers.get((slug, role), {}) for role in options if role in ROLES}
+    for role in options:
+        for form in KAYN_FORMS.values():
+            if (slug, role, form) in tiers:
+                ratings[role, form] = {**ratings.get(role, {}), **tiers[slug, role, form]}
     guide_urls = {position['role']: url for position in positions
                   for source, url in position.get('guideLinks', ()) if source == 'guides'}
     for position in positions:
@@ -650,7 +689,7 @@ def champion_page(champion, champions, tiers):
     # Fire has one champion guide. Each Guides link goes to a specific role.
     source_links = [rated_source(prefix, 'fire', champion['sourceUrl'], ratings)]
     source_links.extend(rated_source(prefix, 'guides', guide_urls.get(role), ratings, role)
-                        for role in ratings)
+                        for role in options if role in ROLES)
     sources_html = '\n            '.join(source_links)
     position_nav = ''
     if len(options) > 1:
@@ -925,10 +964,11 @@ def main():
     for slug, hero in champions.items():
         hero['zhHans'] = simplified[slug]
     check_data(champions, ranks, image_sources, data['patch'])
-    # Both Kayn forms share the tier assigned to the jungle role.
     tiers = defaultdict(dict)
     for rank in ranks['entries']:
-        tiers[rank['id'], rank['role'].lower()]['fire'] = rank['tier']
+        key = (rank['id'], rank['role'].lower())
+        if rank.get('form'): key += (rank['form'],)
+        tiers[key]['fire'] = rank['tier']
     for slug, roles in guide_ranks['champions'].items():
         for role, tier in roles.items():
             tiers[slug, role]['guides'] = tier

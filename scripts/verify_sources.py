@@ -149,36 +149,51 @@ def sitemap(xml, pattern):
     return set(urls)
 
 
-def verify_tiers(page, tiers, champions, check):
+def fire_tier_entries(page, labels):
     root = html.fromstring(page)
     patch, = root.xpath('//h1/span[@class="patch"]/text()')
-    check('Fire/tier-list/URL', tiers['source'], TIERS)
-    check('Fire/tier-list/patch', tiers['patch'], patch.removeprefix('Patch ').strip())
-    labels = {('SPLUS' if label == 'S+' else label): label for label in tiers['tiers']}
-    actual = {}
-    order = []
+    entries = []
+    seen = set()
     for card in root.xpath('//div[starts-with(@class,"tier ")]/a[@data-guide-id]'):
         slug = card.get('href').removeprefix('/guide/')
         role = card.get('data-role').replace('Solo', 'Baron')
         tier = labels[card.getparent().get('class').split()[1].upper()]
-        key = slug, role
-        # One home page card covers both Kayn forms when their tiers agree.
-        if key in actual:
-            if slug != 'kayn' or actual[key] != tier:
-                raise ValueError(f'Duplicate or conflicting tiers: {key} {actual[key]} / {tier}')
-            continue
-        actual[key] = tier
-        order.append(key)
-    if not actual:
+        name, = card.xpath('./span')
+        name = name.text_content().strip()
+        form = ''
+        if slug == 'kayn':
+            form = name.removeprefix('Kayn - ')
+            if form not in ('Rhaast', 'Shadow Assassin'):
+                raise ValueError(f'Unrecognized Kayn tier card: {name}')
+        key = slug, role, form
+        if key in seen:
+            raise ValueError(f'Duplicate tier card: {key}')
+        seen.add(key)
+        record = dict(id=slug, role=role, tier=tier, guideId=card.get('data-guide-id'),
+                      sourceOrder=len(entries), name='Kayn' if form else name)
+        if form: record['form'] = form
+        entries.append(record)
+    if not entries:
         raise ValueError('No Fire tier cards')
-    local = {(x['id'], x['role']): x['tier'] for x in tiers['entries']}
-    for key in sorted(local.keys() | actual.keys()):
-        check('Fire/tier-list/' + '/'.join(key), local.get(key), actual.get(key))
-    check('Fire/tier-list/order', [(x['id'], x['role']) for x in tiers['entries']], order)
+    return patch.removeprefix('Patch ').strip(), entries
+
+
+def verify_tiers(page, tiers, champions, check):
+    labels = {('SPLUS' if label == 'S+' else label): label for label in tiers['tiers']}
+    patch, entries = fire_tier_entries(page, labels)
+    check('Fire/tier-list/URL', tiers['source'], TIERS)
+    check('Fire/tier-list/patch', tiers['patch'], patch)
+    def key(x): return x['id'], x['role'], x.get('form','')
+    actual = {key(x): x['tier'] for x in entries}
+    local = {key(x): x['tier'] for x in tiers['entries']}
+    if len(local)!=len(tiers['entries']):
+        raise ValueError('Duplicate local tier card')
+    for k in sorted(local.keys() | actual.keys()):
+        check('Fire/tier-list/' + '/'.join(filter(None,k)), local.get(k), actual.get(k))
+    check('Fire/tier-list/order', [key(x) for x in tiers['entries']], [key(x) for x in entries])
     roles = {(c['slug'], role.title()) for c in champions for role in c['roles']}
     check('Fire/tier-list/unrated', sorted((x['id'], x['role']) for x in tiers['unrated']),
-          sorted(roles - actual.keys()))
-
+          sorted(roles - {(slug,role) for slug,role,_ in actual}))
 
 def verify_css(pages, report):
     # Fire leaves old enchant slots in its HTML. Fail explicitly if its CSS no
@@ -207,11 +222,22 @@ def audit_fire(report):
             report.error(TIERS, error)
     if FIRE_MAP in index:
         listed = sitemap(index[FIRE_MAP], FIRE_PAGE)
+        previews = read_snapshot('fire-previews')['guides']
+        preview_urls = {row['sourceUrl']: row for row in previews}
+        report.check('Fire/preview URLs', sorted(preview_urls), sorted(set(preview_urls) & (listed - urls)))
         for url, page in fetch_pages(listed - urls, report).items():
             # Fire lists pre-release champions with a TBD rank before their
             # matchup panels are published. Keep them visible in the report.
             root = html.fromstring(page)
-            if (root.xpath('//span[contains(@class,"rank") and normalize-space()="TBD"]')
+            if url in preview_urls:
+                try:
+                    record = fire_source.preview_guide(root, url.rsplit('/', 1)[-1])
+                    report.check('Fire/preview/' + record['slug'], preview_urls[url], record)
+                    listed.remove(url)
+                    report.notes.append('Fire 原站仍標示 Coming Soon，獨立顯示預覽：' + url)
+                except (ValueError, KeyError, AttributeError, IndexError) as error:
+                    report.error(url, error)
+            elif (root.xpath('//span[contains(@class,"rank") and normalize-space()="TBD"]')
                     and not root.find_class('counters-mod')):
                 report.notes.append('Fire 尚未評級且未公布對戰資料：' + url)
                 listed.remove(url)

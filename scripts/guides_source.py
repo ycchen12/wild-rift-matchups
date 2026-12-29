@@ -120,18 +120,18 @@ def image_url(element):
 def skill_order(root, form):
     """Use Max order for priority. The rows supply only names and icons."""
     section_id = f'{form}-skill-order' if form else 'skill-order'
-    section, = root.xpath('//*[@id="build"]//section[@id=$id]', id=section_id)
-    order, = section.xpath('.//ol[@aria-label="Max abilities in this order"]')
+    section, = root.xpath('//*[@id="build"]//*[@id=$id]', id=section_id)
+    order, = section.xpath('.//*[@aria-label="Max abilities in this order"]')
     skills = {}
     for slot, (key, ordinal) in enumerate(zip('QWE', ('1st', '2nd', '3rd')), 1):
         row, = section.xpath('.//*[@data-ability=$key]', key=key)
-        label, title = row.xpath('./div[1]/span')
+        label, title = row.xpath('./div[1]/span')[:2]
         icon, = row.xpath('.//img')
         name = title.text_content().strip()
         if label.text_content().strip() != ordinal or not name or not icon.get('src'):
             raise ValueError(f'Invalid Guides skill {key}')
         skills[f'{ordinal} Ability'] = dict(slot=slot, name=name, image=image_url(icon))
-    priority = [item.text_content().strip() for item in order.xpath('./li')]
+    priority = [item.text_content().strip() for item in order.xpath('./li | ./span')]
     if sorted(priority) != sorted(skills):
         raise ValueError(f'Invalid Guides Max order: {priority}')
     return [skills[label] for label in priority]
@@ -192,7 +192,7 @@ def rune_swap(old, new):
     return replacement(old, condition)
 
 
-def build_options(root, form):
+def legacy_build_options(root, form):
     """Follow the visible expert build order, excluding quick stats and skill icons."""
     options = {'items': [], 'runes': [], 'spells': []}
     prefix = form + '-' if form else ''
@@ -240,6 +240,168 @@ def build_options(root, form):
     return options
 
 
+# The December dashboard separates expert picks from the optional win-rate
+# tab. Read only the expert panel; unselected rune icons are not recommendations.
+SPELL_ICONS = dict(Heal=14, Ghost=15, Barrier=16, Exhaust=17, Ignite=18,
+                   Cleanse=19, Flash=20, Smite=21, Teleport=23)
+
+
+def text_without(element, tags):
+    copy = html.fromstring(html.tostring(element))
+    for child in copy.xpath('.//*[' + ' or '.join('self::' + tag for tag in tags) + ']'):
+        child.drop_tree()
+    return ' '.join(copy.text_content().split())
+
+
+def option(element, group, name=None):
+    icon, = element.xpath('.//img')
+    name = name or text_without(element, ('small', 'svg', 'b'))
+    if not name or not icon.get('src'):
+        raise ValueError(f'Missing expert {group} option')
+    return dict(name=name, image=image_url(icon), group=group)
+
+
+def dashboard_build(root, form):
+    prefix = form + '-' if form else ''
+    panel, = root.xpath('//*[@id="build"]//*[@id=$id and @data-build="pro"]',
+                        id=prefix + 'quick-pro-panel')
+    result = {'items': [], 'runes': [], 'spells': []}
+    items, = panel.xpath('.//*[@id=$id]', id=prefix + 'items')
+    for pick in items.find_class('build-pick'):
+        label, = pick.xpath('.//small')
+        group = {'Start': 'Starting Item', 'Boots': 'Boots'}[label.text_content().strip()]
+        result['items'].append(option(pick, group))
+    core, = panel.xpath('.//ol[@aria-label="Core items in purchase order"]')
+    for li in core.xpath('./li'):
+        link, = li.xpath('./a')
+        note = ' '.join(li.xpath('./small//text()')).strip()
+        if note.startswith('Buy Tear of the Goddess before Rod of Ages'):
+            result['items'].append(dict(name='Tear of the Goddess',
+                image=HOST+'/assets/items/tear-of-the-goddess.png', group='Buy Before Rod of Ages'))
+        elif note and not note.startswith('Transforms'):
+            raise ValueError(f'Unrecognized core item note: {note}')
+        result['items'].append(option(link, 'Core Build'))
+    late = panel.find_class('late-choices')
+    alternatives = []
+    if late:
+        for choice in late[0].xpath('./section'):
+            picks = choice.xpath('.//a[starts-with(@href,"/items/")]')
+            first = option(picks[0], 'Core Build')
+            result['items'].append(first)
+            alternatives.extend((first, option(p, 'Situational Items')) for p in picks[1:])
+    for section in panel.find_class('core-alternatives'):
+        heading, = section.xpath('./h4')
+        old_name = heading.text_content().strip().removeprefix('Swap ').removesuffix(' for')
+        first, = [x for x in result['items'] if x['name'] == old_name]
+        alternatives.extend((first, option(p, 'Situational Items'))
+                            for p in section.xpath('.//a[starts-with(@href,"/items/")]'))
+    swaps = root.xpath('//*[@id="build"]//*[@id=$id]', id=prefix+'swaps')
+    for section in swaps:
+        for row in section.xpath('./details[@data-option]'):
+            new, = row.xpath('./summary//*[@data-in]')
+            caption, = new.xpath('following-sibling::span[1]')
+            name = text_without(caption, ('small','svg'))
+            conditions, = row.xpath('./summary/*[contains(concat(" ",@class," ")," swap-when ")]')
+            condition = conditions.text_content().strip()
+            entry = option(new, 'Situational Items', name)
+            entry['condition'] = condition
+            old = row.xpath('./summary//*[@data-out]')
+            if new.get('data-early') == 'true':
+                if old: raise ValueError('Early purchase also replaces an item')
+                entry['buildEarly'] = True
+            else:
+                previous, = old
+                label, = caption.xpath('./small')
+                old_name = label.text_content().strip().removeprefix('for ').strip()
+                old_icon, = previous.xpath('./img')
+                entry.update(replaces=old_name, replacesImage=image_url(old_icon))
+            if new.get('data-in') != row.get('data-option') or not condition:
+                raise ValueError('Invalid expert situational item')
+            result['items'].append(entry)
+    # Late choices are visibly ordered. Preserve choices not repeated in the
+    # detailed conditions, rather than silently dropping a recommended option.
+    for first, alternate in alternatives:
+        if not any(x.get('replaces') == first['name'] and x['name'] == alternate['name']
+                   for x in result['items']):
+            result['items'].append(dict(alternate, replaces=first['name'],
+                replacesImage=first['image'], condition='Alternative'))
+
+    runes, = panel.xpath('.//*[@id=$id]', id=prefix+'runes')
+    columns = runes.find_class('rune-column')
+    if len(columns) != 2:
+        raise ValueError('Expected primary and secondary rune columns')
+    keystone, = columns[0].find_class('build-pick')
+    result['runes'].append(option(keystone, 'Keystone'))
+    for column, group, count in zip(columns, ('Primary','Secondary'), (3,1)):
+        selected = column.xpath('.//a[@data-selected="true"]')
+        if len(selected) != count:
+            raise ValueError(f'Expected {count} selected {group} runes')
+        for pick in selected:
+            name = pick.get('aria-label','').removesuffix(', selected')
+            if not name: raise ValueError('Missing selected rune label')
+            result['runes'].append(option(pick, group, name))
+    # Rune swap names and direction come from the ordered pair of links. For
+    # simple swaps icons live in the summary; tree swaps have icons on each row.
+    for section in root.xpath('//*[@id="build"]//*[@id=$id]', id=prefix+'rune-swaps'):
+        for detail in section.xpath('./details[@data-rune-swap]'):
+            rows = detail.xpath('.//*[@data-rune-change]')
+            for row in rows:
+                old,new = row.xpath('./a[@data-rune]')
+                old_name,new_name = (text_without(e,('svg',)) for e in (old,new))
+                icons = row.xpath('./a/img')
+                if not icons:
+                    icons = detail.xpath('./summary//img')
+                old_icon,new_icon = icons
+                notes = detail.xpath('.//*[@data-rune-note=$rune]',rune=new.attrib['data-rune'])
+                if notes:
+                    note, = notes
+                    labels = note.xpath('.//*[@data-rune-condition]')
+                    if labels:
+                        label, = labels
+                        condition = label.text_content().strip()
+                    else:
+                        condition, = detail.xpath('./summary//*[@data-rune-condition]')
+                        condition = condition.text_content().strip()
+                elif detail.get('data-rune-swap') == 'tree' and row.get('data-rune-change') == 'minor':
+                    condition = 'Required secondary rune change'
+                else:
+                    raise ValueError('Missing rune swap condition')
+                if row.get('data-rune-change') == 'tree':
+                    tree = [r for r in rows if r.get('data-rune-change') == 'tree']
+                    if len(tree)!=3: raise ValueError('Incomplete primary tree swap')
+                    condition=f'Primary tree ({tree.index(row)+1}/3) · '+condition
+                result['runes'].append(dict(name=new_name,image=image_url(new_icon),
+                    group='Situational Runes',condition=condition,replaces=old_name,
+                    replacesImage=image_url(old_icon)))
+    spells, = panel.xpath('.//*[@id=$id]',id=prefix+'spells')
+    result['spells'] = [option(pick,'Main Spells') for pick in spells.xpath('./summary//*[contains(concat(" ",@class," ")," build-pick ")]')]
+    if len(result['spells']) != 2:
+        raise ValueError('Expected exactly two main spells')
+    for p in spells.xpath('./div[h5[normalize-space()="Situational spells"]]/p'):
+        name, = p.xpath('./strong/text()')
+        result['spells'].append(dict(name=name,image=HOST+'/assets/Summoner%20Spells/imgi_'+
+            str(SPELL_ICONS[name])+'_64px-'+name+'_WR.png',group='Situational Spells'))
+    return result
+
+
+def build_options(root, form):
+    prefix = form + '-' if form else ''
+    if root.xpath('//*[@id="build"]//*[@id=$id]', id=prefix+'quick-pro-panel'):
+        return dashboard_build(root, form)
+    return legacy_build_options(root, form)
+
+
+def guide_patch(root):
+    # Some prerendered pages append a replacement character to the Patch
+    # label; the version is a separate text node and must still be valid.
+    badge, = [s.getparent() for s in root.xpath('//span[starts-with(., "Patch")]')
+              if s.text_content().strip().removesuffix('�') == 'Patch']
+    patch = badge.text_content().split()[-1]
+    if not re.fullmatch(r'\d+\.\d+[a-z]?', patch):
+        raise ValueError(f'Invalid Guides patch: {patch}')
+    return patch
+
+
 def verify(pages, matchups, builds, tiers, traits, check, on_error, fetch):
     """Report each discrepancy independently, including missing and duplicate forms."""
     def trait_keys(snapshot):
@@ -266,9 +428,7 @@ def verify(pages, matchups, builds, tiers, traits, check, on_error, fetch):
             canonical, = root.xpath('//link[@rel="canonical"]/@href')
             check(label + '/URL', url, canonical)
             slug, role = position(canonical.removeprefix(HOST))
-            badge, = [s.getparent() for s in root.xpath('//span[starts-with(., "Patch")]')
-                      if s.text_content().strip() == 'Patch']
-            patch = badge.text_content().split()[-1]
+            patch = guide_patch(root)
             check(label + '/matchup patch', matchups['patch'], patch)
             check(label + '/build patch', builds['patch'], patch)
             tier_link, = root.xpath('//a[starts-with(@href, "/tier-list#")]')

@@ -105,13 +105,13 @@
 <details>
 <summary><strong>查看評級、對戰、出裝與圖片來源</strong></summary>
 
-Wild Rift Fire 和 Wild Rift Guides 的資料版本均為 **7.3i**。慨影在首頁以打野列出，英雄頁分開顯示兩種形態，兩者共用打野評級。
+Wild Rift Fire 和 Wild Rift Guides 的資料版本均為 **7.3i**。慨影的 Fire 評級依紅、藍兩種形態分開，首頁與英雄頁標示各自評級；Guides 則依原站共用打野評級。
 
 - **分路評級。** 分別取自 [Wild Rift Fire 分級表](https://www.wildriftfire.com/tier-list) 和 [Wild Rift Guides 分級表](https://www.wildriftguides.com/tier-list)。[Fire 評級快照](data/tiers.json) · [Guides 評級快照](data/guides-tiers.json)
 - **Wild Rift Fire 對戰。** 從其他英雄的「被誰剋制」名單反查本頁英雄能剋制誰。推薦隊友合併原攻略與其他英雄的反向推薦，依英雄與位置去除重複。位置圖示也來自該站。
 - **Wild Rift Guides 對戰。** 收錄 188 份英雄位置攻略（含雷珂煞打野與慨影雙形態）。原站的 `Good Matchups`、`英雄名 Counters` 和 `Synergies` 分別對應本網站的 `Counters`、`Countered By` 和 `Synergizes With`。對手或隊友的位置圖示依 Wild Rift Fire 資料顯示。 [對戰快照](data/guides-matchups.json) · [位置攻略清單](https://www.wildriftguides.com/sitemap.xml)
 - **優勢與弱點。** 依各分路攻略的 Strengths 與 Weaknesses 整理成[三語短評](data/guides-traits.json)，共 144 位英雄、189 組分路與形態。只在 Guides 有該分路攻略時顯示，短評不影響推薦分數。
-- **出裝、技能與符文。** [Fire 配置快照](data/fire-builds.json) 與 [Guides 配置快照](data/guides-builds.json) 各涵蓋 144 位英雄，以原站收錄的位置為準。保留各組內的推薦順序、分類、圖示和攻略網址。Guides 採用 Expert Build。情境裝備和符文以「原圖示 → 替換圖示」顯示，滑鼠移至圖示可查看名稱。只有一個圖示的 Build early 代表建議提早購買。 [Fire 原攻略範例](https://www.wildriftfire.com/guide/galio) · [Guides 原攻略範例](https://www.wildriftguides.com/champion/galio/support)
+- **出裝、技能與符文。** [Fire 配置快照](data/fire-builds.json) 與 [Guides 配置快照](data/guides-builds.json) 各涵蓋 144 位英雄，以原站收錄的位置為準。保留各組內的推薦順序、分類、圖示和攻略網址。Guides 採用 Expert／Pro Build（不混入 Win Rate 統計配置）。情境裝備和符文以「原圖示 → 替換圖示」顯示，滑鼠移至圖示可查看名稱。只有一個圖示的 Build early 代表建議提早購買。 [Fire 原攻略範例](https://www.wildriftfire.com/guide/galio) · [Guides 原攻略範例](https://www.wildriftguides.com/champion/galio/support)
 - **中文名與圖片。** 正體中文英雄名與英雄橫幅採用 Riot《激鬥峽谷》官網資料，[簡體中文英雄名](data/champion-names-zh-Hans.json)採用[《英雄聯盟手遊》官網](https://lolm.qq.com/v2/champions.html)的譯名，方形頭像使用 Wild Rift Fire 攻略引用的圖。 [台灣英雄名單](https://wildrift.leagueoflegends.com/zh-tw/champions/) · [頭像來源](data/avatar-sources.json) · [橫幅來源](data/banner-sources.json)
 - **英雄別名。** [搜尋詞表](data/champion-aliases.json) 收錄玩家常用暱稱、英文縮寫及[簡中版《英雄聯盟手遊》](https://lolm.qq.com/v2/champions.html)的譯名與稱號。新增暱稱時，請依英雄 ID 加入詞表。若用到新的繁簡字對，也要補進[搜尋程式](docs/assets/champion-search.mjs)的字表。這些別名只用於搜尋。
 
@@ -172,7 +172,7 @@ CI 不會改寫快照。若資料有變動，請檢查原攻略和版本、更�
 
 - 搜尋會測試全英雄名稱與別名、暱稱部分比對、簡繁混輸、英文縮寫及標點。
 - 模擬選角會核對英雄名單、分路、形態、評級和對戰來源，並測試選角排除、衝突處理、推薦排序與雙方對戰計分。
-- 比對兩站的公開攻略清單、英雄位置、慨影形態、版本和攻略連結。Fire 尚標為 TBD 且沒有對戰區塊的預告頁會列在報告供參考。
+- 比對兩站的公開攻略清單、英雄位置、慨影形態、版本和攻略連結。Fire 尚標為 TBD 且沒有對戰區塊的預告頁會列在報告供參考；已公布部分配置、仍標記 Coming Soon 的英雄（如亞菲利歐）另存於 [Fire 預覽快照](data/fire-previews.json) 並在首頁獨立顯示，不參與排行和選角計分；原站更新或完成攻略時驗證會要求同步。
 - 比對兩站分級表與各自的評級快照，另核對 Guides 每份攻略上的評級。逐頁檢查首頁的 Fire 排名，以及英雄頁各位置的 Fire 和 Guides 評級與「未評級」標示。
 - 核對各分路與形態的優勢、弱點、三語短評和原文連結。即時驗證會比較原站兩份清單的內容指紋。若原文改動，請先重新核對短評，再更新 `sourceHash`。
 - 依各站定義核對剋制、被剋制、推薦隊友，再核對網站的反向紀錄、來源與判定標註。兩站各自比對，允許兩站意見不同。
